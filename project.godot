@@ -11,4 +11,23 @@ config_version=5
 [application]
 
 config/name="GWG_online!"
+run/main_scene="uid://wjnu6y6kmqru"
 config/features=PackedStringArray("4.4", "Forward Plus")
+
+[autoload]
+
+GameAutoload="*res://Autoloads/Game_Autoload.gd"
+NetworkAutoload="*res://Autoloads/Network_Autoload.gd"
+
+[display]
+
+window/size/viewport_width=384
+window/size/viewport_height=216
+window/size/window_width_override=1920
+window/size/window_height_override=1080
+window/stretch/mode="viewport"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true

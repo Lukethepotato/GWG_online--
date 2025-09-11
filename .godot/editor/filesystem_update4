@@ -1,0 +1,4 @@
+res://Scenes/game.tscn
+res://Autoloads/Game_Autoload.gd
+res://Network_UI.gd
+res://Autoloads/Network_Autoload.gd
