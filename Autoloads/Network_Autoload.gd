@@ -8,8 +8,6 @@ var steam_id: int
 var app_id: int = 480
 #gwgs is 3425600
 
-func _process(delta: float) -> void:
-	Steam.run_callbacks()
 
 func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 	active_network_type = network_type

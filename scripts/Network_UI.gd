@@ -8,6 +8,9 @@ func _ready() -> void:
 	$Steam/Lobby_choice/Host.pressed.connect(_host_pressed)
 	$Lan/Lobby_choice/local_Host.pressed.connect(_host_pressed)
 
+func _process(delta: float) -> void:
+	Steam.run_callbacks()
+
 func _switch_UI(old_UI: Node, new_UI: Node):
 	old_UI.hide()
 	new_UI.show()
