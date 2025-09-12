@@ -1,4 +1,5 @@
+res://Scenes/prephabs/player.tscn
 res://Scenes/game.tscn
-res://Autoloads/Game_Autoload.gd
-res://Network_UI.gd
+res://Scenes/prephabs/player.gd
 res://Autoloads/Network_Autoload.gd
+res://scripts/Network_UI.gd

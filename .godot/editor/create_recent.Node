@@ -1,5 +1,14 @@
+MultiplayerSynchronizer
+CollisionShape2D
+CharacterBody2D
+VBoxContainer
+ScrollContainer
+VScrollBar
+Camera2D
+AnimationPlayer
+AnimatedSprite2D
+MultiplayerSpawner
 Panel
 Control
 Button
-VBoxContainer
 MenuButton

@@ -1,11 +1,17 @@
-[gd_scene load_steps=3 format=3 uid="uid://wjnu6y6kmqru"]
+[gd_scene load_steps=4 format=3 uid="uid://wjnu6y6kmqru"]
 
-[ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://Network_UI.gd" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://cs2twna8lsibf" path="res://scripts/multiplayer_spawner.gd" id="1_qxrlw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxrlw"]
 bg_color = Color(0.770449, 0.545508, 0.349026, 1)
 
 [node name="Game" type="Node2D"]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")
+spawn_path = NodePath("..")
+script = ExtResource("1_qxrlw")
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
@@ -28,28 +34,39 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_qxrlw")
 
 [node name="Lobby_choice" type="VBoxContainer" parent="Control/Steam"]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -28.5
-offset_top = -33.0
-offset_right = 28.5
-offset_bottom = 33.0
+offset_left = -34.0
+offset_right = 34.0
+offset_bottom = 89.0
 grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Host" type="Button" parent="Control/Steam/Lobby_choice"]
 layout_mode = 2
+size_flags_vertical = 0
 text = "Host
 "
 
 [node name="Refresh_lobbys" type="Button" parent="Control/Steam/Lobby_choice"]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 text = "Refresh
 
 "
+
+[node name="Lobbies" type="ScrollContainer" parent="Control/Steam"]
+layout_mode = 2
+anchor_left = 0.25
+anchor_top = 0.768595
+anchor_right = 0.75
+anchor_bottom = 0.834711
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Steam/Lobbies"]
+layout_mode = 2
 
 [node name="Lan" type="Panel" parent="Control"]
 visible = false
@@ -119,5 +136,9 @@ text = "Lan"
 layout_mode = 2
 text = "Steam"
 
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(192, 108)
+
 [connection signal="pressed" from="Control/Lan/Lobby_choice/local_Host" to="Control" method="_on_local_host_pressed"]
+[connection signal="pressed" from="Control/Lan/Lobby_choice/local_Client" to="Control" method="_on_local_client_pressed"]
 [connection signal="pressed" from="Control/Server_choice/Server Choice/Lan" to="Control" method="_on_lan_pressed"]
