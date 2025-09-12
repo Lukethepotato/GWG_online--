@@ -12,15 +12,16 @@ func _physics_process(delta: float) -> void:
 	
 	var direction_h := Input.get_axis("left", "right")
 	if direction_h:
-		velocity.x = direction_h * SPEED * delta
+		velocity.x = direction_h * SPEED
+		
+		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
 	var direction_v := Input.get_axis("up", "down")
-	if direction_h:
-		velocity.y = direction_v * SPEED * delta
+	if direction_v:
+		velocity.y = direction_v * SPEED
 	else:
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 		
-
 	move_and_slide()

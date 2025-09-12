@@ -1,0 +1,6 @@
+extends Node
+
+enum SYNCED_GAME_STATE {LOBBY, GAME, SUDDEN_DEATH, END_SCREEN}
+@export var active_game_sate: SYNCED_GAME_STATE = SYNCED_GAME_STATE.LOBBY
+
+@export var time_left: float

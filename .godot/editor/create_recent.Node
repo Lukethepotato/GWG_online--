@@ -1,4 +1,6 @@
+PostFX
 MultiplayerSynchronizer
+Node
 CollisionShape2D
 CharacterBody2D
 VBoxContainer
@@ -11,4 +13,3 @@ MultiplayerSpawner
 Panel
 Control
 Button
-MenuButton

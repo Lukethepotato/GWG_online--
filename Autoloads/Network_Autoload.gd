@@ -28,7 +28,7 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 				Steam.lobby_created.connect(_on_lobby_created)
 			else:
 				print("failed intialize steam")
-				get_tree().quit()
+				#get_tree().quit()
 				
 			steam_id = Steam.getSteamID()
 			username = Steam.getPersonaName()
@@ -69,10 +69,6 @@ func _on_lobby_created(connect, id):
 				Steam.setLobbyJoinable(steam_lobby_id, true)
 				print(steam_lobby_id)
 				
-				
-
-		
-		
 func _join_lobby(id: int):
 	
 	match active_network_type:
@@ -85,5 +81,14 @@ func _join_lobby(id: int):
 			
 	multiplayer.multiplayer_peer = peer
 	push_warning("lobby joined")
+	
+	
+	
+	
+	
+func _open_lobby_list():
+	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)
+	Steam.requestLobbyList()
+	
 			
 		

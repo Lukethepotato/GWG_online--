@@ -9,7 +9,7 @@ bg_color = Color(0.770449, 0.545508, 0.349026, 1)
 [node name="Game" type="Node2D"]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
-_spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")
+_spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2", "uid://dppyuea77afiu")
 spawn_path = NodePath("..")
 script = ExtResource("1_qxrlw")
 
@@ -142,3 +142,4 @@ position = Vector2(192, 108)
 [connection signal="pressed" from="Control/Lan/Lobby_choice/local_Host" to="Control" method="_on_local_host_pressed"]
 [connection signal="pressed" from="Control/Lan/Lobby_choice/local_Client" to="Control" method="_on_local_client_pressed"]
 [connection signal="pressed" from="Control/Server_choice/Server Choice/Lan" to="Control" method="_on_lan_pressed"]
+[connection signal="pressed" from="Control/Server_choice/Server Choice/Steam" to="Control" method="_on_steam_pressed"]

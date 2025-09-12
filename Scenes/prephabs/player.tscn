@@ -1,12 +1,33 @@
-[gd_scene load_steps=6 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=16 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://Scenes/prephabs/player.gd" id="1_6lwbj"]
+[ext_resource type="Texture2D" uid="uid://c6qceugiywaeb" path="res://art/Goblin/Run-idle/Goblin_Forward_Run-Sheet.png" id="3_qpnc7"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6lwbj"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5eye"]
+atlas = ExtResource("3_qpnc7")
+region = Rect2(0, 0, 41, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7nhd"]
+atlas = ExtResource("3_qpnc7")
+region = Rect2(41, 0, 41, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1k2mm"]
+atlas = ExtResource("3_qpnc7")
+region = Rect2(82, 0, 41, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhn3s"]
+atlas = ExtResource("3_qpnc7")
+region = Rect2(123, 0, 41, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ml3jg"]
+atlas = ExtResource("3_qpnc7")
+region = Rect2(164, 0, 41, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6lwbj"]
 animations = [{
@@ -17,11 +38,109 @@ animations = [{
 "loop": true,
 "name": &"default",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5eye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7nhd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1k2mm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhn3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ml3jg")
+}],
+"loop": true,
+"name": &"run_forward",
+"speed": 5.0
 }]
+
+[sub_resource type="Animation" id="Animation_hxkcl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_4p618"]
+length = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_hgbg4"]
+length = 0.166667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [&"run_forward"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.1, 0.133333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ufgu4"]
+_data = {
+&"RESET": SubResource("Animation_hxkcl"),
+&"default": SubResource("Animation_4p618"),
+&"run_forward": SubResource("Animation_hgbg4")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6lwbj"]
 
 [node name="Player" type="CharacterBody2D" groups=["player_nodes"]]
+slide_on_ceiling = false
+floor_stop_on_slope = false
 script = ExtResource("1_6lwbj")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
@@ -31,6 +150,9 @@ replication_config = SubResource("SceneReplicationConfig_6lwbj")
 sprite_frames = SubResource("SpriteFrames_6lwbj")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ufgu4")
+}
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_6lwbj")
