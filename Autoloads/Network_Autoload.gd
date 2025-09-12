@@ -5,6 +5,8 @@ var peer
 var steam_lobby_id
 var username: String
 var steam_id: int
+var app_id: int = 480
+#gwgs is 3425600
 
 func _process(delta: float) -> void:
 	Steam.run_callbacks()
@@ -20,8 +22,8 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			peer = SteamMultiplayerPeer.new()
-			OS.set_environment("SteamAppID",str(3425600))
-			OS.set_environment("SteamGameID",str(3425600))
+			OS.set_environment("SteamAppID",str(app_id))
+			OS.set_environment("SteamGameID",str(app_id))
 			if Steam.steamInit():
 				print("Steam initialized successfully with Steam ID: ", Steam.getSteamID())
 			
@@ -47,6 +49,7 @@ func _host():
 	multiplayer.multiplayer_peer = peer
 	#this signal for whenever peer connects
 	multiplayer.peer_connected.connect(_on_peer_connected)
+	
 	push_warning("lobby hosted")
 		
 	
