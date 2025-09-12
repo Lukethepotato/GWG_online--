@@ -7,10 +7,19 @@ extends Control
 func _ready() -> void:
 	$Steam/Lobby_choice/Host.pressed.connect(_host_pressed)
 	$Lan/Lobby_choice/local_Host.pressed.connect(_host_pressed)
+	
+	OS.set_environment("SteamAppID",str(NetworkAutoload.app_id))
+	OS.set_environment("SteamGameID",str(NetworkAutoload.app_id))
+	Steam.steamInitEx()
+	print("Steam initialized successfully with Steam ID: ", Steam.getSteamID())
+
+		# Connect Steam signals
+		
 
 func _process(delta: float) -> void:
 	Steam.run_callbacks()
-
+	
+	
 func _switch_UI(old_UI: Node, new_UI: Node):
 	old_UI.hide()
 	new_UI.show()
@@ -25,6 +34,7 @@ func _on_steam_pressed():
 	NetworkAutoload._intialize(NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM)
 	Steam.lobby_match_list.connect(on_lobby_match_list)
 	Steam.lobby_data_update.connect(_on_refresh_lobbys_pressed)
+	Steam.lobby_created.connect(NetworkAutoload._on_lobby_created)
 	
 	NetworkAutoload._open_lobby_list()
 	_switch_UI($Server_choice, $Steam)
@@ -63,7 +73,7 @@ func on_lobby_match_list(lobbies):
 			but.add_theme_font_override("font", fv)
 			but.add_theme_font_size_override("font_size", lobby_list_text_size)
 			
-			but.connect("pressed", Callable(self, "_join_lobby").bind(lobby))
+			but.connect("pressed", Callable(NetworkAutoload, "_join_lobby").bind(lobby))
 			$Steam/Lobbies/VBoxContainer.add_child(but)
 			
 

@@ -1,3 +1,4 @@
+TextEdit
 RichTextLabel
 Button
 PostFX
@@ -12,4 +13,3 @@ Camera2D
 AnimationPlayer
 AnimatedSprite2D
 MultiplayerSpawner
-Panel

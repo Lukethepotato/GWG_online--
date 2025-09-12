@@ -24,10 +24,9 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 			OS.set_environment("SteamGameID",str(app_id))
 			if Steam.steamInit():
 				print("Steam initialized successfully with Steam ID: ", Steam.getSteamID())
-			
-				Steam.lobby_created.connect(_on_lobby_created)
+		# Additional setup as needed
 			else:
-				print("failed intialize steam")
+				print("Failed to initialize Steam")
 				#get_tree().quit()
 				
 			steam_id = Steam.getSteamID()
@@ -43,10 +42,12 @@ func _host():
 			
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			peer.create_lobby(SteamMultiplayerPeer.LOBBY_TYPE_PUBLIC, 32)
+			peer.lobby_created.connect(_on_lobby_created)
 			
 	multiplayer.multiplayer_peer = peer
 	#this signal for whenever peer connects
 	multiplayer.peer_connected.connect(_on_peer_connected)
+	
 	
 	push_warning("lobby hosted")
 		
@@ -57,7 +58,7 @@ func _on_peer_connected(pid: int):
 	
 	
 func _on_lobby_created(connect, id):
-
+	print(steam_lobby_id)
 	match active_network_type:
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
@@ -68,7 +69,6 @@ func _on_lobby_created(connect, id):
 				else:
 					Steam.setLobbyData(steam_lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
 				Steam.setLobbyJoinable(steam_lobby_id, true)
-				print(steam_lobby_id)
 				
 func _join_lobby(id: int):
 	
