@@ -64,10 +64,7 @@ func _on_lobby_created(connect, id):
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			if connect: 
 				steam_lobby_id = id
-				if $UI/Control/TextEdit.text != "":
-					Steam.setLobbyData(steam_lobby_id, "name", $UI/Control/TextEdit.text)
-				else:
-					Steam.setLobbyData(steam_lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
+				Steam.setLobbyData(steam_lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
 				Steam.setLobbyJoinable(steam_lobby_id, true)
 				
 func _join_lobby(id: int):

@@ -34,6 +34,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qxrlw")
 
 [node name="TextEdit" type="TextEdit" parent="Control/Steam"]
+visible = false
 layout_mode = 2
 offset_left = 17.0
 offset_top = 131.0

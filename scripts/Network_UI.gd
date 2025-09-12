@@ -74,7 +74,13 @@ func on_lobby_match_list(lobbies):
 			but.add_theme_font_size_override("font_size", lobby_list_text_size)
 			
 			but.connect("pressed", Callable(NetworkAutoload, "_join_lobby").bind(lobby))
+			but.connect("pressed", lobby_button_pressed)
 			$Steam/Lobbies/VBoxContainer.add_child(but)
+			
+	
+func lobby_button_pressed():
+	$Steam.hide()
+			
 			
 
 			
