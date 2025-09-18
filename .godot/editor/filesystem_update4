@@ -1,6 +1,4 @@
 res://default_bus_layout.tres
 res://Scenes/prephabs/player.tscn
-res://Autoloads/Network_Autoload.gd
-res://scripts/Network_UI.gd
 res://Scenes/game.tscn
-res://Scenes/Global_Synced.tscn
+res://Scenes/prephabs/player_animation.gd

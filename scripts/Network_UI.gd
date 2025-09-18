@@ -1,5 +1,4 @@
 extends Control
-@export var global_synced_prephab = preload("res://Scenes/Global_Synced.tscn")
 @export var lobby_list_font = preload("res://Fonts/pixel_3/pixel.ttf")
 @export var lobby_list_text_size: int
 #var current_network_chosen
@@ -43,8 +42,6 @@ func _on_steam_pressed():
 
 func _host_pressed() -> void:
 	NetworkAutoload._host()
-	var global_node = global_synced_prephab.instantiate()	
-	get_tree().current_scene.add_child(global_node)
 	$"../MultiplayerSpawner".spawn(multiplayer.get_unique_id())
 	$Steam.hide()
 	$Lan.hide()
