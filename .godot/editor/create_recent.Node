@@ -1,3 +1,4 @@
+PLAYER
 Node2D
 AnimatedSprite2D
 AnimationPlayer
@@ -12,4 +13,3 @@ CollisionShape2D
 CharacterBody2D
 VBoxContainer
 ScrollContainer
-VScrollBar

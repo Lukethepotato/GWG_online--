@@ -1,4 +1,6 @@
 res://default_bus_layout.tres
 res://Scenes/prephabs/player.tscn
-res://Scenes/game.tscn
+res://animations/player_move_blend.tres
 res://Scenes/prephabs/player_animation.gd
+res://Scenes/game.tscn
+res://Scenes/prephabs/player.gd

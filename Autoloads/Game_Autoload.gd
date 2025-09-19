@@ -1,1 +1,3 @@
 extends Node
+
+enum ROLL_STATE {NOT_IN_ROLL, SAFE_ROLL, UNSAFE_ROLL}
