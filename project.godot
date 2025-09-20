@@ -29,7 +29,7 @@ window/stretch/mode="viewport"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/AutoKey_SpriteFrames/plugin.cfg", "res://addons/fancy_editor_sounds/plugin.cfg", "res://addons/ggs/plugin.cfg", "res://addons/goutte.animated_shape_2d/plugin.cfg", "res://addons/konamicode/plugin.cfg", "res://addons/raytraced_audio/plugin.cfg", "res://addons/vine_boom/plugin.cfg")
+enabled=PackedStringArray("res://addons/AutoKey_SpriteFrames/plugin.cfg", "res://addons/fancy_editor_sounds/plugin.cfg", "res://addons/fancy_folder_colors/plugin.cfg", "res://addons/raytraced_audio/plugin.cfg")
 
 [global_group]
 

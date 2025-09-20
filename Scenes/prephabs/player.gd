@@ -1,55 +1,166 @@
 extends CharacterBody2D
 class_name PLAYER
 
+@onready var animation_tree: AnimationTree = $AnimationTree
+@onready var state_machine: AnimationNodeStateMachinePlayback
+
+var current_state: AnimationState = AnimationState.IDLE
+# Animation sets for different player states (normal, powered up, etc.)
+var current_animation_set: String = "normal"
+
+enum AnimationState {
+	IDLE,
+	RUNNING,
+	ROLLING
+}
+
+
 @export var SPEED = 300.0
-@export var roll_speed = 2000
+
+@export var safe_roll_speed = 400
+@export var unsafe_roll_speed = 100
 @export var active_roll_state: GameAutoload.ROLL_STATE = GameAutoload.ROLL_STATE.NOT_IN_ROLL
 
-var direction_h := Input.get_axis("left", "right")
-var direction_v := Input.get_axis("up", "down")
+
+var input_vector: Vector2 = Vector2.ZERO
+
 var last_faced_direction : Vector2
+
+
 
 func _ready() -> void:
 	set_multiplayer_authority(int(str(name)))
+	
+	if !is_multiplayer_authority():
+		return
+	
+	if animation_tree:
+		animation_tree.active = true
+		state_machine = animation_tree.get("parameters/playback")
+		
+		# Set initial animation set
+		set_animation_set(current_animation_set)
+
+func _physics_process(delta: float) -> void:
+	if !is_multiplayer_authority():
+		return
+	move_and_slide()
+	update_animation_state(delta)
 
 func _process(delta: float) -> void:
+	if !is_multiplayer_authority():
+		return
+	
 	_detect_inputs()
-	_set_blend_positions()
+	update_animation_parameters()
+	
 	
 
 func _detect_inputs():
 	
 	if Input.is_action_just_pressed("roll"):
-		print("m,opme")
-		$AnimationTree.set("parameters/conditions/roll", true)	
-		active_roll_state = GameAutoload.ROLL_STATE.SAFE_ROLL
+		start_roll()
+		#print("m,opme")
+		#$AnimationTree.set("parameters/conditions/roll", true)	
+		#active_roll_state = GameAutoload.ROLL_STATE.SAFE_ROLL
 		
-	direction_h = Input.get_axis("left", "right")
-	direction_v = Input.get_axis("up", "down")
+	input_vector = Vector2(
+		Input.get_axis("left", "right"),
+		Input.get_axis("up", "down")
+	).normalized()
 	
 
-func _set_blend_positions():
-	$AnimationTree.set("parameters/run/blend_position", velocity.normalized())
-	$AnimationTree.set("parameters/roll/blend_position", last_faced_direction.normalized())
+func start_roll():
+	current_state = AnimationState.ROLLING
+	# Capture input direction at start of roll
+	# Default roll direction
+		
+	await animation_tree.animation_finished
+	end_roll()
+		
 
-func _physics_process(delta: float) -> void:
-	if !is_multiplayer_authority():
-		return
+func end_roll():
+	print("end roll")
+	if input_vector.length() > 0:
+		current_state = AnimationState.RUNNING
+	else:
+		current_state = AnimationState.IDLE
+
+#func _set_blend_positions():
+	#$AnimationTree.set("parameters/run/blend_position", velocity.normalized())
+	#$AnimationTree.set("parameters/roll/blend_position", last_faced_direction.normalized())
 	
-	if active_roll_state == GameAutoload.ROLL_STATE.NOT_IN_ROLL:
-		if direction_h:
-			velocity.x = direction_h * SPEED
-		else:
-			velocity.x = move_toward(velocity.x, 0, SPEED)
+func update_animation_state(delta):
+	match current_state:
+		AnimationState.ROLLING:
+			if active_roll_state == GameAutoload.ROLL_STATE.SAFE_ROLL:
+				velocity = last_faced_direction * safe_roll_speed
+			elif active_roll_state == GameAutoload.ROLL_STATE.UNSAFE_ROLL:
+				velocity = last_faced_direction * unsafe_roll_speed
+		
+		AnimationState.RUNNING:	
+			if input_vector.length() == 0:
+				current_state = AnimationState.IDLE
 			
-		if direction_v:
-			velocity.y = direction_v * SPEED
-		else:
-			velocity.y = move_toward(velocity.y, 0, SPEED)
+			velocity = input_vector * SPEED
+			
+			last_faced_direction = velocity
 		
-		last_faced_direction = velocity
+		AnimationState.IDLE:
+			if input_vector.length() > 0:
+				current_state = AnimationState.RUNNING
+			velocity = Vector2(0,0)
 		
-		move_and_slide()
+	
+
+	
+func update_animation_parameters():
+	# Update blend space parameters based on current state
+	match current_state:
+		AnimationState.IDLE:
+			state_machine.travel("idle")
+			
+		AnimationState.RUNNING:
+			state_machine.travel("run")
+			# Set blend space parameters for direction
+			animation_tree.set("parameters/run/blend_position", input_vector)
+			
+		AnimationState.ROLLING:
+			state_machine.travel("roll")
+			# Keep the roll direction from when it started
+			animation_tree.set("parameters/roll/blend_position", input_vector)
+			
+func apply_powerup(powerup_type: String):
+	match powerup_type:
+		"big_goblin":
+			set_animation_set("powered_up")
+		#"fire_mode":
+			#set_animation_set("special")
+
+# Public function to revert to normal animations
+func remove_powerup():
+	set_animation_set("normal")
+
+	# Function to switch animation sets (normal, powered up, etc.)
+func set_animation_set(set_name: String):
+	current_animation_set = set_name
+	
+	# Update the animation tree to use the new set
+	# This assumes you have different blend spaces for different sets
+	match set_name:
+		"normal":
+			animation_tree.set("parameters/run/current", 0)
+			animation_tree.set("parameters/roll/current", 0)
+		#"powered_up":
+			#animation_tree.set("parameters/run_blend_space_selector/current", 1)
+			#animation_tree.set("parameters/roll_blend_space_selector/current", 1)
+		#"special":
+			#animation_tree.set("parameters/run_blend_space_selector/current", 2)
+			#animation_tree.set("parameters/roll_blend_space_selector/current", 2)
+
+
+
+	
 
 	
 	

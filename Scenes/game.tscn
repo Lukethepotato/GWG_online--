@@ -1,8 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://wjnu6y6kmqru"]
+[gd_scene load_steps=6 format=3 uid="uid://wjnu6y6kmqru"]
 
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://cs2twna8lsibf" path="res://scripts/multiplayer_spawner.gd" id="1_qxrlw"]
-[ext_resource type="Script" uid="uid://bjr8s8tgifoh7" path="res://Scenes/game.gd" id="1_wrm1d"]
+[ext_resource type="Script" path="res://Scenes/game.gd" id="1_wrm1d"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wrm1d"]
 properties/0/path = NodePath(".:active_game_sate")
@@ -15,19 +15,12 @@ properties/1/replication_mode = 1
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxrlw"]
 bg_color = Color(0.770449, 0.545508, 0.349026, 1)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_wrm1d"]
-
 [node name="Game" type="Node2D"]
 script = ExtResource("1_wrm1d")
 active_game_sate = 0
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_wrm1d")
-
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
-_spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2", "uid://dppyuea77afiu")
-spawn_path = NodePath("..")
-script = ExtResource("1_qxrlw")
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
@@ -165,10 +158,10 @@ text = "Steam"
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(192, 108)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_wrm1d")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")
+spawn_path = NodePath("..")
+script = ExtResource("1_qxrlw")
 
 [connection signal="pressed" from="Control/Steam/Lobby_choice/Refresh_lobbys" to="Control" method="_on_refresh_lobbys_pressed"]
 [connection signal="pressed" from="Control/Lan/Lobby_choice/local_Host" to="Control" method="_on_local_host_pressed"]
