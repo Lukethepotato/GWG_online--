@@ -1,4 +1,4 @@
-[gd_scene load_steps=111 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=112 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://Scenes/prephabs/player.gd" id="1_6lwbj"]
@@ -12,19 +12,23 @@
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
-[ext_resource type="Script" path="res://Scenes/prephabs/player_animation.gd" id="9_4p618"]
+[ext_resource type="Script" uid="uid://bxws4qefowbxq" path="res://Scenes/prephabs/player_animation.gd" id="9_4p618"]
 [ext_resource type="AnimationNodeBlendSpace2D" uid="uid://fyv4glalb4ca" path="res://animations/player_move_blend.tres" id="10_ufgu4"]
+[ext_resource type="AudioStream" uid="uid://crkl21gsjdhik" path="res://scripts/metroooo.mp3" id="14_xtrvg"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6lwbj"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
-properties/1/path = NodePath("Player:active_roll_state")
+properties/1/path = NodePath(".:active_roll_state")
 properties/1/spawn = true
-properties/1/replication_mode = 0
-properties/2/path = NodePath("AnimationPlayer:current_animation")
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:input_vector")
 properties/2/spawn = true
 properties/2/replication_mode = 1
+properties/3/path = NodePath(".:current_state")
+properties/3/spawn = true
+properties/3/replication_mode = 1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uvnks"]
 atlas = ExtResource("3_fbdvk")
@@ -571,6 +575,61 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6lwbj"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0kyhe"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_xtrvg"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_0kyhe")
+blend_point_0/pos = Vector2(0, 0)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cdmlv"]
+animation = &"roll_forward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xtrvg"]
+animation = &"roll_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y8dh3"]
+animation = &"roll_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iwa1n"]
+animation = &"roll_back"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_bartk"]
+auto_triangles = false
+blend_point_0/node = SubResource("AnimationNodeAnimation_cdmlv")
+blend_point_0/pos = Vector2(0, 0.6)
+blend_point_1/node = SubResource("AnimationNodeAnimation_xtrvg")
+blend_point_1/pos = Vector2(-0.2, 0)
+blend_point_2/node = SubResource("AnimationNodeAnimation_y8dh3")
+blend_point_2/pos = Vector2(0.2, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_iwa1n")
+blend_point_3/pos = Vector2(0, -0.6)
+triangles = PackedInt32Array(0, 1, 2, 1, 2, 3)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4vx6e"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3xkqh"]
+advance_mode = 2
+advance_condition = &"roll"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3mdl6"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_d5kep"]
+states/Start/position = Vector2(172, 107)
+states/idle/node = SubResource("AnimationNodeBlendSpace2D_xtrvg")
+states/idle/position = Vector2(380, 162)
+states/roll/node = SubResource("AnimationNodeBlendSpace2D_bartk")
+states/roll/position = Vector2(464, 58)
+states/run/node = ExtResource("10_ufgu4")
+states/run/position = Vector2(308, 58)
+transitions = ["Start", "run", SubResource("AnimationNodeStateMachineTransition_4vx6e"), "run", "roll", SubResource("AnimationNodeStateMachineTransition_3xkqh"), "roll", "run", SubResource("AnimationNodeStateMachineTransition_3mdl6")]
+
 [sub_resource type="Animation" id="Animation_hxkcl"]
 length = 0.001
 tracks/0/type = "value"
@@ -765,6 +824,21 @@ tracks/3/keys = {
 "update": 1,
 "values": [1, 0, 0]
 }
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer2D")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.232797,
+"stream": ExtResource("14_xtrvg")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/4/use_blend = true
 
 [sub_resource type="Animation" id="Animation_n0ljf"]
 length = 0.3
@@ -1051,61 +1125,6 @@ _data = {
 &"run_forward_right": SubResource("Animation_ok50t")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6lwbj"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0kyhe"]
-animation = &"idle"
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_xtrvg"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_0kyhe")
-blend_point_0/pos = Vector2(0, 0)
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cdmlv"]
-animation = &"roll_forward"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xtrvg"]
-animation = &"roll_left"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y8dh3"]
-animation = &"roll_right"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iwa1n"]
-animation = &"roll_back"
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_bartk"]
-auto_triangles = false
-blend_point_0/node = SubResource("AnimationNodeAnimation_cdmlv")
-blend_point_0/pos = Vector2(0, 0.6)
-blend_point_1/node = SubResource("AnimationNodeAnimation_xtrvg")
-blend_point_1/pos = Vector2(-0.2, 0)
-blend_point_2/node = SubResource("AnimationNodeAnimation_y8dh3")
-blend_point_2/pos = Vector2(0.2, 0)
-blend_point_3/node = SubResource("AnimationNodeAnimation_iwa1n")
-blend_point_3/pos = Vector2(0, -0.6)
-triangles = PackedInt32Array(0, 1, 2, 1, 2, 3)
-blend_mode = 1
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4vx6e"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3xkqh"]
-advance_mode = 2
-advance_condition = &"roll"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3mdl6"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_d5kep"]
-states/Start/position = Vector2(172, 107)
-states/idle/node = SubResource("AnimationNodeBlendSpace2D_xtrvg")
-states/idle/position = Vector2(348, 114)
-states/roll/node = SubResource("AnimationNodeBlendSpace2D_bartk")
-states/roll/position = Vector2(464, 58)
-states/run/node = ExtResource("10_ufgu4")
-states/run/position = Vector2(308, 58)
-transitions = ["Start", "run", SubResource("AnimationNodeStateMachineTransition_4vx6e"), "run", "roll", SubResource("AnimationNodeStateMachineTransition_3xkqh"), "roll", "run", SubResource("AnimationNodeStateMachineTransition_3mdl6")]
-
 [node name="Player" type="CharacterBody2D" groups=["player_nodes"]]
 slide_on_ceiling = false
 floor_stop_on_slope = false
@@ -1121,12 +1140,6 @@ replication_config = SubResource("SceneReplicationConfig_6lwbj")
 sprite_frames = SubResource("SpriteFrames_6lwbj")
 animation = &"idle"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_ufgu4")
-}
-speed_scale = 0.5
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_6lwbj")
 
@@ -1138,6 +1151,15 @@ parameters/idle/blend_position = Vector2(0, 0)
 parameters/roll/blend_position = Vector2(0.010101, -0.0109891)
 parameters/run/blend_position = Vector2(-0.37077, -0.511099)
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ufgu4")
+}
+speed_scale = 0.5
+
 [node name="Player_animation" type="Node2D" parent="." node_paths=PackedStringArray("animation_tree")]
+visible = false
 script = ExtResource("9_4p618")
 animation_tree = NodePath("../AnimationTree")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]

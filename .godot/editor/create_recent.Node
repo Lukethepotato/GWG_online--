@@ -1,3 +1,6 @@
+AudioListener2D
+AudioStreamPlayer2D
+RichTextLabel
 PLAYER
 Node2D
 AnimatedSprite2D
@@ -5,11 +8,8 @@ AnimationPlayer
 AnimationTree
 MultiplayerSynchronizer
 TextEdit
-RichTextLabel
 Button
-PostFX
 Node
 CollisionShape2D
 CharacterBody2D
 VBoxContainer
-ScrollContainer

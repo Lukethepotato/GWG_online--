@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://wjnu6y6kmqru"]
+[gd_scene load_steps=7 format=3 uid="uid://wjnu6y6kmqru"]
 
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://cs2twna8lsibf" path="res://scripts/multiplayer_spawner.gd" id="1_qxrlw"]
-[ext_resource type="Script" path="res://Scenes/game.gd" id="1_wrm1d"]
+[ext_resource type="Script" uid="uid://bjr8s8tgifoh7" path="res://Scenes/game.gd" id="1_wrm1d"]
+[ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="4_3dryh"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wrm1d"]
 properties/0/path = NodePath(".:active_game_sate")
@@ -18,6 +19,12 @@ bg_color = Color(0.770449, 0.545508, 0.349026, 1)
 [node name="Game" type="Node2D"]
 script = ExtResource("1_wrm1d")
 active_game_sate = 0
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")
+spawn_path = NodePath("..")
+spawn_limit = 4
+script = ExtResource("1_qxrlw")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_wrm1d")
@@ -155,13 +162,19 @@ text = "Lan"
 layout_mode = 2
 text = "Steam"
 
+[node name="RichTextLabel" type="RichTextLabel" parent="Control"]
+layout_mode = 0
+offset_left = 305.0
+offset_top = -26.0
+offset_right = 345.0
+offset_bottom = 14.0
+script = ExtResource("4_3dryh")
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(192, 108)
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
-_spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")
-spawn_path = NodePath("..")
-script = ExtResource("1_qxrlw")
+[node name="AudioListener2D" type="AudioListener2D" parent="."]
+current = true
 
 [connection signal="pressed" from="Control/Steam/Lobby_choice/Refresh_lobbys" to="Control" method="_on_refresh_lobbys_pressed"]
 [connection signal="pressed" from="Control/Lan/Lobby_choice/local_Host" to="Control" method="_on_local_host_pressed"]

@@ -4,9 +4,14 @@ class_name PLAYER
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var state_machine: AnimationNodeStateMachinePlayback
 
-var current_state: AnimationState = AnimationState.IDLE
+@export var current_state: AnimationState = AnimationState.IDLE
 # Animation sets for different player states (normal, powered up, etc.)
 var current_animation_set: String = "normal"
+@export var current_animation_name: String
+
+var last_animation_played: String
+
+
 
 enum AnimationState {
 	IDLE,
@@ -22,7 +27,7 @@ enum AnimationState {
 @export var active_roll_state: GameAutoload.ROLL_STATE = GameAutoload.ROLL_STATE.NOT_IN_ROLL
 
 
-var input_vector: Vector2 = Vector2.ZERO
+@export var input_vector: Vector2 = Vector2.ZERO
 
 var last_faced_direction : Vector2
 
@@ -31,15 +36,34 @@ var last_faced_direction : Vector2
 func _ready() -> void:
 	set_multiplayer_authority(int(str(name)))
 	
-	if !is_multiplayer_authority():
-		return
+	#animation_tree.animation_started.connect(sync_remote_puppet_animation.rpc)
+
+	print("player spawned with multiplayer ID: " + name)
+	push_warning("player spawned with multiplayer ID: " + name)
 	
+	animation_tree.animation_started.connect(sync_remote_puppet_animation.rpc)
+
+	#if !is_multiplayer_authority()s:
+		#return
 	if animation_tree:
 		animation_tree.active = true
 		state_machine = animation_tree.get("parameters/playback")
 		
 		# Set initial animation set
 		set_animation_set(current_animation_set)
+		
+	if !is_multiplayer_authority():
+		#$AnimationTree.queue_free()
+		return
+		
+
+func on_animation_change(new_animation: String):
+	sync_remote_puppet_animation.rpc(new_animation)
+
+@rpc("reliable")
+func sync_remote_puppet_animation(new_animation: String):
+	push_warning("puppet animation set to " + new_animation)
+	$AnimationPlayer.play(new_animation)
 
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority():
@@ -48,12 +72,12 @@ func _physics_process(delta: float) -> void:
 	update_animation_state(delta)
 
 func _process(delta: float) -> void:
-	if !is_multiplayer_authority():
-		return
-	
-	_detect_inputs()
 	update_animation_parameters()
-	
+	#update_animation_parameters()
+	if !is_multiplayer_authority():
+		#$AnimationPlayer.play($AnimatedSprite2D.an)
+		return
+	_detect_inputs()
 	
 
 func _detect_inputs():
@@ -113,7 +137,7 @@ func update_animation_state(delta):
 		
 	
 
-	
+#this called on puppets as well
 func update_animation_parameters():
 	# Update blend space parameters based on current state
 	match current_state:
@@ -123,12 +147,14 @@ func update_animation_parameters():
 		AnimationState.RUNNING:
 			state_machine.travel("run")
 			# Set blend space parameters for direction
-			animation_tree.set("parameters/run/blend_position", input_vector)
+			if str(get_multiplayer_authority()) == name:
+				animation_tree.set("parameters/run/blend_position", input_vector)
 			
 		AnimationState.ROLLING:
 			state_machine.travel("roll")
 			# Keep the roll direction from when it started
-			animation_tree.set("parameters/roll/blend_position", input_vector)
+			if str(get_multiplayer_authority()) == name:
+				animation_tree.set("parameters/roll/blend_position", input_vector)
 			
 func apply_powerup(powerup_type: String):
 	match powerup_type:
