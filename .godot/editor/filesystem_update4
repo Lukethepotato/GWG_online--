@@ -1,6 +1,5 @@
 res://default_bus_layout.tres
 res://Scenes/game.tscn
 res://animations/player_move_blend.tres
-res://Scenes/prephabs/player.gd
 res://Scenes/prephabs/player.tscn
-res://Scenes/rich_text_pid.gd
+res://Scenes/prephabs/player.gd

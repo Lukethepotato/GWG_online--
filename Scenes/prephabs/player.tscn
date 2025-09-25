@@ -1,4 +1,4 @@
-[gd_scene load_steps=112 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=110 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://Scenes/prephabs/player.gd" id="1_6lwbj"]
@@ -612,14 +612,6 @@ blend_mode = 1
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4vx6e"]
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3xkqh"]
-advance_mode = 2
-advance_condition = &"roll"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3mdl6"]
-switch_mode = 2
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_d5kep"]
 states/Start/position = Vector2(172, 107)
 states/idle/node = SubResource("AnimationNodeBlendSpace2D_xtrvg")
@@ -628,7 +620,8 @@ states/roll/node = SubResource("AnimationNodeBlendSpace2D_bartk")
 states/roll/position = Vector2(464, 58)
 states/run/node = ExtResource("10_ufgu4")
 states/run/position = Vector2(308, 58)
-transitions = ["Start", "run", SubResource("AnimationNodeStateMachineTransition_4vx6e"), "run", "roll", SubResource("AnimationNodeStateMachineTransition_3xkqh"), "roll", "run", SubResource("AnimationNodeStateMachineTransition_3mdl6")]
+transitions = ["Start", "run", SubResource("AnimationNodeStateMachineTransition_4vx6e")]
+graph_offset = Vector2(-932, 0)
 
 [sub_resource type="Animation" id="Animation_hxkcl"]
 length = 0.001
