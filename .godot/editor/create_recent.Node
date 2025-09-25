@@ -1,9 +1,9 @@
+AnimatedSprite2D
+Node2D
 AudioListener2D
 AudioStreamPlayer2D
 RichTextLabel
 PLAYER
-Node2D
-AnimatedSprite2D
 AnimationPlayer
 AnimationTree
 MultiplayerSynchronizer
@@ -12,4 +12,3 @@ Button
 Node
 CollisionShape2D
 CharacterBody2D
-VBoxContainer
