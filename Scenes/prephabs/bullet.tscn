@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://c2eda308bgiwh"]
 
-[ext_resource type="Script" uid="uid://b0foomjoqsvts" path="res://Scenes/prephabs/bullet.gd" id="1_4m3oa"]
+[ext_resource type="Script" uid="uid://b0foomjoqsvts" path="res://scripts/bullet.gd" id="1_4m3oa"]
 [ext_resource type="Texture2D" uid="uid://v8rrthb6vkjy" path="res://art/bullets/size#3.png" id="2_pocgc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cah7h"]
@@ -19,8 +19,11 @@ radius = 5.0
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pocgc"]
 properties/0/path = NodePath(".:damage")
-properties/0/spawn = true
-properties/0/replication_mode = 2
+properties/0/spawn = false
+properties/0/replication_mode = 0
+properties/1/path = NodePath(".:owner_pid")
+properties/1/spawn = false
+properties/1/replication_mode = 0
 
 [node name="Bullet" type="Node2D"]
 script = ExtResource("1_4m3oa")

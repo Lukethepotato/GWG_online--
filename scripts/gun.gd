@@ -5,18 +5,27 @@ extends Node2D
 var can_fire: bool = true
 signal cooldown_over
 
+@export var module_paths: Dictionary = {
+	"FIRE": null,
+	"CHARGE": null,
+	"RELEASE": null,
+	"AUTOMATIC": null,
+	}
+
 func _process(delta: float) -> void:
+	if !is_multiplayer_authority():
+		return
 	_handling_inputs()
 	_gun_handling()
 	
 func _handling_inputs():
-	if Input.is_action_just_pressed("fire"):
-		print("booty")
-		_fire()
+	if module_paths.get("FIRE") != null:
+		if Input.is_action_just_pressed("fire"):
+			print("booty")
+			_fire()
+		
 
 func _gun_handling():
-	if !$"..".is_multiplayer_authority():
-		return
 		
 	var mouse_pos = get_global_mouse_position()
 	look_at(mouse_pos)
@@ -29,22 +38,20 @@ func _gun_handling():
 func _fire():
 	
 	if can_fire:
-		var current_gun: Gun_Resource_Parent = $"..".current_gun
 		
-		_fire_rpc.rpc($"..".current_gun, multiplayer.get_unique_id())
+		
+		$Gun_module_container/FIRE.fire.rpc(get_multiplayer_authority())
 		#current_gun.fire.rpc($Animated_gun_sprite, $Fire_point)
 		
 		can_fire = false
 		
 		
-		var cooldown_timer = GameAutoload.create_timer(current_gun.fire_cooldown_time,true)
+		var cooldown_timer = GameAutoload.create_timer($Gun_module_container.fire_cooldown_time,true)
 		
 		await cooldown_timer.timeout
 		cooldown_over.emit()
 		
 		can_fire = true
+	
+	
 		
-@rpc("call_local" )
-func _fire_rpc(gun_resource: Gun_Resource_Parent, PID: int):	
-	if str(PID) == $"..".name:
-		gun_resource.fire($Animated_gun_sprite, $Fire_point, self, PID)

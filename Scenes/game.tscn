@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://cs2twna8lsibf" path="res://scripts/multiplayer_spawner.gd" id="1_qxrlw"]
-[ext_resource type="Script" uid="uid://bjr8s8tgifoh7" path="res://Scenes/game.gd" id="1_wrm1d"]
+[ext_resource type="Script" uid="uid://bjr8s8tgifoh7" path="res://scripts/game.gd" id="1_wrm1d"]
 [ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="4_3dryh"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wrm1d"]
@@ -16,14 +16,13 @@ properties/1/replication_mode = 1
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxrlw"]
 bg_color = Color(0.770449, 0.545508, 0.349026, 1)
 
-[node name="Game" type="Node2D"]
+[node name="Game" type="Node2D" groups=["game_tree"]]
 script = ExtResource("1_wrm1d")
 active_game_sate = 0
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")
 spawn_path = NodePath("..")
-spawn_limit = 4
 script = ExtResource("1_qxrlw")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]

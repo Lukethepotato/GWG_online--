@@ -1,0 +1,67 @@
+[gd_scene load_steps=9 format=3 uid="uid://b2m2utg3t1uml"]
+
+[ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_jaohv"]
+[ext_resource type="Texture2D" uid="uid://drjvvus3wyiy6" path="res://art/gun/Goblin_Pistal_Idle (1).png" id="2_w2s54"]
+[ext_resource type="PackedScene" uid="uid://btbdnpl25yidx" path="res://Scenes/module_parents/gun_module_container.tscn" id="3_6770m"]
+[ext_resource type="Script" uid="uid://btl3mcuphvnxm" path="res://scripts/Modules/gun/gun_module_container.gd" id="4_08qxd"]
+[ext_resource type="PackedScene" uid="uid://c2eda308bgiwh" path="res://Scenes/prephabs/bullet.tscn" id="4_6770m"]
+[ext_resource type="PackedScene" uid="uid://co7e0vmmlnm2v" path="res://Scenes/module_peices/fire_basic.tscn" id="4_w2s54"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1jkjh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_w2s54")
+}],
+"loop": true,
+"name": &"pistol_fire",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_w2s54")
+}],
+"loop": true,
+"name": &"pistol_idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_08qxd"]
+properties/0/path = NodePath(".:rotation")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Animated_gun_sprite:flip_v")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Gun" type="Node2D"]
+script = ExtResource("1_jaohv")
+module_paths = {
+"AUTOMATIC": null,
+"CHARGE": null,
+"FIRE": NodePath("Gun_module_container/FIRE"),
+"RELEASE": null
+}
+
+[node name="Fire_point" type="Marker2D" parent="."]
+position = Vector2(21, -1)
+
+[node name="Animated_gun_sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(6, 0)
+sprite_frames = SubResource("SpriteFrames_1jkjh")
+animation = &"pistol_fire"
+
+[node name="Gun_module_container" parent="." instance=ExtResource("3_6770m")]
+script = ExtResource("4_08qxd")
+gun_name = "PISTOL"
+bullet_prephab = ExtResource("4_6770m")
+bullet_speed = 16.0
+bullet_damage = 50
+fire_cooldown_time = 0.2
+chamber_size = 6
+reload_time = 2.0
+
+[node name="FIRE" parent="Gun_module_container" instance=ExtResource("4_w2s54")]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_08qxd")

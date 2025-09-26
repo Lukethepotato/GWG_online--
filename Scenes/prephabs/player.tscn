@@ -1,8 +1,7 @@
-[gd_scene load_steps=114 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=110 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
-[ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://Scenes/prephabs/player.gd" id="1_6lwbj"]
-[ext_resource type="Resource" uid="uid://cw5vo65nc06ah" path="res://scripts/resources/pistol.tres" id="2_0kyhe"]
+[ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
 [ext_resource type="Texture2D" uid="uid://cd5m2f5udnp8k" path="res://art/Goblin/roll/Goblin_Bacward_Roll-Sheet.png" id="3_fbdvk"]
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://c6qceugiywaeb" path="res://art/Goblin/Run-idle/Goblin_Forward_Run-Sheet.png" id="3_qpnc7"]
@@ -16,8 +15,6 @@
 [ext_resource type="Script" uid="uid://bxws4qefowbxq" path="res://Scenes/prephabs/player_animation.gd" id="9_4p618"]
 [ext_resource type="AnimationNodeBlendSpace2D" uid="uid://fyv4glalb4ca" path="res://animations/player_move_blend.tres" id="10_ufgu4"]
 [ext_resource type="AudioStream" uid="uid://crkl21gsjdhik" path="res://Sound/sound_effects/metroooo.mp3" id="14_xtrvg"]
-[ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://Scenes/prephabs/gun.gd" id="16_iwa1n"]
-[ext_resource type="Texture2D" uid="uid://drjvvus3wyiy6" path="res://art/gun/Goblin_Pistal_Idle (1).png" id="16_y8dh3"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6lwbj"]
 properties/0/path = NodePath(".:position")
@@ -32,10 +29,10 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath(".:current_state")
 properties/3/spawn = true
 properties/3/replication_mode = 1
-properties/4/path = NodePath("AnimatedSprite2D:rotation")
+properties/4/path = NodePath("Gun/Animated_gun_sprite:flip_v")
 properties/4/spawn = true
 properties/4/replication_mode = 1
-properties/5/path = NodePath("Gun/Animated_gun_sprite:flip_v")
+properties/5/path = NodePath("AnimationPlayer:current_animation")
 properties/5/spawn = true
 properties/5/replication_mode = 1
 
@@ -1127,33 +1124,12 @@ _data = {
 &"run_forward_right": SubResource("Animation_ok50t")
 }
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_iwa1n"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("16_y8dh3")
-}],
-"loop": true,
-"name": &"pistol_fire",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("16_y8dh3")
-}],
-"loop": true,
-"name": &"pistol_idle",
-"speed": 5.0
-}]
-
 [node name="Player" type="CharacterBody2D" groups=["player_nodes"]]
 slide_on_ceiling = false
 floor_stop_on_slope = false
 script = ExtResource("1_6lwbj")
 safe_roll_speed = 1
 unsafe_roll_speed = 50
-initial_gun = ExtResource("2_0kyhe")
-current_gun = ExtResource("2_0kyhe")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
@@ -1185,14 +1161,3 @@ script = ExtResource("9_4p618")
 animation_tree = NodePath("../AnimationTree")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
-
-[node name="Gun" type="Node2D" parent="."]
-script = ExtResource("16_iwa1n")
-
-[node name="Fire_point" type="Marker2D" parent="Gun"]
-position = Vector2(21, -1)
-
-[node name="Animated_gun_sprite" type="AnimatedSprite2D" parent="Gun"]
-position = Vector2(6, 0)
-sprite_frames = SubResource("SpriteFrames_iwa1n")
-animation = &"pistol_fire"

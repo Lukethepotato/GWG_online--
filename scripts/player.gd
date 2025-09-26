@@ -27,14 +27,15 @@ signal animation_changed
 var last_faced_direction : Vector2
 
 #Gun
-@export var initial_gun: Gun_Resource_Parent
-@export var current_gun: Gun_Resource_Parent #function to change this value on this script, (gun script changes gun stats to current gun on update)
+@export var initial_gun_module: Node2D
+@export var current_gun_module: Node2D 
+
 
 
 func _ready() -> void:
 	set_multiplayer_authority(int(str(name)))
 	
-	
+	change_gun(get_multiplayer_authority(),preload("res://Scenes/modular presets/Pistol.tscn"))
 	#animation_tree.animation_started.connect(sync_remote_puppet_animation.rpc)
 
 	print("player spawned with multiplayer ID: " + name)
@@ -52,13 +53,15 @@ func _ready() -> void:
 	if !is_multiplayer_authority():
 		return
 	
+	
 	animation_changed.connect(sync_remote_puppet_animation.rpc)
 		
 
 @rpc("reliable","any_peer")
 func sync_remote_puppet_animation():
 	push_warning("puppet animation set to ")
-	$AnimationPlayer.play($AnimationPlayer.current_animation)
+	if $AnimationPlayer.current_animation != "":
+		$AnimationPlayer.play($AnimationPlayer.current_animation)
 	
 
 
@@ -187,8 +190,20 @@ func set_animation_set(set_name: String):
 
 
 
-func change_gun(new_gun: Gun_Resource_Parent):
-	current_gun = new_gun
+@rpc("call_local","reliable")
+func change_gun(PID: int, new_gun_prephab: PackedScene):
+	if PID == get_multiplayer_authority():
+		if current_gun_module != null:
+			current_gun_module.queue_free()
+			
+		var new_gun: Node2D = new_gun_prephab.instantiate()
+		add_child(new_gun)
+		
+		new_gun.set_multiplayer_authority(int(str(name)))
+		current_gun_module = new_gun
+	
+	
+		
 
 
 

@@ -34,7 +34,7 @@ enabled=PackedStringArray("res://addons/AutoKey_SpriteFrames/plugin.cfg", "res:/
 [global_group]
 
 player_nodes=""
-Global_Synced=""
+game_tree=""
 
 [input]
 

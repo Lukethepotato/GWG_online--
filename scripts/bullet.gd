@@ -1,0 +1,27 @@
+extends Node2D
+class_name Bullet
+
+var speed = 0
+@export var damage: int
+@export var owner_pid: int
+
+func initailize_bullet(PID: int, speed_set: float, damage_set: int):
+	owner_pid = PID
+	speed = speed_set
+	damage = damage_set
+	
+	if is_multiplayer_authority():
+		set_network_wide_starting_pos(position, rotation)
+	
+@rpc("any_peer", "call_remote")
+func set_network_wide_starting_pos(position_set: Vector2, rotation_set):
+	rotation = rotation_set
+	position = position_set
+	
+
+func _physics_process(delta: float) -> void:
+	global_position += transform.x * speed
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	queue_free()

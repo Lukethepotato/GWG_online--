@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://co7e0vmmlnm2v"]
+
+[ext_resource type="Script" uid="uid://btwngq8m478js" path="res://scripts/Modules/gun/peices/fire/fire_basic.gd" id="1_ml2f6"]
+
+[node name="FIRE" type="Node2D"]
+script = ExtResource("1_ml2f6")
