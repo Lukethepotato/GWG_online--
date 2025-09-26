@@ -33,13 +33,15 @@ extends Resource
 }
 
 
-@rpc("any_peer","call_local")
-func fire(gun_sprite:AnimatedSprite2D, fire_point: Marker2D):
+#@rpc("any_peer","call_local") cant do rpcs here but is called on all computers
+func fire(gun_sprite:AnimatedSprite2D, fire_point: Marker2D, parent: Node2D, PID: int):
 	print("hididly ho")
-	var bullet:Node2D = bullet_prephab.instantiate()
+	var bullet:Bullet = bullet_prephab.instantiate()
+	bullet.initailize_bullet(bullet_speed, bullet_damage)
 	fire_point.get_tree().current_scene.add_child(bullet)
 	bullet.global_position = fire_point.global_position
-	bullet.rotation = fire_point.rotation
+	bullet.rotation = parent.rotation
+	bullet.set_multiplayer_authority(PID)
 	
 func charge():
 	pass

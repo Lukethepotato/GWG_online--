@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
-[ext_resource type="Script" path="res://Scenes/prephabs/player_animation.gd" id="9_4p618"]
+[ext_resource type="Script" uid="uid://bxws4qefowbxq" path="res://Scenes/prephabs/player_animation.gd" id="9_4p618"]
 [ext_resource type="AnimationNodeBlendSpace2D" uid="uid://fyv4glalb4ca" path="res://animations/player_move_blend.tres" id="10_ufgu4"]
 [ext_resource type="AudioStream" uid="uid://crkl21gsjdhik" path="res://Sound/sound_effects/metroooo.mp3" id="14_xtrvg"]
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://Scenes/prephabs/gun.gd" id="16_iwa1n"]
@@ -32,6 +32,12 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath(".:current_state")
 properties/3/spawn = true
 properties/3/replication_mode = 1
+properties/4/path = NodePath("AnimatedSprite2D:rotation")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath("Gun/Animated_gun_sprite:flip_v")
+properties/5/spawn = true
+properties/5/replication_mode = 1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uvnks"]
 atlas = ExtResource("3_fbdvk")
@@ -1183,10 +1189,10 @@ animation_tree = NodePath("../AnimationTree")
 [node name="Gun" type="Node2D" parent="."]
 script = ExtResource("16_iwa1n")
 
+[node name="Fire_point" type="Marker2D" parent="Gun"]
+position = Vector2(21, -1)
+
 [node name="Animated_gun_sprite" type="AnimatedSprite2D" parent="Gun"]
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_iwa1n")
 animation = &"pistol_fire"
-
-[node name="Fire_point" type="Marker2D" parent="Gun"]
-position = Vector2(21, -1)
