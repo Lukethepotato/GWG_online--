@@ -1,3 +1,8 @@
+Timer
+MultiplayerSynchronizer
+Area2D
+CollisionShape2D
+Marker2D
 AnimatedSprite2D
 Node2D
 AudioListener2D
@@ -6,9 +11,5 @@ RichTextLabel
 PLAYER
 AnimationPlayer
 AnimationTree
-MultiplayerSynchronizer
 TextEdit
 Button
-Node
-CollisionShape2D
-CharacterBody2D

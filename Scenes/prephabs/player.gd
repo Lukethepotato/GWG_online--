@@ -4,34 +4,31 @@ class_name PLAYER
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var state_machine: AnimationNodeStateMachinePlayback
 
-@export var current_state: AnimationState = AnimationState.IDLE
-var last_state: AnimationState = AnimationState.IDLE
-# Animation sets for different player states (normal, powered up, etc.)
-var current_animation_set: String = "normal"
-@export var current_animation_name: String
-
-
-
+#animation related
 enum AnimationState {
 	IDLE,
 	RUNNING,
 	ROLLING
 }
+@export var current_state: AnimationState = AnimationState.IDLE
+var last_state: AnimationState = AnimationState.IDLE
+var current_animation_set: String = "normal" # Animation sets for different player states (normal, powered up, etc.)
+signal animation_changed
 
 
+#difrent speed values
 @export var SPEED = 300.0
-
 @export var safe_roll_speed = 400
 @export var unsafe_roll_speed = 100
 @export var active_roll_state: GameAutoload.ROLL_STATE = GameAutoload.ROLL_STATE.NOT_IN_ROLL
 
-
+#input storing
 @export var input_vector: Vector2 = Vector2.ZERO
-
 var last_faced_direction : Vector2
 
-signal animation_changed
-
+#Gun
+@export var initial_gun: Gun_Resource_Parent
+@export var current_gun: Gun_Resource_Parent #function to change this value on this script, (gun script changes gun stats to current gun on update)
 
 
 func _ready() -> void:
@@ -62,6 +59,8 @@ func _ready() -> void:
 func sync_remote_puppet_animation():
 	push_warning("puppet animation set to ")
 	$AnimationPlayer.play($AnimationPlayer.current_animation)
+	
+
 
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority():
@@ -185,6 +184,11 @@ func set_animation_set(set_name: String):
 		#"special":
 			#animation_tree.set("parameters/run_blend_space_selector/current", 2)
 			#animation_tree.set("parameters/roll_blend_space_selector/current", 2)
+
+
+
+func change_gun(new_gun: Gun_Resource_Parent):
+	current_gun = new_gun
 
 
 

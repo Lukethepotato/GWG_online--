@@ -1,7 +1,7 @@
-res://Scenes/game.tscn
-res://animations/player_move_blend.tres
+res://default_bus_layout.tres
 res://Scenes/prephabs/player.tscn
-res://Scenes/prephabs/player.gd
-res://scripts/multiplayer_spawner.gd
+res://scripts/resources/pistol.tres
+res://animations/player_move_blend.tres
+res://Scenes/prephabs/bullet.tscn
 res://Scenes/prephabs/gun.gd
-res://scripts/resources/Gun_Resource_Parent.gd
+res://Scenes/prephabs/bullet.gd

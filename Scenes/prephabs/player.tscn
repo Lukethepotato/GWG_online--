@@ -1,7 +1,8 @@
-[gd_scene load_steps=113 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=114 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://Scenes/prephabs/player.gd" id="1_6lwbj"]
+[ext_resource type="Resource" uid="uid://cw5vo65nc06ah" path="res://scripts/resources/pistol.tres" id="2_0kyhe"]
 [ext_resource type="Texture2D" uid="uid://cd5m2f5udnp8k" path="res://art/Goblin/roll/Goblin_Bacward_Roll-Sheet.png" id="3_fbdvk"]
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://c6qceugiywaeb" path="res://art/Goblin/Run-idle/Goblin_Forward_Run-Sheet.png" id="3_qpnc7"]
@@ -1145,6 +1146,8 @@ floor_stop_on_slope = false
 script = ExtResource("1_6lwbj")
 safe_roll_speed = 1
 unsafe_roll_speed = 50
+initial_gun = ExtResource("2_0kyhe")
+current_gun = ExtResource("2_0kyhe")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
@@ -1181,5 +1184,9 @@ animation_tree = NodePath("../AnimationTree")
 script = ExtResource("16_iwa1n")
 
 [node name="Animated_gun_sprite" type="AnimatedSprite2D" parent="Gun"]
+position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_iwa1n")
 animation = &"pistol_fire"
+
+[node name="Fire_point" type="Marker2D" parent="Gun"]
+position = Vector2(21, -1)

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Gun_Resource_Parent" load_steps=3 format=3 uid="uid://cw5vo65nc06ah"]
+
+[ext_resource type="Script" uid="uid://b2dc62swvmvq0" path="res://scripts/resources/Gun_Resource_Parent.gd" id="1_ajan6"]
+[ext_resource type="PackedScene" uid="uid://c2eda308bgiwh" path="res://Scenes/prephabs/bullet.tscn" id="1_c1fwn"]
+
+[resource]
+script = ExtResource("1_ajan6")
+bullet_prephab = ExtResource("1_c1fwn")
+bullet_speed = 15.0
+bullet_damage = 50
+fire_cooldown_time = 0.5
+chamber_size = 3
+reload_time = 4.0
+animation = {
+"AUTOMATIC": "",
+"CHARGE": "",
+"FIRE": "",
+"IDLE": "",
+"RELEASE": ""
+}
+sound_effects = null
+metadata/_custom_type_script = "uid://b2dc62swvmvq0"
