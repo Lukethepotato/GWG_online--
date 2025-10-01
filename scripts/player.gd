@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name PLAYER
 
+@export var PID: int
+
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var state_machine: AnimationNodeStateMachinePlayback
 
@@ -13,7 +15,6 @@ enum AnimationState {
 @export var current_state: AnimationState = AnimationState.IDLE
 var last_state: AnimationState = AnimationState.IDLE
 var current_animation_set: String = "normal" # Animation sets for different player states (normal, powered up, etc.)
-signal animation_changed
 
 
 #difrent speed values
@@ -21,6 +22,8 @@ signal animation_changed
 @export var safe_roll_speed = 400
 @export var unsafe_roll_speed = 100
 @export var active_roll_state: GameAutoload.ROLL_STATE = GameAutoload.ROLL_STATE.NOT_IN_ROLL
+
+@export var health_node: Health
 
 #input storing
 @export var input_vector: Vector2 = Vector2.ZERO
@@ -30,11 +33,25 @@ var last_faced_direction : Vector2
 @export var initial_gun_module: Node2D
 @export var current_gun_module: Node2D 
 
+@export var stats: Dictionary = {
+	"KILLS": 0,
+	"DAMAGE_DONE": 0,
+	}
+
+
+signal animation_changed
+signal died
+
+
+
+
 
 
 func _ready() -> void:
 	set_multiplayer_authority(int(str(name)))
+	PID = int(str(name))
 	
+	add_to_group("player_nodes")
 	change_gun(get_multiplayer_authority(),preload("res://Scenes/modular presets/Pistol.tscn"))
 	#animation_tree.animation_started.connect(sync_remote_puppet_animation.rpc)
 
@@ -59,7 +76,6 @@ func _ready() -> void:
 
 @rpc("reliable","any_peer")
 func sync_remote_puppet_animation():
-	push_warning("puppet animation set to ")
 	if $AnimationPlayer.current_animation != "":
 		$AnimationPlayer.play($AnimationPlayer.current_animation)
 	
@@ -77,6 +93,28 @@ func _process(delta: float) -> void:
 		#$AnimationPlayer.play($AnimatedSprite2D.an)
 		return
 	_detect_inputs()
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	
+	if !is_multiplayer_authority():
+		return
+		
+	if area.is_in_group("BULLET"):#calls network wide stuff on shot and does all local stuff here like hurt effects
+		var bullet: Bullet = area.get_node(".") as Bullet
+		health_node.damage.rpc(PID, bullet.owner_pid, bullet.damage, bullet)
+		_on_shot.rpc(PID, bullet.get_path())
+	
+@rpc("any_peer","call_local", "reliable")
+func _on_shot(victim_PID: int, bullet:NodePath): #does all the network wide on shot stuff besides damage
+	push_warning(name + " was shot")
+	if get_node(bullet) != null:
+		get_node(bullet)._destroy_bullet()	
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+	
 	
 
 func _detect_inputs():
@@ -201,14 +239,4 @@ func change_gun(PID: int, new_gun_prephab: PackedScene):
 		
 		new_gun.set_multiplayer_authority(int(str(name)))
 		current_gun_module = new_gun
-	
-	
-		
-
-
-
-	
-
-	
-	
 	

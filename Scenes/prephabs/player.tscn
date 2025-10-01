@@ -1,4 +1,4 @@
-[gd_scene load_steps=110 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=115 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -12,9 +12,18 @@
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
-[ext_resource type="Script" uid="uid://bxws4qefowbxq" path="res://Scenes/prephabs/player_animation.gd" id="9_4p618"]
 [ext_resource type="AnimationNodeBlendSpace2D" uid="uid://fyv4glalb4ca" path="res://animations/player_move_blend.tres" id="10_ufgu4"]
 [ext_resource type="AudioStream" uid="uid://crkl21gsjdhik" path="res://Sound/sound_effects/metroooo.mp3" id="14_xtrvg"]
+[ext_resource type="Script" uid="uid://bufkanewkk1pn" path="res://Scenes/prephabs/player_cam_man.gd" id="16_0kyhe"]
+[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="16_iwa1n"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_0kyhe"]
+[ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="19_jjmr6"]
+
+[sub_resource type="Resource" id="Resource_jjmr6"]
+script = ExtResource("17_0kyhe")
+duration = 1.0
+transition = 0
+ease = 2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6lwbj"]
 properties/0/path = NodePath(".:position")
@@ -581,7 +590,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6lwbj"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0kyhe"]
+size = Vector2(14, 14)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0kyhe"]
+radius = 8.5
+height = 24.0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0kyhe"]
 animation = &"idle"
@@ -1124,13 +1138,32 @@ _data = {
 &"run_forward_right": SubResource("Animation_ok50t")
 }
 
-[node name="Player" type="CharacterBody2D" groups=["player_nodes"]]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_node") groups=["player_nodes"]]
 slide_on_ceiling = false
 floor_stop_on_slope = false
 script = ExtResource("1_6lwbj")
 safe_roll_speed = 1
 unsafe_roll_speed = 50
+health_node = NodePath("Health")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
+
+[node name="Health" type="Node2D" parent="."]
+script = ExtResource("19_jjmr6")
+count_for_stats = true
+object_is_player = true
+
+[node name="player_cam_man" type="Node2D" parent="."]
+script = ExtResource("16_0kyhe")
+
+[node name="PhantomCamera2D" type="Node2D" parent="player_cam_man" node_paths=PackedStringArray("follow_target")]
+top_level = true
+script = ExtResource("16_iwa1n")
+follow_mode = 5
+follow_target = NodePath("../..")
+tween_resource = SubResource("Resource_jjmr6")
+follow_damping = true
+draw_limits = true
+metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_6lwbj")
@@ -1139,8 +1172,14 @@ replication_config = SubResource("SceneReplicationConfig_6lwbj")
 sprite_frames = SubResource("SpriteFrames_6lwbj")
 animation = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_6lwbj")
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_0kyhe")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.5, 0)
+shape = SubResource("CapsuleShape2D_0kyhe")
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
 tree_root = SubResource("AnimationNodeStateMachine_d5kep")
@@ -1155,9 +1194,7 @@ libraries = {
 }
 speed_scale = 0.5
 
-[node name="Player_animation" type="Node2D" parent="." node_paths=PackedStringArray("animation_tree")]
-visible = false
-script = ExtResource("9_4p618")
-animation_tree = NodePath("../AnimationTree")
-
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

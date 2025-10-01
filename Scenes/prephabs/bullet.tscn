@@ -3,6 +3,14 @@
 [ext_resource type="Script" uid="uid://b0foomjoqsvts" path="res://scripts/bullet.gd" id="1_4m3oa"]
 [ext_resource type="Texture2D" uid="uid://v8rrthb6vkjy" path="res://art/bullets/size#3.png" id="2_pocgc"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pocgc"]
+properties/0/path = NodePath(".:damage")
+properties/0/spawn = false
+properties/0/replication_mode = 0
+properties/1/path = NodePath(".:owner_pid")
+properties/1/spawn = false
+properties/1/replication_mode = 0
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_cah7h"]
 animations = [{
 "frames": [{
@@ -17,27 +25,17 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_lknym"]
 radius = 5.0
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pocgc"]
-properties/0/path = NodePath(".:damage")
-properties/0/spawn = false
-properties/0/replication_mode = 0
-properties/1/path = NodePath(".:owner_pid")
-properties/1/spawn = false
-properties/1/replication_mode = 0
-
-[node name="Bullet" type="Node2D"]
+[node name="Bullet" type="Area2D" groups=["BULLET"]]
 script = ExtResource("1_4m3oa")
+damage = null
+owner_pid = null
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_pocgc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_cah7h")
 animation = &"idle"
 
-[node name="Area2D" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_lknym")
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
-replication_config = SubResource("SceneReplicationConfig_pocgc")
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

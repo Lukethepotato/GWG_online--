@@ -6,6 +6,8 @@ var steam_lobby_id
 var username: String
 var steam_id: int
 var app_id: int = 480
+
+signal party_started #emmits if you join a lobby or host one
 #gwgs is 3425600
 
 
@@ -47,10 +49,10 @@ func _host():
 	multiplayer.multiplayer_peer = peer
 	#this signal for whenever peer connects
 	multiplayer.peer_connected.connect(_on_peer_connected)
-	
+	party_started.emit()
 	
 	push_warning("lobby hosted")
-		
+	
 	
 	
 func _on_peer_connected(pid: int):
@@ -79,6 +81,7 @@ func _join_lobby(id: int):
 			
 	multiplayer.multiplayer_peer = peer
 	push_warning("lobby joined")
+	party_started.emit()
 	
 	
 	

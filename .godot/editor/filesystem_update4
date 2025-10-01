@@ -1,14 +1,11 @@
 res://default_bus_layout.tres
-res://Scenes/game.tscn
-res://scripts/resources/pistol.tres
-res://animations/player_move_blend.tres
-res://scripts/Modules/gun/gun_module_parent.gd
-res://Scenes/modular presets/pistol.gd
-res://Scenes/module_parents/gun_module_container.tscn
-res://Scenes/module_parents/gun_module_container.gd
-res://Scenes/modular presets/Pistol.tscn
-res://Scenes/modular presets/fire_basic.gd
-res://scripts/gun.gd
 res://Scenes/prephabs/player.tscn
+res://addons/phantom_camera/themes/theme.tres
+res://animations/player_move_blend.tres
+res://Scenes/prephabs/health.gd
 res://scripts/player.gd
+res://Scenes/game.tscn
+res://Scenes/module_parents/gun_module_container.tscn
 res://Scenes/module_peices/fire_basic.tscn
+res://Scenes/prephabs/bullet.tscn
+res://Scenes/modular presets/Pistol.tscn

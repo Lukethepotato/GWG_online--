@@ -11,6 +11,7 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	damage = damage_set
 	
 	if is_multiplayer_authority():
+		pass
 		set_network_wide_starting_pos(position, rotation)
 	
 @rpc("any_peer", "call_remote")
@@ -24,4 +25,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body != PLAYER:
+		_destroy_bullet()
+
+func _destroy_bullet():
+	push_warning("bullet destroyed")
 	queue_free()
