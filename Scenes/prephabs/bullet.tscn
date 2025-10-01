@@ -27,8 +27,6 @@ radius = 5.0
 
 [node name="Bullet" type="Area2D" groups=["BULLET"]]
 script = ExtResource("1_4m3oa")
-damage = null
-owner_pid = null
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_pocgc")
@@ -39,3 +37,6 @@ animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_lknym")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

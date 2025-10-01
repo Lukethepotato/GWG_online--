@@ -96,20 +96,31 @@ func _process(delta: float) -> void:
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	
-	if !is_multiplayer_authority():
-		return
 		
-	if area.is_in_group("BULLET"):#calls network wide stuff on shot and does all local stuff here like hurt effects
+	if area.is_in_group("BULLET"):#calls network wide stuff on shot and does all local stuff here
+		
 		var bullet: Bullet = area.get_node(".") as Bullet
-		health_node.damage.rpc(PID, bullet.owner_pid, bullet.damage, bullet)
-		_on_shot.rpc(PID, bullet.get_path())
+		
+		if !is_multiplayer_authority():
+			bullet._fake_destroy_bullet()
+			#in here we do all the soley visual stuff on other players computers
+			#that way when you shoot somone you feel the impact imeidotly (even if it has not hit them yet)
+			return
+			
+		#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
+		_on_shot.rpc(PID, bullet.owner_pid, bullet.damage, bullet.position, bullet.type)
+		bullet._destroy_bullet()
 	
 @rpc("any_peer","call_local", "reliable")
-func _on_shot(victim_PID: int, bullet:NodePath): #does all the network wide on shot stuff besides damage
-	push_warning(name + " was shot")
-	if get_node(bullet) != null:
-		get_node(bullet)._destroy_bullet()	
+func _on_shot(victim_PID: int, bullet_owner_pid, bullet_damage, bullet_pos, bullet_type): 
+	if PID == victim_PID:
+		push_warning(name + " was shot")
+		health_node.damage(victim_PID, bullet_owner_pid, bullet_damage)
+		GameAutoload.player_shot.emit(bullet_damage, bullet_pos, bullet_type)
+		if victim_PID == multiplayer.get_unique_id():
+			PersonalAutoload.your_player_shot.emit(bullet_damage, bullet_pos, bullet_type)
+		
+	
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

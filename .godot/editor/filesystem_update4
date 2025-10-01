@@ -2,8 +2,8 @@ res://default_bus_layout.tres
 res://Scenes/prephabs/player.tscn
 res://addons/phantom_camera/themes/theme.tres
 res://animations/player_move_blend.tres
-res://Scenes/prephabs/health.gd
 res://scripts/player.gd
+res://scripts/bullet.gd
 res://Scenes/game.tscn
 res://Scenes/module_parents/gun_module_container.tscn
 res://Scenes/module_peices/fire_basic.tscn
