@@ -264,7 +264,7 @@ enum FollowLockAxis {
 
 ## Applies a damping effect on the [param Camera2D]'s movement.
 ## Leading to heavier / slower camera movement as the targeted node moves around.
-## This is useful to avoid sharp and rapid camera movement.
+## This is useful to avoid sharp and raPID camera movement.
 @export var follow_damping: bool = false:
 	set = set_follow_damping,
 	get = get_follow_damping

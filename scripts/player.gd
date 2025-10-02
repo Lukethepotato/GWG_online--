@@ -1,8 +1,6 @@
 extends CharacterBody2D
 class_name PLAYER
 
-@export var PID: int
-
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var state_machine: AnimationNodeStateMachinePlayback
 
@@ -18,12 +16,17 @@ var current_animation_set: String = "normal" # Animation sets for different play
 
 
 #difrent speed values
-@export var SPEED = 300.0
 @export var safe_roll_speed = 400
 @export var unsafe_roll_speed = 100
 @export var active_roll_state: GameAutoload.ROLL_STATE = GameAutoload.ROLL_STATE.NOT_IN_ROLL
 
 @export var health_node: Health
+
+@export var stats: Dictionary = {
+	"PID" : 0,
+	"HEALTH": 100, #changed from health node
+	"SPEED": 300, #current speed applied to player
+	}
 
 #input storing
 @export var input_vector: Vector2 = Vector2.ZERO
@@ -33,7 +36,7 @@ var last_faced_direction : Vector2
 @export var initial_gun_module: Node2D
 @export var current_gun_module: Node2D 
 
-@export var stats: Dictionary = {
+@export var end_game_stats: Dictionary = {
 	"KILLS": 0,
 	"DAMAGE_DONE": 0,
 	}
@@ -49,7 +52,7 @@ signal died
 
 func _ready() -> void:
 	set_multiplayer_authority(int(str(name)))
-	PID = int(str(name))
+	stats["PID"] = int(str(name))
 	
 	add_to_group("player_nodes")
 	change_gun(get_multiplayer_authority(),preload("res://Scenes/modular presets/Pistol.tscn"))
@@ -108,17 +111,17 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			return
 			
 		#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
-		_on_shot.rpc(PID, bullet.owner_pid, bullet.damage, bullet.position, bullet.type)
+		_on_shot.rpc(stats["PID"], bullet.bullet_stats, bullet.position)
 		bullet._destroy_bullet()
 	
 @rpc("any_peer","call_local", "reliable")
-func _on_shot(victim_PID: int, bullet_owner_pid, bullet_damage, bullet_pos, bullet_type): 
-	if PID == victim_PID:
+func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
+	if stats["PID"] == victim_PID:
 		push_warning(name + " was shot")
-		health_node.damage(victim_PID, bullet_owner_pid, bullet_damage)
-		GameAutoload.player_shot.emit(bullet_damage, bullet_pos, bullet_type)
+		health_node.damage(victim_PID, bullet_stats["OWNER_PID"], bullet_stats["DAMAGE"])
+		GameAutoload.player_shot.emit(bullet_stats["DAMAGE"], bullet_pos, bullet_stats["TYPE"])
 		if victim_PID == multiplayer.get_unique_id():
-			PersonalAutoload.your_player_shot.emit(bullet_damage, bullet_pos, bullet_type)
+			PersonalAutoload.your_player_shot.emit(bullet_stats["DAMAGE"], bullet_pos, bullet_stats["TYPE"])
 		
 	
 
@@ -174,7 +177,7 @@ func update_animation_state(delta):
 			if input_vector.length() == 0:
 				current_state = AnimationState.IDLE
 			
-			velocity = input_vector * SPEED
+			velocity = input_vector * stats["SPEED"]
 			
 			last_faced_direction = velocity
 		

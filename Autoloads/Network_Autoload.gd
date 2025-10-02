@@ -22,7 +22,7 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			peer = SteamMultiplayerPeer.new()
-			OS.set_environment("SteamAppID",str(app_id))
+			OS.set_environment("SteamApPID",str(app_id))
 			OS.set_environment("SteamGameID",str(app_id))
 			if Steam.steamInit():
 				print("Steam initialized successfully with Steam ID: ", Steam.getSteamID())
@@ -55,7 +55,7 @@ func _host():
 	
 	
 	
-func _on_peer_connected(pid: int):
+func _on_peer_connected(PID: int):
 	pass
 	
 	

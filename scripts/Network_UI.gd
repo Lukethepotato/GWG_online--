@@ -7,7 +7,7 @@ func _ready() -> void:
 	$Steam/Lobby_choice/Host.pressed.connect(_host_pressed)
 	$Lan/Lobby_choice/local_Host.pressed.connect(_host_pressed)
 	
-	OS.set_environment("SteamAppID",str(NetworkAutoload.app_id))
+	OS.set_environment("SteamApPID",str(NetworkAutoload.app_id))
 	OS.set_environment("SteamGameID",str(NetworkAutoload.app_id))
 	Steam.steamInitEx()
 	print("Steam initialized successfully with Steam ID: ", Steam.getSteamID())

@@ -1147,10 +1147,11 @@ unsafe_roll_speed = 50
 health_node = NodePath("Health")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
-[node name="Health" type="Node2D" parent="."]
+[node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent")]
 script = ExtResource("19_jjmr6")
 count_for_stats = true
 object_is_player = true
+parent = NodePath("..")
 
 [node name="player_cam_man" type="Node2D" parent="."]
 script = ExtResource("16_0kyhe")

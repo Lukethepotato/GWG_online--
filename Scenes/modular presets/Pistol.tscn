@@ -60,6 +60,7 @@ bullet_damage = 50
 fire_cooldown_time = 0.2
 chamber_size = 6
 reload_time = 2.0
+sound_effects = {}
 
 [node name="FIRE" parent="Gun_module_container" instance=ExtResource("4_w2s54")]
 

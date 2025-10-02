@@ -1,16 +1,17 @@
 extends Node2D
 class_name Bullet
 
-var speed = 0
-@export var damage: int
-@export var owner_pid: int
-
-@export var type: String
+@export var bullet_stats: Dictionary = {
+	"DAMAGE": 0,
+	"OWNER_PID": 0,
+	"SPEED": 0,
+	"TYPE": ""
+}
 
 func initailize_bullet(PID: int, speed_set: float, damage_set: int):
-	owner_pid = PID
-	speed = speed_set
-	damage = damage_set
+	bullet_stats["OWNER_PID"] = PID
+	bullet_stats["SPEED"] = speed_set
+	bullet_stats["DAMAGE"] = damage_set
 	
 	if is_multiplayer_authority():
 		pass
@@ -23,7 +24,7 @@ func set_network_wide_starting_pos(position_set: Vector2, rotation_set):
 	
 
 func _physics_process(delta: float) -> void:
-	global_position += transform.x * speed
+	global_position += transform.x * bullet_stats["SPEED"]
 
 
 func _destroy_bullet():

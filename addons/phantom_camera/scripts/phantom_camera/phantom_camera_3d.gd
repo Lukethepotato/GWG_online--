@@ -332,7 +332,7 @@ enum FollowLockAxis {
 
 ## Applies a damping effect on the camera's movement.
 ## Leading to heavier / slower camera movement as the targeted node moves around.
-## This is useful to avoid sharp and rapid camera movement.
+## This is useful to avoid sharp and raPID camera movement.
 @export var follow_damping: bool = false:
 	set = set_follow_damping,
 	get = get_follow_damping
@@ -477,7 +477,7 @@ var horizontal_rotation_offset: float = 0:
 
 ## Applies a damping effect on the camera's rotation.
 ## Leading to heavier / slower camera movement as the targeted node moves around.
-## This is useful to avoid sharp and rapid camera rotation.
+## This is useful to avoid sharp and raPID camera rotation.
 @export var look_at_damping: bool = false:
 	set = set_look_at_damping,
 	get = get_look_at_damping
