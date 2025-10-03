@@ -22,10 +22,14 @@ var current_animation_set: String = "normal" # Animation sets for different play
 
 @export var health_node: Health
 
+@export var max_health = 100
+
 @export var stats: Dictionary = {
 	"PID" : 0,
 	"HEALTH": 100, #changed from health node
 	"SPEED": 300, #current speed applied to player
+	"LIVES": 5,
+	"DEAD": false
 	}
 
 #input storing
@@ -53,6 +57,7 @@ signal died
 func _ready() -> void:
 	set_multiplayer_authority(int(str(name)))
 	stats["PID"] = int(str(name))
+	health_node.PID = stats["PID"]
 	
 	add_to_group("player_nodes")
 	change_gun(get_multiplayer_authority(),preload("res://Scenes/modular presets/Pistol.tscn"))
@@ -62,6 +67,8 @@ func _ready() -> void:
 	push_warning("player spawned with multiplayer ID: " + name)
 	#state_machine.changed
 	#if !is_multiplayer_authority()s:
+	
+	GameAutoload.player_died.connect(on_player_died)
 		#return
 	if animation_tree:
 		animation_tree.active = true
@@ -240,7 +247,26 @@ func set_animation_set(set_name: String):
 			#animation_tree.set("parameters/run_blend_space_selector/current", 2)
 			#animation_tree.set("parameters/roll_blend_space_selector/current", 2)
 
-
+#this is called on all devices becuase when you take damage its an rpc and this is a 2nd hand extension of that
+#PID recoeved from sigals paramter
+func on_player_died(died_PID: int):
+	if died_PID == stats["PID"]:
+		stats["LIVES"] -= 1
+		
+		if stats["LIVES"] > 0:
+			var current_map: map_class = get_tree().current_scene.current_map
+			stats["HEALTH"] = max_health
+			
+			if multiplayer.get_unique_id() == died_PID:
+				position = current_map.spawn_points[randf_range(0, current_map.spawn_points.size() -1)]
+		else:
+			stats["DEAD"] = true
+			process_mode = Node.PROCESS_MODE_DISABLED
+			visible = false
+		
+	
+		
+	
 
 @rpc("call_local","reliable")
 func change_gun(PID: int, new_gun_prephab: PackedScene):

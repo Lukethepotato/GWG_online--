@@ -5,8 +5,10 @@ class_name Health
 @export var count_for_stats: bool = false
 @export var object_is_player: bool = false
 @export var parent: Node
-
 # meant to be called from rpc functions so network wide
+func _ready() -> void:
+	PID = parent.stats["PID"]
+
 func damage(victim_PID: int, persecutor_PID: int, damage: float):
 	if PID == victim_PID:
 		parent.stats["HEALTH"] -= damage
@@ -24,5 +26,5 @@ func damage(victim_PID: int, persecutor_PID: int, damage: float):
 			
 	if object_is_player:
 		GameAutoload.get_player_from_PID(victim_PID, get_tree()).emit_signal("died")
-		GameAutoload.emit_signal("player_died")
+		GameAutoload.player_died.emit(PID)
 		

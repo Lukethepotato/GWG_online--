@@ -1,7 +1,6 @@
 res://default_bus_layout.tres
-res://Scenes/module_peices/fire_basic.tscn
+res://Scenes/prephabs/player.tscn
 res://addons/phantom_camera/themes/theme.tres
 res://animations/player_move_blend.tres
-res://Resources/maps/map_resource.gd
-res://Scenes/modular presets/Pistol.tscn
 res://Resources/maps/_test_map_1.tres
+res://Scenes/game.tscn

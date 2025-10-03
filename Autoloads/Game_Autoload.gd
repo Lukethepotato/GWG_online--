@@ -5,7 +5,7 @@ var timer
 var game_tree_node: Node2D
 
 #these should be synced across network, meaing there called from rpc functions
-signal player_died
+signal player_died(PID: int)
 signal player_shot(damage: int, position: Vector2, bullet_type: String) 
 	
 func create_timer(duration: float, one_shot: bool = true) -> Timer:
