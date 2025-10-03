@@ -8,6 +8,7 @@ enum SYNCED_GAME_STATE {DORMENT, LOBBY, GAME, CARD_SELECTION, END_SCREEN}
 #not meant to be changed in code
 @export var all_map_resources: Array[map_class] 
 @export var games_needed_to_win: int
+@export var round_win_screen_prephab: PackedScene
 
 #meant to put fuctions called from sever here
 func _ready() -> void:
@@ -27,8 +28,9 @@ func round_win_check():
 		if current_winner_PID != 0:
 			current_winner_PID = i.stats["PID"]
 		else:
-			break
+			return
 			# found multiple people still alive
+	on_round_win.rpc(current_winner_PID)
 			
 @rpc("call_local","authority")
 func on_round_win(winner_PID: int):
@@ -36,8 +38,9 @@ func on_round_win(winner_PID: int):
 	
 	player_winner.game_stats["GAMES_WON"] += 1
 	
-			
-		
+	var round_win_screen: round_end_screen = round_win_screen_prephab.instantiate()
+	round_win_screen.initailize(winner_PID)
+	add_child(round_win_screen)
 		
 		
 

@@ -4,6 +4,33 @@
 [ext_resource type="Script" uid="uid://d36tftnpk2oq3" path="res://Scenes/round_end_screen.gd" id="1_jocha"]
 [ext_resource type="Texture2D" uid="uid://wh5tvr6v8jm8" path="res://art/images (2).jpg" id="3_ie5go"]
 
+[sub_resource type="Animation" id="Animation_mwodi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/diamond_trans:material:shader_parameter/height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/RichTextLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(99.9998, 85.0001)]
+}
+
 [sub_resource type="Animation" id="Animation_sm2jh"]
 resource_name = "round_end_animation"
 length = 4.758
@@ -19,20 +46,17 @@ tracks/0/keys = {
 "update": 0,
 "values": [-1.0, 0.76, 0.76, -1.455]
 }
-
-[sub_resource type="Animation" id="Animation_mwodi"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Control/diamond_trans:material:shader_parameter/height")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/RichTextLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.966667, 3, 4.03333),
+"transitions": PackedFloat32Array(9.18959, 11.3137, 11.3137, 1),
 "update": 0,
-"values": [-1.0]
+"values": [Vector2(100, 250), Vector2(100, 85), Vector2(99.9998, 85.0001), Vector2(100, 250)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4lys4"]

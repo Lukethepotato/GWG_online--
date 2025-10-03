@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://wjnu6y6kmqru"]
+[gd_scene load_steps=10 format=3 uid="uid://wjnu6y6kmqru"]
 
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://cs2twna8lsibf" path="res://scripts/multiplayer_spawner.gd" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://bjr8s8tgifoh7" path="res://scripts/game.gd" id="1_wrm1d"]
 [ext_resource type="Resource" uid="uid://d35uyitumrcbw" path="res://Resources/maps/_test_map_1.tres" id="2_i6g32"]
+[ext_resource type="PackedScene" uid="uid://dmde7eg63jovj" path="res://Scenes/round_end_screen.tscn" id="3_1l0tm"]
 [ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="4_3dryh"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_wowpa"]
 
@@ -22,6 +23,7 @@ bg_color = Color(0.770449, 0.545508, 0.349026, 1)
 script = ExtResource("1_wrm1d")
 active_game_sate = 0
 current_map = ExtResource("2_i6g32")
+round_win_screen_prephab = ExtResource("3_1l0tm")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")

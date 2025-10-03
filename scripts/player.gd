@@ -31,6 +31,11 @@ var current_animation_set: String = "normal" # Animation sets for different play
 	"LIVES": 5,
 	"DEAD": false
 	}
+	
+@export var steam_stats: Dictionary = {
+	"NAME": "",
+	"PROFILE": null
+}
 
 #input storing
 @export var input_vector: Vector2 = Vector2.ZERO
@@ -82,9 +87,21 @@ func _ready() -> void:
 	if !is_multiplayer_authority():
 		return
 	
+	steam_stats["NAME"] = Steam.getPersonaName()
+	steam_stats["PROFILE"] = Steam.AVATAR_MEDIUM
 	
 	animation_changed.connect(sync_remote_puppet_animation.rpc)
 		
+#network wide cuz steam stats on multiplayeer syncronizer
+func _set_steam_stats():
+	match  NetworkAutoload.active_network_type:
+		NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
+			steam_stats["NAME"] = Steam.getPersonaName()
+			steam_stats["PROFILE"] = Steam.AVATAR_MEDIUM
+			
+		NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.ENET:
+			steam_stats["NAME"] = str(stats["PID"])
+			steam_stats["PROFILE"] = null
 
 @rpc("reliable","any_peer")
 func sync_remote_puppet_animation():
