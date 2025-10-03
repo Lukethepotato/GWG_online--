@@ -1,6 +1,7 @@
 res://default_bus_layout.tres
-res://Scenes/prephabs/player.tscn
+res://scripts/shaders/pixel_outline_shader.gdshader
 res://addons/phantom_camera/themes/theme.tres
 res://animations/player_move_blend.tres
 res://Resources/maps/_test_map_1.tres
-res://Scenes/game.tscn
+res://scripts/shaders/diamond_pixel_fade_in_shader.gdshader
+res://Scenes/round_end_screen.tscn

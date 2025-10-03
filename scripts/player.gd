@@ -40,9 +40,11 @@ var last_faced_direction : Vector2
 @export var initial_gun_module: Node2D
 @export var current_gun_module: Node2D 
 
-@export var end_game_stats: Dictionary = {
+@export var game_stats: Dictionary = {
+	"DEATHS": 0,
 	"KILLS": 0,
 	"DAMAGE_DONE": 0,
+	"GAMES_WON": 0
 	}
 
 
@@ -252,6 +254,7 @@ func set_animation_set(set_name: String):
 func on_player_died(died_PID: int):
 	if died_PID == stats["PID"]:
 		stats["LIVES"] -= 1
+		game_stats["DEATHS"] += 1
 		
 		if stats["LIVES"] > 0:
 			var current_map: map_class = get_tree().current_scene.current_map

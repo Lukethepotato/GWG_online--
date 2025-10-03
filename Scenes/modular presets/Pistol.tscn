@@ -1,11 +1,18 @@
-[gd_scene load_steps=9 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=11 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_jaohv"]
+[ext_resource type="Shader" uid="uid://cbf01dtlom2ad" path="res://scripts/shaders/pixel_outline_shader.gdshader" id="2_1jkjh"]
 [ext_resource type="Texture2D" uid="uid://drjvvus3wyiy6" path="res://art/gun/Goblin_Pistal_Idle (1).png" id="2_w2s54"]
 [ext_resource type="PackedScene" uid="uid://btbdnpl25yidx" path="res://Scenes/module_parents/gun_module_container.tscn" id="3_6770m"]
 [ext_resource type="Script" uid="uid://btl3mcuphvnxm" path="res://scripts/Modules/gun/gun_module_container.gd" id="4_08qxd"]
 [ext_resource type="PackedScene" uid="uid://c2eda308bgiwh" path="res://Scenes/prephabs/bullet.tscn" id="4_6770m"]
 [ext_resource type="PackedScene" uid="uid://co7e0vmmlnm2v" path="res://Scenes/module_peices/fire_basic.tscn" id="4_w2s54"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_opcp5"]
+shader = ExtResource("2_1jkjh")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/blink_color = Color(1, 1, 1, 1)
+shader_parameter/blink_time_scale = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1jkjh"]
 animations = [{
@@ -47,6 +54,7 @@ module_paths = {
 position = Vector2(21, -1)
 
 [node name="Animated_gun_sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
 animation = &"pistol_fire"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=115 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=117 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dpj4lpmh8c1dv" path="res://art/Goblin/Run-idle/Goblin_BackLeft_Run-Sheet.png" id="4_ml3jg"]
 [ext_resource type="Texture2D" uid="uid://bt7r38vj26aj1" path="res://art/Goblin/roll/Goblin_Forward_Roll-Sheet.png" id="4_xtrvg"]
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
+[ext_resource type="Shader" uid="uid://cbf01dtlom2ad" path="res://scripts/shaders/pixel_outline_shader.gdshader" id="6_jjmr6"]
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
 [ext_resource type="AnimationNodeBlendSpace2D" uid="uid://fyv4glalb4ca" path="res://animations/player_move_blend.tres" id="10_ufgu4"]
@@ -44,6 +45,12 @@ properties/4/replication_mode = 1
 properties/5/path = NodePath("AnimationPlayer:current_animation")
 properties/5/spawn = true
 properties/5/replication_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bh5jt"]
+shader = ExtResource("6_jjmr6")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/blink_color = Color(1, 1, 1, 1)
+shader_parameter/blink_time_scale = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uvnks"]
 atlas = ExtResource("3_fbdvk")
@@ -1170,6 +1177,7 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 replication_config = SubResource("SceneReplicationConfig_6lwbj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_bh5jt")
 sprite_frames = SubResource("SpriteFrames_6lwbj")
 animation = &"idle"
 
@@ -1193,7 +1201,7 @@ parameters/run/blend_position = Vector2(-0.37077, -0.511099)
 libraries = {
 &"": SubResource("AnimationLibrary_ufgu4")
 }
-speed_scale = 0.5
+speed_scale = 0.0
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 

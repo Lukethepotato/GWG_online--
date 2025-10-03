@@ -14,10 +14,10 @@ func damage(victim_PID: int, persecutor_PID: int, damage: float):
 		parent.stats["HEALTH"] -= damage
 		
 	if count_for_stats:
-		GameAutoload.get_player_from_PID(persecutor_PID, get_tree()).end_game_stats["DAMAGE_DONE"] += damage
+		GameAutoload.get_player_from_PID(persecutor_PID, get_tree()).game_stats["DAMAGE_DONE"] += damage
 		
 		if (parent.stats["HEALTH"] - damage) <= 0: 
-			GameAutoload.get_player_from_PID(persecutor_PID, get_tree()).end_game_stats["KILLS"] += 1
+			GameAutoload.get_player_from_PID(persecutor_PID, get_tree()).game_stats["KILLS"] += 1
 	
 	#match node_given.get_node("."):
 		#Bullet:

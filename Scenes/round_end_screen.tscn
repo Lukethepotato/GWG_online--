@@ -1,0 +1,101 @@
+[gd_scene load_steps=8 format=3 uid="uid://dmde7eg63jovj"]
+
+[ext_resource type="Shader" uid="uid://cxu10c0j53ksg" path="res://scripts/shaders/diamond_pixel_fade_in_shader.gdshader" id="1_cayjh"]
+[ext_resource type="Script" uid="uid://d36tftnpk2oq3" path="res://Scenes/round_end_screen.gd" id="1_jocha"]
+[ext_resource type="Texture2D" uid="uid://wh5tvr6v8jm8" path="res://art/images (2).jpg" id="3_ie5go"]
+
+[sub_resource type="Animation" id="Animation_sm2jh"]
+resource_name = "round_end_animation"
+length = 4.758
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/diamond_trans:material:shader_parameter/height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.933333, 3.41, 4.73333),
+"transitions": PackedFloat32Array(0.812253, 0.34151, 0.420449, 0.170755),
+"update": 0,
+"values": [-1.0, 0.76, 0.76, -1.455]
+}
+
+[sub_resource type="Animation" id="Animation_mwodi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/diamond_trans:material:shader_parameter/height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4lys4"]
+_data = {
+&"RESET": SubResource("Animation_mwodi"),
+&"round_end_animation": SubResource("Animation_sm2jh")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u1nei"]
+shader = ExtResource("1_cayjh")
+shader_parameter/AspectRatio = 1.5
+shader_parameter/Diamonds = 10.0
+shader_parameter/pixel_size = 0.08
+shader_parameter/height = -1.0
+shader_parameter/disable_pixel = false
+
+[node name="round_end_screen" type="CanvasLayer"]
+script = ExtResource("1_jocha")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_4lys4")
+}
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="diamond_trans" type="TextureRect" parent="Control"]
+material = SubResource("ShaderMaterial_u1nei")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.01042
+anchor_bottom = 0.996296
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ie5go")
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.208333
+anchor_top = 0.314815
+anchor_right = 0.80625
+anchor_bottom = 0.762963
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.126899, 0.0591501, 0.480622, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_outline_size = 25
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = " [wave amp=50.0 freq=7.0 connected=1]HELLO"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
