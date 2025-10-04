@@ -1,13 +1,15 @@
 res://default_bus_layout.tres
-res://Scenes/game.tscn
+res://Scenes/prephabs/player.tscn
 res://addons/phantom_camera/themes/theme.tres
 res://animations/player_move_blend.tres
-res://scripts/game.gd
-res://Scenes/round_end_screen.gd
-res://Scenes/round_end_screen.tscn
-res://Scenes/prephabs/player.tscn
+res://Resources/maps/_test_map_1.tres
 res://scripts/player.gd
+res://Autoloads/Game_Autoload.gd
+res://Scenes/game.tscn
 res://Scenes/module_parents/gun_module_container.tscn
 res://Scenes/module_peices/fire_basic.tscn
 res://Scenes/prephabs/bullet.tscn
 res://Scenes/modular presets/Pistol.tscn
+res://Scenes/round_end_screen.tscn
+res://scripts/game.gd
+res://Scenes/round_end_screen.gd

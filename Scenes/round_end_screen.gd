@@ -5,9 +5,9 @@ func _ready() -> void:
 	pass
 
 #called from rpc so happens on every device
-func initailize(winner_PID: int):
-	var winner_player: PLAYER = GameAutoload.get_player_from_PID(winner_PID, get_tree())
-	$Control/RichTextLabel.text = winner_player.steam_stats["NAME"]
+func initailize(team_won: String):
+	var team_dict: Dictionary = GameAutoload.game_tree_node.teams[team_won]
+	$Control/RichTextLabel.text = team_dict["TEAM_NAME"]
 	
 	$AnimationPlayer.play("round_end_animation")
 	

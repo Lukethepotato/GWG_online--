@@ -51,15 +51,17 @@ var last_faced_direction : Vector2
 	"DAMAGE_DONE": 0,
 	"GAMES_WON": 0
 	}
+	
+@export var team_stats: Dictionary = {
+	"TEAM_NAME": "RED",
+	"TEAM_COLOR": null,
+	"YOUR_PID": 0
+}
 
+var team_key_refrence: String
 
 signal animation_changed
 signal died
-
-
-
-
-
 
 func _ready() -> void:
 	set_multiplayer_authority(int(str(name)))
@@ -74,7 +76,7 @@ func _ready() -> void:
 	push_warning("player spawned with multiplayer ID: " + name)
 	#state_machine.changed
 	#if !is_multiplayer_authority()s:
-	
+	GameAutoload.alive_players.append(self)
 	GameAutoload.player_died.connect(on_player_died)
 		#return
 	if animation_tree:
@@ -91,6 +93,9 @@ func _ready() -> void:
 	steam_stats["PROFILE"] = Steam.AVATAR_MEDIUM
 	
 	animation_changed.connect(sync_remote_puppet_animation.rpc)
+	
+	
+	_change_team.rpc(stats["PID"], "GREEN_TEAM")
 		
 #network wide cuz steam stats on multiplayeer syncronizer
 func _set_steam_stats():
@@ -102,6 +107,15 @@ func _set_steam_stats():
 		NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.ENET:
 			steam_stats["NAME"] = str(stats["PID"])
 			steam_stats["PROFILE"] = null
+			
+@rpc("any_peer","call_local")
+func _change_team(PID: int, team_changed_to: String):
+	if stats["PID"] == PID:
+		if team_key_refrence != "":
+			get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].erase(stats["PID"])
+		team_key_refrence = team_changed_to
+		get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].append(stats["PID"])
+		
 
 @rpc("reliable","any_peer")
 func sync_remote_puppet_animation():
@@ -280,6 +294,8 @@ func on_player_died(died_PID: int):
 			if multiplayer.get_unique_id() == died_PID:
 				position = current_map.spawn_points[randf_range(0, current_map.spawn_points.size() -1)]
 		else:
+			GameAutoload.alive_players.erase(self)
+			GameAutoload.dead_players.append(self)
 			stats["DEAD"] = true
 			process_mode = Node.PROCESS_MODE_DISABLED
 			visible = false

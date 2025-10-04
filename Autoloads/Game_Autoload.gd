@@ -2,11 +2,14 @@ extends Node
 
 enum ROLL_STATE {NOT_IN_ROLL, SAFE_ROLL, UNSAFE_ROLL}
 var timer
-var game_tree_node: Node2D
+var game_tree_node: GAME
 
 #these should be synced across network, meaing there called from rpc functions
 signal player_died(PID: int)
 signal player_shot(damage: int, position: Vector2, bullet_type: String) 
+
+var dead_players: Array[PLAYER]
+var alive_players: Array[PLAYER]
 	
 func create_timer(duration: float, one_shot: bool = true) -> Timer:
 	var timer = Timer.new()

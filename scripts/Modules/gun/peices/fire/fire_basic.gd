@@ -4,7 +4,6 @@ extends Node2D
 func fire(shooter_PID : int):
 	
 	if shooter_PID == $"../..".get_multiplayer_authority():
-		print("hididly ho")
 		var bullet:Bullet = $"..".bullet_prephab.instantiate()
 		bullet.initailize_bullet(shooter_PID, $"..".bullet_speed, $"..".bullet_damage)
 		bullet.set_multiplayer_authority(shooter_PID)
