@@ -61,7 +61,7 @@ var last_faced_direction : Vector2
 var team_key_refrence: String
 
 signal animation_changed
-signal died
+signal died #for when 
 
 func _ready() -> void:
 	set_multiplayer_authority(int(str(name)))
@@ -283,6 +283,7 @@ func set_animation_set(set_name: String):
 #this is called on all devices becuase when you take damage its an rpc and this is a 2nd hand extension of that
 #PID recoeved from sigals paramter
 func on_player_died(died_PID: int):
+	push_warning("player " + str(died_PID) + " has died on comp " +str( multiplayer.get_unique_id()))
 	if died_PID == stats["PID"]:
 		stats["LIVES"] -= 1
 		game_stats["DEATHS"] += 1
@@ -299,6 +300,7 @@ func on_player_died(died_PID: int):
 			stats["DEAD"] = true
 			process_mode = Node.PROCESS_MODE_DISABLED
 			visible = false
+			GameAutoload.player_really_died.emit(stats["PID"])
 		
 	
 		

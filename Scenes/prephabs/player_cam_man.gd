@@ -5,7 +5,7 @@ var camera: PhantomCamera2D
 func _ready() -> void:
 	camera = $PhantomCamera2D
 	_reset_priority()
-	$"..".died.connect(_on_player_death)
+	GameAutoload.player_died.connect(_on_player_death)
 	
 	
 func _on_player_death():

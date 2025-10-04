@@ -23,12 +23,15 @@ func _ready() -> void:
 	GameAutoload.game_tree_node = self
 	
 	await NetworkAutoload.party_started
-	if multiplayer.is_server():
+	if multiplayer.is_server() && multiplayer.get_unique_id() == 1:
 		print("hi im server")
-		GameAutoload.player_died.connect(round_win_check)
+		GameAutoload.player_really_died.connect(round_win_check)
 	
 #called on server every time a player has died 
 func round_win_check(PID):
+	if !multiplayer.is_server():
+		return	
+	
 	var timer = GameAutoload.create_timer(3, true)
 	await timer.timeout
 	

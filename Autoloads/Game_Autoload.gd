@@ -6,6 +6,7 @@ var game_tree_node: GAME
 
 #these should be synced across network, meaing there called from rpc functions
 signal player_died(PID: int)
+signal player_really_died(PID: int) #when player die with no lives left
 signal player_shot(damage: int, position: Vector2, bullet_type: String) 
 
 var dead_players: Array[PLAYER]
