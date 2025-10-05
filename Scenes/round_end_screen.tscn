@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dmde7eg63jovj"]
+[gd_scene load_steps=8 format=3 uid="uid://biwbqm2bp8ktf"]
 
 [ext_resource type="Shader" uid="uid://cxu10c0j53ksg" path="res://scripts/shaders/diamond_pixel_fade_in_shader.gdshader" id="1_cayjh"]
 [ext_resource type="Script" uid="uid://d36tftnpk2oq3" path="res://Scenes/round_end_screen.gd" id="1_jocha"]

@@ -28,7 +28,8 @@ var current_animation_set: String = "normal" # Animation sets for different play
 	"PID" : 0,
 	"HEALTH": 100, #changed from health node
 	"SPEED": 300, #current speed applied to player
-	"LIVES": 5,
+	"LIVES": 1,
+	"MAX_LIVES": 1,
 	"DEAD": false
 	}
 	
@@ -78,6 +79,7 @@ func _ready() -> void:
 	#if !is_multiplayer_authority()s:
 	GameAutoload.alive_players.append(self)
 	GameAutoload.player_died.connect(on_player_died)
+	GameAutoload.new_round.connect(on_new_round)
 		#return
 	if animation_tree:
 		animation_tree.active = true
@@ -295,16 +297,26 @@ func on_player_died(died_PID: int):
 			if multiplayer.get_unique_id() == died_PID:
 				position = current_map.spawn_points[randf_range(0, current_map.spawn_points.size() -1)]
 		else:
+			#data for when player actually dies
 			GameAutoload.alive_players.erase(self)
 			GameAutoload.dead_players.append(self)
 			stats["DEAD"] = true
 			process_mode = Node.PROCESS_MODE_DISABLED
 			visible = false
 			GameAutoload.player_really_died.emit(stats["PID"])
-		
+
+#called on all players on all devices at same time
+func on_new_round(new_map: map_class):
+	var current_map: map_class = new_map
 	
-		
-	
+	stats["HEALTH"] = max_health
+	stats["LIVES"] = stats["MAX_LIVES"]
+	stats["DEAD"] = false
+	process_mode = Node.PROCESS_MODE_INHERIT
+	visible = true
+	if is_multiplayer_authority():
+		position = current_map.spawn_points[randf_range(0, current_map.spawn_points.size() -1)]
+		#this ok cuz its synced through node
 
 @rpc("call_local","reliable")
 func change_gun(PID: int, new_gun_prephab: PackedScene):

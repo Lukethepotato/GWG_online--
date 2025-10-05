@@ -1,9 +1,9 @@
 RichTextLabel
-TextureRect
-TextEdit
-Control
 AnimationPlayer
+TextureRect
+Control
 CanvasLayer
+TextEdit
 Node2D
 Area2D
 StaticBody2D
@@ -12,4 +12,3 @@ VisibleOnScreenNotifier2D
 RigidBody2D
 PhantomCameraHost
 PhantomCamera2D
-MultiplayerSynchronizer

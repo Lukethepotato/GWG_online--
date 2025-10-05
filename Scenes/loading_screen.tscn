@@ -1,0 +1,175 @@
+[gd_scene load_steps=8 format=3 uid="uid://bs5ipgy7nead4"]
+
+[ext_resource type="Script" uid="uid://b1a4flmkcyyp1" path="res://Scenes/loading_screen.gd" id="1_oobaa"]
+
+[sub_resource type="Animation" id="Animation_oobaa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, -6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/RichTextLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 106)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control/TextureRect:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0t5xw"]
+resource_name = "end"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.166667, 0.566667, 0.756667, 0.996667),
+"transitions": PackedFloat32Array(0.170756, 0.170756, 3.86374, 1),
+"update": 0,
+"values": [Vector2(-1, -6), Vector2(194, 111), Vector2(194, 111), Vector2(-136, 111)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/RichTextLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.433333, 0.966667),
+"transitions": PackedFloat32Array(4.43825, 1),
+"update": 0,
+"values": [Vector2(0, 108.43), Vector2(-389, 108.43)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control/TextureRect:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.166667, 0.566667),
+"transitions": PackedFloat32Array(0.170755, 0.170755),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.125, 0.125)]
+}
+
+[sub_resource type="Animation" id="Animation_h5lxv"]
+resource_name = "start"
+length = 1.483
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.633333, 0.933333),
+"transitions": PackedFloat32Array(0.267943, 5.85634, 0.25),
+"update": 0,
+"values": [Vector2(-1, 338), Vector2(-1, -54), Vector2(-1, -6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/RichTextLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8, 1.43333),
+"transitions": PackedFloat32Array(0.223812, 63.9997),
+"update": 0,
+"values": [Vector2(0, 382), Vector2(0, 108.43)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0t5xw"]
+_data = {
+&"RESET": SubResource("Animation_oobaa"),
+&"end": SubResource("Animation_0t5xw"),
+&"start": SubResource("Animation_h5lxv")
+}
+
+[sub_resource type="Gradient" id="Gradient_h5lxv"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oobaa"]
+gradient = SubResource("Gradient_h5lxv")
+
+[node name="loading_screen" type="CanvasLayer"]
+script = ExtResource("1_oobaa")
+time_in_between_instantiates = 0.25
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0t5xw")
+}
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.42708
+anchor_top = 2.74728
+anchor_right = -0.36875
+anchor_bottom = 3.89543
+offset_left = 683.998
+offset_top = -747.766
+offset_right = 659.998
+offset_bottom = -771.766
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_oobaa")
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -29.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0.392591, 0.688385, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = " [wave amp=50.0 freq=7.0 connected=1]LOADING..."
+horizontal_alignment = 1
+vertical_alignment = 1

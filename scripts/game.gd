@@ -16,6 +16,7 @@ enum SYNCED_GAME_STATE {DORMENT, LOBBY, GAME, CARD_SELECTION, END_SCREEN}
 @export var all_map_resources: Array[map_class] 
 @export var games_needed_to_win: int
 @export var round_win_screen_prephab: PackedScene
+@export var loading_screen_prephab: PackedScene
 
 
 #meant to put fuctions called from sever here
@@ -31,9 +32,6 @@ func _ready() -> void:
 func round_win_check(PID):
 	if !multiplayer.is_server():
 		return	
-	
-	var timer = GameAutoload.create_timer(3, true)
-	await timer.timeout
 	
 	var current_winner_team = ""
 	
@@ -57,8 +55,18 @@ func on_round_win(round_winner: String):
 	var round_win_screen: round_end_screen = round_win_screen_prephab.instantiate()
 	add_child(round_win_screen)
 	round_win_screen.initailize(round_winner)
+
+@rpc("call_local", "authority")
+func start_new_round(new_map: int):
+	GameAutoload.alive_players.clear()
+	GameAutoload.dead_players.clear()
+	current_map = all_map_resources[new_map]
 	
-	
+	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
+	add_child(load_screen)
+	load_screen.initailize(current_map.map_prephab_parts)
+	await GameAutoload.loaded
+	GameAutoload.new_round.emit(current_map)
 		
 
 @rpc("call_local","authority")

@@ -8,6 +8,8 @@ var game_tree_node: GAME
 signal player_died(PID: int)
 signal player_really_died(PID: int) #when player die with no lives left
 signal player_shot(damage: int, position: Vector2, bullet_type: String) 
+signal new_round(new_map: map_class)
+signal loaded #called once all intsiated but before "end" anim
 
 var dead_players: Array[PLAYER]
 var alive_players: Array[PLAYER]
