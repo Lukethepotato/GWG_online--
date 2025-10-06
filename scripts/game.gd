@@ -6,10 +6,10 @@ enum SYNCED_GAME_STATE {DORMENT, LOBBY, GAME, CARD_SELECTION, END_SCREEN}
 @export var time_left: float
 @export var current_map: map_class
 @export var teams: Dictionary = {
-	"RED_TEAM": {"TEAM_NAME": "red team", "TEAM_COLOR": null, "TEAM_PLAYERS_PIDS": []},
-	"BLUE_TEAM": {"TEAM_NAME": "blue team", "TEAM_COLOR": null, "TEAM_PLAYERS_PIDS": []},
-	"GREEN_TEAM": {"TEAM_NAME": "green team", "TEAM_COLOR": null, "TEAM_PLAYERS_PIDS": []},
-	"YELLOW_TEAM": {"TEAM_NAME": "yellow team", "TEAM_COLOR": null, "TEAM_PLAYERS_PIDS": []},
+	"RED_TEAM": {"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": []},
+	"BLUE_TEAM": {"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": []},
+	"GREEN_TEAM": {"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": []},
+	"YELLOW_TEAM": {"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": []},
 }
 
 #not meant to be changed in code

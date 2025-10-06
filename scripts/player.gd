@@ -75,6 +75,7 @@ func _ready() -> void:
 	GameAutoload.alive_players.append(self)
 	GameAutoload.player_died.connect(on_player_died)
 	GameAutoload.new_round.connect(on_new_round)
+
 		#return
 	if animation_tree:
 		animation_tree.active = true
@@ -83,19 +84,18 @@ func _ready() -> void:
 		# Set initial animation set
 		set_animation_set(current_animation_set)
 		
-	if stats["PID"] != multiplayer.get_unique_id():
-		return
-	
-	steam_stats["NAME"] = Steam.getPersonaName()
-	steam_stats["PROFILE"] = Steam.AVATAR_MEDIUM
-	
-	animation_changed.connect(sync_remote_puppet_animation.rpc)
-	
-	if multiplayer.is_server():
-		_change_team.rpc(stats["PID"], "GREEN_TEAM")
-	else:
-		_change_team.rpc(stats["PID"], "BLUE_TEAM")
+	if stats["PID"] == multiplayer.get_unique_id():
 		
+		steam_stats["NAME"] = Steam.getPersonaName()
+		steam_stats["PROFILE"] = Steam.AVATAR_MEDIUM
+		
+		animation_changed.connect(sync_remote_puppet_animation.rpc)
+		
+		if multiplayer.is_server():
+			_change_team.rpc(stats["PID"], "GREEN_TEAM")
+		else:
+			_change_team.rpc(stats["PID"], "BLUE_TEAM")
+			
 #network wide cuz steam stats on multiplayeer syncronizer
 func _set_steam_stats():
 	match  NetworkAutoload.active_network_type:
@@ -114,7 +114,7 @@ func _change_team(PID: int, team_changed_to: String):
 			get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].erase(stats["PID"])
 		team_key_refrence = team_changed_to
 		get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].append(stats["PID"])
-		
+	
 
 @rpc("reliable","any_peer")
 func sync_remote_puppet_animation():
@@ -131,14 +131,14 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	update_animation_parameters()
-	if stats["PID"] != multiplayer.get_unique_id():
-		#$AnimationPlayer.play($AnimatedSprite2D.an)
-		return
 	_detect_inputs()
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if stats["DEAD"]:
+		return
+	if stats["PID"] != multiplayer.get_unique_id():
+		#$AnimationPlayer.play($AnimatedSprite2D.an)
 		return
 	
 	if area.is_in_group("BULLET"):#calls network wide stuff on shot and does all local stuff here
@@ -304,8 +304,15 @@ func on_player_died(died_PID: int):
 			visible = false
 			GameAutoload.player_really_died.emit(stats["PID"])
 
+
+
 #called on all players on all devices at same time
 func on_new_round(new_map: map_class):
+	
+	$AnimatedSprite2D.material = $AnimatedSprite2D.material.duplicate()
+	$AnimatedSprite2D.material.set_shader_parameter("outline_color", get_tree().current_scene.teams[team_key_refrence]["TEAM_COLOR"])
+	#when complete this would be called from game start that we know all the players are there
+	
 	var current_map: map_class = new_map
 	GameAutoload.alive_players.append(self)
 	#alive players is cleared in "start_new_round" in GAME

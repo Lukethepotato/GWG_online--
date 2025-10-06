@@ -7,6 +7,8 @@ var username: String
 var steam_id: int
 var app_id: int = 480
 
+var lobby_locked: bool = false
+
 signal party_started #emmits if you join a lobby or host one
 #gwgs is 3425600
 
@@ -54,9 +56,59 @@ func _host():
 	push_warning("lobby hosted")
 	
 	
+@rpc("authority", "call_local", "reliable")
+func set_lobby_locked(locked: bool):
+	lobby_locked = locked
+	print("Lobby locked state: ", locked)	
+	
+func lock_lobby():
+	if !multiplayer.is_server():
+		return
+		
+	set_lobby_locked.rpc(true)
+
+	
+	# For Steam
+	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
+		Steam.setLobbyJoinable(steam_lobby_id, false)
+		Steam.setLobbyData(steam_lobby_id, "locked", "true")
+	
+	print("Lobby is now locked")
+
+func unlock_lobby():
+	if !multiplayer.is_server():
+		return
+		
+	set_lobby_locked.rpc(false)
+	
+	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
+		Steam.setLobbyJoinable(steam_lobby_id, true)
+		Steam.setLobbyData(steam_lobby_id, "locked", "false")
+	
+		print("Lobby is now open")
+
 	
 func _on_peer_connected(PID: int):
-	pass
+	if multiplayer.is_server():
+		sync_data_on_join.rpc_id(PID, lobby_locked)
+		
+	if lobby_locked:	
+		print("Rejecting player - lobby locked")
+		multiplayer.multiplayer_peer.disconnect_peer(PID)
+		return
+
+#called on client join 
+#meant to sync miscolanois values on join that otherwise wouldn't
+@rpc("authority","reliable","call_remote")
+func sync_data_on_join(lobby_lock: bool):
+	
+	
+	
+	if lobby_locked:
+		print("Rejecting player - lobby locked")
+		multiplayer.multiplayer_peer.disconnect_peer(PID)
+		return
+	lobby_locked = lobby_lock
 	
 	
 func _on_lobby_created(connect, id):
