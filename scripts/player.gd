@@ -52,19 +52,14 @@ var last_faced_direction : Vector2
 	"DAMAGE_DONE": 0,
 	"GAMES_WON": 0
 	}
-	
-@export var team_stats: Dictionary = {
-	"TEAM_NAME": "RED",
-	"TEAM_COLOR": null,
-	"YOUR_PID": 0
-}
 
-var team_key_refrence: String
+@export var team_key_refrence: String
 
 signal animation_changed
 signal died #for when 
 
 func _ready() -> void:
+	print("READY!!")
 	set_multiplayer_authority(int(str(name)))
 	stats["PID"] = int(str(name))
 	health_node.PID = stats["PID"]
@@ -88,7 +83,7 @@ func _ready() -> void:
 		# Set initial animation set
 		set_animation_set(current_animation_set)
 		
-	if !is_multiplayer_authority():
+	if stats["PID"] != multiplayer.get_unique_id():
 		return
 	
 	steam_stats["NAME"] = Steam.getPersonaName()
@@ -96,8 +91,10 @@ func _ready() -> void:
 	
 	animation_changed.connect(sync_remote_puppet_animation.rpc)
 	
-	
-	_change_team.rpc(stats["PID"], "GREEN_TEAM")
+	if multiplayer.is_server():
+		_change_team.rpc(stats["PID"], "GREEN_TEAM")
+	else:
+		_change_team.rpc(stats["PID"], "BLUE_TEAM")
 		
 #network wide cuz steam stats on multiplayeer syncronizer
 func _set_steam_stats():
@@ -110,7 +107,7 @@ func _set_steam_stats():
 			steam_stats["NAME"] = str(stats["PID"])
 			steam_stats["PROFILE"] = null
 			
-@rpc("any_peer","call_local")
+@rpc("any_peer","call_local","reliable")
 func _change_team(PID: int, team_changed_to: String):
 	if stats["PID"] == PID:
 		if team_key_refrence != "":
@@ -127,26 +124,28 @@ func sync_remote_puppet_animation():
 
 
 func _physics_process(delta: float) -> void:
-	if !is_multiplayer_authority():
+	if stats["PID"] != multiplayer.get_unique_id():
 		return
 	move_and_slide()
 	update_animation_state(delta)
 
 func _process(delta: float) -> void:
 	update_animation_parameters()
-	if !is_multiplayer_authority():
+	if stats["PID"] != multiplayer.get_unique_id():
 		#$AnimationPlayer.play($AnimatedSprite2D.an)
 		return
 	_detect_inputs()
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-		
+	if stats["DEAD"]:
+		return
+	
 	if area.is_in_group("BULLET"):#calls network wide stuff on shot and does all local stuff here
 		
 		var bullet: Bullet = area.get_node(".") as Bullet
 		
-		if !is_multiplayer_authority():
+		if stats["PID"] != multiplayer.get_unique_id():
 			bullet._fake_destroy_bullet()
 			#in here we do all the soley visual stuff on other players computers
 			#that way when you shoot somone you feel the impact imeidotly (even if it has not hit them yet)
@@ -308,6 +307,8 @@ func on_player_died(died_PID: int):
 #called on all players on all devices at same time
 func on_new_round(new_map: map_class):
 	var current_map: map_class = new_map
+	GameAutoload.alive_players.append(self)
+	#alive players is cleared in "start_new_round" in GAME
 	
 	stats["HEALTH"] = max_health
 	stats["LIVES"] = stats["MAX_LIVES"]

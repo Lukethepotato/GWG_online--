@@ -28,8 +28,8 @@ func create_timer(duration: float, one_shot: bool = true) -> Timer:
 func get_player_from_PID(search_PID: int, tree: SceneTree) -> PLAYER:
 	for i in tree.get_nodes_in_group("player_nodes"):
 		var player: PLAYER = i
-		i.stats["PID"] = search_PID
-		return i
+		if i.stats["PID"] == search_PID:
+			return i
 				
 	return null
 				

@@ -47,6 +47,7 @@ func round_win_check(PID):
 			
 @rpc("call_local","authority")
 func on_round_win(round_winner: String):
+	print(round_winner)
 	var winning_team: Dictionary = teams[round_winner]
 	for i in winning_team["TEAM_PLAYERS_PIDS"]:
 		var winning_player: PLAYER = GameAutoload.get_player_from_PID(i, get_tree())
@@ -60,6 +61,8 @@ func on_round_win(round_winner: String):
 func start_new_round(new_map: int):
 	GameAutoload.alive_players.clear()
 	GameAutoload.dead_players.clear()
+	#players all apened to alive players on "new_round" func
+	
 	current_map = all_map_resources[new_map]
 	
 	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()

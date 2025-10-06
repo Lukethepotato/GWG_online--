@@ -1,6 +1,8 @@
 extends CanvasLayer
 class_name round_end_screen
 
+@export var time_till_queuefree: float
+
 func _ready() -> void:
 	pass
 
@@ -18,5 +20,8 @@ func initailize(team_won: String):
 		#when complete, start_new_round will be called after perk menu
 		var new_map_int = randf_range(0, game_tree.all_map_resources.size() -1)
 		game_tree.start_new_round.rpc(new_map_int)
+	
+	var queue_timer = GameAutoload.create_timer(time_till_queuefree,true)
+	await queue_timer.timeout
 	queue_free()
 	

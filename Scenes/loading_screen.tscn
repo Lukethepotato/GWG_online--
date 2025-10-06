@@ -124,6 +124,7 @@ gradient = SubResource("Gradient_h5lxv")
 [node name="loading_screen" type="CanvasLayer"]
 script = ExtResource("1_oobaa")
 time_in_between_instantiates = 0.25
+nothing_timer = 2.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -144,13 +145,13 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -1.42708
-anchor_top = 2.74728
+anchor_top = 4.03247
 anchor_right = -0.36875
-anchor_bottom = 3.89543
+anchor_bottom = 5.18062
 offset_left = 683.998
-offset_top = -747.766
+offset_top = -1094.77
 offset_right = 659.998
-offset_bottom = -771.766
+offset_bottom = -1118.77
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_oobaa")

@@ -33,7 +33,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_sm2jh"]
 resource_name = "round_end_animation"
-length = 4.758
+length = 3.272
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -75,6 +75,7 @@ shader_parameter/disable_pixel = false
 
 [node name="round_end_screen" type="CanvasLayer"]
 script = ExtResource("1_jocha")
+time_till_queuefree = 1.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -108,10 +109,10 @@ anchor_left = 0.208333
 anchor_top = 0.314815
 anchor_right = 0.80625
 anchor_bottom = 0.762963
-offset_left = -3.8147e-05
-offset_top = 4.57764e-05
-offset_right = -6.10352e-05
-offset_bottom = 4.57764e-05
+offset_left = 0.000160217
+offset_top = 165.0
+offset_right = 0.00012207
+offset_bottom = 165.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
