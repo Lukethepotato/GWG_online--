@@ -21,7 +21,6 @@ func _process(delta: float) -> void:
 func _handling_inputs():
 	if module_paths.get("FIRE") != null:
 		if Input.is_action_pressed("fire"):
-			print("booty")
 			_fire()
 		
 

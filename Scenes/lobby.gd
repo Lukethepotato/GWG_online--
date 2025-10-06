@@ -1,4 +1,6 @@
 extends CanvasLayer
+class_name LOBBY
+
 @export var client_control: Control
 @export var server_control: Control
 
@@ -11,15 +13,21 @@ var players_readied_up: int
 func _ready() -> void:
 	$all_visible/ready_up.pressed.connect(_on_ready_up_pressed)
 	$only_server/start_game.pressed.connect(_on_start_game_pressed)
+	
 	if !multiplayer.is_server():
 		server_control.queue_free()
+	else:
+		print("dokwowd")
+		var before_timer = GameAutoload.create_timer(.004,true)
+		await before_timer.timeout
+		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY)
 
 func initailize():
 	pass
 
 
 func _on_option_button_item_selected(index: int) -> void:
-	PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(),str(GameAutoload.game_tree_node.teams[index]))
+	PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(),str(str(index)))
 
 
 func _on_ready_up_pressed():
@@ -28,15 +36,22 @@ func _on_ready_up_pressed():
 	
 @rpc("any_peer","call_local")
 func player_readied_up():
+	
+	print("player readied up")
 	players_readied_up += 1
 	
 
 func _on_start_game_pressed():
-	if players_readied_up >= GameAutoload.game_tree_node.get_nodes_in_group("player_nodes").size() && game_started == false:
-		server_started_game.rpc()
+	if players_readied_up >= get_tree().get_nodes_in_group("player_nodes").size() && game_started == false:
+		server_started_game.rpc(GameAutoload.get_random_map_index())
 		game_started = true
 	
 @rpc("authority","call_local")
-func server_started_game():
+func server_started_game(random_map_index: int):
 	NetworkAutoload.lock_lobby()
-	pass
+	GameAutoload.game_started.emit(GameAutoload.game_tree_node.all_map_resources[random_map_index])
+	GameAutoload.game_tree_node.change_game_state(GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME)
+	
+	if multiplayer.is_server():
+		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME)
+	queue_free()

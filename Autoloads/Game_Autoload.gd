@@ -11,6 +11,7 @@ signal player_really_died(PID: int) #when player die with no lives left
 signal player_shot(damage: int, position: Vector2, bullet_type: String) 
 signal new_round(new_map: map_class)
 signal loaded #called once all intsiated but before "end" anim
+signal game_state_changed(new_state, old_state)
 
 var dead_players: Array[PLAYER]
 var alive_players: Array[PLAYER]
@@ -25,6 +26,11 @@ func create_timer(duration: float, one_shot: bool = true) -> Timer:
 	timer.start()
 	
 	return timer
+
+#meant to only be called and received from server
+func get_random_map_index() -> int:
+	var new_map_int = randf_range(0, game_tree_node.all_map_resources.size() -1)
+	return new_map_int
 	
 func get_player_from_PID(search_PID: int, tree: SceneTree) -> PLAYER:
 	for i in tree.get_nodes_in_group("player_nodes"):

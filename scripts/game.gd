@@ -6,10 +6,10 @@ enum SYNCED_GAME_STATE {DORMENT, LOBBY, GAME, CARD_SELECTION, END_SCREEN}
 @export var time_left: float
 @export var current_map: map_class
 @export var teams: Dictionary = {
-	"RED_TEAM": {"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": []},
-	"BLUE_TEAM": {"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": []},
-	"GREEN_TEAM": {"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": []},
-	"YELLOW_TEAM": {"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": []},
+	"1": {"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": [], "KEY": "1"},
+	"2": {"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": [], "KEY": "2"},
+	"3": {"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": [], "KEY": "3"},
+	"4": {"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [], "KEY": "4"},
 }
 
 #not meant to be changed in code
@@ -17,16 +17,24 @@ enum SYNCED_GAME_STATE {DORMENT, LOBBY, GAME, CARD_SELECTION, END_SCREEN}
 @export var games_needed_to_win: int
 @export var round_win_screen_prephab: PackedScene
 @export var loading_screen_prephab: PackedScene
+@export var lobby_prephab: PackedScene
 
 
 #meant to put fuctions called from sever here
 func _ready() -> void:
 	GameAutoload.game_tree_node = self
 	
+	NetworkAutoload.party_started.connect(on_party_started)
+	
 	await NetworkAutoload.party_started
 	if multiplayer.is_server() && multiplayer.get_unique_id() == 1:
 		print("hi im server")
 		GameAutoload.player_really_died.connect(round_win_check)
+
+#when computer joins party or just started one
+func on_party_started():
+	var lobby: LOBBY = lobby_prephab.instantiate()
+	add_child(lobby)
 	
 #called on server every time a player has died 
 func round_win_check(PID):
@@ -71,6 +79,12 @@ func start_new_round(new_map: int):
 	await GameAutoload.loaded
 	GameAutoload.new_round.emit(current_map)
 		
+		
+@rpc("authority","call_local","reliable")
+func change_game_state(new_game_state: SYNCED_GAME_STATE):
+	print("state change to " + str(new_game_state))
+	GameAutoload.game_state_changed.emit(new_game_state, active_game_sate)
+	active_game_sate = new_game_state
 
 @rpc("call_local","authority")
 func _change_map(new_map: int):

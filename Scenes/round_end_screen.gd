@@ -18,8 +18,7 @@ func initailize(team_won: String):
 	await $AnimationPlayer.animation_finished
 	if multiplayer.is_server():
 		#when complete, start_new_round will be called after perk menu
-		var new_map_int = randf_range(0, game_tree.all_map_resources.size() -1)
-		game_tree.start_new_round.rpc(new_map_int)
+		game_tree.start_new_round.rpc(GameAutoload.get_random_map_index())
 	
 	var queue_timer = GameAutoload.create_timer(time_till_queuefree,true)
 	await queue_timer.timeout

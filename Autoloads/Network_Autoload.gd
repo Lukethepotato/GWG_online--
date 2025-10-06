@@ -90,7 +90,7 @@ func unlock_lobby():
 	
 func _on_peer_connected(PID: int):
 	if multiplayer.is_server():
-		sync_data_on_join.rpc_id(PID, lobby_locked)
+		sync_data_on_join.rpc_id(PID, lobby_locked, GameAutoload.game_tree_node.active_game_sate)
 		
 	if lobby_locked:	
 		print("Rejecting player - lobby locked")
@@ -100,15 +100,9 @@ func _on_peer_connected(PID: int):
 #called on client join 
 #meant to sync miscolanois values on join that otherwise wouldn't
 @rpc("authority","reliable","call_remote")
-func sync_data_on_join(lobby_lock: bool):
-	
-	
-	
-	if lobby_locked:
-		print("Rejecting player - lobby locked")
-		multiplayer.multiplayer_peer.disconnect_peer(PID)
-		return
+func sync_data_on_join(lobby_lock: bool, current_state):
 	lobby_locked = lobby_lock
+	GameAutoload.game_tree_node.change_game_state(current_state)
 	
 	
 func _on_lobby_created(connect, id):

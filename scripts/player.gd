@@ -59,6 +59,7 @@ signal animation_changed
 signal died #for when 
 
 func _ready() -> void:
+	
 	print("READY!!")
 	set_multiplayer_authority(int(str(name)))
 	stats["PID"] = int(str(name))
@@ -75,6 +76,7 @@ func _ready() -> void:
 	GameAutoload.alive_players.append(self)
 	GameAutoload.player_died.connect(on_player_died)
 	GameAutoload.new_round.connect(on_new_round)
+	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
 
 		#return
 	if animation_tree:
@@ -91,10 +93,10 @@ func _ready() -> void:
 		
 		animation_changed.connect(sync_remote_puppet_animation.rpc)
 		
-		if multiplayer.is_server():
-			_change_team.rpc(stats["PID"], "GREEN_TEAM")
-		else:
-			_change_team.rpc(stats["PID"], "BLUE_TEAM")
+		#if multiplayer.is_server():
+			#_change_team.rpc(stats["PID"], "1")
+		#else:
+			#_change_team.rpc(stats["PID"], "2")
 			
 #network wide cuz steam stats on multiplayeer syncronizer
 func _set_steam_stats():
@@ -122,6 +124,16 @@ func sync_remote_puppet_animation():
 		$AnimationPlayer.play($AnimationPlayer.current_animation)
 	
 
+func on_synced_game_state_change(new_game_state: int, old_game_state: int):
+	match new_game_state:
+		GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY:
+			process_mode = Node.PROCESS_MODE_DISABLED
+			
+			
+		GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME:
+			print("oh yeah")
+			process_mode = Node.PROCESS_MODE_INHERIT
+			#stats["HEALTH"]
 
 func _physics_process(delta: float) -> void:
 	if stats["PID"] != multiplayer.get_unique_id():
