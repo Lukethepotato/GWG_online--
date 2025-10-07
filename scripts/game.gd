@@ -5,12 +5,13 @@ enum SYNCED_GAME_STATE {DORMENT, LOBBY, GAME, CARD_SELECTION, END_SCREEN}
 @export var active_game_sate: SYNCED_GAME_STATE = SYNCED_GAME_STATE.LOBBY
 @export var time_left: float
 @export var current_map: map_class
-@export var teams: Array[Dictionary] = [
-	{"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": [], "KEY": "1"},
-	{"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": [], "KEY": "2"},
-	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": [], "KEY": "3"},
-	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [], "KEY": "4"},
+@export var teams: Array[Dictionary] = [ #syncronized on change by multiplayer syncronizer
+	{"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": [], "KEY": 0},
+	{"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": [], "KEY": 1},
+	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": [], "KEY": 2},
+	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [], "KEY": 3},
 ]
+
 
 #not meant to be changed in code
 @export var all_map_resources: Array[map_class] 
@@ -42,11 +43,11 @@ func round_win_check(PID):
 	if !multiplayer.is_server():
 		return	
 	
-	var current_winner_team = ""
+	var current_winner_team = -1
 	
 	for i in GameAutoload.alive_players:
 		var player :PLAYER = i
-		if current_winner_team == "":
+		if current_winner_team == -1:
 			current_winner_team = player.team_key_refrence 
 			continue
 		if player.team_key_refrence != current_winner_team:

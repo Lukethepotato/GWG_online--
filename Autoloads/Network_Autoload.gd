@@ -90,21 +90,28 @@ func unlock_lobby():
 
 	
 func _on_peer_connected(PID: int):
+	
 	if multiplayer.is_server():
-		sync_data_on_join.rpc_id(PID, lobby_locked, GameAutoload.game_tree_node.active_game_sate)
+		var active_game_state = GameAutoload.game_tree_node.active_game_sate
+		var teams = GameAutoload.game_tree_node.teams
 		
+		sync_data_on_join.rpc_id(PID, lobby_locked, active_game_state, teams)
+	
 	if lobby_locked:	
 		print("Rejecting player - lobby locked")
 		multiplayer.multiplayer_peer.disconnect_peer(PID)
 		return
+	
 	peer_connected.emit(PID)
-
+	#print(str(multiplayer.get_unique_id()) + " on that comp palyer joined")
 #called on client join 
 #meant to sync miscolanois values on join that otherwise wouldn't
 @rpc("authority","reliable","call_remote")
-func sync_data_on_join(lobby_lock: bool, current_state):
-	lobby_locked = lobby_lock
-	GameAutoload.game_tree_node.change_game_state(current_state)
+func sync_data_on_join(_lobby_lock: bool, _current_state, _teams):
+	lobby_locked = _lobby_lock
+	GameAutoload.game_tree_node.change_game_state(_current_state)
+	GameAutoload.game_tree_node.teams = _teams
+	PersonalAutoload.network_data_synced.emit()
 	
 	
 func _on_lobby_created(connect, id):
@@ -128,6 +135,7 @@ func _join_lobby(id: int):
 			peer.connect_lobby(id)
 			
 	multiplayer.multiplayer_peer = peer
+	multiplayer.peer_connected.connect(_on_peer_connected)
 	push_warning("lobby joined")
 	party_started.emit()
 	

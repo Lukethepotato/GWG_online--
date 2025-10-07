@@ -99,18 +99,20 @@ func _ready() -> void:
 			#_change_team.rpc(stats["PID"], "2")
 
 func _on_peer_connected(PID):
-	if multiplayer.get_unique_id() == stats["PID"]:
-		_on_player_join_sync_stats.rpc_id(PID, stats, steam_stats, game_stats)
+	print(str(PID) + " just joined and peer: " + str(multiplayer.get_unique_id()) + " is sending data")
+	_on_player_join_sync_stats.rpc_id(PID, stats, game_stats, team_key_refrence)
 		
 #called when player joined on new players device
 #called from all players already in the game	
 @rpc("call_remote", "any_peer", "reliable")
-func _on_player_join_sync_stats(_player_stats: Dictionary, _steam_dict: Dictionary, _game_stats_dict: Dictionary, _team_key: int):
-	if int(str(name)) == _player_stats["PID"]:
+func _on_player_join_sync_stats(_player_stats: Dictionary, _game_stats_dict: Dictionary, _team_key: int):
+	if stats["PID"] == _player_stats["PID"]:
 		stats = _player_stats
-		steam_stats = _steam_dict
+		#steam_stats = _steam_dict
 		game_stats = _game_stats_dict
 		team_key_refrence = _team_key
+		
+		PersonalAutoload.player_data_synced.emit(_player_stats["PID"])
 	
 #network wide cuz steam stats on multiplayeer syncronizer
 func _set_steam_stats():
@@ -145,6 +147,8 @@ func on_synced_game_state_change(new_game_state: int, old_game_state: int):
 			
 			
 		GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME:
+			$AnimatedSprite2D.material = $AnimatedSprite2D.material.duplicate()
+			$AnimatedSprite2D.material.set_shader_parameter("outline_color", get_tree().current_scene.teams[team_key_refrence]["TEAM_COLOR"])
 			print("oh yeah")
 			process_mode = Node.PROCESS_MODE_INHERIT
 			#stats["HEALTH"]
@@ -334,10 +338,6 @@ func on_player_died(died_PID: int):
 
 #called on all players on all devices at same time
 func on_new_round(new_map: map_class):
-	
-	$AnimatedSprite2D.material = $AnimatedSprite2D.material.duplicate()
-	$AnimatedSprite2D.material.set_shader_parameter("outline_color", get_tree().current_scene.teams[team_key_refrence]["TEAM_COLOR"])
-	#when complete this would be called from game start that we know all the players are there
 	
 	var current_map: map_class = new_map
 	GameAutoload.alive_players.append(self)

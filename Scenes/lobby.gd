@@ -16,12 +16,37 @@ func _ready() -> void:
 	
 	if !multiplayer.is_server():
 		server_control.queue_free()
+		
+		#this for loop is to find the team with the least players
+		
+		await PersonalAutoload.all_data_synced
+		
+		var team_with_least_players: int = -1
+		for i in GameAutoload.game_tree_node.teams:
+			if team_with_least_players == -1:
+				team_with_least_players = i["KEY"]
+				#print(str(i["KEY"]) + "penis")
+				
+			var team_with_least_players_count: int =  GameAutoload.game_tree_node.teams[team_with_least_players]["TEAM_PLAYERS_PIDS"].size()
+			
+			#print(str(team_with_least_players_count))
+			if team_with_least_players_count > i["TEAM_PLAYERS_PIDS"].size():
+				team_with_least_players = i["KEY"]
+				#print(str(i["KEY"]) + "penis")
+				
+		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), team_with_least_players)	
+		$all_visible/OptionButton.select(team_with_least_players)	
+		
 	else:
-		print("dokwowd")
+		#print("dokwowd")
 		var before_timer = GameAutoload.create_timer(.004,true)
 		await before_timer.timeout
 		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY)
-
+		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), 0)	
+		$all_visible/OptionButton.select(0)	
+	
+	
+		
 func initailize():
 	pass
 

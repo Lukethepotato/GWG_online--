@@ -19,6 +19,7 @@ func _add_player(PID):
 	#PersonalAutoload.player_nodes.append(player)
 	if multiplayer.get_unique_id() == PID:
 		PersonalAutoload.governed_player = player
+		PersonalAutoload.your_player_spawned.emit()
 		
 		#push_warning("spawned player has PID = " + str(PID)+ " and computer PID is " + str(multiplayer.get_unique_id()) + " so give authority")
 	
