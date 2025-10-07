@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="4_3dryh"]
 [ext_resource type="PackedScene" uid="uid://bs5ipgy7nead4" path="res://Scenes/loading_screen.tscn" id="4_v158k"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_wowpa"]
-[ext_resource type="PackedScene" uid="uid://da5qg6nyk7y8g" path="res://Scenes/lobby.tscn" id="6_ldgsr"]
+[ext_resource type="PackedScene" uid="uid://bwloxrqtynucp" path="res://Scenes/lobby.tscn" id="6_ldgsr"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wrm1d"]
 properties/0/path = NodePath(".:active_game_sate")
