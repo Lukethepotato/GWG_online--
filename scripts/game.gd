@@ -30,6 +30,7 @@ func _ready() -> void:
 	if multiplayer.is_server() && multiplayer.get_unique_id() == 1:
 		print("hi im server")
 		GameAutoload.player_really_died.connect(round_win_check)
+	
 
 #when computer joins party or just started one
 func on_party_started():

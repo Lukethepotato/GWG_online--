@@ -49,6 +49,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_ebmjs")
 lobby_list_text_size = 5
+metadata/_edit_use_anchors_ = true
 
 [node name="Steam" type="Panel" parent="Control"]
 visible = false
@@ -184,7 +185,8 @@ offset_bottom = 14.0
 script = ExtResource("4_3dryh")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(192, 108)
+physics_interpolation_mode = 1
+position = Vector2(201, 60)
 editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera2D"]

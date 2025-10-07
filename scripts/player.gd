@@ -87,7 +87,7 @@ func _ready() -> void:
 		set_animation_set(current_animation_set)
 		
 	if stats["PID"] == multiplayer.get_unique_id():
-		
+		NetworkAutoload.peer_connected.connect(_on_peer_connected)
 		steam_stats["NAME"] = Steam.getPersonaName()
 		steam_stats["PROFILE"] = Steam.AVATAR_MEDIUM
 		
@@ -97,7 +97,21 @@ func _ready() -> void:
 			#_change_team.rpc(stats["PID"], "1")
 		#else:
 			#_change_team.rpc(stats["PID"], "2")
-			
+
+func _on_peer_connected(PID):
+	if multiplayer.get_unique_id() == stats["PID"]:
+		_on_player_join_sync_stats.rpc_id(PID, stats, steam_stats, game_stats)
+		
+#called when player joined on new players device
+#called from all players already in the game	
+@rpc("call_remote", "any_peer", "reliable")
+func _on_player_join_sync_stats(_player_stats: Dictionary, _steam_dict: Dictionary, _game_stats_dict: Dictionary, _team_key: String):
+	if int(str(name)) == _player_stats["PID"]:
+		stats = _player_stats
+		steam_stats = _steam_dict
+		game_stats = _game_stats_dict
+		team_key_refrence = _team_key
+	
 #network wide cuz steam stats on multiplayeer syncronizer
 func _set_steam_stats():
 	match  NetworkAutoload.active_network_type:

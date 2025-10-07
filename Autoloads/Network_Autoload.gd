@@ -10,6 +10,7 @@ var app_id: int = 480
 var lobby_locked: bool = false
 
 signal party_started #emmits if you join a lobby or host one
+signal peer_connected(peer_id: int)
 #gwgs is 3425600
 
 
@@ -96,6 +97,7 @@ func _on_peer_connected(PID: int):
 		print("Rejecting player - lobby locked")
 		multiplayer.multiplayer_peer.disconnect_peer(PID)
 		return
+	peer_connected.emit(PID)
 
 #called on client join 
 #meant to sync miscolanois values on join that otherwise wouldn't
