@@ -53,7 +53,7 @@ var last_faced_direction : Vector2
 	"GAMES_WON": 0
 	}
 
-@export var team_key_refrence: String
+@export var team_key_refrence: int = -1
 
 signal animation_changed
 signal died #for when 
@@ -105,7 +105,7 @@ func _on_peer_connected(PID):
 #called when player joined on new players device
 #called from all players already in the game	
 @rpc("call_remote", "any_peer", "reliable")
-func _on_player_join_sync_stats(_player_stats: Dictionary, _steam_dict: Dictionary, _game_stats_dict: Dictionary, _team_key: String):
+func _on_player_join_sync_stats(_player_stats: Dictionary, _steam_dict: Dictionary, _game_stats_dict: Dictionary, _team_key: int):
 	if int(str(name)) == _player_stats["PID"]:
 		stats = _player_stats
 		steam_stats = _steam_dict
@@ -124,9 +124,9 @@ func _set_steam_stats():
 			steam_stats["PROFILE"] = null
 			
 @rpc("any_peer","call_local","reliable")
-func _change_team(PID: int, team_changed_to: String):
+func _change_team(PID: int, team_changed_to: int):
 	if stats["PID"] == PID:
-		if team_key_refrence != "":
+		if team_key_refrence !=-1:
 			get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].erase(stats["PID"])
 		team_key_refrence = team_changed_to
 		get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].append(stats["PID"])

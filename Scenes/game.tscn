@@ -28,8 +28,11 @@ bg_color = Color(0.770449, 0.545508, 0.349026, 1)
 [node name="Game" type="Node2D" groups=["game_tree"]]
 script = ExtResource("1_wrm1d")
 active_game_sate = 0
+time_left = null
 current_map = ExtResource("2_i6g32")
+teams = null
 all_map_resources = Array[ExtResource("3_h4fw4")]([ExtResource("2_i6g32")])
+games_needed_to_win = null
 round_win_screen_prephab = ExtResource("3_1l0tm")
 loading_screen_prephab = ExtResource("4_v158k")
 lobby_prephab = ExtResource("6_ldgsr")
@@ -186,7 +189,7 @@ script = ExtResource("4_3dryh")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 physics_interpolation_mode = 1
-position = Vector2(201, 60)
+position = Vector2(194, 96)
 editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera2D"]

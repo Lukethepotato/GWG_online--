@@ -7,7 +7,7 @@ func _ready() -> void:
 	pass
 
 #called from rpc so happens on every device
-func initailize(team_won: String):
+func initailize(team_won: int):
 	var game_tree: GAME = GameAutoload.game_tree_node
 	var team_dict: Dictionary = game_tree.teams[team_won]
 	$Control/RichTextLabel.text = team_dict["TEAM_NAME"]

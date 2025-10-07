@@ -12,7 +12,6 @@ func _ready() -> void:
 func damage(victim_PID: int, persecutor_PID: int, damage: float):
 	push_warning("on player "+ str(PID) +" determined as victim (" + str(victim_PID) + ") with damage: " + str(damage))
 	if PID == victim_PID:
-		parent.stats["HEALTH"] -= damage
 		
 		if (parent.stats["HEALTH"] - damage) <= 0: 
 			GameAutoload.get_player_from_PID(persecutor_PID, get_tree()).game_stats["KILLS"] += 1
@@ -24,5 +23,6 @@ func damage(victim_PID: int, persecutor_PID: int, damage: float):
 				
 		if count_for_stats:
 			GameAutoload.get_player_from_PID(persecutor_PID, get_tree()).game_stats["DAMAGE_DONE"] += damage
-			
+		
+		parent.stats["HEALTH"] -= damage
 		

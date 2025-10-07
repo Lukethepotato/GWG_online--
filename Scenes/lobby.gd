@@ -27,7 +27,7 @@ func initailize():
 
 
 func _on_option_button_item_selected(index: int) -> void:
-	PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(),str(str(index)))
+	PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(),index)
 
 
 func _on_ready_up_pressed():

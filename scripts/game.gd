@@ -5,12 +5,12 @@ enum SYNCED_GAME_STATE {DORMENT, LOBBY, GAME, CARD_SELECTION, END_SCREEN}
 @export var active_game_sate: SYNCED_GAME_STATE = SYNCED_GAME_STATE.LOBBY
 @export var time_left: float
 @export var current_map: map_class
-@export var teams: Dictionary = {
-	"1": {"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": [], "KEY": "1"},
-	"2": {"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": [], "KEY": "2"},
-	"3": {"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": [], "KEY": "3"},
-	"4": {"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [], "KEY": "4"},
-}
+@export var teams: Array[Dictionary] = [
+	{"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": [], "KEY": "1"},
+	{"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": [], "KEY": "2"},
+	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": [], "KEY": "3"},
+	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [], "KEY": "4"},
+]
 
 #not meant to be changed in code
 @export var all_map_resources: Array[map_class] 
@@ -55,7 +55,7 @@ func round_win_check(PID):
 	on_round_win.rpc(current_winner_team)
 			
 @rpc("call_local","authority")
-func on_round_win(round_winner: String):
+func on_round_win(round_winner: int):
 	print(round_winner)
 	var winning_team: Dictionary = teams[round_winner]
 	for i in winning_team["TEAM_PLAYERS_PIDS"]:
