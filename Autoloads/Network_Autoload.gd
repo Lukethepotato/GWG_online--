@@ -101,14 +101,13 @@ func _on_peer_connected(PID: int):
 #meant to sync miscolanois values on join that otherwise wouldn't
 @rpc("authority","reliable","call_remote")
 func sync_data_on_join(lobby_lock: bool):
+	pass
 	
 	
-	
-	if lobby_locked:
-		print("Rejecting player - lobby locked")
-		multiplayer.multiplayer_peer.disconnect_peer(PID)
-		return
-	lobby_locked = lobby_lock
+	#if lobby_locked:
+		#print("Rejecting player - lobby locked")
+		#return
+	#lobby_locked = lobby_lock
 	
 	
 func _on_lobby_created(connect, id):
