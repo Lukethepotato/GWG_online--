@@ -184,6 +184,7 @@ offset_bottom = 14.0
 script = ExtResource("4_3dryh")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+physics_interpolation_mode = 1
 position = Vector2(192, 108)
 editor_draw_limits = true
 
