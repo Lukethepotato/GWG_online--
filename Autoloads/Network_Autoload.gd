@@ -137,6 +137,8 @@ func _join_lobby(id: int):
 	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	push_warning("lobby joined")
+	
+	await multiplayer.connected_to_server
 	party_started.emit()
 	
 	

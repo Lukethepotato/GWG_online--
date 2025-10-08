@@ -24,6 +24,6 @@ func on_network_data_synced():
 	check_if_all_data_synced()
 	
 func check_if_all_data_synced():
-	if player_amount_synced == multiplayer.get_peers().size() && is_network_data_synced:
+	if player_amount_synced == GameAutoload.game_tree_node.get_tree().get_nodes_in_group("player_nodes").size() && is_network_data_synced:
 		all_data_synced.emit()
 		

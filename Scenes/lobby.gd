@@ -20,7 +20,7 @@ func _ready() -> void:
 		#this for loop is to find the team with the least players
 		
 		await PersonalAutoload.all_data_synced
-		
+		print("GOOGLY GOOO")
 		var team_with_least_players: int = -1
 		for i in GameAutoload.game_tree_node.teams:
 			if team_with_least_players == -1:

@@ -1,8 +1,6 @@
 extends CharacterBody2D
 class_name PLAYER
 
-@onready var animation_tree: AnimationTree = $AnimationTree
-@onready var state_machine: AnimationNodeStateMachinePlayback
 
 #animation related
 enum AnimationState {
@@ -12,7 +10,38 @@ enum AnimationState {
 }
 @export var current_state: AnimationState = AnimationState.IDLE
 var last_state: AnimationState = AnimationState.IDLE
-var current_animation_set: String = "normal" # Animation sets for different player states (normal, powered up, etc.)
+var current_animation_set: String = "BASIC" # Animation sets for different player states (normal, powered up, etc.)
+var current_animation: String
+#var input_buffer: float = .5
+
+@export var animation_sets: Dictionary ={
+	"BASIC": 
+	{	
+		"UP": "run_backward",
+		"L_UP": "run_backward_left",
+		"R_UP": "run_backward_right",
+		"LEFT": "run_forward_left",
+		"RIGHT": "run_forward_right",
+		"L_DOWN": "run_forward_left",
+		"R_DOWN": "run_forward_right",
+		"DOWN": "run_forward",
+		"IDLE": "idle",
+		"FIRE": null,
+		"ROLL_KEY": "BASIC_ROLL"
+	},
+	"BASIC_ROLL":
+	{	
+		"UP": "roll_back",
+		"L_UP": "roll_back",
+		"R_UP": "roll_back",
+		"LEFT": "roll_left",
+		"RIGHT": "roll_right",
+		"L_DOWN": "roll_forward",
+		"R_DOWN": "roll_forward",
+		"DOWN": "roll_forward",
+		"FIRE": null,
+	},
+}
 
 
 #difrent speed values
@@ -79,12 +108,6 @@ func _ready() -> void:
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
 
 		#return
-	if animation_tree:
-		animation_tree.active = true
-		state_machine = animation_tree.get("parameters/playback")
-		
-		# Set initial animation set
-		set_animation_set(current_animation_set)
 		
 	if stats["PID"] == multiplayer.get_unique_id():
 		NetworkAutoload.peer_connected.connect(_on_peer_connected)
@@ -221,7 +244,7 @@ func start_roll():
 	# Capture input direction at start of roll
 	# Default roll direction
 		
-	await animation_tree.animation_finished
+	await $AnimationPlayer.animation_finished
 	end_roll()
 		
 
@@ -261,55 +284,42 @@ func update_animation_state(delta):
 
 #this called on puppets as well
 func update_animation_parameters():
-	# Update blend space parameters based on current state
-	if last_state != current_state:
-		emit_signal("animation_changed")
-		last_state = current_state
+	#if stats["PID"] != multiplayer.get_unique_id():
+		#return
 	
-	match current_state:
-		AnimationState.IDLE:
-			state_machine.travel("idle")
-			
-		AnimationState.RUNNING:
-			state_machine.travel("run")
-			# Set blend space parameters for direction
-			if str(get_multiplayer_authority()) == name:
-				animation_tree.set("parameters/run/blend_position", input_vector)
-			
-		AnimationState.ROLLING:			
-			state_machine.travel("roll")
-			
-			# Keep the roll direction from when it started
-			if str(get_multiplayer_authority()) == name:
-				animation_tree.set("parameters/roll/blend_position", input_vector)
-			
-func apply_powerup(powerup_type: String):
-	match powerup_type:
-		"big_goblin":
-			set_animation_set("powered_up")
-		#"fire_mode":
-			#set_animation_set("special")
+	# Determine which direction to use
+	var direction_to_use = input_vector
+	
+	# For rolling, use last_faced_direction if no input
+	if current_state == AnimationState.ROLLING and input_vector.length() < 0.1:
+		direction_to_use = last_faced_direction.normalized()
+	
+	# Get the direction key
+	var direction_key: String = GameAutoload.get_direction_key(direction_to_use)
+	
+	# Get current animation set (use roll set if rolling)
+	var anim_set = current_animation_set
+	if current_state == AnimationState.ROLLING:
+		anim_set = animation_sets[current_animation_set].get("ROLL_KEY", current_animation_set)
+	
+	# Get the animation name
+	var anim_name = animation_sets[anim_set].get(direction_key)
+	
+	# Play animation if it exists and is different from current
+	if anim_name != null and $AnimationPlayer.current_animation != anim_name:
+		$AnimationPlayer.play(anim_name)
+		#emit_signal("animation_changed")
+	
 
 # Public function to revert to normal animations
 func remove_powerup():
-	set_animation_set("normal")
+	set_animation_set("BASIC")
 
 	# Function to switch animation sets (normal, powered up, etc.)
 func set_animation_set(set_name: String):
 	current_animation_set = set_name
 	
-	# Update the animation tree to use the new set
-	# This assumes you have different blend spaces for different sets
-	match set_name:
-		"normal":
-			animation_tree.set("parameters/run/current", 0)
-			animation_tree.set("parameters/roll/current", 0)
-		#"powered_up":
-			#animation_tree.set("parameters/run_blend_space_selector/current", 1)
-			#animation_tree.set("parameters/roll_blend_space_selector/current", 1)
-		#"special":
-			#animation_tree.set("parameters/run_blend_space_selector/current", 2)
-			#animation_tree.set("parameters/roll_blend_space_selector/current", 2)
+
 
 #this is called on all devices becuase when you take damage its an rpc and this is a 2nd hand extension of that
 #PID recoeved from sigals paramter

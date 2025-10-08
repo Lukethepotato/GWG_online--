@@ -39,6 +39,40 @@ func get_player_from_PID(search_PID: int, tree: SceneTree) -> PLAYER:
 			return i
 				
 	return null
+	
+func get_direction_key(direction: Vector2) -> String:
+	if direction.length() < 0.1:
+		return "IDLE"
+	
+	# Get angle in degrees (0 = right, 90 = down, 180 = left, 270 = up)
+	var angle = direction.angle()
+	var degrees = rad_to_deg(angle)
+	
+	# Normalize to 0-360
+	if degrees < 0:
+		degrees += 360
+	
+	# Determine direction (with 22.5 degree tolerance for 8 directions)
+	if degrees >= 337.5 or degrees < 22.5:
+		return "RIGHT"
+	elif degrees >= 22.5 and degrees < 67.5:
+		return "R_DOWN"
+	elif degrees >= 67.5 and degrees < 112.5:
+		return "DOWN"
+	elif degrees >= 112.5 and degrees < 157.5:
+		return "L_DOWN"
+	elif degrees >= 157.5 and degrees < 202.5:
+		return "LEFT"
+	elif degrees >= 202.5 and degrees < 247.5:
+		return "L_UP"
+	elif degrees >= 247.5 and degrees < 292.5:
+		return "UP"
+	else:  # 292.5 to 337.5
+		return "R_UP"
+
+
+# jeremy I did NOT USE AI for this
+#I swear
 				
 	
 	
