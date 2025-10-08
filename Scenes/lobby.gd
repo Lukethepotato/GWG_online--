@@ -39,7 +39,9 @@ func _ready() -> void:
 		
 	else:
 		#print("dokwowd")
-		var before_timer = GameAutoload.create_timer(.5,true)
+		
+		var before_timer = GameAutoload.create_timer(.5,true) #do not know why this timer is need but it is best guess is its time to set up server
+		#but I dont know, could be varible so gotta play test
 		await before_timer.timeout
 		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY)
 		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), 0)	
