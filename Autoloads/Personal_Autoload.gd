@@ -17,13 +17,17 @@ func _ready() -> void:
 	
 func on_player_data_synced(PID):
 	player_amount_synced += 1
+	print("1 player  has been synced")
 	check_if_all_data_synced()
 	
 func on_network_data_synced():
 	is_network_data_synced = true
+	print("network data has synced")
 	check_if_all_data_synced()
 	
 func check_if_all_data_synced():
-	if player_amount_synced == GameAutoload.game_tree_node.get_tree().get_nodes_in_group("player_nodes").size() && is_network_data_synced:
+	print("checking if everything synced?")
+	if player_amount_synced == multiplayer.get_peers().size() && is_network_data_synced:
 		all_data_synced.emit()
+		print("it was and emmit all data synced")
 		

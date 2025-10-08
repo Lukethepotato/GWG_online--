@@ -39,7 +39,7 @@ func _ready() -> void:
 		
 	else:
 		#print("dokwowd")
-		var before_timer = GameAutoload.create_timer(.004,true)
+		var before_timer = GameAutoload.create_timer(.5,true)
 		await before_timer.timeout
 		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY)
 		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), 0)	
