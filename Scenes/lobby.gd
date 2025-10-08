@@ -35,7 +35,7 @@ func _ready() -> void:
 				#print(str(i["KEY"]) + "penis")
 				
 		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), team_with_least_players)	
-		$all_visible/OptionButton.select(team_with_least_players)	
+		$all_visible/OptionButton.select(team_with_least_players)
 		
 	else:
 		#print("dokwowd")
