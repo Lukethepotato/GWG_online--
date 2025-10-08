@@ -128,11 +128,13 @@ func _set_steam_stats():
 @rpc("any_peer","call_local","reliable")
 func _change_team(PID: int, team_changed_to: int):
 	if stats["PID"] == PID:
+		print("changed teams")
 		if team_key_refrence !=-1:
 			get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].erase(stats["PID"])
 		team_key_refrence = team_changed_to
 		get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].append(stats["PID"])
-	
+		
+		GameAutoload.player_changed_teams.emit()
 
 @rpc("reliable","any_peer")
 func sync_remote_puppet_animation():

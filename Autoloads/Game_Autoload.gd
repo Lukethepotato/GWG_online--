@@ -12,6 +12,7 @@ signal player_shot(damage: int, position: Vector2, bullet_type: String)
 signal new_round(new_map: map_class)
 signal loaded #called once all intsiated but before "end" anim
 signal game_state_changed(new_state, old_state)
+signal player_changed_teams
 
 var dead_players: Array[PLAYER]
 var alive_players: Array[PLAYER]
