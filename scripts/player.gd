@@ -228,7 +228,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _detect_inputs():
 	
 	if Input.is_action_just_pressed("roll"):
-		start_roll()
+		start_roll(stats["PID"])
 		#print("m,opme")
 		#$AnimationTree.set("parameters/conditions/roll", true)	
 		#active_roll_state = GameAutoload.ROLL_STATE.SAFE_ROLL
@@ -238,9 +238,25 @@ func _detect_inputs():
 		Input.get_axis("up", "down")
 	).normalized()
 	
-
-func start_roll():
+@rpc("any_peer","call_local")
+func start_roll(PID: int):
+	if stats["PID"] != PID:
+		return
+	
 	current_state = AnimationState.ROLLING
+	
+	# Lock the roll direction
+	if input_vector.length() > 0:
+		last_faced_direction = input_vector
+	
+	# Play the roll animation once
+	var roll_set = animation_sets[current_animation_set].get("ROLL_KEY", current_animation_set)
+	var direction_key = GameAutoload.get_direction_key(last_faced_direction)
+	var roll_anim = animation_sets[roll_set].get(direction_key)
+	
+	if roll_anim:
+		$AnimationPlayer.play(roll_anim)
+		current_animation = roll_anim
 	# Capture input direction at start of roll
 	# Default roll direction
 		
@@ -286,29 +302,16 @@ func update_animation_state(delta):
 func update_animation_parameters():
 	#if stats["PID"] != multiplayer.get_unique_id():
 		#return
-	
-	# Determine which direction to use
-	var direction_to_use = input_vector
-	
-	# For rolling, use last_faced_direction if no input
-	if current_state == AnimationState.ROLLING and input_vector.length() < 0.1:
-		direction_to_use = last_faced_direction.normalized()
-	
-	# Get the direction key
-	var direction_key: String = GameAutoload.get_direction_key(direction_to_use)
-	
-	# Get current animation set (use roll set if rolling)
-	var anim_set = current_animation_set
 	if current_state == AnimationState.ROLLING:
-		anim_set = animation_sets[current_animation_set].get("ROLL_KEY", current_animation_set)
+		return
+		
+	# Determine which direction to use
+	var direction_key = GameAutoload.get_direction_key(input_vector)
+	var anim_name = animation_sets[current_animation_set].get(direction_key)
 	
-	# Get the animation name
-	var anim_name = animation_sets[anim_set].get(direction_key)
-	
-	# Play animation if it exists and is different from current
-	if anim_name != null and $AnimationPlayer.current_animation != anim_name:
+	if anim_name != null and anim_name != current_animation:
 		$AnimationPlayer.play(anim_name)
-		#emit_signal("animation_changed")
+		current_animation = anim_name
 	
 
 # Public function to revert to normal animations
