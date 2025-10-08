@@ -11,6 +11,9 @@ var lobby_locked: bool = false
 
 signal party_started #emmits if you join a lobby or host one
 signal peer_connected(peer_id: int)
+signal peer_disconected(peer_id:int)
+signal server_disconected() #only emmited on clients
+signal i_got_disconected() #only emmited on local computer when you disconeted
 #gwgs is 3425600
 
 
@@ -52,6 +55,9 @@ func _host():
 	multiplayer.multiplayer_peer = peer
 	#this signal for whenever peer connects
 	multiplayer.peer_connected.connect(_on_peer_connected)
+	multiplayer.peer_disconnected.connect(on_peer_disconected)
+	#server disconnected cant be called from server
+	
 	party_started.emit()
 	
 	push_warning("lobby hosted")
@@ -113,6 +119,9 @@ func sync_data_on_join(_lobby_lock: bool, _current_state, _teams):
 	GameAutoload.game_tree_node.teams = _teams
 	PersonalAutoload.network_data_synced.emit()
 	
+func on_peer_disconected(PID: int):
+	pass
+	
 	
 func _on_lobby_created(connect, id):
 	print(steam_lobby_id)
@@ -141,7 +150,35 @@ func _join_lobby(id: int):
 	
 	
 	
+func start_disconected_check_timer():
+	var connection_check_time = GameAutoload.create_timer(2,false)
+	connection_check_time.timeout.connect(check_connection)
 	
+func check_connection():
+	#if not multiplayer.has_multiplayer_peer():
+		#i_got_disconected.emit()
+		#return
+		
+	var peer_state = multiplayer.multiplayer_peer.get_connection_status()
+	match peer_state:
+		MultiplayerPeer.CONNECTION_DISCONNECTED:
+			print("Connection lost")
+			i_got_disconected.emit()
+		MultiplayerPeer.CONNECTION_CONNECTING:
+			print("Still connecting...")
+		MultiplayerPeer.CONNECTION_CONNECTED:
+			pass  # All good
+			
+func graceful_disconnect():
+	# Tell others you're leaving
+	announce_disconnect.rpc()
+	var time = GameAutoload.create_timer(.1,true)
+	await time.timeout
+	multiplayer.multiplayer_peer.close()
+
+@rpc("any_peer", "call_remote", "reliable")
+func announce_disconnect():
+	print("Peer ", multiplayer.get_remote_sender_id(), " announced they're leaving")
 	
 func _open_lobby_list():
 	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)

@@ -16,26 +16,14 @@ func _ready() -> void:
 	
 	if !multiplayer.is_server():
 		server_control.queue_free()
-		
+
 		#this for loop is to find the team with the least players
-		
 		await PersonalAutoload.all_data_synced
-		
-		var team_with_least_players: int = -1
-		for i in GameAutoload.game_tree_node.teams:
-			if team_with_least_players == -1:
-				team_with_least_players = i["KEY"]
-				#print(str(i["KEY"]) + "penis")
-				
-			var team_with_least_players_count: int =  GameAutoload.game_tree_node.teams[team_with_least_players]["TEAM_PLAYERS_PIDS"].size()
-			
-			#print(str(team_with_least_players_count))
-			if team_with_least_players_count > i["TEAM_PLAYERS_PIDS"].size():
-				team_with_least_players = i["KEY"]
-				#print(str(i["KEY"]) + "penis")
-				
-		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), team_with_least_players)	
-		$all_visible/OptionButton.select(team_with_least_players)	
+		print("YEAH YEAH YEAH +!")
+		var smallest_team = find_smallest_team()
+		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), smallest_team)	
+		$all_visible/OptionButton.select(smallest_team)	
+		GameAutoload.player_changed_teams.connect(prevent_joining_full_teams)
 		
 	else:
 		#print("dokwowd")
@@ -44,11 +32,49 @@ func _ready() -> void:
 		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY)
 		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), 0)	
 		$all_visible/OptionButton.select(0)	
-	
+		GameAutoload.player_changed_teams.connect(prevent_joining_full_teams)
+		
 	
 		
-func initailize():
-	pass
+	
+func find_smallest_team() -> int:
+	var team_with_least_players: int = -1
+	for i in GameAutoload.game_tree_node.teams:
+		if team_with_least_players == -1:
+			team_with_least_players = i["KEY"]
+			#print(str(i["KEY"]) + "penis")
+				
+		var team_with_least_players_count: int =  GameAutoload.game_tree_node.teams[team_with_least_players]["TEAM_PLAYERS_PIDS"].size()
+			
+		#print(str(team_with_least_players_count))
+		if team_with_least_players_count > i["TEAM_PLAYERS_PIDS"].size():
+			team_with_least_players = i["KEY"]
+			#print(str(i["KEY"]) + "penis")
+	return team_with_least_players
+	
+		
+func prevent_joining_full_teams():
+	print(str(multiplayer.get_unique_id()) + " is pid that emmited team change")
+	for i in range($all_visible/OptionButton.item_count):
+		$all_visible/OptionButton.set_item_disabled(i,false)
+	
+	for i in GameAutoload.game_tree_node.teams:
+		var team_size: int = i["TEAM_PLAYERS_PIDS"].size()
+		
+		print(str(get_tree().get_nodes_in_group("player_nodes").size()) + " is amount of players")
+		if (team_size + 1) >= get_tree().get_nodes_in_group("player_nodes").size():
+			$all_visible/OptionButton.set_item_disabled(i["KEY"],true)
+			
+		#if (team_size + 1) < get_tree().get_nodes_in_group("player_nodes").size():
+			#$all_visible/OptionButton.set_item_disabled(i["KEY"],false)
+
+		#if (team_size) == get_tree().get_nodes_in_group("player_nodes").size():
+			#if multiplayer.is_server() && PersonalAutoload.governed_player.team_key_refrence == i["KEY"]:
+				#
+				#var smallest_team = find_smallest_team()
+				#PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), smallest_team)	
+				#$all_visible/OptionButton.select(smallest_team)
+			
 
 
 func _on_option_button_item_selected(index: int) -> void:

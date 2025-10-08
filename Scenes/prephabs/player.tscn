@@ -47,7 +47,7 @@ properties/5/spawn = true
 properties/5/replication_mode = 1
 properties/6/path = NodePath(".:steam_stats")
 properties/6/spawn = true
-properties/6/replication_mode = 2
+properties/6/replication_mode = 0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bh5jt"]
 shader = ExtResource("6_jjmr6")
@@ -1155,6 +1155,15 @@ script = ExtResource("1_6lwbj")
 safe_roll_speed = 1
 unsafe_roll_speed = 50
 health_node = NodePath("Health")
+max_health = 8
+stats = {
+"DEAD": false,
+"HEALTH": 8,
+"LIVES": 1,
+"MAX_LIVES": 1,
+"PID": 0,
+"SPEED": 300
+}
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent")]
