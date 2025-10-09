@@ -1,0 +1,156 @@
+[gd_scene load_steps=5 format=3 uid="uid://cjfle5ktieoyd"]
+
+[ext_resource type="Script" uid="uid://bjyupvac80xsv" path="res://start_screen.gd" id="1_60ddj"]
+[ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="2_5e717"]
+[ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="3_mtlf8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1na2"]
+bg_color = Color(0.770449, 0.545508, 0.349026, 1)
+
+[node name="Start_screen" type="Node2D"]
+script = ExtResource("1_60ddj")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_5e717")
+lobby_list_text_size = 5
+
+[node name="Steam" type="Panel" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 3.4
+anchor_bottom = 3.025
+offset_left = 126.0
+offset_right = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
+
+[node name="TextEdit" type="TextEdit" parent="Control/Steam"]
+visible = false
+layout_mode = 2
+offset_left = 17.0
+offset_top = 131.0
+offset_right = 124.0
+offset_bottom = 169.0
+text = "lobby name"
+
+[node name="Lobby_choice" type="VBoxContainer" parent="Control/Steam"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.0
+offset_right = 34.0
+offset_bottom = 89.0
+grow_horizontal = 2
+
+[node name="Host" type="Button" parent="Control/Steam/Lobby_choice"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Host
+"
+
+[node name="Refresh_lobbys" type="Button" parent="Control/Steam/Lobby_choice"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Refresh
+
+"
+
+[node name="Lobbies" type="ScrollContainer" parent="Control/Steam"]
+layout_mode = 2
+anchor_left = 0.955882
+anchor_top = -0.165289
+anchor_right = 2.18382
+anchor_bottom = 1.55372
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Steam/Lobbies"]
+layout_mode = 2
+
+[node name="Lan" type="Panel" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 3.4
+anchor_bottom = 3.025
+offset_left = 126.0
+offset_right = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
+
+[node name="Lobby_choice" type="VBoxContainer" parent="Control/Lan"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -33.0
+offset_right = 28.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="local_Host" type="Button" parent="Control/Lan/Lobby_choice"]
+layout_mode = 2
+text = "Host
+"
+
+[node name="local_Client" type="Button" parent="Control/Lan/Lobby_choice"]
+layout_mode = 2
+text = "Client
+"
+
+[node name="Server_choice" type="Panel" parent="Control"]
+layout_mode = 2
+anchor_right = 3.4
+anchor_bottom = 3.025
+offset_left = 126.0
+offset_right = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
+
+[node name="Server Choice" type="VBoxContainer" parent="Control/Server_choice"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -33.0
+offset_right = 28.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lan" type="Button" parent="Control/Server_choice/Server Choice"]
+layout_mode = 2
+text = "Lan"
+
+[node name="Steam" type="Button" parent="Control/Server_choice/Server Choice"]
+layout_mode = 2
+text = "Steam"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control"]
+layout_mode = 0
+offset_left = 305.0
+offset_top = -26.0
+offset_right = 345.0
+offset_bottom = 14.0
+script = ExtResource("3_mtlf8")
+
+[connection signal="pressed" from="Control/Steam/Lobby_choice/Refresh_lobbys" to="Control" method="_on_refresh_lobbys_pressed"]
+[connection signal="pressed" from="Control/Lan/Lobby_choice/local_Host" to="Control" method="_on_local_host_pressed"]
+[connection signal="pressed" from="Control/Lan/Lobby_choice/local_Client" to="Control" method="_on_local_client_pressed"]
+[connection signal="pressed" from="Control/Server_choice/Server Choice/Lan" to="Control" method="_on_lan_pressed"]
+[connection signal="pressed" from="Control/Server_choice/Server Choice/Steam" to="Control" method="_on_steam_pressed"]

@@ -180,6 +180,16 @@ func on_synced_game_state_change(new_game_state: int, old_game_state: int):
 			print("oh yeah")
 			process_mode = Node.PROCESS_MODE_INHERIT
 			#stats["HEALTH"]
+			
+	print("changed state" + str(multiplayer.get_unique_id()))
+	
+func _update_game_state():
+	match GameAutoload.game_tree_node.active_game_sate:
+		GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY:
+			process_mode = Node.PROCESS_MODE_DISABLED
+			
+		GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME:
+			pass
 
 func _physics_process(delta: float) -> void:
 	if stats["PID"] != multiplayer.get_unique_id():
@@ -189,7 +199,9 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	update_animation_parameters()
+	_update_game_state()
 	_detect_inputs()
+
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:

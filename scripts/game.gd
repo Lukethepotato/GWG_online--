@@ -1,7 +1,7 @@
 extends Node2D
 class_name GAME
 
-enum SYNCED_GAME_STATE {DORMENT, LOBBY, GAME, CARD_SELECTION, END_SCREEN}
+enum SYNCED_GAME_STATE { LOBBY, GAME, CARD_SELECTION, END_SCREEN}
 @export var active_game_sate: SYNCED_GAME_STATE = SYNCED_GAME_STATE.LOBBY
 @export var time_left: float
 @export var current_map: map_class
@@ -27,14 +27,15 @@ func _ready() -> void:
 	
 	NetworkAutoload.party_started.connect(on_party_started)
 	
-	await NetworkAutoload.party_started
-	if multiplayer.is_server() && multiplayer.get_unique_id() == 1:
-		print("hi im server")
-		GameAutoload.player_really_died.connect(round_win_check)
-	
 
 #when computer joins party or just started one
 func on_party_started():
+	if multiplayer.is_server():
+		print("hi im server")
+		GameAutoload.player_really_died.connect(round_win_check)
+		$MultiplayerSpawner.spawn(multiplayer.get_unique_id())
+		change_game_state.rpc(SYNCED_GAME_STATE.LOBBY)
+		
 	var lobby: LOBBY = lobby_prephab.instantiate()
 	add_child(lobby)
 	

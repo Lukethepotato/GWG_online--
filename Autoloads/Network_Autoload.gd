@@ -9,7 +9,8 @@ var app_id: int = 480
 
 var lobby_locked: bool = false
 
-signal party_started #emmits if you join a lobby or host one
+signal party_initiated #emmits if you press join or press host 
+signal party_started #emmits if you connect to a lobby or host one
 signal peer_connected(peer_id: int)
 signal server_disconected
 signal peer_disconected(peer_id:int)
@@ -55,7 +56,12 @@ func _host():
 	multiplayer.multiplayer_peer = peer
 	#this signal for whenever peer connects
 	multiplayer.peer_connected.connect(_on_peer_connected)
+	party_initiated.emit()
+	var fake_connection_time = GameAutoload.create_timer(1,true)
+	await fake_connection_time.timeout
+	#add time imbetween for fake loading screen idunno
 	party_started.emit()
+	
 	
 	push_warning("lobby hosted")
 	
@@ -178,6 +184,7 @@ func _join_lobby(id: int):
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	push_warning("lobby joined")
 	
+	party_initiated.emit()
 	await multiplayer.connected_to_server
 	party_started.emit()
 	

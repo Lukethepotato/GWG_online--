@@ -1,12 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://wjnu6y6kmqru"]
+[gd_scene load_steps=10 format=3 uid="uid://wjnu6y6kmqru"]
 
-[ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://cs2twna8lsibf" path="res://scripts/multiplayer_spawner.gd" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://bjr8s8tgifoh7" path="res://scripts/game.gd" id="1_wrm1d"]
 [ext_resource type="Resource" uid="uid://d35uyitumrcbw" path="res://Resources/maps/_test_map_1.tres" id="2_i6g32"]
 [ext_resource type="PackedScene" uid="uid://biwbqm2bp8ktf" path="res://Scenes/round_end_screen.tscn" id="3_1l0tm"]
 [ext_resource type="Script" uid="uid://yf8klyf8y8r7" path="res://Resources/maps/map_resource.gd" id="3_h4fw4"]
-[ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="4_3dryh"]
 [ext_resource type="PackedScene" uid="uid://bs5ipgy7nead4" path="res://Scenes/loading_screen.tscn" id="4_v158k"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://bwloxrqtynucp" path="res://Scenes/lobby.tscn" id="6_ldgsr"]
@@ -19,12 +17,8 @@ properties/1/path = NodePath(".:time_left")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxrlw"]
-bg_color = Color(0.770449, 0.545508, 0.349026, 1)
-
 [node name="Game" type="Node2D" groups=["game_tree"]]
 script = ExtResource("1_wrm1d")
-active_game_sate = 0
 current_map = ExtResource("2_i6g32")
 all_map_resources = Array[ExtResource("3_h4fw4")]([ExtResource("2_i6g32")])
 round_win_screen_prephab = ExtResource("3_1l0tm")
@@ -39,148 +33,6 @@ script = ExtResource("1_qxrlw")
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_wrm1d")
 
-[node name="Control" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("1_ebmjs")
-lobby_list_text_size = 5
-metadata/_edit_use_anchors_ = true
-
-[node name="Steam" type="Panel" parent="Control"]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 3.4
-anchor_bottom = 3.025
-offset_left = 126.0
-offset_right = 126.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qxrlw")
-
-[node name="TextEdit" type="TextEdit" parent="Control/Steam"]
-visible = false
-layout_mode = 2
-offset_left = 17.0
-offset_top = 131.0
-offset_right = 124.0
-offset_bottom = 169.0
-text = "lobby name"
-
-[node name="Lobby_choice" type="VBoxContainer" parent="Control/Steam"]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -34.0
-offset_right = 34.0
-offset_bottom = 89.0
-grow_horizontal = 2
-
-[node name="Host" type="Button" parent="Control/Steam/Lobby_choice"]
-layout_mode = 2
-size_flags_vertical = 0
-text = "Host
-"
-
-[node name="Refresh_lobbys" type="Button" parent="Control/Steam/Lobby_choice"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-text = "Refresh
-
-"
-
-[node name="Lobbies" type="ScrollContainer" parent="Control/Steam"]
-layout_mode = 2
-anchor_left = 0.955882
-anchor_top = -0.165289
-anchor_right = 2.18382
-anchor_bottom = 1.55372
-grow_horizontal = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/Steam/Lobbies"]
-layout_mode = 2
-
-[node name="Lan" type="Panel" parent="Control"]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 3.4
-anchor_bottom = 3.025
-offset_left = 126.0
-offset_right = 126.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qxrlw")
-
-[node name="Lobby_choice" type="VBoxContainer" parent="Control/Lan"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -28.5
-offset_top = -33.0
-offset_right = 28.5
-offset_bottom = 33.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="local_Host" type="Button" parent="Control/Lan/Lobby_choice"]
-layout_mode = 2
-text = "Host
-"
-
-[node name="local_Client" type="Button" parent="Control/Lan/Lobby_choice"]
-layout_mode = 2
-text = "Client
-"
-
-[node name="Server_choice" type="Panel" parent="Control"]
-layout_mode = 2
-anchor_right = 3.4
-anchor_bottom = 3.025
-offset_left = 126.0
-offset_right = 126.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qxrlw")
-
-[node name="Server Choice" type="VBoxContainer" parent="Control/Server_choice"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -28.5
-offset_top = -33.0
-offset_right = 28.5
-offset_bottom = 33.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Lan" type="Button" parent="Control/Server_choice/Server Choice"]
-layout_mode = 2
-text = "Lan"
-
-[node name="Steam" type="Button" parent="Control/Server_choice/Server Choice"]
-layout_mode = 2
-text = "Steam"
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Control"]
-layout_mode = 0
-offset_left = 305.0
-offset_top = -26.0
-offset_right = 345.0
-offset_bottom = 14.0
-script = ExtResource("4_3dryh")
-
 [node name="Camera2D" type="Camera2D" parent="."]
 physics_interpolation_mode = 1
 position = Vector2(207, 64)
@@ -194,9 +46,3 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="AudioListener2D" type="AudioListener2D" parent="."]
 current = true
-
-[connection signal="pressed" from="Control/Steam/Lobby_choice/Refresh_lobbys" to="Control" method="_on_refresh_lobbys_pressed"]
-[connection signal="pressed" from="Control/Lan/Lobby_choice/local_Host" to="Control" method="_on_local_host_pressed"]
-[connection signal="pressed" from="Control/Lan/Lobby_choice/local_Client" to="Control" method="_on_local_client_pressed"]
-[connection signal="pressed" from="Control/Server_choice/Server Choice/Lan" to="Control" method="_on_lan_pressed"]
-[connection signal="pressed" from="Control/Server_choice/Server Choice/Steam" to="Control" method="_on_steam_pressed"]
