@@ -11,6 +11,9 @@ var lobby_locked: bool = false
 
 signal party_started #emmits if you join a lobby or host one
 signal peer_connected(peer_id: int)
+signal server_disconected
+signal peer_disconected(peer_id:int)
+
 #gwgs is 3425600
 
 
@@ -90,7 +93,7 @@ func unlock_lobby():
 
 	
 func _on_peer_connected(PID: int):
-	
+	print("[ALL] Peer " + str(PID)+  " joined")
 	if multiplayer.is_server():
 		var active_game_state = GameAutoload.game_tree_node.active_game_sate
 		var teams = GameAutoload.game_tree_node.teams
@@ -98,12 +101,49 @@ func _on_peer_connected(PID: int):
 		sync_data_on_join.rpc_id(PID, lobby_locked, active_game_state, teams)
 	
 	if lobby_locked:	
-		print("Rejecting player - lobby locked")
+		print("Rejecting player: " + str(PID) +"- lobby locked")
 		multiplayer.multiplayer_peer.disconnect_peer(PID)
 		return
 	
 	peer_connected.emit(PID)
-	#print(str(multiplayer.get_unique_id()) + " on that comp palyer joined")
+
+# Fires on ALL peers EXCEPT the one leaving
+func _on_peer_disconected(peer_id: int):
+	print("[OTHERS] Peer ", peer_id, " left")
+	
+	if multiplayer.is_server():
+		print("  -> I'm the server, client ", peer_id, " disconnected")
+	else:
+		print("  -> I'm a client, another client ", peer_id, " left")
+
+@rpc("authority", "call_remote", "reliable")
+func gracefull_server_shutting_down():
+	print("Server announced it's shutting down")
+	#show_message("Server is closing")
+
+func _on_server_disconected():
+	# Fires on clients for ANY server disconnect reason
+	print("Server disconnected (crash/close/network)")
+	#server_disconected.emit()
+	#i_got_disconected.emit()
+	
+
+
+func cleanup_network():
+	
+	# Disconnect signals
+	if multiplayer.peer_connected.is_connected(_on_peer_connected):
+		multiplayer.peer_connected.disconnect(_on_peer_connected)
+	if multiplayer.peer_disconnected.is_connected(_on_peer_disconected):
+		multiplayer.peer_disconnected.disconnect(_on_peer_disconected)
+	if multiplayer.server_disconnected.is_connected(_on_server_disconected):
+		multiplayer.server_disconnected.disconnect(_on_server_disconected)
+	
+	# Close connection
+	if multiplayer.has_multiplayer_peer():
+		multiplayer.multiplayer_peer.close()
+		multiplayer.multiplayer_peer = null
+
 #called on client join 
 #meant to sync miscolanois values on join that otherwise wouldn't
 @rpc("authority","reliable","call_remote")

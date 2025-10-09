@@ -7,6 +7,7 @@ signal your_player_spawned()
 signal network_data_synced() #emmits when data sync rpc in network manager happens
 signal player_data_synced(PID:int) #emmited when player data synced an the PID of the player who was synced
 signal all_data_synced()
+signal i_got_disconected
 
 var player_amount_synced: int = 0
 var is_network_data_synced: bool = false

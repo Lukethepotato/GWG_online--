@@ -4,7 +4,7 @@ var player_prephab  = preload("res://Scenes/prephabs/player.tscn")
 
 func _ready() -> void:
 	spawn_function = _add_player
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetworkAutoload.peer_connected.connect(_on_peer_connected)
 	
 func _on_peer_connected(PID):
 	spawn(PID)
