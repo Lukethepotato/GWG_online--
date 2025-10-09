@@ -1,6 +1,7 @@
 extends Control
 @export var lobby_list_font = preload("res://Fonts/pixel_3/pixel.ttf")
 @export var lobby_list_text_size: int
+
 #var current_network_chosen
 
 func _ready() -> void:
@@ -42,7 +43,7 @@ func _on_steam_pressed():
 
 func _host_pressed() -> void:
 	NetworkAutoload._host()
-	$"../MultiplayerSpawner".spawn(multiplayer.get_unique_id())
+	#$"../MultiplayerSpawner".spawn(multiplayer.get_unique_id())
 	$Steam.hide()
 	$Lan.hide()
 
