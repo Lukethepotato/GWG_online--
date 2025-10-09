@@ -43,23 +43,28 @@ var current_animation: String
 	},
 }
 
+#roll_stuff
+
+var can_roll = true
+enum ROLL_STATE {NOT_IN_ROLL, SAFE_ROLL, UNSAFE_ROLL}
+@export var active_roll_state: ROLL_STATE = ROLL_STATE.NOT_IN_ROLL
 
 #difrent speed values
 @export var safe_roll_speed = 400
 @export var unsafe_roll_speed = 100
-@export var active_roll_state: GameAutoload.ROLL_STATE = GameAutoload.ROLL_STATE.NOT_IN_ROLL
 
 @export var health_node: Health
 
-@export var max_health = 100
-
+#current stats at runtime
+#stat getter gets the values to SET to on round start
 @export var stats: Dictionary = {
 	"PID" : 0,
-	"HEALTH": 100, #changed from health node
+	"HEALTH": 8.0, #changed from health node #eventually when make vampire bullets need make half hearts and round to .5
 	"SPEED": 300, #current speed applied to player
 	"LIVES": 1,
-	"MAX_LIVES": 1,
-	"DEAD": false
+	"DEAD": false,
+	"ROLL_COOLDOWN" : .5,
+	"ROLL_SPEED_MULT": 1,
 	}
 	
 @export var steam_stats: Dictionary = {
@@ -190,11 +195,13 @@ func _process(delta: float) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if stats["DEAD"]:
 		return
-	if stats["PID"] != multiplayer.get_unique_id():
-		#$AnimationPlayer.play($AnimatedSprite2D.an)
-		return
+	#if stats["PID"] != multiplayer.get_unique_id():
+		##$AnimationPlayer.play($AnimatedSprite2D.an)
+		#return
 	
 	if area.is_in_group("BULLET"):#calls network wide stuff on shot and does all local stuff here
+		if active_roll_state == ROLL_STATE.SAFE_ROLL:
+			return
 		
 		var bullet: Bullet = area.get_node(".") as Bullet
 		
@@ -240,14 +247,12 @@ func _detect_inputs():
 	
 @rpc("any_peer","call_local")
 func start_roll(PID: int):
-	if stats["PID"] != PID:
+	if stats["PID"] != PID || can_roll == false:
 		return
 	
 	current_state = AnimationState.ROLLING
 	
 	# Lock the roll direction
-	if input_vector.length() > 0:
-		last_faced_direction = input_vector
 	
 	# Play the roll animation once
 	var roll_set = animation_sets[current_animation_set].get("ROLL_KEY", current_animation_set)
@@ -259,7 +264,7 @@ func start_roll(PID: int):
 		current_animation = roll_anim
 	# Capture input direction at start of roll
 	# Default roll direction
-		
+	can_roll = false
 	await $AnimationPlayer.animation_finished
 	end_roll()
 		
@@ -270,6 +275,10 @@ func end_roll():
 		current_state = AnimationState.RUNNING
 	else:
 		current_state = AnimationState.IDLE
+	
+	var roll_cooldown = GameAutoload.create_timer(stats["ROLL_COOLDOWN"],true)
+	await roll_cooldown.timeout
+	can_roll = true
 
 #func _set_blend_positions():
 	#$AnimationTree.set("parameters/run/blend_position", velocity.normalized())
@@ -278,9 +287,9 @@ func end_roll():
 func update_animation_state(delta):
 	match current_state:
 		AnimationState.ROLLING:
-			if active_roll_state == GameAutoload.ROLL_STATE.SAFE_ROLL:
+			if active_roll_state == ROLL_STATE.SAFE_ROLL:
 				velocity = last_faced_direction * safe_roll_speed
-			elif active_roll_state == GameAutoload.ROLL_STATE.UNSAFE_ROLL:
+			elif active_roll_state == ROLL_STATE.UNSAFE_ROLL:
 				velocity = last_faced_direction * unsafe_roll_speed
 		
 		AnimationState.RUNNING:	
@@ -334,7 +343,7 @@ func on_player_died(died_PID: int):
 		
 		if stats["LIVES"] > 0:
 			var current_map: map_class = get_tree().current_scene.current_map
-			stats["HEALTH"] = max_health
+			stats["HEALTH"] = $round_start_stat_getter.get_max_health()
 			
 			if multiplayer.get_unique_id() == died_PID:
 				position = current_map.spawn_points[randf_range(0, current_map.spawn_points.size() -1)]
@@ -356,9 +365,13 @@ func on_new_round(new_map: map_class):
 	GameAutoload.alive_players.append(self)
 	#alive players is cleared in "start_new_round" in GAME
 	
-	stats["HEALTH"] = max_health
-	stats["LIVES"] = stats["MAX_LIVES"]
+	stats["HEALTH"] = $round_start_stat_getter.get_max_health()
+	stats["LIVES"] =  $round_start_stat_getter.get_max_lives()
 	stats["DEAD"] = false
+	stats["ROLL_COOLDOWN"] = $round_start_stat_getter.get_roll_cooldown()
+	stats["ROLL_SPEED_MULT"] = $round_start_stat_getter.get_roll_speed_mult()
+	stats["SPEED"] = $round_start_stat_getter.get_speed()
+	 
 	process_mode = Node.PROCESS_MODE_INHERIT
 	visible = true
 	if is_multiplayer_authority():
