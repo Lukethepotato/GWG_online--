@@ -11,13 +11,13 @@ func _ready() -> void:
 	#OS.set_environment("SteamApPID",str(NetworkAutoload.app_id))
 	#OS.set_environment("SteamGameID",str(NetworkAutoload.app_id))
 	#Steam.steamInitEx()
-	print("Steam initialized successfully with Steam ID: ", Steam.getSteamID())
+	#print("Steam initialized successfully with Steam ID: ", Steam.getSteamID())
 
 		# Connect Steam signals
 		
 
-func _process(delta: float) -> void:
-	Steam.run_callbacks()
+#func _process(delta: float) -> void:
+	#Steam.run_callbacks()
 	
 	
 func _switch_UI(old_UI: Node, new_UI: Node):
