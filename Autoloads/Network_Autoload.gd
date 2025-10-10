@@ -165,7 +165,7 @@ func _on_lobby_created(result: int, lobby_id: int):
 	match active_network_type:
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			if connect: 
+			if result == Steam.Result.RESULT_OK:
 				steam_lobby_id = lobby_id
 				Steam.setLobbyData(steam_lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
 				Steam.setLobbyJoinable(steam_lobby_id, true)
