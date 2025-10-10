@@ -29,14 +29,15 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			peer = SteamMultiplayerPeer.new()
-			OS.set_environment("SteamApPID",str(app_id))
-			OS.set_environment("SteamGameID",str(app_id))
-			if Steam.steamInit():
-				print("Steam initialized successfully with Steam ID: ", Steam.getSteamID())
-		# Additional setup as needed
-			else:
-				print("Failed to initialize Steam")
-				#get_tree().quit()
+			#OS.set_environment("SteamApPID",str(app_id))
+			#OS.set_environment("SteamGameID",str(app_id))
+			Steam.steamInitEx(app_id, true)
+			#if Steam.steamInit(app_id):
+				#print("Steam initialized successfully with Steam ID: ", Steam.getSteamID())
+		## Additional setup as needed
+			#else:
+				#print("Failed to initialize Steam")
+				##get_tree().quit()
 				
 			steam_id = Steam.getSteamID()
 			username = Steam.getPersonaName()
