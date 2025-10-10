@@ -160,15 +160,19 @@ func sync_data_on_join(_lobby_lock: bool, _current_state, _teams):
 	PersonalAutoload.network_data_synced.emit()
 	
 	
-func _on_lobby_created(connect, id):
+func _on_lobby_created(result: int, lobby_id: int):
 	print(steam_lobby_id)
 	match active_network_type:
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			if connect: 
-				steam_lobby_id = id
+				steam_lobby_id = lobby_id
 				Steam.setLobbyData(steam_lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
 				Steam.setLobbyJoinable(steam_lobby_id, true)
+				peer = SteamMultiplayerPeer.new()
+				peer.debug_level = SteamMultiplayerPeer.DEBUG_LEVEL_PEER
+				peer.host_with_lobby(steam_lobby_id)
+				
 				
 func _join_lobby(id: int):
 	
