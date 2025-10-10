@@ -50,8 +50,8 @@ func _host():
 			peer.create_server(25565)
 			
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			peer.create_lobby(SteamMultiplayerPeer.LOBBY_TYPE_PUBLIC, 32)
-			peer.lobby_created.connect(_on_lobby_created)
+			peer.create_host(Steam.LOBBY_TYPE_PUBLIC)
+			Steam.lobby_created.connect(_on_lobby_created)
 			
 	multiplayer.multiplayer_peer = peer
 	#this signal for whenever peer connects
