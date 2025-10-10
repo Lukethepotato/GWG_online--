@@ -5,7 +5,7 @@ var peer
 var steam_lobby_id
 var username: String
 var steam_id: int
-var app_id: int = 480
+var app_id: int =  3425600
 
 var lobby_locked: bool = false
 
@@ -72,24 +72,25 @@ func set_lobby_locked(locked: bool):
 	print("Lobby locked state: ", locked)	
 	
 func lock_lobby():
-	if !multiplayer.is_server():
-		return
-		
-	set_lobby_locked.rpc(true)
-
-	
-	# For Steam
-	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
-		Steam.setLobbyJoinable(steam_lobby_id, false)
-		Steam.setLobbyData(steam_lobby_id, "locked", "true")
-	
-	print("Lobby is now locked")
-
-func unlock_lobby():
-	if !multiplayer.is_server():
-		return
-		
-	set_lobby_locked.rpc(false)
+	#if !multiplayer.is_server():
+		#return
+		#
+	#set_lobby_locked.rpc(true)
+#
+	#
+	## For Steam
+	#if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
+		#Steam.setLobbyJoinable(steam_lobby_id, false)
+		#Steam.setLobbyData(steam_lobby_id, "locked", "true")
+	#
+	#print("Lobby is now locked")
+#
+#func unlock_lobby():
+	#if !multiplayer.is_server():
+		#return
+		#
+	#set_lobby_locked.rpc(false)
+	pass
 	
 	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
 		Steam.setLobbyJoinable(steam_lobby_id, true)
