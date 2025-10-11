@@ -5,7 +5,7 @@ var peer
 var steam_lobby_id
 var username: String
 var steam_id: int
-var app_id: int = 480
+var app_id: int = 3425600
 
 var lobby_locked: bool = false
 
@@ -50,8 +50,10 @@ func _host():
 			peer.create_server(25565)
 			
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			peer.create_lobby(SteamMultiplayerPeer.LOBBY_TYPE_PUBLIC, 32)
-			peer.lobby_created.connect(_on_lobby_created)
+			peer.host_with_lobby(44)
+			#peer.(SteamMultiplayerPeer.LOBBY_TYPE_PUBLIC, 32)
+			Steam.lobby_created.connect(_on_lobby_created)
+
 			
 	multiplayer.multiplayer_peer = peer
 	#this signal for whenever peer connects
@@ -72,30 +74,32 @@ func set_lobby_locked(locked: bool):
 	print("Lobby locked state: ", locked)	
 	
 func lock_lobby():
-	if !multiplayer.is_server():
-		return
-		
-	set_lobby_locked.rpc(true)
-
-	
-	# For Steam
-	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
-		Steam.setLobbyJoinable(steam_lobby_id, false)
-		Steam.setLobbyData(steam_lobby_id, "locked", "true")
-	
-	print("Lobby is now locked")
+	pass
+	#if !multiplayer.is_server():
+		#return
+		#
+	#set_lobby_locked.rpc(true)
+#
+	#
+	## For Steam
+	#if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
+		#Steam.setLobbyJoinable(steam_lobby_id, false)
+		#Steam.setLobbyData(steam_lobby_id, "locked", "true")
+	#
+	#print("Lobby is now locked")
 
 func unlock_lobby():
-	if !multiplayer.is_server():
-		return
-		
-	set_lobby_locked.rpc(false)
-	
-	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
-		Steam.setLobbyJoinable(steam_lobby_id, true)
-		Steam.setLobbyData(steam_lobby_id, "locked", "false")
-	
-		print("Lobby is now open")
+	pass
+	#if !multiplayer.is_server():
+		#return
+		#
+	#set_lobby_locked.rpc(false)
+	#
+	#if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
+		#Steam.setLobbyJoinable(steam_lobby_id, true)
+		#Steam.setLobbyData(steam_lobby_id, "locked", "false")
+	#
+		#print("Lobby is now open")
 
 	
 func _on_peer_connected(PID: int):
@@ -159,16 +163,28 @@ func sync_data_on_join(_lobby_lock: bool, _current_state, _teams):
 	GameAutoload.game_tree_node.teams = _teams
 	PersonalAutoload.network_data_synced.emit()
 	
-	
 func _on_lobby_created(connect, id):
-	print(steam_lobby_id)
+	print("=== LOBBY CREATED CALLBACK ===")
+	print("Connected: ", connect)
+	print("Lobby ID: ", id)
+	
 	match active_network_type:
-		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			if connect: 
 				steam_lobby_id = id
+				
+				# Set lobby data
 				Steam.setLobbyData(steam_lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
+				Steam.setLobbyData(steam_lobby_id, "game", "your_game_name")  # Add this
 				Steam.setLobbyJoinable(steam_lobby_id, true)
+				
+				# Verify the lobby was created
+				var lobby_name = Steam.getLobbyData(steam_lobby_id, "name")
+				var num_members = Steam.getNumLobbyMembers(steam_lobby_id)
+				print("Lobby verified - Name: ", lobby_name, " Members: ", num_members)
+				print("Is joinable: ", Steam.getLobbyData(steam_lobby_id, "locked") != "true")
+			else:
+				print("!!! FAILED TO CREATE LOBBY !!!")
 				
 func _join_lobby(id: int):
 	
