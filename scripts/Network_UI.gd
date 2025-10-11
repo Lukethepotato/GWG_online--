@@ -5,6 +5,8 @@ extends Control
 func _ready() -> void:
 	$Steam/Lobby_choice/Host.pressed.connect(_host_pressed)
 	$Lan/Lobby_choice/local_Host.pressed.connect(_host_pressed)
+	Steam.steamInitEx(3425600, true)
+	Steam.initRelayNetworkAccess()
 
 func _process(delta: float) -> void:
 	Steam.run_callbacks()
