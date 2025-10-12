@@ -184,7 +184,7 @@ func _on_lobby_created(result: int, lobby_id:int):
 
 				
 func _join_lobby(id: int):
-	
+	print("lobby join 1")
 	match active_network_type:
 		
 		MULTIPLAYER_NETWORK_TYPE.ENET:
@@ -202,6 +202,7 @@ func _join_lobby(id: int):
 	
 	
 func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
+	print("lobby join 2")
 	match active_network_type:
 		MULTIPLAYER_NETWORK_TYPE.ENET:
 			pass	
