@@ -34,6 +34,7 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 				
 			steam_id = Steam.getSteamID()
 			username = Steam.getPersonaName()
+
 		
 		
 
@@ -172,6 +173,7 @@ func _on_lobby_created(result: int, lobby_id:int):
 				# Verify the lobby was created
 				var lobby_name = Steam.getLobbyData(lobby_id, "name")
 				var num_members = Steam.getNumLobbyMembers(lobby_id)
+				steam_lobby_id = lobby_id
 				
 				#fake load time for server
 
@@ -185,15 +187,17 @@ func _join_lobby(id: int):
 			peer.create_client("localHost", 25565)
 			multiplayer.multiplayer_peer = peer
 			multiplayer.connected_to_server.connect(_on_lobby_joined)
+			
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			multiplayer.multiplayer_peer = peer
+			Steam.joinLobby(id)
 			Steam.lobby_joined.connect(_on_lobby_joined)
+			steam_lobby_id = id
 			
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	push_warning("lobby joined")
 	party_initiated.emit()
-	
+
 	
 func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
 	print("lobby join 2")
@@ -204,6 +208,7 @@ func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response:
 			peer.connect_to_lobby(lobby_id)
 			
 	multiplayer.multiplayer_peer = peer
+	await multiplayer.connected_to_server 
 	party_started.emit()
 	
 	
