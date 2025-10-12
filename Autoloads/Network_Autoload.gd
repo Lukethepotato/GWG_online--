@@ -75,32 +75,30 @@ func set_lobby_locked(locked: bool):
 	print("Lobby locked state: ", locked)	
 	
 func lock_lobby():
-	pass
-	#if !multiplayer.is_server():
-		#return
-		#
-	#set_lobby_locked.rpc(true)
-#
-	#
-	## For Steam
-	#if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
-		#Steam.setLobbyJoinable(steam_lobby_id, false)
-		#Steam.setLobbyData(steam_lobby_id, "locked", "true")
-	#
-	#print("Lobby is now locked")
+	if !multiplayer.is_server():
+		return
+		
+	set_lobby_locked.rpc(true)
+
+	
+	# For Steam
+	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
+		Steam.setLobbyJoinable(steam_lobby_id, false)
+		Steam.setLobbyData(steam_lobby_id, "locked", "true")
+	
+	print("Lobby is now locked")
 
 func unlock_lobby():
-	pass
-	#if !multiplayer.is_server():
-		#return
-		#
-	#set_lobby_locked.rpc(false)
-	#
-	#if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
-		#Steam.setLobbyJoinable(steam_lobby_id, true)
-		#Steam.setLobbyData(steam_lobby_id, "locked", "false")
-	#
-		#print("Lobby is now open")
+	if !multiplayer.is_server():
+		return
+		
+	set_lobby_locked.rpc(false)
+	
+	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
+		Steam.setLobbyJoinable(steam_lobby_id, true)
+		Steam.setLobbyData(steam_lobby_id, "locked", "false")
+	
+		print("Lobby is now open")
 
 	
 func _on_peer_connected(PID: int):
@@ -191,23 +189,26 @@ func _join_lobby(id: int):
 		
 		MULTIPLAYER_NETWORK_TYPE.ENET:
 			peer.create_client("localHost", 25565)
+			multiplayer.multiplayer_peer = peer
+			multiplayer.connected_to_server.connect(_on_lobby_joined)
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			Steam.lobby_joined.connect(_on_steam_lobby_joined)
+			multiplayer.multiplayer_peer = peer
+			Steam.lobby_joined.connect(_on_lobby_joined)
 			
-			
-	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	push_warning("lobby joined")
-	
 	party_initiated.emit()
-	await multiplayer.connected_to_server
+	
+	
+func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
+	match active_network_type:
+		MULTIPLAYER_NETWORK_TYPE.ENET:
+			pass	
+		MULTIPLAYER_NETWORK_TYPE.STEAM:
+			peer.connect_to_lobby(lobby_id)
+			
 	party_started.emit()
-	
-	
-func _on_steam_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
-	peer.connect_to_lobby(lobby_id)
-	multiplayer.multiplayer_peer = peer
 	
 	
 func _open_lobby_list():
