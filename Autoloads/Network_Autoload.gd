@@ -42,7 +42,7 @@ func _host():
 	match active_network_type:
 		
 		MULTIPLAYER_NETWORK_TYPE.ENET:
-			peer.create_server(25565)
+			peer.create_server("localHost",25565)
 			multiplayer.multiplayer_peer = peer
 			
 			
@@ -203,13 +203,13 @@ func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response:
 	print("lobby join 2")
 	match active_network_type:
 		MULTIPLAYER_NETWORK_TYPE.ENET:
-			pass	
+			party_started.emit()
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			peer.connect_to_lobby(lobby_id)
-			
-	multiplayer.multiplayer_peer = peer
-	await multiplayer.connected_to_server 
-	party_started.emit()
+			multiplayer.multiplayer_peer = peer
+			await multiplayer.connected_to_server 
+			party_started.emit()
+
 	
 	
 func _open_lobby_list():
