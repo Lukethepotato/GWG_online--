@@ -5,7 +5,7 @@ var peer
 var steam_lobby_id
 var username: String
 var steam_id: int
-var app_id: int = 480
+var app_id: int = 3425600
 
 var lobby_locked: bool = false
 
@@ -15,7 +15,7 @@ signal peer_connected(peer_id: int)
 signal server_disconected
 signal peer_disconected(peer_id:int)
 
-#gwgs is 3425600
+#gwgs is 425600
 
 
 func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
@@ -29,17 +29,12 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			peer = SteamMultiplayerPeer.new()
-			OS.set_environment("SteamApPID",str(app_id))
-			OS.set_environment("SteamGameID",str(app_id))
-			if Steam.steamInit():
-				print("Steam initialized successfully with Steam ID: ", Steam.getSteamID())
-		# Additional setup as needed
-			else:
-				print("Failed to initialize Steam")
-				#get_tree().quit()
+			Steam.initRelayNetworkAccess()
+			print(Steam.steamInitEx(app_id, true))
 				
 			steam_id = Steam.getSteamID()
 			username = Steam.getPersonaName()
+
 		
 		
 
@@ -48,19 +43,22 @@ func _host():
 		
 		MULTIPLAYER_NETWORK_TYPE.ENET:
 			peer.create_server(25565)
+			multiplayer.multiplayer_peer = peer
+			
 			
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			peer.create_lobby(SteamMultiplayerPeer.LOBBY_TYPE_PUBLIC, 32)
-			peer.lobby_created.connect(_on_lobby_created)
-			
-	multiplayer.multiplayer_peer = peer
+			Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_PUBLIC, 8)
+			#peer.(SteamMultiplayerPeer.LOBBY_TYPE_PUBLIC, 32)
+			Steam.lobby_created.connect(_on_lobby_created)
+
+	print("host 1")
 	#this signal for whenever peer connects
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	party_initiated.emit()
 	var fake_connection_time = GameAutoload.create_timer(1,true)
 	await fake_connection_time.timeout
-	#add time imbetween for fake loading screen idunno
 	party_started.emit()
+	#add time imbetween for fake loading screen idunno
 	
 	
 	push_warning("lobby hosted")
@@ -159,37 +157,62 @@ func sync_data_on_join(_lobby_lock: bool, _current_state, _teams):
 	GameAutoload.game_tree_node.teams = _teams
 	PersonalAutoload.network_data_synced.emit()
 	
+func _on_lobby_created(result: int, lobby_id:int):
 	
-func _on_lobby_created(connect, id):
-	print(steam_lobby_id)
 	match active_network_type:
-		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			if connect: 
-				steam_lobby_id = id
-				Steam.setLobbyData(steam_lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
-				Steam.setLobbyJoinable(steam_lobby_id, true)
+			if result ==Steam.Result.RESULT_OK:
+				print("host 2")
+				peer.host_with_lobby(lobby_id)
+				multiplayer.multiplayer_peer = peer
+				# Set lobby data
+				Steam.setLobbyData(lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
+				#Steam.setLobbyData(steam_lobby_id, "game", "your_game_name")  # Add this
+				Steam.setLobbyJoinable(lobby_id, true)
+				
+				# Verify the lobby was created
+				var lobby_name = Steam.getLobbyData(lobby_id, "name")
+				var num_members = Steam.getNumLobbyMembers(lobby_id)
+				steam_lobby_id = lobby_id
+				
+				#fake load time for server
+
+
 				
 func _join_lobby(id: int):
-	
+	print("lobby join 1")
 	match active_network_type:
 		
 		MULTIPLAYER_NETWORK_TYPE.ENET:
 			peer.create_client("localHost", 25565)
+			#multiplayer.multiplayer_peer = peer
+			#await multiplayer.connected_to_server 
+			#party_started.emit()
+			
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			peer.connect_lobby(id)
+			Steam.joinLobby(id)
+			Steam.lobby_joined.connect(_on_lobby_joined)
+			steam_lobby_id = id
 			
-	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	push_warning("lobby joined")
-	
 	party_initiated.emit()
-	await multiplayer.connected_to_server
-	party_started.emit()
+	if active_network_type == MULTIPLAYER_NETWORK_TYPE.ENET:
+		multiplayer.multiplayer_peer = peer
+		await multiplayer.connected_to_server
+		party_started.emit()
 	
-	
-	
+func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
+	print("lobby join 2")
+	match active_network_type:
+
+		MULTIPLAYER_NETWORK_TYPE.STEAM:
+			peer.connect_to_lobby(lobby_id)
+			multiplayer.multiplayer_peer = peer
+			await multiplayer.connected_to_server 
+			party_started.emit()
+
 	
 	
 func _open_lobby_list():
