@@ -203,6 +203,7 @@ func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response:
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			peer.connect_to_lobby(lobby_id)
 			
+	multiplayer.multiplayer_peer = peer
 	party_started.emit()
 	
 	
