@@ -5,6 +5,7 @@ class_name LOAD_SCREEN
 var to_instantiate: Array[PackedScene]
 
 func _ready() -> void:
+	hide()
 	var parent = get_parent()
 	if parent != get_tree().root:
 		parent.remove_child(self)
@@ -14,10 +15,12 @@ func _ready() -> void:
 func initailize_part_load(what_to_instantiate: Array[PackedScene]):
 	to_instantiate = what_to_instantiate
 	$AnimationPlayer.play("start")
+	show()
 	instantiate_parts()
 		
 func initalize_scene_load(scene_load_file_path: String):
 	$AnimationPlayer.play("start")
+	show()
 	await $AnimationPlayer.animation_finished
 	change_scene(scene_load_file_path)
 
