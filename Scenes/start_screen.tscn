@@ -21,7 +21,6 @@ script = ExtResource("2_5e717")
 lobby_list_text_size = 5
 
 [node name="Steam" type="Panel" parent="Control"]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -68,10 +67,10 @@ text = "Refresh
 
 [node name="Lobbies" type="ScrollContainer" parent="Control/Steam"]
 layout_mode = 2
-anchor_left = 0.955882
-anchor_top = -0.165289
-anchor_right = 2.18382
-anchor_bottom = 1.55372
+anchor_left = 1.04242
+anchor_top = 0.00529101
+anchor_right = 2.12121
+anchor_bottom = 1.33862
 grow_horizontal = 2
 metadata/_edit_use_anchors_ = true
 
