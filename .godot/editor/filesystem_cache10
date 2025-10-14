@@ -1,9 +1,9 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1760382154
+::res://::1760469466
 AutoKey_AnimatedSpriteFrames.png::CompressedTexture2D/CompressedTexture2D::1222258090684073443::1760068146::1760115594::1::::<><><>0<>0<>6a6e12946ea51ae95c21b6172af1afdd<>res://.godot/imported/AutoKey_AnimatedSpriteFrames.png-03a3a4f46f7f1cfe6311ac0d48b8bed1.ctex::
 AutoKey_AnimatedSpriteFrames.svg::CompressedTexture2D/CompressedTexture2D::5930203319686676814::1760068146::1760115594::1::::<><><>0<>0<>4fad376498ec38169991fbb8afa58054<>res://.godot/imported/AutoKey_AnimatedSpriteFrames.svg-8a9da5fd5aa876c0dfa7c34d3e3c65ad.ctex::
 Button_screenshot.png::CompressedTexture2D/CompressedTexture2D::1026922699033481155::1760068146::1760115594::1::::<><><>0<>0<>be05b419acea6cc0b86bfa2291e21991<>res://.godot/imported/Button_screenshot.png-61a70d133fa7a9546594eafb2fe21679.ctex::
-default_bus_layout.tres::AudioBusLayout::921205468504732776::1760382120::0::1::::<><><>0<>0<><>::
+default_bus_layout.tres::AudioBusLayout::921205468504732776::1760382159::0::1::::<><><>0<>0<><>::
 default_env.tres::Environment/Environment::-1::1760068147::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D/CompressedTexture2D::6682983927237150175::1760068147::1760382120::1::::<><><>0<>0<>d1b05801f157af6a1243fc6d52f3bf55<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 LICENSE.md::TextFile/TextFile::-1::1760068146::0::1::::<><><>0<>0<><>::
@@ -378,11 +378,11 @@ camera_3d_resource.gd::GDScript/GDScript::4717552271394480598::1760068146::0::1:
 phantom_camera_noise_2d.gd::GDScript/GDScript::7746826514819894941::1760068146::0::1::::PhantomCameraNoise2D<>Resource<>res://addons/phantom_camera/icons/phantom_camera_noise_resource.svg<>0<>1<><>::
 phantom_camera_noise_3d.gd::GDScript/GDScript::6187281538235516492::1760068146::0::1::::PhantomCameraNoise3D<>Resource<>res://addons/phantom_camera/icons/phantom_camera_noise_resource.svg<>0<>1<><>::
 tween_resource.gd::GDScript/GDScript::2358266811638875852::1760068146::0::1::::PhantomCameraTween<>Resource<>res://addons/phantom_camera/icons/phantom_camera_tween.svg<>0<>0<><>::
-::res://addons/phantom_camera/themes/::1760382141
+::res://addons/phantom_camera/themes/::1760382429
 button_focus.tres::StyleBoxFlat/StyleBoxFlat::1106322926052085743::1760068146::0::1::::<><><>0<>0<><>::
 button_hover.tres::StyleBoxFlat/StyleBoxFlat::2151354179275418664::1760068146::0::1::::<><><>0<>0<><>::
 button_normal.tres::StyleBoxFlat/StyleBoxFlat::2549607310371774247::1760068146::0::1::::<><><>0<>0<><>::
-theme.tres::Theme::2909626652912860453::1760382141::0::1::::<><><>0<>0<><>::uid://dve7mgsjik4dg::::res://addons/phantom_camera/fonts/Nunito-Regular.ttf<>uid://5weqvkjsfso3::::res://addons/phantom_camera/themes/button_hover.tres<>uid://bclbwo3xrdat0::::res://addons/phantom_camera/themes/button_normal.tres
+theme.tres::Theme::2909626652912860453::1760382429::0::1::::<><><>0<>0<><>::uid://dve7mgsjik4dg::::res://addons/phantom_camera/fonts/Nunito-Regular.ttf<>uid://5weqvkjsfso3::::res://addons/phantom_camera/themes/button_hover.tres<>uid://bclbwo3xrdat0::::res://addons/phantom_camera/themes/button_normal.tres
 ::res://addons/postfx/::1760115594
 addon_icon.png::CompressedTexture2D/CompressedTexture2D::4133036796287737296::1760068146::1760115594::1::::<><><>0<>0<>d4a44b85664e24afb04d67ec85590582<>res://.godot/imported/addon_icon.png-4c643229af8e8981aa4cfb8e4d9fb0a9.ctex::
 plugin.cfg::TextFile/TextFile::-1::1760068146::0::1::::<><><>0<>0<><>::
@@ -499,9 +499,9 @@ orange.png::CompressedTexture2D/CompressedTexture2D::1203246431398669466::176006
 Purple.png::CompressedTexture2D/CompressedTexture2D::1484495228157805138::1760068146::1760115594::1::::<><><>0<>0<>ec2250b53374f94da367149df436da23<>res://.godot/imported/Purple.png-6776bf8e8a2be38a6bf78f78e66a23c8.ctex::
 red.png::CompressedTexture2D/CompressedTexture2D::8376470743924207339::1760068146::1760115594::1::::<><><>0<>0<>9856701a15a5da54e528c077f3550098<>res://.godot/imported/red.png-893ece539d18df8e7d6bfab20b7e3ed4.ctex::
 yellow.png::CompressedTexture2D/CompressedTexture2D::1146835784280914275::1760068146::1760115594::1::::<><><>0<>0<>d443b0c1b617cc91b24864b88422013e<>res://.godot/imported/yellow.png-5c9b10e21f2fce4fe59000d3dbc95a07.ctex::
-::res://Autoloads/::1760260958
+::res://Autoloads/::1760459782
 Game_Autoload.gd::GDScript/GDScript::796644434532550091::1760068146::0::1::::<>Node<><>0<>0<><>::
-Network_Autoload.gd::GDScript/GDScript::1082159747582362046::1760260958::0::1::::<>Node<><>0<>0<><>::
+Network_Autoload.gd::GDScript::1082159747582362046::1760459782::0::1::::<>Node<><>0<>0<><>::
 Personal_Autoload.gd::GDScript/GDScript::7877543568823524766::1760068146::0::1::::<>Node<><>0<>0<><>::
 ::res://bin/::1760068147
 ::res://bin/android/::1760068146
@@ -528,18 +528,20 @@ readme.txt::TextFile/TextFile::-1::1760068146::0::1::::<><><>0<>0<><>::
 ::res://Resources/maps/::1760068146
 _test_map_1.tres::Resource/map_class::9187738654938550088::1760068146::0::1::::<><><>0<>0<><>::uid://yf8klyf8y8r7::::res://Resources/maps/map_resource.gd
 map_resource.gd::GDScript/GDScript::1696876269887834198::1760068146::0::1::::map_class<>Resource<><>0<>0<><>::
-::res://Scenes/::1760382141
-game.tscn::PackedScene::1563560663328825078::1760382141::0::1::::<><><>0<>0<><>::uid://cs2twna8lsibf::::res://scripts/multiplayer_spawner.gd<>uid://bjr8s8tgifoh7::::res://scripts/game.gd<>uid://d35uyitumrcbw::::res://Resources/maps/_test_map_1.tres<>uid://biwbqm2bp8ktf::::res://Scenes/round_end_screen.tscn<>uid://yf8klyf8y8r7::::res://Resources/maps/map_resource.gd<>uid://bs5ipgy7nead4::::res://Scenes/loading_screen.tscn<>uid://bd046eokvcnu2::::res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd<>uid://bwloxrqtynucp::::res://Scenes/lobby.tscn
+::res://Scenes/::1760459782
+disconected_scene.gd::GDScript::9008251457732677490::1760459782::0::1::::DISCONECTED_SCENE<>Node2D<><>0<>0<><>::
+disconected_scene.tscn::PackedScene::2398753750713763137::1760459782::0::1::::<><><>0<>0<><>::uid://d1lwt5ybrv1uk::::res://Scenes/disconected_scene.gd<>uid://bs5ipgy7nead4::::res://Scenes/loading_screen.tscn
+game.tscn::PackedScene::1563560663328825078::1760459782::0::1::::<><><>0<>0<><>::uid://cs2twna8lsibf::::res://scripts/multiplayer_spawner.gd<>uid://bjr8s8tgifoh7::::res://scripts/game.gd<>uid://d35uyitumrcbw::::res://Resources/maps/_test_map_1.tres<>uid://biwbqm2bp8ktf::::res://Scenes/round_end_screen.tscn<>uid://yf8klyf8y8r7::::res://Resources/maps/map_resource.gd<>uid://bs5ipgy7nead4::::res://Scenes/loading_screen.tscn<>uid://bd046eokvcnu2::::res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd<>uid://bwloxrqtynucp::::res://Scenes/lobby.tscn<>uid://baf8ehekmj7sv::::res://Scenes/disconected_scene.tscn
 global_synced.gd::GDScript/GDScript::3898522662577904936::1760068146::0::1::::<>Node<><>0<>0<><>::
 Global_Synced.tscn::PackedScene/PackedScene::8244553507255281592::1760068146::0::1::::<><><>0<>0<><>::uid://bvsqdmcgdqhtw::::res://Scenes/global_synced.gd
-loading_screen.gd::GDScript/GDScript::4213100936794198040::1760068146::0::1::::LOAD_SCREEN<>CanvasLayer<><>0<>0<><>::
-loading_screen.tscn::PackedScene/PackedScene::3712264078337052531::1760068146::0::1::::<><><>0<>0<><>::uid://b1a4flmkcyyp1::::res://Scenes/loading_screen.gd
+loading_screen.gd::GDScript::4213100936794198040::1760459782::0::1::::LOAD_SCREEN<>CanvasLayer<><>0<>0<><>::
+loading_screen.tscn::PackedScene::3712264078337052531::1760459782::0::1::::<><><>0<>0<><>::uid://b1a4flmkcyyp1::::res://Scenes/loading_screen.gd
 lobby.gd::GDScript/GDScript::8678631950080380683::1760068146::0::1::::LOBBY<>CanvasLayer<><>0<>0<><>::
 lobby.tscn::PackedScene/PackedScene::3954175428692716523::1760068146::0::1::::<><><>0<>0<><>::uid://drlviqh38vkch::::res://art/UI/red.png<>uid://dvv82hdf87p76::::res://Scenes/lobby.gd<>uid://ytdc4on3y1c6::::res://art/UI/blue.png<>uid://mpvb3gixfjcq::::res://art/UI/Green.png<>uid://qlshn15ojn7h::::res://art/UI/yellow.png
 rich_text_pid.gd::GDScript/GDScript::838757697912112088::1760068146::0::1::::<>RichTextLabel<><>0<>0<><>::
 round_end_screen.gd::GDScript/GDScript::9189708953874233100::1760068146::0::1::::round_end_screen<>CanvasLayer<><>0<>0<><>::
 round_end_screen.tscn::PackedScene/PackedScene::2993437705138630667::1760068146::0::1::::<><><>0<>0<><>::uid://cxu10c0j53ksg::::res://scripts/shaders/diamond_pixel_fade_in_shader.gdshader<>uid://d36tftnpk2oq3::::res://Scenes/round_end_screen.gd<>uid://wh5tvr6v8jm8::::res://art/images (2).jpg
-start_screen.tscn::PackedScene::5415539471017529579::1760382141::0::1::::<><><>0<>0<><>::uid://bjyupvac80xsv::::res://start_screen.gd<>uid://bk1cuay4w5jam::::res://scripts/Network_UI.gd<>uid://l7khms1id313::::res://Scenes/rich_text_pid.gd
+start_screen.tscn::PackedScene::5415539471017529579::1760459782::0::1::::<><><>0<>0<><>::uid://bjyupvac80xsv::::res://start_screen.gd<>uid://bk1cuay4w5jam::::res://scripts/Network_UI.gd<>uid://l7khms1id313::::res://Scenes/rich_text_pid.gd
 ::res://Scenes/modular presets/::1760068146
 Pistol.tscn::PackedScene/PackedScene::4307968078162592115::1760068146::0::1::::<><><>0<>0<><>::uid://c2koswyjie2oj::::res://scripts/gun.gd<>uid://cbf01dtlom2ad::::res://scripts/shaders/pixel_outline_shader.gdshader<>uid://drjvvus3wyiy6::::res://art/gun/Goblin_Pistal_Idle (1).png<>uid://btbdnpl25yidx::::res://Scenes/module_parents/gun_module_container.tscn<>uid://btl3mcuphvnxm::::res://scripts/Modules/gun/gun_module_container.gd<>uid://c2eda308bgiwh::::res://Scenes/prephabs/bullet.tscn<>uid://co7e0vmmlnm2v::::res://Scenes/module_peices/fire_basic.tscn
 ::res://Scenes/module_parents/::1760068146
@@ -554,9 +556,9 @@ player_animation.gd::GDScript/GDScript::4047325938649771730::1760068146::0::1:::
 player_cam_man.gd::GDScript/GDScript::3801127305147848099::1760068146::0::1::::<>Node2D<><>0<>0<><>::
 player_varible_stat_getter.gd::GDScript/GDScript::7962988634502238429::1760068146::0::1::::<>Node<><>0<>0<><>::
 varible_stat_getter.gd::GDScript/GDScript::6302858982681209967::1760068146::0::1::::stat_getter<>Node<><>0<>0<><>::
-::res://scripts/::1760260958
+::res://scripts/::1760459782
 bullet.gd::GDScript/GDScript::4152339347269259772::1760068147::0::1::::Bullet<>Node2D<><>0<>0<><>::
-game.gd::GDScript/GDScript::3055252266211345006::1760136421::0::1::::GAME<>Node2D<><>0<>0<><>::
+game.gd::GDScript::3055252266211345006::1760459782::0::1::::GAME<>Node2D<><>0<>0<><>::
 gun.gd::GDScript/GDScript::6689467298351500433::1760068147::0::1::::<>Node2D<><>0<>0<><>::
 multiplayer_spawner.gd::GDScript/GDScript::6093172346877206823::1760068147::0::1::::<>MultiplayerSpawner<><>0<>0<><>::
 Network_UI.gd::GDScript/GDScript::3142140129966132128::1760260958::0::1::::<>Control<><>0<>0<><>::

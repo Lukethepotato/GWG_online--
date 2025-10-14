@@ -32,3 +32,5 @@ func check_if_all_data_synced():
 		all_data_synced.emit()
 		print("it was and emmit all data synced")
 		
+
+func 		

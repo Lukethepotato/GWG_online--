@@ -19,6 +19,8 @@ func initialize(disconect_text: String):
 	detecting_inputs = true
 	
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		return
 	if detecting_inputs:
 		var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
 		add_child(load_screen)

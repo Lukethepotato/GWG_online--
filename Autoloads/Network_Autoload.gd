@@ -8,15 +8,25 @@ var steam_id: int
 var app_id: int = 3425600
 
 var lobby_locked: bool = false
+var is_monitoring =false
+var connection_monitor_timer
 
 signal party_initiated #emmits if you press join or press host 
 signal party_started #emmits if you connect to a lobby or host one
 signal peer_connected(peer_id: int)
-signal server_disconected
-signal peer_disconected(peer_id:int)
 
-#gwgs is 425600
+signal disconection(type: String, peer_id: int)
+#determining if you disconected is in GAME script
+# types 
+# "PEER"
+# "SERVER"
+# "SELF" #when you check connection and found u disconected 
 
+#gwgs is 3425600
+
+func _ready() -> void:
+	party_started.connect(_on_party_started)
+	PersonalAutoload.i_got_disconected.connect(_on_got_disconected)
 
 func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 	active_network_type = network_type
@@ -53,8 +63,6 @@ func _host():
 
 	print("host 1")
 	#this signal for whenever peer connects
-	multiplayer.peer_connected.connect(_on_peer_connected)
-	multiplayer.server_disconnected.connect(_on_server_disconected)
 	party_initiated.emit()
 	var fake_connection_time = GameAutoload.create_timer(1,true)
 	await fake_connection_time.timeout
@@ -120,21 +128,65 @@ func _on_peer_disconected(peer_id: int):
 		print("  -> I'm the server, client ", peer_id, " disconnected")
 	else:
 		print("  -> I'm a client, another client ", peer_id, " left")
-	peer_disconected.emit(peer_id)
+	disconection.emit("PEER",peer_id)
 	
 
 @rpc("authority", "call_remote", "reliable")
 func gracefull_server_shutting_down():
 	print("Server announced it's shutting down")
-	server_disconected.emit()
+	disconection.emit("SERVER", null)
 
 func _on_server_disconected():
 	# Fires on clients for ANY server disconnect reason
 	print("Server disconnected (crash/close/network)")
-	server_disconected.emit()
+	disconection.emit("SERVER")
 	PersonalAutoload.i_got_disconected.emit()
 	
 	
+
+func start_connection_monitoring():
+	if is_monitoring:
+		return
+	
+	is_monitoring = true
+	connection_monitor_timer = GameAutoload.create_timer(2,false)
+	connection_monitor_timer.timeout.connect(_check_my_connection)
+	
+func stop_connection_monitoring():
+	if not is_monitoring:
+		print("Connection monitoring already stopped")
+		return
+	
+	print("Stopping connection monitoring...")
+	is_monitoring = false
+	
+	if connection_monitor_timer:
+		connection_monitor_timer.stop()
+		
+	connection_monitor_timer = null
+	
+	
+func _check_my_connection():
+	# Check if peer still exists
+	if not multiplayer.has_multiplayer_peer():
+		print("No multiplayer peer - I disconnected")
+		disconection.emit("SELF")
+		return
+	
+	# Check connection status
+	var peer_state = multiplayer.multiplayer_peer.get_connection_status()
+	
+	match peer_state:
+		MultiplayerPeer.CONNECTION_DISCONNECTED:
+			print("Connection status: DISCONNECTED - I lost connection")
+			PersonalAutoload.i_got_disconected.emit()
+			
+		MultiplayerPeer.CONNECTION_CONNECTING:
+			print("Still connecting...")
+			
+		MultiplayerPeer.CONNECTION_CONNECTED:
+			# All good, still connected
+			pass
 
 
 func cleanup_network():
@@ -151,6 +203,16 @@ func cleanup_network():
 	if multiplayer.has_multiplayer_peer():
 		multiplayer.multiplayer_peer.close()
 		multiplayer.multiplayer_peer = null
+		
+	stop_connection_monitoring()
+	PersonalAutoload.is_network_data_synced =false
+	PersonalAutoload.player_amount_synced = 0
+	GameAutoload.dead_players.clear()
+	GameAutoload.alive_players.clear()
+	
+	
+	peer = null
+	lobby_locked = false
 
 #called on client join 
 #meant to sync miscolanois values on join that otherwise wouldn't
@@ -206,8 +268,6 @@ func _join_lobby(id: int):
 		multiplayer.multiplayer_peer = peer
 		await multiplayer.connected_to_server
 		party_started.emit()
-		multiplayer.peer_connected.connect(_on_peer_connected)
-		multiplayer.server_disconnected.connect(_on_server_disconected)
 	
 func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
 	print("lobby join 2")
@@ -218,13 +278,18 @@ func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response:
 			multiplayer.multiplayer_peer = peer
 			await multiplayer.connected_to_server 
 			party_started.emit()
-			multiplayer.server_disconnected.connect(_on_server_disconected)
-			multiplayer.peer_connected.connect(_on_peer_connected)
 	
-	
+func _on_party_started():
+	multiplayer.server_disconnected.connect(_on_server_disconected)
+	multiplayer.peer_connected.connect(_on_peer_connected)
+
 func _open_lobby_list():
 	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)
 	Steam.requestLobbyList()
+	start_connection_monitoring()
+	
+func _on_got_disconected():
+	cleanup_network()
 	
 			
 		

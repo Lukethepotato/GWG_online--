@@ -68,7 +68,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_gptag"]
 resource_name = "intro"
-length = 2.0005
+length = 0.8905
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -170,6 +170,7 @@ libraries = {
 }
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 2
 
 [node name="Control" type="Control" parent="CanvasLayer"]
 layout_mode = 3
@@ -199,9 +200,9 @@ anchor_top = 1.01761
 anchor_right = 1.0108
 anchor_bottom = 2.15861
 offset_left = 124.0
-offset_top = 62.9988
+offset_top = -209.001
 offset_right = -140.26
-offset_bottom = -135.045
+offset_bottom = -407.045
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(107, 60)
