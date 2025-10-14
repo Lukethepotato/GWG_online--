@@ -27,6 +27,7 @@ func _ready() -> void:
 	GameAutoload.game_tree_node = self
 	
 	NetworkAutoload.party_started.connect(on_party_started)
+	NetworkAutoload.disconection.connect(on_disconection)
 	PersonalAutoload.i_got_disconected.connect(on_you_disconected)
 	
 
@@ -103,6 +104,18 @@ func _change_map(new_map: int):
 func make_persistent(node):
 	get_tree().root.add_child(node)
 	# Now it won't be destroyed when scenes change
+	
+func on_disconection(type: String, peer_id: int):
+	match type:
+		"PEER":
+			#need to check if in lobby than remove player else disconect
+			pass
+		
+		"SERVER":
+			PersonalAutoload.i_got_disconected.emit()
+			
+		"SELF":
+			PersonalAutoload.i_got_disconected.emit()
 
 func on_you_disconected():
 	var disconect_scene: DISCONECTED_SCENE = disconected_prephab.instantiate()
