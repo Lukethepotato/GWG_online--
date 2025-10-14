@@ -179,7 +179,7 @@ func _check_my_connection():
 	match peer_state:
 		MultiplayerPeer.CONNECTION_DISCONNECTED:
 			print("Connection status: DISCONNECTED - I lost connection")
-			PersonalAutoload.i_got_disconected.emit()
+			disconection.emit("SELF", null)
 			
 		MultiplayerPeer.CONNECTION_CONNECTING:
 			print("Still connecting...")
