@@ -19,6 +19,7 @@ enum SYNCED_GAME_STATE { LOBBY, GAME, CARD_SELECTION, END_SCREEN}
 @export var round_win_screen_prephab: PackedScene
 @export var loading_screen_prephab: PackedScene
 @export var lobby_prephab: PackedScene
+@export var disconected_prephab: PackedScene
 
 
 #meant to put fuctions called from sever here
@@ -26,6 +27,7 @@ func _ready() -> void:
 	GameAutoload.game_tree_node = self
 	
 	NetworkAutoload.party_started.connect(on_party_started)
+	PersonalAutoload.i_got_disconected.connect(on_you_disconected)
 	
 
 #when computer joins party or just started one
@@ -78,10 +80,10 @@ func start_new_round(new_map: int):
 	
 	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
 	add_child(load_screen)
-	load_screen.initailize(current_map.map_prephab_parts)
+	load_screen.initailize_part_load(current_map.map_prephab_parts)
 	await GameAutoload.loaded
 	GameAutoload.new_round.emit(current_map)
-		
+	
 		
 @rpc("authority","call_local","reliable")
 func change_game_state(new_game_state: SYNCED_GAME_STATE):
@@ -98,5 +100,13 @@ func _change_map(new_map: int):
 	add_child(new_map_prephab)
 	current_map = all_map_resources[new_map]
 	
+func make_persistent(node):
+	get_tree().root.add_child(node)
+	# Now it won't be destroyed when scenes change
+
+func on_you_disconected():
+	var disconect_scene: DISCONECTED_SCENE = disconected_prephab.instantiate()
+	add_child(disconect_scene)
+	disconect_scene.initialize("")
 
 	

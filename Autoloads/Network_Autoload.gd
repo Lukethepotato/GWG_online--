@@ -54,6 +54,7 @@ func _host():
 	print("host 1")
 	#this signal for whenever peer connects
 	multiplayer.peer_connected.connect(_on_peer_connected)
+	multiplayer.server_disconnected.connect(_on_server_disconected)
 	party_initiated.emit()
 	var fake_connection_time = GameAutoload.create_timer(1,true)
 	await fake_connection_time.timeout
@@ -131,6 +132,7 @@ func _on_server_disconected():
 	# Fires on clients for ANY server disconnect reason
 	print("Server disconnected (crash/close/network)")
 	server_disconected.emit()
+	PersonalAutoload.i_got_disconected.emit()
 	
 	
 
@@ -197,13 +199,15 @@ func _join_lobby(id: int):
 			Steam.lobby_joined.connect(_on_lobby_joined)
 			steam_lobby_id = id
 			
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	
 	push_warning("lobby joined")
 	party_initiated.emit()
 	if active_network_type == MULTIPLAYER_NETWORK_TYPE.ENET:
 		multiplayer.multiplayer_peer = peer
 		await multiplayer.connected_to_server
 		party_started.emit()
+		multiplayer.peer_connected.connect(_on_peer_connected)
+		multiplayer.server_disconnected.connect(_on_server_disconected)
 	
 func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
 	print("lobby join 2")
@@ -214,7 +218,8 @@ func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response:
 			multiplayer.multiplayer_peer = peer
 			await multiplayer.connected_to_server 
 			party_started.emit()
-
+			multiplayer.server_disconnected.connect(_on_server_disconected)
+			multiplayer.peer_connected.connect(_on_peer_connected)
 	
 	
 func _open_lobby_list():

@@ -4,10 +4,33 @@ class_name LOAD_SCREEN
 @export var nothing_timer: float =1
 var to_instantiate: Array[PackedScene]
 
-func initailize(what_to_instantiate: Array[PackedScene]):
+func _ready() -> void:
+	var parent = get_parent()
+	if parent != get_tree().root:
+		parent.remove_child(self)
+		GameAutoload.game_tree_node.make_persistent(self)
+	# Now it won't be destroyed when scenes change
+
+func initailize_part_load(what_to_instantiate: Array[PackedScene]):
 	to_instantiate = what_to_instantiate
 	$AnimationPlayer.play("start")
 	instantiate_parts()
+		
+func initalize_scene_load(scene_load_file_path: String):
+	$AnimationPlayer.play("start")
+	await $AnimationPlayer.animation_finished
+	change_scene(scene_load_file_path)
+
+func change_scene(scene_load_file_path: String):
+	
+	var before_timer = GameAutoload.create_timer(nothing_timer, true)
+	await before_timer.timeout
+
+	get_tree().call_deferred("change_scene_to_file", scene_load_file_path)
+	
+	$AnimationPlayer.play("end")
+	await $AnimationPlayer.animation_finished
+	queue_free()
 
 func instantiate_parts():
 	var before_timer = GameAutoload.create_timer(nothing_timer,true)

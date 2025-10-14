@@ -1,3 +1,4 @@
+CanvasLayer
 Panel
 RichTextLabel
 Label
@@ -8,7 +9,6 @@ TextEdit
 OptionButton
 MenuBar
 Button
-CanvasLayer
 TextureRect
 Node2D
 Area2D

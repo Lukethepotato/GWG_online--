@@ -1,25 +1,70 @@
-[gd_scene load_steps=6 format=3 uid="uid://bkkwkqgbfaawn"]
+[gd_scene load_steps=7 format=3 uid="uid://baf8ehekmj7sv"]
 
 [ext_resource type="Script" uid="uid://d1lwt5ybrv1uk" path="res://Scenes/disconected_scene.gd" id="1_4wvn5"]
+[ext_resource type="PackedScene" uid="uid://bs5ipgy7nead4" path="res://Scenes/loading_screen.tscn" id="2_5o5mf"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fbirt"]
-bg_color = Color(0.0604636, 0.152322, 0.249547, 1)
-skew = Vector2(0.11, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1.08294e-06, 0.282782, 0.38824, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-corner_detail = 20
-shadow_color = Color(0, 0, 0, 0)
-shadow_size = 20
-shadow_offset = Vector2(6.21, 20.555)
-anti_aliasing = false
-anti_aliasing_size = 0.01
+[sub_resource type="Animation" id="Animation_sv18q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("black_back:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Panel:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(124, 63)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Panel/RichTextLabel:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_gptag"]
 resource_name = "intro"
@@ -85,88 +130,55 @@ tracks/4/keys = {
 "values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.105, 1.105), Vector2(1.1, 1.1)]
 }
 
-[sub_resource type="Animation" id="Animation_sv18q"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("black_back:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Panel:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Panel:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Panel:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(124, 63)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Panel/RichTextLabel:scale")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_47113"]
 _data = {
 &"RESET": SubResource("Animation_sv18q"),
 &"intro": SubResource("Animation_gptag")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fbirt"]
+bg_color = Color(0.0604636, 0.152322, 0.249547, 1)
+skew = Vector2(0.11, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1.08294e-06, 0.282782, 0.38824, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 20
+shadow_color = Color(0, 0, 0, 0)
+shadow_size = 20
+shadow_offset = Vector2(6.21, 20.555)
+anti_aliasing = false
+anti_aliasing_size = 0.01
+
 [node name="Disconected_scene" type="Node2D" node_paths=PackedStringArray("animation_player")]
+process_mode = 3
 script = ExtResource("1_4wvn5")
+loading_screen_prephab = ExtResource("2_5o5mf")
+start_screen_scene_path = "res://Scenes/start_screen.tscn"
 animation_player = NodePath("AnimationPlayer")
 await_input_text = "awaiting input..."
 
-[node name="Control" type="Control" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../CanvasLayer/Control")
+libraries = {
+&"": SubResource("AnimationLibrary_47113")
+}
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 487.0
 offset_bottom = 284.0
 metadata/_edit_use_anchors_ = true
 
-[node name="black_back" type="Panel" parent="Control"]
+[node name="black_back" type="Panel" parent="CanvasLayer/Control"]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.00616016
@@ -179,23 +191,23 @@ offset_right = 18.0
 offset_bottom = 0.059967
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="Control"]
+[node name="Panel" type="Panel" parent="CanvasLayer/Control"]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0308008
 anchor_top = 1.01761
 anchor_right = 1.0108
 anchor_bottom = 2.15861
-offset_left = 109.0
-offset_top = -226.0
-offset_right = -155.26
-offset_bottom = -424.044
+offset_left = 124.0
+offset_top = 62.9988
+offset_right = -140.26
+offset_bottom = -135.045
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(107, 60)
 theme_override_styles/panel = SubResource("StyleBoxFlat_fbirt")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Control/Panel"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control/Panel"]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0610329
@@ -217,9 +229,3 @@ fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-root_node = NodePath("../Control")
-libraries = {
-&"": SubResource("AnimationLibrary_47113")
-}
