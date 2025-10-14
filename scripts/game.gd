@@ -1,7 +1,9 @@
 extends Node2D
 class_name GAME
 
-enum SYNCED_GAME_STATE { LOBBY, GAME, CARD_SELECTION, END_SCREEN}
+enum SYNCED_GAME_STATE { LOBBY, GAME, END_SCREEN}
+enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
+@export var active_in_game_state: IN_GAME_STATE = IN_GAME_STATE.DORMENT
 @export var active_game_sate: SYNCED_GAME_STATE = SYNCED_GAME_STATE.LOBBY
 @export var time_left: float
 @export var current_map: map_class
@@ -101,15 +103,25 @@ func _change_map(new_map: int):
 	add_child(new_map_prephab)
 	current_map = all_map_resources[new_map]
 	
-func make_persistent(node):
-	get_tree().root.add_child(node)
-	# Now it won't be destroyed when scenes change
-	
+#func make_persistent(node):
+	#get_tree().root.add_child(node)
+	## Now it won't be destroyed when scenes change
+	#
 func on_disconection(type: String, peer_id: int):
 	match type:
 		"PEER":
-			#need to check if in lobby than remove player else disconect
-			pass
+			match active_game_sate:
+				SYNCED_GAME_STATE.GAME:
+					PersonalAutoload.i_got_disconected.emit()
+				
+				SYNCED_GAME_STATE.LOBBY:
+					if multiplayer.is_server():
+						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id, get_tree())
+						disconected_player.remove_player.rpc(peer_id)
+				SYNCED_GAME_STATE.END_SCREEN:
+					pass
+					#will probbaly do nothing here, just so the stats are kept
+					#just gotta make sure there some how removed before you go back to lobby
 		
 		"SERVER":
 			PersonalAutoload.i_got_disconected.emit()
