@@ -103,10 +103,10 @@ func _change_map(new_map: int):
 	add_child(new_map_prephab)
 	current_map = all_map_resources[new_map]
 	
-#func make_persistent(node):
-	#get_tree().root.add_child(node)
-	## Now it won't be destroyed when scenes change
-	#
+func make_persistent(node):
+	get_tree().root.add_child(node)
+	# Now it won't be destroyed when scenes change
+	
 func on_disconection(type: String, peer_id: int):
 	match type:
 		"PEER":

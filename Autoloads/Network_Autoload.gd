@@ -123,12 +123,11 @@ func _on_peer_connected(PID: int):
 # Fires on ALL peers EXCEPT the one leaving
 func _on_peer_disconected(peer_id: int):
 	print("[OTHERS] Peer ", peer_id, " left")
-	
+	disconection.emit("PEER",peer_id)
 	if multiplayer.is_server():
 		print("  -> I'm the server, client ", peer_id, " disconnected")
 	else:
 		print("  -> I'm a client, another client ", peer_id, " left")
-	disconection.emit("PEER",peer_id)
 	
 
 @rpc("authority", "call_remote", "reliable")
@@ -281,6 +280,7 @@ func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response:
 	
 func _on_party_started():
 	multiplayer.server_disconnected.connect(_on_server_disconected)
+	multiplayer.peer_disconnected.connect(_on_peer_disconected)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 
 func _open_lobby_list():
