@@ -98,3 +98,5 @@ func _change_map(new_map: int):
 	add_child(new_map_prephab)
 	current_map = all_map_resources[new_map]
 	
+
+	

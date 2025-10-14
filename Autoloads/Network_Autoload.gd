@@ -119,17 +119,19 @@ func _on_peer_disconected(peer_id: int):
 		print("  -> I'm the server, client ", peer_id, " disconnected")
 	else:
 		print("  -> I'm a client, another client ", peer_id, " left")
+	peer_disconected.emit(peer_id)
+	
 
 @rpc("authority", "call_remote", "reliable")
 func gracefull_server_shutting_down():
 	print("Server announced it's shutting down")
-	#show_message("Server is closing")
+	server_disconected.emit()
 
 func _on_server_disconected():
 	# Fires on clients for ANY server disconnect reason
 	print("Server disconnected (crash/close/network)")
-	#server_disconected.emit()
-	#i_got_disconected.emit()
+	server_disconected.emit()
+	
 	
 
 
