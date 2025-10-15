@@ -282,11 +282,11 @@ func _on_party_started():
 	multiplayer.server_disconnected.connect(_on_server_disconected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconected)
 	multiplayer.peer_connected.connect(_on_peer_connected)
+	start_connection_monitoring()
 
 func _open_lobby_list():
 	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)
 	Steam.requestLobbyList()
-	start_connection_monitoring()
 	
 func _on_got_disconected():
 	cleanup_network()

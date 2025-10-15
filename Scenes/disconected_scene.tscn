@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://baf8ehekmj7sv"]
+[gd_scene load_steps=8 format=3 uid="uid://baf8ehekmj7sv"]
 
 [ext_resource type="Script" uid="uid://d1lwt5ybrv1uk" path="res://Scenes/disconected_scene.gd" id="1_4wvn5"]
 [ext_resource type="PackedScene" uid="uid://bs5ipgy7nead4" path="res://Scenes/loading_screen.tscn" id="2_5o5mf"]
@@ -155,6 +155,8 @@ shadow_offset = Vector2(6.21, 20.555)
 anti_aliasing = false
 anti_aliasing_size = 0.01
 
+[sub_resource type="Theme" id="Theme_54k0r"]
+
 [node name="Disconected_scene" type="Node2D" node_paths=PackedStringArray("animation_player")]
 process_mode = 3
 script = ExtResource("1_4wvn5")
@@ -199,10 +201,10 @@ anchor_left = 0.0308008
 anchor_top = 1.01761
 anchor_right = 1.0108
 anchor_bottom = 2.15861
-offset_left = 124.0
-offset_top = -209.001
-offset_right = -140.26
-offset_bottom = -407.045
+offset_left = 109.0
+offset_top = -226.001
+offset_right = -155.26
+offset_bottom = -424.045
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(107, 60)
@@ -218,6 +220,7 @@ anchor_bottom = 0.912698
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(97, 50)
+theme = SubResource("Theme_54k0r")
 theme_override_colors/font_outline_color = Color(0.0835809, 5.13435e-05, 0.289119, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 15

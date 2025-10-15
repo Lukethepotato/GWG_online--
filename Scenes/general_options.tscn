@@ -1,0 +1,215 @@
+[gd_scene load_steps=6 format=3 uid="uid://7m2qi4rcw3tr"]
+
+[ext_resource type="Script" uid="uid://cpjfdd5nxkuf5" path="res://Scenes/general_options.gd" id="1_nbeu0"]
+
+[sub_resource type="Animation" id="Animation_5e717"]
+resource_name = "start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.433333, 0.64),
+"transitions": PackedFloat32Array(0.329877, 6.9644, 1),
+"update": 0,
+"values": [Vector2(531, 0), Vector2(308, 0), Vector2(377, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/Network/RichTextLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.466667, 0.633333, 0.7, 0.766667),
+"transitions": PackedFloat32Array(1, 3.605, 21.1121, 1, 3.36358),
+"update": 0,
+"values": [Vector2(0, -12), Vector2(0, -12), Vector2(-22, -12), Vector2(4.315, -12), Vector2(-1.71, -12)]
+}
+
+[sub_resource type="Animation" id="Animation_mtlf8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(376, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/Network/RichTextLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -12)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nqnrp"]
+_data = {
+&"RESET": SubResource("Animation_mtlf8"),
+&"start": SubResource("Animation_5e717")
+}
+
+[sub_resource type="Theme" id="Theme_60ddj"]
+
+[node name="general_options" type="Control" node_paths=PackedStringArray("anima_player")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 479.0
+offset_bottom = 275.0
+script = ExtResource("1_nbeu0")
+anima_player = NodePath("AnimationPlayer")
+start_anim = "start"
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_nqnrp")
+}
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.785
+anchor_right = 1.0
+anchor_bottom = 0.964
+offset_left = 154.985
+offset_right = 155.0
+offset_bottom = -0.100006
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+size_flags_stretch_ratio = 116.25
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_60ddj")
+theme_override_constants/margin_bottom = 7
+
+[node name="Network" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/outline_size = 15
+text = "                 "
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/Network"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.387
+anchor_right = 1.051
+anchor_bottom = 1.194
+offset_top = -0.00299931
+offset_right = -0.0289993
+offset_bottom = -0.0139999
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(2.575e-05, 0.178786, 0.552227, 1)
+theme_override_constants/outline_size = 18
+bbcode_enabled = true
+text = " [wave amp=50.0 freq=7.0 connected=1] Network"
+vertical_alignment = 1
+
+[node name="Settings" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = SubResource("Theme_60ddj")
+theme_override_constants/outline_size = 15
+text = "                 "
+alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer/Settings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.387
+anchor_right = 1.051
+anchor_bottom = 1.194
+offset_left = 1.0
+offset_top = -0.00299931
+offset_right = 10.481
+offset_bottom = 2.986
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+bbcode_enabled = true
+text = " [wave amp=50.0 freq=7.0 connected=1] Settings"
+vertical_alignment = 1
+
+[node name="card_selection" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = SubResource("Theme_60ddj")
+theme_override_constants/outline_size = 15
+text = "              "
+alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer/card_selection"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.387
+anchor_right = 1.051
+anchor_bottom = 1.194
+offset_left = 6.0
+offset_top = -0.00299931
+offset_right = 15.481
+offset_bottom = 2.986
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+bbcode_enabled = true
+text = " [wave amp=50.0 freq=7.0 connected=1] Deck"
+vertical_alignment = 1
+
+[node name="credits" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = SubResource("Theme_60ddj")
+theme_override_constants/outline_size = 15
+text = "                "
+alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer/credits"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.387
+anchor_right = 1.051
+anchor_bottom = 1.194
+offset_top = -3.003
+offset_right = 9.481
+offset_bottom = -0.0139999
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+bbcode_enabled = true
+text = " [wave amp=50.0 freq=7.0 connected=1] Credits"
+vertical_alignment = 1
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/MarginContainer/Network" to="." method="_on_network_pressed"]

@@ -2,18 +2,36 @@ extends Control
 @export var lobby_list_font = preload("res://Fonts/pixel_3/pixel.ttf")
 @export var lobby_list_text_size: int
 
+signal switch_off_complete
+signal switch_on_complete
+
 func _ready() -> void:
 	$Steam/Lobby_choice/Host.pressed.connect(_host_pressed)
 	$Lan/Lobby_choice/local_Host.pressed.connect(_host_pressed)
 
+func on_switched_to():
+	await get_tree().process_frame
+	$AnimationPlayer.play("start")
+	show()
+	await $AnimationPlayer.animation_finished
+	switch_on_complete.emit()
+	
+func on_switched_off():
+	await get_tree().process_frame
+	$AnimationPlayer.play("end")
+	await $AnimationPlayer.animation_finished
+	hide()
+	switch_off_complete.emit()
 
-func _switch_UI(old_UI: Node, new_UI: Node):
-	old_UI.hide()
-	new_UI.show()
+
+func _on_back_pressed() -> void:
+	$"..".switch_UI(self, $"../general_options")
 
 func _on_lan_pressed() -> void:
 	NetworkAutoload._intialize(NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.ENET)
-	_switch_UI($Server_choice, $Lan)
+	$Steam.hide()
+	$Lan.show()
+	#_switch_UI($Server_choice, $Lan)
 
 func _on_steam_pressed():
 	NetworkAutoload._intialize(NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM)
@@ -28,7 +46,9 @@ func _on_steam_pressed():
 	# Clear any existing lobbies and request new list
 	_clear_lobby_list()
 	NetworkAutoload._open_lobby_list()
-	_switch_UI($Server_choice, $Steam)
+	$Steam.show()
+	$Lan.hide()
+	#_switch_UI($Server_choice, $Steam)
 
 func _host_pressed() -> void:
 	NetworkAutoload._host()

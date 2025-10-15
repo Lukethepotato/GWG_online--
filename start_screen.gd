@@ -1,5 +1,6 @@
 extends Node2D
 class_name START_SCREEN
+signal UI_switch_complete
 
 #when party intiated emmit switch to game scene and play load animation
 # until party_started emmits
@@ -9,3 +10,32 @@ func _ready() -> void:
 	
 func on_party_initated():
 	get_tree().call_deferred("change_scene_to_file", "res://Scenes/game.tscn")
+	
+
+
+#any new UI needs a "switch_off_complete" signal thats emmited in "on_switched_off"
+#and needs "switch_on_complete" signal thats emited in "on_switched_to"
+
+#"on_switch_off" usually includes hide() and plays "end"
+#"on_switch_on" usuallu includes show() and plays "start"
+
+func switch_UI(old_UI, new_UI):
+
+	old_UI.on_switched_off()
+	await old_UI.switch_off_complete
+	
+	new_UI.on_switched_to()
+	await new_UI.switch_on_complete
+	UI_switch_complete.emit()
+
+
+func _on_steam_pressed() -> void:
+	switch_UI($general_options,$network_options )
+	await UI_switch_complete
+	$network_options._on_steam_pressed()
+
+
+func _on_enet_pressed() -> void:
+	switch_UI($general_options, $network_options)
+	await UI_switch_complete
+	$network_options._on_lan_pressed()
