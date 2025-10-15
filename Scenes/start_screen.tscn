@@ -2,35 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bjyupvac80xsv" path="res://start_screen.gd" id="1_60ddj"]
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="2_5e717"]
-[ext_resource type="Script" uid="uid://cpjfdd5nxkuf5" path="res://Scenes/general_options.gd" id="2_mtlf8"]
+[ext_resource type="Script" path="res://Scenes/general_options.gd" id="2_mtlf8"]
 [ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="3_mtlf8"]
-
-[sub_resource type="Animation" id="Animation_5e717"]
-resource_name = "start"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("PanelContainer:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.433333, 0.64),
-"transitions": PackedFloat32Array(0.329877, 6.9644, 1),
-"update": 0,
-"values": [Vector2(531, 0), Vector2(308, 0), Vector2(377, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET/RichTextLabel:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.466667, 0.633333, 0.7, 0.766667),
-"transitions": PackedFloat32Array(1, 3.605, 21.1121, 1, 3.36358),
-"update": 0,
-"values": [Vector2(0, -12), Vector2(0, -12), Vector2(-22, -12), Vector2(4.315, -12), Vector2(-1.71, -12)]
-}
 
 [sub_resource type="Animation" id="Animation_mtlf8"]
 length = 0.001
@@ -63,6 +36,33 @@ tracks/1/keys = {
 resource_name = "end"
 length = 0.054
 
+[sub_resource type="Animation" id="Animation_5e717"]
+resource_name = "start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.433333, 0.64),
+"transitions": PackedFloat32Array(0.329877, 6.9644, 1),
+"update": 0,
+"values": [Vector2(531, 0), Vector2(308, 0), Vector2(377, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET/RichTextLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.466667, 0.633333, 0.7, 0.766667),
+"transitions": PackedFloat32Array(1, 3.605, 21.1121, 1, 3.36358),
+"update": 0,
+"values": [Vector2(0, -12), Vector2(0, -12), Vector2(-22, -12), Vector2(4.315, -12), Vector2(-1.71, -12)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nqnrp"]
 _data = {
 &"RESET": SubResource("Animation_mtlf8"),
@@ -72,16 +72,16 @@ _data = {
 
 [sub_resource type="Theme" id="Theme_60ddj"]
 
-[sub_resource type="Animation" id="Animation_nqnrp"]
-resource_name = "start"
-length = 0.584
-
 [sub_resource type="Animation" id="Animation_5a7ho"]
 length = 0.001
 
 [sub_resource type="Animation" id="Animation_ssogg"]
 resource_name = "end"
 length = 0.091
+
+[sub_resource type="Animation" id="Animation_nqnrp"]
+resource_name = "start"
+length = 0.584
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ssogg"]
 _data = {
@@ -180,7 +180,7 @@ anchors_preset = -1
 anchor_top = -0.387
 anchor_right = 1.051
 anchor_bottom = 1.194
-offset_top = -0.00299931
+offset_top = -0.00300026
 offset_right = -0.0289993
 offset_bottom = -0.0139999
 grow_horizontal = 2
@@ -273,6 +273,7 @@ text = " [wave amp=50.0 freq=7.0 connected=1] Credits"
 vertical_alignment = 1
 
 [node name="network_options" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -3.0
