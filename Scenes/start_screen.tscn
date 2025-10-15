@@ -273,7 +273,6 @@ text = " [wave amp=50.0 freq=7.0 connected=1] Credits"
 vertical_alignment = 1
 
 [node name="network_options" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -3.0
@@ -394,6 +393,7 @@ size_flags_vertical = 4
 text = "back"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="network_options"]
+visible = false
 layout_mode = 0
 offset_left = 305.0
 offset_top = -26.0
