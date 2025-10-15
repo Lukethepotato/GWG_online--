@@ -31,11 +31,11 @@ func switch_UI(old_UI, new_UI):
 
 func _on_steam_pressed() -> void:
 	switch_UI($general_options,$network_options )
-	await UI_switch_complete
 	$network_options._on_steam_pressed()
+	#await UI_switch_complete
 
 
 func _on_enet_pressed() -> void:
 	switch_UI($general_options, $network_options)
-	await UI_switch_complete
 	$network_options._on_lan_pressed()
+	#await UI_switch_complete

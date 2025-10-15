@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjyupvac80xsv" path="res://start_screen.gd" id="1_60ddj"]
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="2_5e717"]
-[ext_resource type="Script" path="res://Scenes/general_options.gd" id="2_mtlf8"]
+[ext_resource type="Script" uid="uid://cpjfdd5nxkuf5" path="res://Scenes/general_options.gd" id="2_mtlf8"]
 [ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="3_mtlf8"]
 
 [sub_resource type="Animation" id="Animation_mtlf8"]
@@ -32,10 +32,6 @@ tracks/1/keys = {
 "values": [Vector2(0, -12)]
 }
 
-[sub_resource type="Animation" id="Animation_akot6"]
-resource_name = "end"
-length = 0.054
-
 [sub_resource type="Animation" id="Animation_5e717"]
 resource_name = "start"
 tracks/0/type = "value"
@@ -63,6 +59,22 @@ tracks/1/keys = {
 "values": [Vector2(0, -12), Vector2(0, -12), Vector2(-22, -12), Vector2(4.315, -12), Vector2(-1.71, -12)]
 }
 
+[sub_resource type="Animation" id="Animation_akot6"]
+resource_name = "end"
+length = 0.57
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(4.14106, 9.18959),
+"update": 0,
+"values": [Vector2(377, 0), Vector2(500, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nqnrp"]
 _data = {
 &"RESET": SubResource("Animation_mtlf8"),
@@ -74,14 +86,86 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_5a7ho"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lan:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(126, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Steam:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(126, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_ssogg"]
 resource_name = "end"
-length = 0.091
+length = 0.5985
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lan:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.433333),
+"transitions": PackedFloat32Array(8.28213, 1),
+"update": 0,
+"values": [Vector2(126, 0), Vector2(126, 290)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Steam:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.433333),
+"transitions": PackedFloat32Array(0.164938, 1.10957),
+"update": 0,
+"values": [Vector2(126, 0), Vector2(126, 290)]
+}
 
 [sub_resource type="Animation" id="Animation_nqnrp"]
 resource_name = "start"
 length = 0.584
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lan:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.25, 1),
+"update": 0,
+"values": [Vector2(126, 313), Vector2(126, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Steam:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.0980731, 1),
+"update": 0,
+"values": [Vector2(126, 290), Vector2(126, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ssogg"]
 _data = {
@@ -292,11 +376,12 @@ libraries = {
 visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 126.0
-offset_right = -192.0
-offset_bottom = -80.0
+anchor_left = 0.261
+anchor_right = 0.602
+anchor_bottom = 0.703
+offset_left = -0.0630035
+offset_right = 0.233978
+offset_bottom = -0.10701
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
