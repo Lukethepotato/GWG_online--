@@ -378,21 +378,22 @@ func on_player_really_died(died_PID: int):
 		GameAutoload.alive_players.erase(self)
 		GameAutoload.dead_players.append(self)
 		stats["DEAD"] = true
-		_enable_player(false)
 		GameAutoload.player_really_died.emit(stats["PID"])
+		_enable_player(false)
 
 #sets values of player to what you input
 func _enable_player(enable: bool):
 	
-	match enable:
-		true:
-			visible = true
-			set_process_input(true)
-			set_process_unhandled_input(true)
-		false:
-			visible = false
-			set_process_input(false)
-			set_process_unhandled_input(false)
+	if stats["PID"] == multiplayer.get_unique_id():
+		match enable:
+			true:
+				visible = true
+				set_process_input(true)
+				set_process_unhandled_input(true)
+			false:
+				visible = false
+				set_process_input(false)
+				set_process_unhandled_input(false)
 			
 		#can_move = enable
 		#can_roll = enable
