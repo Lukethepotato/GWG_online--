@@ -387,13 +387,13 @@ func _enable_player(enable: bool):
 	match enable:
 		true:
 			visible = true
-			process_mode = Node.PROCESS_MODE_INHERIT
+			set_process_input(true)
+			set_process_unhandled_input(true)
 		false:
 			visible = false
-			process_mode = Node.PROCESS_MODE_DISABLED
+			set_process_input(false)
+			set_process_unhandled_input(false)
 			
-	active_roll_state = ROLL_STATE.NOT_IN_ROLL
-	current_state = AnimationState.IDLE
 		#can_move = enable
 		#can_roll = enable
 		#gun_refrence.can_fire = enable
@@ -413,6 +413,9 @@ func on_new_round(new_map: map_class):
 	stats["ROLL_COOLDOWN"] = $round_start_stat_getter.get_roll_cooldown()
 	stats["ROLL_SPEED_MULT"] = $round_start_stat_getter.get_roll_speed_mult()
 	stats["SPEED"] = $round_start_stat_getter.get_speed()
+	active_roll_state = ROLL_STATE.NOT_IN_ROLL
+	current_state = AnimationState.IDLE
+	
 	
 	_enable_player(true)
 	

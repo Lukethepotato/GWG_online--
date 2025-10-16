@@ -33,6 +33,7 @@ func change_scene(scene_load_file_path: String):
 	
 	$AnimationPlayer.play("end")
 	await $AnimationPlayer.animation_finished
+	GameAutoload.loaded.emit()
 	queue_free()
 
 func instantiate_parts():
