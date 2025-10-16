@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://wjnu6y6kmqru"]
+[gd_scene load_steps=12 format=3 uid="uid://wjnu6y6kmqru"]
 
 [ext_resource type="Script" uid="uid://cs2twna8lsibf" path="res://scripts/multiplayer_spawner.gd" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://bjr8s8tgifoh7" path="res://scripts/game.gd" id="1_wrm1d"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://bwloxrqtynucp" path="res://Scenes/lobby.tscn" id="6_ldgsr"]
 [ext_resource type="PackedScene" uid="uid://baf8ehekmj7sv" path="res://Scenes/disconected_scene.tscn" id="7_h4fw4"]
+[ext_resource type="PackedScene" uid="uid://dovbrhj2woiay" path="res://Scenes/end_screen.tscn" id="8_ldgsr"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wrm1d"]
 properties/0/path = NodePath(".:active_game_sate")
@@ -26,6 +27,8 @@ round_win_screen_prephab = ExtResource("3_1l0tm")
 loading_screen_prephab = ExtResource("4_v158k")
 lobby_prephab = ExtResource("6_ldgsr")
 disconected_prephab = ExtResource("7_h4fw4")
+end_screen = ExtResource("8_ldgsr")
+rounds_to_win_game = 2
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")

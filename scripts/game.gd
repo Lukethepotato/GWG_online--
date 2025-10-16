@@ -8,10 +8,10 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var time_left: float
 @export var current_map: map_class
 @export var teams: Array[Dictionary] = [ #syncronized on change by multiplayer syncronizer
-	{"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": [], "KEY": 0},
-	{"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": [], "KEY": 1},
-	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": [], "KEY": 2},
-	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [], "KEY": 3},
+	{"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": [], "ROUNDS_WON" : 0, "KEY": 0},
+	{"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : 0, "KEY": 1},
+	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : 0, "KEY": 2},
+	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : 0, "KEY": 3},
 ]
 
 
@@ -22,6 +22,9 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var loading_screen_prephab: PackedScene
 @export var lobby_prephab: PackedScene
 @export var disconected_prephab: PackedScene
+@export var end_screen: PackedScene
+
+@export var rounds_to_win_game: int = 5
 
 
 #meant to put fuctions called from sever here
@@ -60,19 +63,31 @@ func round_win_check(PID):
 			return
 	print("winner found")
 	on_round_win.rpc(current_winner_team)
+	
 			
 @rpc("call_local","authority")
 func on_round_win(round_winner: int):
 	print(round_winner)
 	var winning_team: Dictionary = teams[round_winner]
-	for i in winning_team["TEAM_PLAYERS_PIDS"]:
-		var winning_player: PLAYER = GameAutoload.get_player_from_PID(i, get_tree())
-		winning_player.game_stats["GAMES_WON"] +=1
-	
+	#for i in winning_team["TEAM_PLAYERS_PIDS"]:
+		#var winning_player: PLAYER = GameAutoload.get_player_from_PID(i, get_tree())
+		#winning_player.game_stats["ROUNDS_WON"] +=1
+		
+	teams[round_winner]["ROUNDS_WON"] += 1
 	var round_win_screen: round_end_screen = round_win_screen_prephab.instantiate()
 	add_child(round_win_screen)
 	round_win_screen.initailize(round_winner)
-	GameAutoload.round_end.emit(round_winner)
+	
+	if teams[round_winner]["ROUNDS_WON"] >= rounds_to_win_game:
+		if multiplayer.is_server():
+			on_game_over.rpc()
+	else:
+		GameAutoload.round_end.emit(round_winner)
+	
+@rpc("authority","call_local","reliable")
+func on_game_over():
+	var _end_screen = end_screen.instantiate()
+	add_child(_end_screen)
 
 @rpc("call_local", "authority")
 func start_new_round(new_map: int):

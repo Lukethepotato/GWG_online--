@@ -86,7 +86,7 @@ var last_faced_direction : Vector2
 	"DEATHS": 0,
 	"KILLS": 0,
 	"DAMAGE_DONE": 0,
-	"GAMES_WON": 0
+	#"GAMES_WON": 0 #held in team stats
 	}
 
 @export var team_key_refrence: int = -1

@@ -30,10 +30,9 @@ func change_scene(scene_load_file_path: String):
 	await before_timer.timeout
 
 	get_tree().call_deferred("change_scene_to_file", scene_load_file_path)
-	
+	GameAutoload.loaded.emit()
 	$AnimationPlayer.play("end")
 	await $AnimationPlayer.animation_finished
-	GameAutoload.loaded.emit()
 	queue_free()
 
 func instantiate_parts():
@@ -49,7 +48,6 @@ func instantiate_parts():
 			await cooldown_timer.timeout
 	
 	$AnimationPlayer.play("end")
- 	
-	await $AnimationPlayer.animation_finished
 	GameAutoload.loaded.emit()
+	await $AnimationPlayer.animation_finished
 	queue_free()

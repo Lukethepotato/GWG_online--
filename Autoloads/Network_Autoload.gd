@@ -140,9 +140,40 @@ func _on_server_disconected():
 	print("Server disconnected (crash/close/network)")
 	disconection.emit("SERVER")
 	PersonalAutoload.i_got_disconected.emit()
+
+#supposed to only call on client leaving
+func graceful_client_disconnect():
+	if !multiplayer.is_server():
+		print("Client disconnecting gracefully")
+		# Notify server we're leaving
+		notify_network_leaving.rpc()
+		# Give time for RPC to send
+		await get_tree().create_timer(0.5).timeout
+		
+	# Clean up and disconnect
+		cleanup_network()
 	
+		if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM and steam_lobby_id:
+			Steam.leaveLobby(steam_lobby_id)
+		
+		var loading_screen_prephab = preload("res://Scenes/loading_screen.tscn")
+		var loading_screen:LOAD_SCREEN = loading_screen_prephab.instantiate()
+		loading_screen.initalize_scene_load("res://Scenes/start_screen.tscn")
 	
 
+#recieved from client leaving and called on all devices
+@rpc("any_peer", "call_remote", "reliable")
+func notify_network_leaving():
+	var peer_id = multiplayer.get_remote_sender_id()
+	disconection.emit("PEER", peer_id)
+	print("Client ", peer_id, " is leaving gracefully")
+	# Server can handle cleanup here if needed
+	#multiplayer.multiplayer_peer.disconnect_peer(peer_id)
+	# Leave Steam lobby if using Steam
+	
+	print("Graceful disconnect complete")
+	
+	
 func start_connection_monitoring():
 	if is_monitoring:
 		return
