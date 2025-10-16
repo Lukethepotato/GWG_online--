@@ -383,11 +383,17 @@ func on_player_really_died(died_PID: int):
 
 #sets values of player to what you input
 func _enable_player(enable: bool):
+	
 	match enable:
 		true:
+			visible = true
 			process_mode = Node.PROCESS_MODE_INHERIT
 		false:
+			visible = false
 			process_mode = Node.PROCESS_MODE_DISABLED
+			
+	active_roll_state = ROLL_STATE.NOT_IN_ROLL
+	current_state = AnimationState.IDLE
 		#can_move = enable
 		#can_roll = enable
 		#gun_refrence.can_fire = enable
@@ -407,8 +413,6 @@ func on_new_round(new_map: map_class):
 	stats["ROLL_COOLDOWN"] = $round_start_stat_getter.get_roll_cooldown()
 	stats["ROLL_SPEED_MULT"] = $round_start_stat_getter.get_roll_speed_mult()
 	stats["SPEED"] = $round_start_stat_getter.get_speed()
-	active_roll_state = ROLL_STATE.NOT_IN_ROLL
-	current_state = AnimationState.IDLE
 	
 	_enable_player(true)
 	
@@ -418,8 +422,7 @@ func on_new_round(new_map: map_class):
 		
 #called on all players on all devices at same time
 func on_round_end():
-	if stats["DEAD"] == false:
-		_enable_player(false)
+	_enable_player(false)
 
 @rpc("call_local","reliable")
 func change_gun(PID: int, new_gun_prephab: PackedScene):

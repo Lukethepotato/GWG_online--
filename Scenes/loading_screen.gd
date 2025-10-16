@@ -47,8 +47,8 @@ func instantiate_parts():
 				
 			await cooldown_timer.timeout
 	
-	GameAutoload.loaded.emit()
 	$AnimationPlayer.play("end")
  	
 	await $AnimationPlayer.animation_finished
+	GameAutoload.loaded.emit()
 	queue_free()
