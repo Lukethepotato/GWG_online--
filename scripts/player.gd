@@ -364,11 +364,7 @@ func on_player_died(died_PID: int):
 				position = current_map.spawn_points[randf_range(0, current_map.spawn_points.size() -1)]
 		else:
 			#data for when player actually dies
-			GameAutoload.alive_players.erase(self)
-			GameAutoload.dead_players.append(self)
-			stats["DEAD"] = true
-			GameAutoload.player_really_died.emit(stats["PID"])
-			_enable_player(false)
+			on_player_really_died(died_PID)
 
 #technicly the died PID check is pointless since its already filtered through
 # where its called but who cares
@@ -384,13 +380,17 @@ func on_player_really_died(died_PID: int):
 func _enable_player(enable: bool):
 	match enable:
 		true:
+
 			visible = true
 			set_process_input(true)
 			set_process_unhandled_input(true)
+			process_mode = Node.PROCESS_MODE_INHERIT
 		false:
+		
 			visible = false
 			set_process_input(false)
 			set_process_unhandled_input(false)
+			process_mode = Node.PROCESS_MODE_DISABLED
 			
 		#can_move = enable
 		#can_roll = enable
@@ -413,7 +413,7 @@ func on_new_round(new_map: map_class):
 	stats["SPEED"] = $round_start_stat_getter.get_speed()
 	active_roll_state = ROLL_STATE.NOT_IN_ROLL
 	current_state = AnimationState.IDLE
-	
+	input_vector = Vector2(0,0)
 	
 	_enable_player(true)
 	
