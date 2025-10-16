@@ -383,10 +383,15 @@ func on_player_really_died(died_PID: int):
 
 #sets values of player to what you input
 func _enable_player(enable: bool):
-		can_move = enable
-		can_roll = enable
-		gun_refrence.can_fire = enable
-		visible = enable
+	match enable:
+		true:
+			process_mode = Node.PROCESS_MODE_INHERIT
+		false:
+			process_mode = Node.PROCESS_MODE_DISABLED
+		#can_move = enable
+		#can_roll = enable
+		#gun_refrence.can_fire = enable
+		#visible = enable
 
 
 #called on all players on all devices at same time

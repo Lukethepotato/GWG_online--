@@ -41,8 +41,9 @@ properties/1/path = NodePath("Animated_gun_sprite:flip_v")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="Gun" type="Node2D"]
+[node name="Gun" type="Node2D" node_paths=PackedStringArray("module_refrence")]
 script = ExtResource("1_jaohv")
+module_refrence = NodePath("Gun_module_container")
 
 [node name="Fire_point" type="Marker2D" parent="."]
 position = Vector2(21, -1)
@@ -59,6 +60,7 @@ gun_name = "PISTOL"
 bullet_prephab = ExtResource("4_6770m")
 bullet_speed = 16.0
 bullet_damage = 50
+active_gun_type = 1
 fire_cooldown_time = 0.2
 chamber_size = 6
 reload_time = 2.0
