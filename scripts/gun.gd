@@ -1,16 +1,12 @@
 extends Node2D
+class_name GUN
 
 #enum gun_state {IDLE, COOLDOWN, RELOADING}
 #@export var active_gun_state: gun_state = gun_state.IDLE
 var can_fire: bool = true
 signal cooldown_over
 
-@export var module_paths: Dictionary = {
-	"FIRE": null,
-	"CHARGE": null,
-	"RELEASE": null,
-	"AUTOMATIC": null,
-	}
+@export var module_refrence: GUN_MODULE
 
 func _process(delta: float) -> void:
 	if !is_multiplayer_authority():
@@ -19,9 +15,14 @@ func _process(delta: float) -> void:
 	_gun_handling()
 	
 func _handling_inputs():
-	if module_paths.get("FIRE") != null:
-		if Input.is_action_pressed("fire"):
-			_fire()
+	match module_refrence.active_gun_type:
+		module_refrence.TYPES_OF_GUNS.SINGLE_SHOT:
+			if Input.is_action_pressed("fire"):
+				_fire()
+		module_refrence.TYPES_OF_GUNS.CHARGE_RELEASE:
+			pass
+			#input.held or sum
+			#road work ahead
 		
 
 func _gun_handling():

@@ -72,6 +72,7 @@ func on_round_win(round_winner: int):
 	var round_win_screen: round_end_screen = round_win_screen_prephab.instantiate()
 	add_child(round_win_screen)
 	round_win_screen.initailize(round_winner)
+	GameAutoload.round_end.emit(round_winner)
 
 @rpc("call_local", "authority")
 func start_new_round(new_map: int):

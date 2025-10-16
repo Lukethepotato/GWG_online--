@@ -12,6 +12,7 @@ enum AnimationState {
 var last_state: AnimationState = AnimationState.IDLE
 var current_animation_set: String = "BASIC" # Animation sets for different player states (normal, powered up, etc.)
 var current_animation: String
+
 #var input_buffer: float = .5
 
 @export var animation_sets: Dictionary ={
@@ -46,6 +47,8 @@ var current_animation: String
 #roll_stuff
 
 var can_roll = true
+var can_move = true
+
 enum ROLL_STATE {NOT_IN_ROLL, SAFE_ROLL, UNSAFE_ROLL}
 @export var active_roll_state: ROLL_STATE = ROLL_STATE.NOT_IN_ROLL
 
@@ -77,8 +80,7 @@ enum ROLL_STATE {NOT_IN_ROLL, SAFE_ROLL, UNSAFE_ROLL}
 var last_faced_direction : Vector2
 
 #Gun
-@export var initial_gun_module: Node2D
-@export var current_gun_module: Node2D 
+@export var gun_refrence: GUN
 
 @export var game_stats: Dictionary = {
 	"DEATHS": 0,
@@ -110,6 +112,7 @@ func _ready() -> void:
 	GameAutoload.alive_players.append(self)
 	GameAutoload.player_died.connect(on_player_died)
 	GameAutoload.new_round.connect(on_new_round)
+	GameAutoload.round_end.connect(on_new_round)
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
 
 		#return
@@ -368,6 +371,22 @@ func on_player_died(died_PID: int):
 			visible = false
 			GameAutoload.player_really_died.emit(stats["PID"])
 
+#technicly the died PID check is pointless since its already filtered through
+# where its called but who cares
+func on_player_really_died(died_PID: int):
+	if died_PID == stats["PID"]:
+		GameAutoload.alive_players.erase(self)
+		GameAutoload.dead_players.append(self)
+		stats["DEAD"] = true
+		_enable_player(false)
+		GameAutoload.player_really_died.emit(stats["PID"])
+
+#sets values of player to what you input
+func _enable_player(enable: bool):
+		can_move = enable
+		can_roll = enable
+		gun_refrence.can_fire = enable
+		visible = enable
 
 
 #called on all players on all devices at same time
@@ -383,25 +402,31 @@ func on_new_round(new_map: map_class):
 	stats["ROLL_COOLDOWN"] = $round_start_stat_getter.get_roll_cooldown()
 	stats["ROLL_SPEED_MULT"] = $round_start_stat_getter.get_roll_speed_mult()
 	stats["SPEED"] = $round_start_stat_getter.get_speed()
-	 
-	process_mode = Node.PROCESS_MODE_INHERIT
-	visible = true
+	active_roll_state = ROLL_STATE.NOT_IN_ROLL
+	current_state = AnimationState.IDLE
+	
+	_enable_player(true)
+	
 	if is_multiplayer_authority():
 		position = current_map.spawn_points[randf_range(0, current_map.spawn_points.size() -1)]
 		#this ok cuz its synced through node
-
+		
+#called on all players on all devices at same time
+func on_round_end():
+	if stats["DEAD"] == false:
+		_enable_player(false)
 
 @rpc("call_local","reliable")
 func change_gun(PID: int, new_gun_prephab: PackedScene):
 	if PID == get_multiplayer_authority():
-		if current_gun_module != null:
-			current_gun_module.queue_free()
+		if gun_refrence != null:
+			gun_refrence.queue_free()
 			
 		var new_gun: Node2D = new_gun_prephab.instantiate()
 		add_child(new_gun)
 		
 		new_gun.set_multiplayer_authority(int(str(name)))
-		current_gun_module = new_gun
+		gun_refrence = new_gun
 
 @rpc("authority","call_local","reliable")
 func remove_player(remove_PID: int):

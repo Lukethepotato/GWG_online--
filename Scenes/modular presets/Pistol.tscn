@@ -43,12 +43,6 @@ properties/1/replication_mode = 1
 
 [node name="Gun" type="Node2D"]
 script = ExtResource("1_jaohv")
-module_paths = {
-"AUTOMATIC": null,
-"CHARGE": null,
-"FIRE": NodePath("Gun_module_container/FIRE"),
-"RELEASE": null
-}
 
 [node name="Fire_point" type="Marker2D" parent="."]
 position = Vector2(21, -1)

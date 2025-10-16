@@ -1,5 +1,9 @@
-Button
+AnimatedSprite2D
+Panel
+Control
 AnimationPlayer
+CanvasLayer
+Button
 RichTextLabel
 MarginContainer
 PanelContainer
@@ -8,7 +12,4 @@ ScrollContainer
 VBoxContainer
 TextureButton
 Container
-Control
-CanvasLayer
-Panel
 Label

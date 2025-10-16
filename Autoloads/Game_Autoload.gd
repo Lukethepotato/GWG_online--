@@ -8,6 +8,7 @@ signal game_started(new_map: map_class)
 signal player_died(PID: int)
 signal player_really_died(PID: int) #when player die with no lives left
 signal player_shot(damage: int, position: Vector2, bullet_type: String) 
+signal round_end(winner_team: int) #emmited after win screen instantiated
 signal new_round(new_map: map_class)
 signal loaded #called once all intsiated but before "end" anim
 signal game_state_changed(new_state, old_state)

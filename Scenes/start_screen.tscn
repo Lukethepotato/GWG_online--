@@ -32,6 +32,22 @@ tracks/1/keys = {
 "values": [Vector2(0, -12)]
 }
 
+[sub_resource type="Animation" id="Animation_akot6"]
+resource_name = "end"
+length = 0.57
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(4.14106, 9.18959),
+"update": 0,
+"values": [Vector2(377, 0), Vector2(500, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_5e717"]
 resource_name = "start"
 tracks/0/type = "value"
@@ -57,22 +73,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 3.605, 21.1121, 1, 3.36358),
 "update": 0,
 "values": [Vector2(0, -12), Vector2(0, -12), Vector2(-22, -12), Vector2(4.315, -12), Vector2(-1.71, -12)]
-}
-
-[sub_resource type="Animation" id="Animation_akot6"]
-resource_name = "end"
-length = 0.57
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("PanelContainer:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(4.14106, 9.18959),
-"update": 0,
-"values": [Vector2(377, 0), Vector2(500, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nqnrp"]
