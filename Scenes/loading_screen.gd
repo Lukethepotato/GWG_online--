@@ -20,6 +20,7 @@ func initailize_part_load(what_to_instantiate: Array[PackedScene]):
 	show()
 	$AnimationPlayer.play("start")
 	instantiate_parts()
+	
 		
 func initalize_scene_load(scene_load_file_path: String):
 	await GameAutoload.game_tree_node.get_tree().process_frame
@@ -27,6 +28,7 @@ func initalize_scene_load(scene_load_file_path: String):
 	$AnimationPlayer.play("start")
 	await $AnimationPlayer.animation_finished
 	change_scene(scene_load_file_path)
+	
 
 func change_scene(scene_load_file_path: String):
 	
