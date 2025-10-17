@@ -31,7 +31,7 @@ func player_readied_up():
 	if players_readied_up >= player_count:
 		
 		var loading_screen:LOAD_SCREEN = loading_screen_prephab.instantiate()
-		loading_screen.initalize_scene_load("res://Scenes/game.tscn", NetworkAutoload.party_started)
+		loading_screen.initalize_scene_load("res://Scenes/game.tscn")
 		GameAutoload.game_tree_node.add_child(loading_screen)
 
 

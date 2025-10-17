@@ -41,6 +41,6 @@ func gracefull_disconect():
 	NetworkAutoload.cleanup_network()
 	
 	var loading_screen:LOAD_SCREEN = preload("res://Scenes/loading_screen.tscn").instantiate()
-	loading_screen.initalize_scene_load("res://Scenes/start_screen.tscn", null)
+	loading_screen.initalize_scene_load("res://Scenes/start_screen.tscn")
 	GameAutoload.game_tree_node.add_child(loading_screen)
 		
