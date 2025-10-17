@@ -94,6 +94,9 @@ func on_game_over():
 	
 	var final_rankings: Array[int] #havent figured out ranking code yet
 	GameAutoload.game_ended.emit(final_rankings)
+	if multiplayer.is_server():
+		
+		remove_all_players.rpc()
 
 @rpc("call_local", "authority")
 func start_new_round(new_map: int):
@@ -141,9 +144,10 @@ func on_disconection(type: String, peer_id: int):
 						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id, get_tree())
 						disconected_player.remove_player.rpc(peer_id)
 				SYNCED_GAME_STATE.END_SCREEN:
-					if multiplayer.is_server():
-						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id, get_tree())
-						disconected_player.remove_player.rpc(peer_id)
+					pass
+					#if multiplayer.is_server():
+						#var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id, get_tree())
+						#disconected_player.remove_player.rpc(peer_id)
 						
 					#just gotta make sure all data and results put on stuff second game ends
 					
@@ -153,6 +157,11 @@ func on_disconection(type: String, peer_id: int):
 			
 		"SELF":
 			PersonalAutoload.i_got_disconected.emit()
+@rpc("authority","call_local","reliable")
+func remove_all_players():
+	for player in get_tree().get_nodes_in_group("player_nodes"):
+		var pid: int = player.stats["PID"]
+		player.remove_player.rpc(pid)
 
 func on_you_disconected():
 	var disconect_scene: DISCONECTED_SCENE = disconected_prephab.instantiate()

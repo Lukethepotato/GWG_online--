@@ -1109,16 +1109,9 @@ slide_on_ceiling = false
 floor_constant_speed = true
 platform_on_leave = 2
 script = ExtResource("1_6lwbj")
-current_state = null
-animation_sets = null
 safe_roll_speed = 1
 unsafe_roll_speed = 50
 health_node = NodePath("Health")
-stats = null
-steam_stats = null
-input_vector = null
-game_stats = null
-team_key_refrence = null
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent")]

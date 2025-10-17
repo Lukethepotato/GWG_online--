@@ -439,11 +439,10 @@ func change_gun(PID: int, new_gun_prephab: PackedScene):
 
 @rpc("authority","call_local","reliable")
 func remove_player(remove_PID: int):
-	if GameAutoload.game_tree_node.active_game_sate ==GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY:
-		if stats["PID"] == remove_PID:
-			GameAutoload.alive_players.erase(self)
-			GameAutoload.dead_players.erase(self)
-			GameAutoload.game_tree_node.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].erase(remove_PID)
-			queue_free()
-	else:
-		print("shouldn't being destroying players should just disconect them, unless its end of game")
+	if stats["PID"] == remove_PID:
+		GameAutoload.alive_players.erase(self)
+		GameAutoload.dead_players.erase(self)
+		GameAutoload.game_tree_node.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].erase(remove_PID)
+		queue_free()
+	#else:
+		#print("shouldn't being destroying players should just disconect them, unless its end of game")

@@ -134,10 +134,10 @@ func gracefull_server_shutting_down():
 	if multiplayer.is_server():
 		print("server disconnecting gracefully")
 		# Notify server we're leaving
-		
 		notify_network_leaving.rpc()
 		
 		# Give time for RPC to send
+		GameAutoload.game_tree_node.remove_all_players.rpc()
 		await get_tree().create_timer(0.5).timeout
 		
 	# Clean up and disconnect
