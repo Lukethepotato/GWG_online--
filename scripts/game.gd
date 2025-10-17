@@ -87,12 +87,16 @@ func on_round_win(round_winner: int):
 @rpc("authority","call_local","reliable")
 func on_game_over():
 	
-	var _end_screen = end_screen.instantiate()
+	var _end_screen: END_SCREEN = end_screen.instantiate()
 	add_child(_end_screen)
+	
+	var final_rankings: Array[int] #havent figured out ranking code yet
+	var player_count: int = get_tree().get_nodes_in_group("player_nodes").size()
+	#this is temmparary untill I get final rankings and can use that
+	_end_screen.initialize(player_count)
 	
 	active_game_sate = SYNCED_GAME_STATE.END_SCREEN
 	
-	var final_rankings: Array[int] #havent figured out ranking code yet
 	GameAutoload.game_ended.emit(final_rankings)
 	if multiplayer.is_server():
 		

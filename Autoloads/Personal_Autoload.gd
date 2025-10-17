@@ -32,3 +32,15 @@ func check_if_all_data_synced():
 		all_data_synced.emit()
 		print("it was and emmit all data synced")
 		
+		
+func gracefull_disconect():
+	if multiplayer.is_server():
+		multiplayer.multiplayer_peer.close()
+	else:
+		multiplayer.multiplayer_peer.disconnect_peer(1)
+	NetworkAutoload.cleanup_network()
+	
+	var loading_screen:LOAD_SCREEN = preload("res://Scenes/loading_screen.tscn").instantiate()
+	loading_screen.initalize_scene_load("res://Scenes/start_screen.tscn")
+	GameAutoload.game_tree_node.add_child(loading_screen)
+		

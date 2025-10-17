@@ -14,8 +14,8 @@ func _ready() -> void:
 		#.queue_free()
 	anim_player.play("start")
 	
-func initialize():
-	pass
+func initialize(_player_count: int):
+	player_count = _player_count
 	#needs to be lots here since all player data is deleted
 	
 func _on_ready_up_pressed() -> void:
@@ -23,13 +23,16 @@ func _on_ready_up_pressed() -> void:
 		return
 	else:
 		ready_up_pressed = true
+	player_readied_up.rpc()
 		
 @rpc("any_peer","call_local","reliable")
 func player_readied_up():
 	players_readied_up += 1
 	if players_readied_up >= player_count:
-		#go back to lobby
-		pass
+		
+		var loading_screen:LOAD_SCREEN = loading_screen_prephab.instantiate()
+		loading_screen.initalize_scene_load("res://Scenes/game.tscn")
+		GameAutoload.game_tree_node.add_child(loading_screen)
 
 
 func _on_quit_pressed() -> void:
@@ -48,12 +51,5 @@ func somone_pressed_quit():
 	quit_pressed = true
 	anim_player.play("Quit")
 	await anim_player.animation_finished
-	if multiplayer.is_server():
-		multiplayer.multiplayer_peer.close()
-	else:
-		multiplayer.multiplayer_peer.disconnect_peer(1)
-	NetworkAutoload.cleanup_network()
 	
-	var loading_screen:LOAD_SCREEN = loading_screen_prephab.instantiate()
-	loading_screen.initalize_scene_load("res://Scenes/start_screen.tscn")
-	GameAutoload.game_tree_node.add_child(loading_screen)
+	PersonalAutoload.gracefull_disconect()
