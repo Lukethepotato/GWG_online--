@@ -29,7 +29,7 @@ ease = 2
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6lwbj"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
-properties/0/replication_mode = 1
+properties/0/replication_mode = 2
 properties/1/path = NodePath(".:active_roll_state")
 properties/1/spawn = true
 properties/1/replication_mode = 1
@@ -600,8 +600,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0kyhe"]
-size = Vector2(14, 14)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jjmr6"]
+radius = 6.0
+height = 20.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0kyhe"]
 radius = 8.5
@@ -1103,8 +1104,10 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_node") groups=["player_nodes"]]
+motion_mode = 1
 slide_on_ceiling = false
-floor_stop_on_slope = false
+floor_constant_speed = true
+platform_on_leave = 2
 script = ExtResource("1_6lwbj")
 current_state = null
 animation_sets = null
@@ -1146,7 +1149,8 @@ sprite_frames = SubResource("SpriteFrames_6lwbj")
 animation = &"idle"
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_0kyhe")
+physics_interpolation_mode = 2
+shape = SubResource("CapsuleShape2D_jjmr6")
 
 [node name="Area2D" type="Area2D" parent="."]
 

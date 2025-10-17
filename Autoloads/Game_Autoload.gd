@@ -12,6 +12,7 @@ signal round_end(winner_team: int) #emmited after win screen instantiated
 signal new_round(new_map: map_class)
 signal loaded #called once all intsiated but before "end" anim
 signal game_state_changed(new_state, old_state)
+signal game_ended(final_rankings: Array[int])
 
 var dead_players: Array[PLAYER]
 var alive_players: Array[PLAYER]

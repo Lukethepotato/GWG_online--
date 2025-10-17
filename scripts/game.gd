@@ -74,20 +74,26 @@ func on_round_win(round_winner: int):
 		#winning_player.game_stats["ROUNDS_WON"] +=1
 		
 	teams[round_winner]["ROUNDS_WON"] += 1
-	var round_win_screen: round_end_screen = round_win_screen_prephab.instantiate()
-	add_child(round_win_screen)
-	round_win_screen.initailize(round_winner)
 	
 	if teams[round_winner]["ROUNDS_WON"] >= rounds_to_win_game:
 		if multiplayer.is_server():
 			on_game_over.rpc()
 	else:
+		var round_win_screen: round_end_screen = round_win_screen_prephab.instantiate()
+		add_child(round_win_screen)
+		round_win_screen.initailize(round_winner)
 		GameAutoload.round_end.emit(round_winner)
 	
 @rpc("authority","call_local","reliable")
 func on_game_over():
+	
 	var _end_screen = end_screen.instantiate()
 	add_child(_end_screen)
+	
+	active_game_sate = SYNCED_GAME_STATE.END_SCREEN
+	
+	var final_rankings: Array[int] #havent figured out ranking code yet
+	GameAutoload.game_ended.emit(final_rankings)
 
 @rpc("call_local", "authority")
 func start_new_round(new_map: int):
@@ -135,9 +141,12 @@ func on_disconection(type: String, peer_id: int):
 						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id, get_tree())
 						disconected_player.remove_player.rpc(peer_id)
 				SYNCED_GAME_STATE.END_SCREEN:
-					pass
-					#will probbaly do nothing here, just so the stats are kept
-					#just gotta make sure there some how removed before you go back to lobby
+					if multiplayer.is_server():
+						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id, get_tree())
+						disconected_player.remove_player.rpc(peer_id)
+						
+					#just gotta make sure all data and results put on stuff second game ends
+					
 		
 		"SERVER":
 			PersonalAutoload.i_got_disconected.emit()
