@@ -138,7 +138,7 @@ func gracefull_server_shutting_down():
 		notify_network_leaving.rpc()
 		
 		# Give time for RPC to send
-		#await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(0.5).timeout
 		
 	# Clean up and disconnect
 		
@@ -167,7 +167,7 @@ func graceful_client_disconnect():
 		print("Client disconnecting gracefully")
 		# Notify server we're leaving
 		
-		if peer != null:
+		if MultiplayerPeer.CONNECTION_CONNECTED:
 			notify_network_leaving.rpc()
 		
 		# Give time for RPC to send
