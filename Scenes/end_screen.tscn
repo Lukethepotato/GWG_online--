@@ -2679,12 +2679,13 @@ offset_top = 198.0
 offset_right = 293.0
 offset_bottom = 238.0
 
-[node name="lobby" type="Button" parent="Control/HBoxContainer"]
+[node name="ready up" type="Button" parent="Control/HBoxContainer"]
 layout_mode = 2
-text = "Lobby"
+text = "Ready up"
 
 [node name="Quit" type="Button" parent="Control/HBoxContainer"]
 layout_mode = 2
 text = "Quit"
 
+[connection signal="pressed" from="Control/HBoxContainer/ready up" to="." method="_on_ready_up_pressed"]
 [connection signal="pressed" from="Control/HBoxContainer/Quit" to="." method="_on_quit_pressed"]
