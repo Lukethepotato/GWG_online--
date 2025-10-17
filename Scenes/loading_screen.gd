@@ -4,6 +4,9 @@ class_name LOAD_SCREEN
 @export var nothing_timer: float =1
 var to_instantiate: Array[PackedScene]
 
+func _enter_tree() -> void:
+	hide()
+
 func _ready() -> void:
 	var parent = get_parent()
 	if parent != get_tree().root:
@@ -14,14 +17,14 @@ func _ready() -> void:
 func initailize_part_load(what_to_instantiate: Array[PackedScene]):
 	to_instantiate = what_to_instantiate
 	await GameAutoload.game_tree_node.get_tree().process_frame
-	$AnimationPlayer.play("start")
 	show()
+	$AnimationPlayer.play("start")
 	instantiate_parts()
 		
 func initalize_scene_load(scene_load_file_path: String):
 	await GameAutoload.game_tree_node.get_tree().process_frame
-	$AnimationPlayer.play("start")
 	show()
+	$AnimationPlayer.play("start")
 	await $AnimationPlayer.animation_finished
 	change_scene(scene_load_file_path)
 

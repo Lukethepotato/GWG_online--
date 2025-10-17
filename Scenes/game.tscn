@@ -28,7 +28,7 @@ loading_screen_prephab = ExtResource("4_v158k")
 lobby_prephab = ExtResource("6_ldgsr")
 disconected_prephab = ExtResource("7_h4fw4")
 end_screen = ExtResource("8_ldgsr")
-rounds_to_win_game = 2
+rounds_to_win_game = 1
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")

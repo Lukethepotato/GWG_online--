@@ -167,7 +167,8 @@ func graceful_client_disconnect():
 		print("Client disconnecting gracefully")
 		# Notify server we're leaving
 		
-		notify_network_leaving.rpc()
+		if peer != null:
+			notify_network_leaving.rpc()
 		
 		# Give time for RPC to send
 		#await get_tree().create_timer(0.5).timeout
