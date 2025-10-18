@@ -15,6 +15,7 @@ func _ready() -> void:
 	# Now it won't be destroyed when scenes change
 
 func initailize_part_load(what_to_instantiate: Array[PackedScene]):
+	MPLogger.print_info("LOAD_SCREEN: started part load")
 	to_instantiate = what_to_instantiate
 	await GameAutoload.game_tree_node.get_tree().process_frame
 	show()
@@ -23,6 +24,7 @@ func initailize_part_load(what_to_instantiate: Array[PackedScene]):
 	
 		
 func initalize_scene_load(scene_load_file_path: String):
+	MPLogger.print_info("LOAD_SCREEN: started scene load")
 	await GameAutoload.game_tree_node.get_tree().process_frame
 	show()
 	$AnimationPlayer.play("start")
@@ -38,7 +40,9 @@ func change_scene(scene_load_file_path: String):
 	get_tree().call_deferred("change_scene_to_file", scene_load_file_path)
 	GameAutoload.loaded.emit()
 	$AnimationPlayer.play("end")
+	MPLogger.print_info("LOAD_SCREEN: emmit loaded")
 	await $AnimationPlayer.animation_finished
+	MPLogger.print_info("LOAD_SCREEN: quefree")
 	queue_free()
 
 func instantiate_parts():
@@ -55,5 +59,7 @@ func instantiate_parts():
 	
 	$AnimationPlayer.play("end")
 	GameAutoload.loaded.emit()
+	MPLogger.print_info("LOAD_SCREEN: emmit loaded")
 	await $AnimationPlayer.animation_finished
+	MPLogger.print_info("LOAD_SCREEN: quefree")
 	queue_free()

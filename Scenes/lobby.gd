@@ -79,4 +79,5 @@ func server_started_game(random_map_index: int):
 	
 	if multiplayer.is_server():
 		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME)
+		
 	queue_free()

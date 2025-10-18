@@ -96,7 +96,6 @@ signal died #for when
 
 func _ready() -> void:
 	
-	print("READY!!")
 	set_multiplayer_authority(int(str(name)))
 	stats["PID"] = int(str(name))
 	health_node.PID = stats["PID"]
@@ -104,9 +103,6 @@ func _ready() -> void:
 	add_to_group("player_nodes")
 	change_gun(get_multiplayer_authority(),preload("res://Scenes/modular presets/Pistol.tscn"))
 	#animation_tree.animation_started.connect(sync_remote_puppet_animation.rpc)
-
-	print("player spawned with multiplayer ID: " + name)
-	push_warning("player spawned with multiplayer ID: " + name)
 	#state_machine.changed
 	#if !is_multiplayer_authority()s:
 	GameAutoload.alive_players.append(self)
@@ -114,7 +110,7 @@ func _ready() -> void:
 	GameAutoload.new_round.connect(on_new_round)
 	GameAutoload.round_end.connect(on_new_round)
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
-
+	GameAutoload.rematch_initiated.connect(on_rematch_initiated)
 		#return
 		
 	if stats["PID"] == multiplayer.get_unique_id():
@@ -123,14 +119,14 @@ func _ready() -> void:
 		steam_stats["PROFILE"] = Steam.AVATAR_MEDIUM
 		
 		animation_changed.connect(sync_remote_puppet_animation.rpc)
+	
+		MPLogger.set_multiplayer_id(stats["PID"])
+		MPLogger.set_multiplayer_username(steam_stats["NAME"])
+	
+		MPLogger.print_info("PLAYER: player spawned with multiplayer ID: " + name)
 		
-		#if multiplayer.is_server():
-			#_change_team.rpc(stats["PID"], "1")
-		#else:
-			#_change_team.rpc(stats["PID"], "2")
-
+	
 func _on_peer_connected(PID):
-	print(str(PID) + " just joined and peer: " + str(multiplayer.get_unique_id()) + " is sending data")
 	_on_player_join_sync_stats.rpc_id(PID, stats, game_stats, team_key_refrence)
 		
 #called when player joined on new players device
@@ -165,7 +161,7 @@ func _change_team(PID: int, team_changed_to: int):
 		get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].append(stats["PID"])
 	
 
-@rpc("reliable","any_peer")
+@rpc("any_peer")
 func sync_remote_puppet_animation():
 	if $AnimationPlayer.current_animation != "":
 		$AnimationPlayer.play($AnimationPlayer.current_animation)
@@ -180,11 +176,11 @@ func on_synced_game_state_change(new_game_state: int, old_game_state: int):
 		GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME:
 			$AnimatedSprite2D.material = $AnimatedSprite2D.material.duplicate()
 			$AnimatedSprite2D.material.set_shader_parameter("outline_color", get_tree().current_scene.teams[team_key_refrence]["TEAM_COLOR"])
-			print("oh yeah")
 			process_mode = Node.PROCESS_MODE_INHERIT
 			#stats["HEALTH"]
+		GameAutoload.game_tree_node.SYNCED_GAME_STATE.END_SCREEN:
+			process_mode = Node.PROCESS_MODE_DISABLED
 			
-	print("changed state" + str(multiplayer.get_unique_id()))
 	
 func _update_game_state():
 	match GameAutoload.game_tree_node.active_game_sate:
@@ -230,10 +226,10 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		_on_shot.rpc(stats["PID"], bullet.bullet_stats, bullet.position)
 		bullet._destroy_bullet()
 	
-@rpc("any_peer","call_local", "reliable")
+@rpc("any_peer","call_local","reliable")
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
 	if stats["PID"] == victim_PID:
-		push_warning(name + " was shot")
+		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: "+ name + " was shot", true)
 		health_node.damage(victim_PID, bullet_stats["OWNER_PID"], bullet_stats["DAMAGE"])
 		GameAutoload.player_shot.emit(bullet_stats["DAMAGE"], bullet_pos, bullet_stats["TYPE"])
 		if victim_PID == multiplayer.get_unique_id():
@@ -285,7 +281,6 @@ func start_roll(PID: int):
 		
 
 func end_roll():
-	print("end roll")
 	if input_vector.length() > 0:
 		current_state = AnimationState.RUNNING
 	else:
@@ -351,7 +346,6 @@ func set_animation_set(set_name: String):
 #this is called on all devices becuase when you take damage its an rpc and this is a 2nd hand extension of that
 #PID recoeved from sigals paramter
 func on_player_died(died_PID: int):
-	push_warning("player " + str(died_PID) + " has died on comp " +str( multiplayer.get_unique_id()))
 	if died_PID == stats["PID"]:
 		stats["LIVES"] -= 1
 		game_stats["DEATHS"] += 1
@@ -370,6 +364,7 @@ func on_player_died(died_PID: int):
 # where its called but who cares
 func on_player_really_died(died_PID: int):
 	if died_PID == stats["PID"]:
+		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: player " + str(died_PID) + " has died", true)
 		GameAutoload.alive_players.erase(self)
 		GameAutoload.dead_players.append(self)
 		stats["DEAD"] = true
@@ -417,13 +412,17 @@ func on_new_round(new_map: map_class):
 	
 	_enable_player(true)
 	
-	if is_multiplayer_authority():
-		position = current_map.spawn_points[randf_range(0, current_map.spawn_points.size() -1)]
-		#this ok cuz its synced through node
-		
+
 #called on all players on all devices at same time
 func on_round_end():
 	_enable_player(false)
+
+#emmited from rpc so happens on clients at same time
+func on_rematch_initiated(keeep_perks: bool):
+	game_stats["DEATHS"] = 0
+	game_stats["KILLS"] = 0
+	game_stats["DAMAGE_DONE"] = 0
+	#start new round is emmited shortly after this so all that inportant stuff happens as well
 
 @rpc("call_local","reliable")
 func change_gun(PID: int, new_gun_prephab: PackedScene):

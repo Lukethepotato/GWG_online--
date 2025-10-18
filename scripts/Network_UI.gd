@@ -60,7 +60,7 @@ func _on_local_client_pressed() -> void:
 	$Lan.hide()
 
 func on_lobby_match_list(lobbies):
-	print("UI received ", lobbies.size(), " lobbies")
+	MPLogger.print_info("UI received " + str(lobbies.size()) + " lobbies")
 	
 	# Clear old lobby buttons first
 	_clear_lobby_list()

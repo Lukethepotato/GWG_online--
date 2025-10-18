@@ -12,7 +12,6 @@ func _on_peer_connected(PID):
 	spawn(PID)
 	
 func _add_player(PID):
-	push_warning("player added")
 	var player = player_prephab.instantiate()
 	player.name = str(PID)
 	#push_warning("player spawned" + str(PID))

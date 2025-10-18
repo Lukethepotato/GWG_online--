@@ -30,6 +30,8 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 #meant to put fuctions called from sever here
 func _ready() -> void:
 	GameAutoload.game_tree_node = self
+	GameAutoload.game_started.connect(on_game_started)
+	GameAutoload.rematch_initiated.connect(initiate_rematch.rpc)
 	
 	NetworkAutoload.party_started.connect(on_party_started)
 	NetworkAutoload.disconection.connect(on_disconection)
@@ -39,7 +41,7 @@ func _ready() -> void:
 #when computer joins party or just started one
 func on_party_started():
 	if multiplayer.is_server():
-		print("hi im server")
+		MPLogger.print_important("server started party")
 		GameAutoload.player_really_died.connect(round_win_check)
 		$MultiplayerSpawner.spawn(multiplayer.get_unique_id())
 		change_game_state.rpc(SYNCED_GAME_STATE.LOBBY)
@@ -61,13 +63,12 @@ func round_win_check(PID):
 			continue
 		if player.team_key_refrence != current_winner_team:
 			return
-	print("winner found")
 	on_round_win.rpc(current_winner_team)
 	
 			
-@rpc("call_local","authority")
+@rpc("call_local","authority", "reliable")
 func on_round_win(round_winner: int):
-	print(round_winner)
+	MPLogger.print_important("team: " + str(round_winner) + " has won round")
 	var winning_team: Dictionary = teams[round_winner]
 	#for i in winning_team["TEAM_PLAYERS_PIDS"]:
 		#var winning_player: PLAYER = GameAutoload.get_player_from_PID(i, get_tree())
@@ -98,11 +99,28 @@ func on_game_over():
 	active_game_sate = SYNCED_GAME_STATE.END_SCREEN
 	
 	GameAutoload.game_ended.emit(final_rankings)
+	#if multiplayer.is_server():
+		#
+		#remove_all_players.rpc()
+#emmited from lobby on all devices (bulk of game start code their)
+func on_game_started(new_map: map_class):
 	if multiplayer.is_server():
+		_server_set_spawn_points(new_map)
 		
-		remove_all_players.rpc()
+@rpc("authority", "call_local", "reliable")
+func initiate_rematch(keep_stats: bool):
+	if multiplayer.is_server():
+		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
+		start_new_round.rpc(randf_range(0, all_map_resources.size() -1))
+		reset_team_stats_on_rematch()
+		
+	
+func reset_team_stats_on_rematch():
+	for i in teams:
+		i["ROUNDS_WON"] = 0
+	
 
-@rpc("call_local", "authority")
+@rpc("call_local", "authority", "reliable")
 func start_new_round(new_map: int):
 	GameAutoload.alive_players.clear()
 	GameAutoload.dead_players.clear()
@@ -113,13 +131,27 @@ func start_new_round(new_map: int):
 	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
 	add_child(load_screen)
 	load_screen.initailize_part_load(current_map.map_prephab_parts)
+	
 	await GameAutoload.loaded
 	GameAutoload.new_round.emit(current_map)
+	if multiplayer.is_server():
+		_server_set_spawn_points(current_map)
+		
+func _server_set_spawn_points(map: map_class):
+	var shuffled_spawn_points: Array[Vector2] = GameAutoload.shuffle_array(map.spawn_points)
+	place_players_at_spawn_points.rpc(shuffled_spawn_points)
 	
+@rpc("authority", "call_local","reliable")
+func place_players_at_spawn_points(points: Array[Vector2]):
+	for i in get_tree().get_nodes_in_group("player_nodes"):
+		var all_players = get_tree().get_nodes_in_group("player_nodes")
+		var player: PLAYER = i
+		var players_spawn_point: Vector2 = points[all_players.find(player)]
+		player.global_position = players_spawn_point
 		
 @rpc("authority","call_local","reliable")
 func change_game_state(new_game_state: SYNCED_GAME_STATE):
-	print("state change to " + str(new_game_state))
+	MPLogger.print_info("GAME: state change to " + str(new_game_state))
 	GameAutoload.game_state_changed.emit(new_game_state, active_game_sate)
 	active_game_sate = new_game_state
 
@@ -148,10 +180,10 @@ func on_disconection(type: String, peer_id: int):
 						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id, get_tree())
 						disconected_player.remove_player.rpc(peer_id)
 				SYNCED_GAME_STATE.END_SCREEN:
-					pass
-					#if multiplayer.is_server():
-						#var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id, get_tree())
-						#disconected_player.remove_player.rpc(peer_id)
+					
+					if multiplayer.is_server():
+						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id, get_tree())
+						disconected_player.remove_player.rpc(peer_id)
 						
 					#just gotta make sure all data and results put on stuff second game ends
 					

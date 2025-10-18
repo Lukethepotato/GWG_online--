@@ -13,6 +13,8 @@ signal new_round(new_map: map_class)
 signal loaded #called once all intsiated but before "end" anim
 signal game_state_changed(new_state, old_state)
 signal game_ended(final_rankings: Array[int])
+signal rematch_initiated(keep_perks: bool)
+
 
 var dead_players: Array[PLAYER]
 var alive_players: Array[PLAYER]
@@ -74,6 +76,19 @@ func get_direction_key(direction: Vector2) -> String:
 
 # jeremy I did NOT USE AI for this
 #I swear
+func shuffle_array(array: Array) -> Array:
+	var shuffled = array.duplicate()
+	var n = shuffled.size()
+	
+	for i in range(n - 1, 0, -1):
+		var j = randi() % (i + 1)
+		var temp = shuffled[i]
+		shuffled[i] = shuffled[j]
+		shuffled[j] = temp
+	
+	return shuffled
+
+
 				
 	
 	

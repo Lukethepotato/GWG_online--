@@ -21,6 +21,7 @@ NetworkAutoload="*res://Autoloads/Network_Autoload.gd"
 PersonalAutoload="*res://Autoloads/Personal_Autoload.gd"
 GGS="*res://addons/ggs/plugin/singleton/ggs.tscn"
 PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
+MpLogger="*res://mp_logger.gd"
 
 [display]
 

@@ -28,7 +28,6 @@ func _physics_process(delta: float) -> void:
 
 
 func _destroy_bullet():
-	push_warning("bullet destroyed")
 	queue_free()
 
 func _fake_destroy_bullet():

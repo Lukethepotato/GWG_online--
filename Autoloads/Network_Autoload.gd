@@ -122,60 +122,20 @@ func _on_peer_connected(PID: int):
 
 # Fires on ALL peers EXCEPT the one leaving
 func _on_peer_disconected(peer_id: int):
-	print("[OTHERS] Peer ", peer_id, " left")
+	#MPLogger.print_important("NETWORK_AUT: Peer " + str(peer_id)+ " left")
 	disconection.emit("PEER",peer_id)
 	if multiplayer.is_server():
-		print("  -> I'm the server, client ", peer_id, " disconnected")
+		MPLogger.print_important("  -> I'm the server, client "+  str(peer_id)+ " disconnected")
 	else:
-		print("  -> I'm a client, another client ", peer_id, " left")
+		MPLogger.print_important("  -> I'm a client, another client "+ str(peer_id) + " left")
 	
 #
 
 func _on_server_disconected():
 	# Fires on clients for ANY server disconnect reason
-	print("Server disconnected (crash/close/network)")
+	MPLogger.print_important("Server disconnected (crash/close/network)")
 	disconection.emit("SERVER")
 	#PersonalAutoload.i_got_disconected.emit()
-
-#supposed to only call on client leaving
-#func graceful_client_disconnect():
-	#if !multiplayer.is_server():
-		#print("Client disconnecting gracefully")
-		## Notify server we're leaving
-		#
-		#if MultiplayerPeer.CONNECTION_CONNECTED:
-			#notify_network_leaving.rpc()
-		#
-		## Give time for RPC to send
-		##await get_tree().create_timer(0.5).timeout
-		#
-	## Clean up and disconnect
-		#
-		#if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM and steam_lobby_id:
-			#Steam.leaveLobby(steam_lobby_id)
-		#cleanup_network()
-		#var loading_screen_prephab = preload("res://Scenes/loading_screen.tscn")
-		#var loading_screen:LOAD_SCREEN = loading_screen_prephab.instantiate()
-		#loading_screen.initalize_scene_load("res://Scenes/start_screen.tscn")
-		#GameAutoload.game_tree_node.add_child(loading_screen)
-		#
-	
-
-##recieved from client leaving and called on all devices
-#@rpc("any_peer", "call_remote", "reliable")
-#func notify_network_leaving():
-	#var peer_id = multiplayer.get_remote_sender_id()
-	#disconection.emit("PEER", peer_id)
-	#print("Client ", peer_id, " is leaving gracefully")
-	## Server can handle cleanup here if needed\
-	#
-	#multiplayer.multiplayer_peer.disconnect_peer(peer_id, true)
-	##the true makes it so the peer disconected isnt emmited
-	##that way we dont have 2 disconection.emit("PEER", peer_id) emitting
-	#
-	#
-	#print("Graceful disconnect complete")
-	
 	
 func start_connection_monitoring():
 	if is_monitoring:
@@ -211,7 +171,7 @@ func _check_my_connection():
 	
 	match peer_state:
 		MultiplayerPeer.CONNECTION_DISCONNECTED:
-			print("Connection status: DISCONNECTED - I lost connection")
+			MPLogger.print_important("Connection status: DISCONNECTED - I lost connection")
 			disconection.emit("SELF", null)
 			
 		MultiplayerPeer.CONNECTION_CONNECTING:
@@ -261,7 +221,6 @@ func _on_lobby_created(result: int, lobby_id:int):
 	match active_network_type:
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			if result ==Steam.Result.RESULT_OK:
-				print("host 2")
 				peer.host_with_lobby(lobby_id)
 				multiplayer.multiplayer_peer = peer
 				# Set lobby data
@@ -279,7 +238,6 @@ func _on_lobby_created(result: int, lobby_id:int):
 
 				
 func _join_lobby(id: int):
-	print("lobby join 1")
 	match active_network_type:
 		
 		MULTIPLAYER_NETWORK_TYPE.ENET:
@@ -295,7 +253,7 @@ func _join_lobby(id: int):
 			steam_lobby_id = id
 			
 	
-	push_warning("lobby joined")
+	MPLogger.print_important("NETWORK_AUT: lobby joined 1")
 	party_initiated.emit()
 	if active_network_type == MULTIPLAYER_NETWORK_TYPE.ENET:
 		multiplayer.multiplayer_peer = peer
@@ -303,7 +261,7 @@ func _join_lobby(id: int):
 		party_started.emit()
 	
 func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
-	print("lobby join 2")
+	MPLogger.print_important("NETWORK_AUT: lobby joined 2")
 	match active_network_type:
 
 		MULTIPLAYER_NETWORK_TYPE.STEAM:

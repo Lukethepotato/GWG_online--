@@ -9,6 +9,8 @@ class_name END_SCREEN
 @export var ready_up_pressed: bool = false
 @export var quit_pressed: bool = false
 
+@export var detecting_inputs: bool = false
+
 func _ready() -> void:
 	#if !multiplayer.is_server():
 		#.queue_free()
@@ -30,10 +32,22 @@ func player_readied_up():
 	players_readied_up += 1
 	if players_readied_up >= player_count:
 		
-		var loading_screen:LOAD_SCREEN = loading_screen_prephab.instantiate()
-		loading_screen.initalize_scene_load("res://Scenes/game.tscn")
-		GameAutoload.game_tree_node.add_child(loading_screen)
-
+		if multiplayer.is_server():
+			detecting_inputs = true
+			
+		anim_player.play("Rematch")
+		await anim_player.animation_finished
+		rematch_initiated()
+		
+		
+		
+func rematch_initiated():
+	MPLogger.print_important("END_SCREEN: rematch intiated")
+	GameAutoload.rematch_initiated.emit(false)
+	#received mainly on GAME
+	await GameAutoload.loaded
+	queue_free() # maybe put a loading screen here
+	
 
 func _on_quit_pressed() -> void:
 	if quit_pressed:
@@ -41,15 +55,33 @@ func _on_quit_pressed() -> void:
 	else:
 		quit_pressed = true	
 	
+	MPLogger.print_info("END_SCREEN: server pressed quit")
 	somone_pressed_quit.rpc()
 
 	
 	
 @rpc("any_peer","call_local","reliable")
 func somone_pressed_quit():
-	print("quit received")
+	MPLogger.print_important("END_SCREEN: quit received")
 	quit_pressed = true
 	anim_player.play("Quit")
+	if multiplayer.is_server():
+		detecting_inputs = true
 	await anim_player.animation_finished
 	
 	PersonalAutoload.gracefull_disconect()
+	MPLogger.print_important("END_SCREEN: called gracefull disconect")
+	
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		return
+	if detecting_inputs && multiplayer.is_server():
+		on_server_skip_cutscene.rpc()
+		#this is only possible on server, once quit or rematch animation plays
+	
+
+@rpc("authority","call_local","reliable")
+func on_server_skip_cutscene():
+	anim_player.animation_finished.emit(anim_player.current_animation)
+	#this emmits the animation finished signal early
+	#skiping the animtion and letting everything else still happen
