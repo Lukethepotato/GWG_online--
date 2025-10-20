@@ -105,6 +105,7 @@ func on_game_over():
 #emmited from lobby on all devices (bulk of game start code their)
 func on_game_started(new_map: map_class):
 	if multiplayer.is_server():
+		_change_map.rpc()
 		_server_set_spawn_points(new_map)
 		
 @rpc("authority", "call_local", "reliable")
