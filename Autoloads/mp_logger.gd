@@ -19,7 +19,11 @@ static func set_multiplayer_username(new_username: String) -> void:
 
 static func print_info(message: String) -> void:
 	log_message(message, Severity.INFO)
-
+	
+static func print_player_info(unique_id: int, message: String, local_exclusive: bool):
+	if local_exclusive && int(str(multiplayer_id)) != unique_id:
+		return
+	log_message(message, Severity.INFO)
 
 static func print_important(message: String) -> void:
 	log_message(message, Severity.IMPORTANT)

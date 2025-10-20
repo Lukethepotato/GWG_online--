@@ -17,7 +17,6 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 
 #not meant to be changed in code
 @export var all_map_resources: Array[map_class] 
-@export var games_needed_to_win: int
 @export var round_win_screen_prephab: PackedScene
 @export var loading_screen_prephab: PackedScene
 @export var lobby_prephab: PackedScene
@@ -68,7 +67,7 @@ func round_win_check(PID):
 			
 @rpc("call_local","authority", "reliable")
 func on_round_win(round_winner: int):
-	MPLogger.print_important("team: " + str(round_winner) + " has won round")
+	MPLogger.print_important("GAME: team: " + str(round_winner) + " has won round")
 	var winning_team: Dictionary = teams[round_winner]
 	#for i in winning_team["TEAM_PLAYERS_PIDS"]:
 		#var winning_player: PLAYER = GameAutoload.get_player_from_PID(i, get_tree())
@@ -80,6 +79,7 @@ func on_round_win(round_winner: int):
 		if multiplayer.is_server():
 			on_game_over.rpc()
 	else:
+		MPLogger.print_info("GAME: end screen instatinated")
 		var round_win_screen: round_end_screen = round_win_screen_prephab.instantiate()
 		add_child(round_win_screen)
 		round_win_screen.initailize(round_winner)
@@ -112,7 +112,7 @@ func initiate_rematch(keep_stats: bool):
 	if multiplayer.is_server():
 		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
 		start_new_round.rpc(randf_range(0, all_map_resources.size() -1))
-		reset_team_stats_on_rematch()
+	reset_team_stats_on_rematch()
 		
 	
 func reset_team_stats_on_rematch():
@@ -154,6 +154,7 @@ func change_game_state(new_game_state: SYNCED_GAME_STATE):
 	MPLogger.print_info("GAME: state change to " + str(new_game_state))
 	GameAutoload.game_state_changed.emit(new_game_state, active_game_sate)
 	active_game_sate = new_game_state
+	_destroy_all_bullets()
 
 @rpc("call_local","authority")
 func _change_map(new_map: int):
@@ -163,6 +164,18 @@ func _change_map(new_map: int):
 	var new_map_prephab = all_map_resources[new_map].map_prephab.instantiate()
 	add_child(new_map_prephab)
 	current_map = all_map_resources[new_map]
+	_destroy_all_bullets()
+	
+func _destroy_all_bullets():
+	var bullets = get_tree().get_nodes_in_group("BULLET")
+	
+	for bullet in bullets:
+		# Create a tween for fade effect
+		var tween = create_tween()
+		tween.tween_property(bullet, "modulate:a", 0.0, 0.3)
+		tween.tween_callback(bullet.queue_free)
+	
+	#print("Cleared ", bullets.size(), " bullets with fade effect")
 	
 func make_persistent(node):
 	get_tree().root.add_child(node)

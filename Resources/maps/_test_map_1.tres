@@ -1,11 +1,12 @@
-[gd_resource type="Resource" script_class="map_class" load_steps=2 format=3 uid="uid://d35uyitumrcbw"]
+[gd_resource type="Resource" script_class="map_class" load_steps=3 format=3 uid="uid://d35uyitumrcbw"]
 
 [ext_resource type="Script" uid="uid://yf8klyf8y8r7" path="res://Resources/maps/map_resource.gd" id="1_nrsny"]
+[ext_resource type="PackedScene" uid="uid://box1girhalnb4" path="res://Scenes/maps/SewageStation/SewageStation_1.tscn" id="1_o52xr"]
 
 [resource]
 script = ExtResource("1_nrsny")
 map_name = "_test_map_1"
-map_prephab_parts = Array[PackedScene]([])
+map_prephab_parts = Array[PackedScene]([ExtResource("1_o52xr")])
 spawn_points = Array[Vector2]([Vector2(10, 10), Vector2(5, -10), Vector2(30, 4), Vector2(40, 2), Vector2(15, -5)])
 announcer_lines = Array[AudioStreamMP3]([])
 metadata/_custom_type_script = "uid://yf8klyf8y8r7"

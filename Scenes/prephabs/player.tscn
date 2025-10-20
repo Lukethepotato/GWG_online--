@@ -32,19 +32,19 @@ properties/0/spawn = true
 properties/0/replication_mode = 2
 properties/1/path = NodePath(".:active_roll_state")
 properties/1/spawn = true
-properties/1/replication_mode = 1
+properties/1/replication_mode = 2
 properties/2/path = NodePath(".:input_vector")
 properties/2/spawn = true
-properties/2/replication_mode = 1
+properties/2/replication_mode = 2
 properties/3/path = NodePath(".:current_state")
 properties/3/spawn = true
-properties/3/replication_mode = 1
+properties/3/replication_mode = 2
 properties/4/path = NodePath("Gun/Animated_gun_sprite:flip_v")
 properties/4/spawn = true
 properties/4/replication_mode = 1
 properties/5/path = NodePath("AnimationPlayer:current_animation")
 properties/5/spawn = true
-properties/5/replication_mode = 2
+properties/5/replication_mode = 1
 properties/6/path = NodePath(".:steam_stats")
 properties/6/spawn = true
 properties/6/replication_mode = 2
@@ -601,8 +601,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jjmr6"]
-radius = 6.0
-height = 20.0
+radius = 7.0
+height = 14.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0kyhe"]
 radius = 8.5
@@ -1104,6 +1104,8 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_node") groups=["player_nodes"]]
+z_index = 1
+y_sort_enabled = true
 motion_mode = 1
 slide_on_ceiling = false
 floor_constant_speed = true
@@ -1140,12 +1142,17 @@ replication_config = SubResource("SceneReplicationConfig_6lwbj")
 material = SubResource("ShaderMaterial_bh5jt")
 sprite_frames = SubResource("SpriteFrames_6lwbj")
 animation = &"idle"
+offset = Vector2(0, -15.99)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
 physics_interpolation_mode = 2
+z_index = 1
+position = Vector2(0, -6)
 shape = SubResource("CapsuleShape2D_jjmr6")
 
 [node name="Area2D" type="Area2D" parent="."]
+z_index = 1
+position = Vector2(0, -14)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(-0.5, 0)

@@ -199,6 +199,8 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	update_animation_parameters()
 	_update_game_state()
+	if stats["PID"] != multiplayer.get_unique_id():
+		return
 	_detect_inputs()
 
 

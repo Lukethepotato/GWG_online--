@@ -21,7 +21,7 @@ NetworkAutoload="*res://Autoloads/Network_Autoload.gd"
 PersonalAutoload="*res://Autoloads/Personal_Autoload.gd"
 GGS="*res://addons/ggs/plugin/singleton/ggs.tscn"
 PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
-MpLogger="*res://mp_logger.gd"
+MpLogger="*res://Autoloads/mp_logger.gd"
 
 [display]
 
@@ -85,4 +85,5 @@ ambient_bus=&"RaytracedAmbient"
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 2d/snap/snap_2d_transforms_to_pixel=true
