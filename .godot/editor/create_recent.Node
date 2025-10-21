@@ -1,5 +1,7 @@
-SubViewport
 WorldEnvironment
+PostFX
+CanvasLayer
+SubViewport
 Node2D
 TileMapLayer
 TileMap
@@ -10,6 +12,3 @@ AnimatedSprite2D
 Panel
 Control
 AnimationPlayer
-CanvasLayer
-RichTextLabel
-PanelContainer

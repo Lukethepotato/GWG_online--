@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dpj4lpmh8c1dv" path="res://art/Goblin/Run-idle/Goblin_BackLeft_Run-Sheet.png" id="4_ml3jg"]
 [ext_resource type="Texture2D" uid="uid://bt7r38vj26aj1" path="res://art/Goblin/roll/Goblin_Forward_Roll-Sheet.png" id="4_xtrvg"]
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
-[ext_resource type="Shader" uid="uid://cbf01dtlom2ad" path="res://scripts/shaders/pixel_outline_shader.gdshader" id="6_jjmr6"]
+[ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="6_jjmr6"]
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
 [ext_resource type="AudioStream" uid="uid://crkl21gsjdhik" path="res://Sound/sound_effects/metroooo.mp3" id="14_xtrvg"]

@@ -78,9 +78,9 @@ func get_direction_key(direction: Vector2) -> String:
 #I swear
 
 #returns all the indexs of an array in an array
-func get_all_indices(arr: Array) -> Array:
-	var indices = []
-	for i in range(arr.size()):
+func get_indices(array: Array) -> Array[int]:
+	var indices: Array[int] = []
+	for i in range(array.size()):
 		indices.append(i)
 	return indices
 

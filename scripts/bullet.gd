@@ -8,6 +8,7 @@ class_name Bullet
 	"TYPE": ""
 }
 
+
 func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	bullet_stats["OWNER_PID"] = PID
 	bullet_stats["SPEED"] = speed_set

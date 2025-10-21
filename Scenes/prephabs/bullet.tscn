@@ -11,6 +11,9 @@ properties/1/path = NodePath(".:owner_pid")
 properties/1/spawn = false
 properties/1/replication_mode = 0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lknym"]
+radius = 5.0
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_cah7h"]
 animations = [{
 "frames": [{
@@ -22,21 +25,21 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_lknym"]
-radius = 5.0
-
 [node name="Bullet" type="Area2D" groups=["BULLET"]]
 script = ExtResource("1_4m3oa")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_pocgc")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_cah7h")
-animation = &"idle"
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_lknym")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+light_mask = 524288
+visibility_layer = 524288
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_cah7h")
+animation = &"idle"
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

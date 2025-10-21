@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_jaohv"]
-[ext_resource type="Shader" uid="uid://cbf01dtlom2ad" path="res://scripts/shaders/pixel_outline_shader.gdshader" id="2_1jkjh"]
+[ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_1jkjh"]
 [ext_resource type="Texture2D" uid="uid://drjvvus3wyiy6" path="res://art/gun/Goblin_Pistal_Idle (1).png" id="2_w2s54"]
 [ext_resource type="PackedScene" uid="uid://btbdnpl25yidx" path="res://Scenes/module_parents/gun_module_container.tscn" id="3_6770m"]
 [ext_resource type="Script" uid="uid://btl3mcuphvnxm" path="res://scripts/Modules/gun/gun_module_container.gd" id="4_08qxd"]
@@ -42,7 +42,7 @@ properties/1/spawn = true
 properties/1/replication_mode = 1
 
 [node name="Gun" type="Node2D" node_paths=PackedStringArray("module_refrence")]
-position = Vector2(0, -14)
+position = Vector2(0, -13)
 script = ExtResource("1_jaohv")
 module_refrence = NodePath("Gun_module_container")
 

@@ -108,7 +108,7 @@ func on_game_over():
 #emmited from lobby on all devices (bulk of game start code their)
 func on_game_started(new_map: map_class):
 	if multiplayer.is_server():
-		_change_map.rpc()
+		_initiate_map_change()
 		_server_set_spawn_points(new_map)
 		
 @rpc("authority", "call_local", "reliable")
@@ -161,18 +161,38 @@ func change_game_state(new_game_state: SYNCED_GAME_STATE):
 	_destroy_all_bullets()
 
 func _reset_upcoming_maps():
-	var all_map_indexs: Array[int] = GameAutoload.get_all_indices(all_map_resources)
+	var all_map_indexs = GameAutoload.get_indices(all_map_resources)
 	upcoming_maps_indices = GameAutoload.shuffle_array(all_map_indexs)
 
+#only spososed to be done on server
+func _initiate_map_change():
+	if !multiplayer.is_server():
+		return
+		
+	if upcoming_maps_indices.is_empty() || upcoming_maps_indices == null:
+		_reset_upcoming_maps()
+		
+	change_map.rpc(upcoming_maps_indices[0])
+
 @rpc("call_local","authority")
-func _change_map(new_map: int):
-	if current_map != null:
-		get_node(current_map.map_name)
-	
-	var new_map_prephab = all_map_resources[new_map].map_prephab.instantiate()
-	add_child(new_map_prephab)
-	current_map = all_map_resources[new_map]
+func change_map(_new_map: int):
+	var new_map: map_class = all_map_resources[_new_map]
 	_destroy_all_bullets()
+	
+	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
+	add_child(load_screen)
+	load_screen.initailize_part_load(new_map.map_prephab_parts)
+		
+		
+	await GameAutoload.loaded
+	
+	RenderingServer.set_default_clear_color(Color(new_map.background_color))
+	
+	if multiplayer.is_server():
+		_server_set_spawn_points(new_map)
+	
+	current_map = new_map
+	
 	
 func _destroy_all_bullets():
 	var bullets = get_tree().get_nodes_in_group("BULLET")
