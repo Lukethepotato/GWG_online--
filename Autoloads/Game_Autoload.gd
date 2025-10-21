@@ -76,6 +76,14 @@ func get_direction_key(direction: Vector2) -> String:
 
 # jeremy I did NOT USE AI for this
 #I swear
+
+#returns all the indexs of an array in an array
+func get_all_indices(arr: Array) -> Array:
+	var indices = []
+	for i in range(arr.size()):
+		indices.append(i)
+	return indices
+
 func shuffle_array(array: Array) -> Array:
 	var shuffled = array.duplicate()
 	var n = shuffled.size()

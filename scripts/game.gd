@@ -26,6 +26,9 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var rounds_to_win_game: int = 5
 
 
+@export var upcoming_maps_indices: Array[int]
+
+
 #meant to put fuctions called from sever here
 func _ready() -> void:
 	GameAutoload.game_tree_node = self
@@ -156,6 +159,10 @@ func change_game_state(new_game_state: SYNCED_GAME_STATE):
 	GameAutoload.game_state_changed.emit(new_game_state, active_game_sate)
 	active_game_sate = new_game_state
 	_destroy_all_bullets()
+
+func _reset_upcoming_maps():
+	var all_map_indexs: Array[int] = GameAutoload.get_all_indices(all_map_resources)
+	upcoming_maps_indices = GameAutoload.shuffle_array(all_map_indexs)
 
 @rpc("call_local","authority")
 func _change_map(new_map: int):
