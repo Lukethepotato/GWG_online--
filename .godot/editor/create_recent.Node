@@ -1,3 +1,5 @@
+CollisionShape2D
+StaticBody2D
 WorldEnvironment
 PostFX
 CanvasLayer
@@ -10,5 +12,3 @@ HBoxContainer
 Button
 AnimatedSprite2D
 Panel
-Control
-AnimationPlayer
