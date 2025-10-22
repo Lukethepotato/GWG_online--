@@ -176,8 +176,11 @@ func _initiate_map_change():
 
 @rpc("call_local","authority")
 func change_map(_new_map: int):
+	
 	var new_map: map_class = all_map_resources[_new_map]
 	_destroy_all_bullets()
+	#its set to the viewport node in the map script on ready
+	GameAutoload.current_map_viewport = null
 	
 	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
 	add_child(load_screen)

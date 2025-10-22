@@ -2,6 +2,7 @@ extends Node
 
 var timer
 var game_tree_node: GAME
+var current_map_viewport: SubViewport
 
 #these should be synced across network, meaing there called from rpc functions
 signal game_started(new_map: map_class)
