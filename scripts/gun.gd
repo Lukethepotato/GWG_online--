@@ -52,6 +52,19 @@ func _fire():
 		cooldown_over.emit()
 		
 		can_fire = true
+
+@rpc("any_peer","call_local","unreliable")
+func disable_gun(can_see: bool):
+	visible = can_see
+	can_fire = false
+	#reload stuff also here
+	#probbaly cut reload off if in one
+
+@rpc("any_peer","call_local","unreliable")
+func enable_gun():
+	visible = true
+	#would need to make sure had bullets before setting this
+	can_fire = true
 	
 	
 		

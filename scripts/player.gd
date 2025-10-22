@@ -278,6 +278,7 @@ func start_roll(PID: int):
 	# Capture input direction at start of roll
 	# Default roll direction
 	can_roll = false
+	gun_refrence.disable_gun.rpc(false)
 	await $AnimationPlayer.animation_finished
 	end_roll()
 		
@@ -288,6 +289,7 @@ func end_roll():
 	else:
 		current_state = AnimationState.IDLE
 	
+	gun_refrence.enable_gun.rpc()
 	var roll_cooldown = GameAutoload.create_timer(stats["ROLL_COOLDOWN"],true)
 	await roll_cooldown.timeout
 	can_roll = true
