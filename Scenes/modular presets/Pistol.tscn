@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=24 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_jaohv"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_1jkjh"]
@@ -7,6 +7,10 @@
 [ext_resource type="Script" uid="uid://btl3mcuphvnxm" path="res://scripts/Modules/gun/gun_module_container.gd" id="4_08qxd"]
 [ext_resource type="PackedScene" uid="uid://c2eda308bgiwh" path="res://Scenes/prephabs/bullet.tscn" id="4_6770m"]
 [ext_resource type="PackedScene" uid="uid://co7e0vmmlnm2v" path="res://Scenes/module_peices/fire_basic.tscn" id="4_w2s54"]
+[ext_resource type="Script" uid="uid://cdx5uwtf62nm" path="res://Scenes/modular presets/on_gun_UI.gd" id="8_gyxxf"]
+[ext_resource type="Shader" uid="uid://c5ibmi6syp2s" path="res://Scenes/modular presets/palete_swap.gdshader" id="9_domss"]
+[ext_resource type="Texture2D" uid="uid://d22r548epbx2w" path="res://art/transparent.png" id="10_domss"]
+[ext_resource type="Texture2D" uid="uid://bx7b5em0cgkl2" path="res://art/ReloadIcon-Sheet.png" id="10_ru4fm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_opcp5"]
 shader = ExtResource("2_1jkjh")
@@ -40,9 +44,84 @@ properties/0/replication_mode = 1
 properties/1/path = NodePath("Animated_gun_sprite:flip_v")
 properties/1/spawn = true
 properties/1/replication_mode = 1
+properties/2/path = NodePath("Control/reload icon:animation")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m077v"]
+shader = ExtResource("9_domss")
+shader_parameter/index_offset = 1
+shader_parameter/colors = PackedColorArray(1, 1, 1, 1)
+shader_parameter/array_max = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcn51"]
+atlas = ExtResource("10_ru4fm")
+region = Rect2(0, 0, 17, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yu15h"]
+atlas = ExtResource("10_ru4fm")
+region = Rect2(17, 0, 17, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxqo0"]
+atlas = ExtResource("10_ru4fm")
+region = Rect2(34, 0, 17, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a176h"]
+atlas = ExtResource("10_ru4fm")
+region = Rect2(51, 0, 17, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_is4r8"]
+atlas = ExtResource("10_ru4fm")
+region = Rect2(68, 0, 17, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmfek"]
+atlas = ExtResource("10_ru4fm")
+region = Rect2(85, 0, 17, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64caw"]
+atlas = ExtResource("10_ru4fm")
+region = Rect2(102, 0, 17, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aiymq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_domss")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jcn51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yu15h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxqo0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a176h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_is4r8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmfek")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64caw")
+}],
+"loop": true,
+"name": &"reload",
+"speed": 12.0
+}]
 
 [node name="Gun" type="Node2D" node_paths=PackedStringArray("module_refrence")]
 position = Vector2(0, -13)
+rotation = 2.68773
 script = ExtResource("1_jaohv")
 module_refrence = NodePath("Gun_module_container")
 
@@ -72,3 +151,24 @@ sound_effects = {}
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_08qxd")
+
+[node name="Control" type="Control" parent="." node_paths=PackedStringArray("reload_animated_sprite", "animated_gun_sprite", "gun_refrence")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -11.0
+offset_top = -20.0
+offset_right = 29.0
+offset_bottom = 20.0
+script = ExtResource("8_gyxxf")
+reload_animated_sprite = NodePath("reload icon")
+animated_gun_sprite = NodePath("../Animated_gun_sprite")
+gun_refrence = NodePath("..")
+reload_icon_sep = 13.0
+
+[node name="reload icon" type="AnimatedSprite2D" parent="Control"]
+z_index = 4
+material = SubResource("ShaderMaterial_m077v")
+position = Vector2(21, 19)
+sprite_frames = SubResource("SpriteFrames_aiymq")
+animation = &"reload"
+offset = Vector2(0, 16.01)

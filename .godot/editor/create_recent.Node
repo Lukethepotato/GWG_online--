@@ -1,3 +1,6 @@
+TileMapLayer
+AnimatedSprite2D
+Control
 CanvasLayer
 SubViewport
 ColorRect
@@ -10,5 +13,3 @@ Marker2D
 CanvasGroup
 CollisionShape2D
 StaticBody2D
-Node2D
-TileMapLayer
