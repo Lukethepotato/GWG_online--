@@ -1,5 +1,5 @@
 ## A utility class for wrapping logging/debugging functionality.
-class_name MPLogger extends RefCounted
+class_name MPLogger extends Node
 
 enum Severity {INFO, SUCCESS, IMPORTANT, WARNING, ERROR}
 

@@ -1167,6 +1167,16 @@ movie_quit_on_finish = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 
+[node name="on player UI" type="Control" parent="."]
+light_mask = 2
+visibility_layer = 2
+layout_mode = 3
+anchors_preset = 0
+offset_left = -19.0
+offset_top = -72.0
+offset_right = 21.0
+offset_bottom = -32.0
+
 [node name="round_start_stat_getter" type="Node" parent="."]
 script = ExtResource("19_bh5jt")
 base_speed = 300.0

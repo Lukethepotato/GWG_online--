@@ -3,10 +3,26 @@ class_name GUN
 
 #enum gun_state {IDLE, COOLDOWN, RELOADING}
 #@export var active_gun_state: gun_state = gun_state.IDLE
+
+var bullets_loaded: int
 var can_fire: bool = true
+var is_reloading: bool = false
+
+var reload_timer:Timer
+var cooldown_timer: Timer
+
+##besides from disable func this should be read_only
+#var gun_disabled: bool = false
+
 signal cooldown_over
+signal started_reload
+signal reloaded
+signal gun_disabled
 
 @export var module_refrence: GUN_MODULE
+
+func _ready() -> void:
+	bullets_loaded = module_refrence.chamber_size
 
 func _process(delta: float) -> void:
 	if !is_multiplayer_authority():
@@ -23,6 +39,8 @@ func _handling_inputs():
 			pass
 			#input.held or sum
 			#road work ahead
+	if Input.is_action_pressed("reload"):
+		reload()
 		
 
 func _gun_handling():
@@ -37,24 +55,58 @@ func _gun_handling():
 
 func _fire():
 	
-	if can_fire:
+	if can_fire && bullets_loaded > 0:
 		
-		
+		bullets_loaded -= 1
 		$Gun_module_container/FIRE.fire.rpc(get_multiplayer_authority())
 		#current_gun.fire.rpc($Animated_gun_sprite, $Fire_point)
 		
 		can_fire = false
 		
 		
-		var cooldown_timer = GameAutoload.create_timer($Gun_module_container.fire_cooldown_time,true)
+		cooldown_timer = GameAutoload.create_timer(module_refrence.fire_cooldown_time,true)
 		
 		await cooldown_timer.timeout
 		cooldown_over.emit()
 		
-		can_fire = true
+		if is_reloading == false:
+			#the can fire will be set back to true once their done reloading
+			can_fire = true
+	elif bullets_loaded <= 0:
+		
+		reload()
+		
+func reload():
+	if is_reloading:
+		return
+	
+		
+	started_reload.emit()
+	
+	is_reloading = true
+	can_fire = false
+	
+	reload_timer = GameAutoload.create_timer(module_refrence.reload_time,true)
+	await reload_timer.timeout
 
+	MPLogger.print_info("GUN: Reloaded")
+	bullets_loaded = module_refrence.chamber_size
+	can_fire = true
+	is_reloading = false
+	
+	reloaded.emit()
+	
 @rpc("any_peer","call_local","unreliable")
 func disable_gun(can_see: bool):
+	var sender_PID: int = multiplayer.get_remote_sender_id()
+	
+	gun_disabled.emit()
+	#if sender_PID == multiplayer.get_unique_id():
+	if cooldown_timer && reload_timer:
+		cooldown_timer.stop()
+		reload_timer.stop()
+		
+	is_reloading = false
 	visible = can_see
 	can_fire = false
 	#reload stuff also here
@@ -62,6 +114,7 @@ func disable_gun(can_see: bool):
 
 @rpc("any_peer","call_local","unreliable")
 func enable_gun():
+	
 	visible = true
 	#would need to make sure had bullets before setting this
 	can_fire = true

@@ -2,10 +2,12 @@ extends Node2D
 class_name START_SCREEN
 signal UI_switch_complete
 
+@export var background: Color
 #when party intiated emmit switch to game scene and play load animation
 # until party_started emmits
 
 func _ready() -> void:
+	RenderingServer.set_default_clear_color(Color(background))
 	NetworkAutoload.party_initiated.connect(on_party_initated)
 	
 func on_party_initated():
