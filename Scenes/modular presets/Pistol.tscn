@@ -7,8 +7,8 @@
 [ext_resource type="Script" uid="uid://btl3mcuphvnxm" path="res://scripts/Modules/gun/gun_module_container.gd" id="4_08qxd"]
 [ext_resource type="PackedScene" uid="uid://c2eda308bgiwh" path="res://Scenes/prephabs/bullet.tscn" id="4_6770m"]
 [ext_resource type="PackedScene" uid="uid://co7e0vmmlnm2v" path="res://Scenes/module_peices/fire_basic.tscn" id="4_w2s54"]
-[ext_resource type="Script" uid="uid://cdx5uwtf62nm" path="res://Scenes/modular presets/on_gun_UI.gd" id="8_gyxxf"]
-[ext_resource type="Shader" uid="uid://c5ibmi6syp2s" path="res://Scenes/modular presets/palete_swap.gdshader" id="9_domss"]
+[ext_resource type="Script" path="res://Scenes/modular presets/on_gun_UI.gd" id="8_gyxxf"]
+[ext_resource type="Shader" path="res://Scenes/modular presets/palete_swap.gdshader" id="9_domss"]
 [ext_resource type="Texture2D" uid="uid://d22r548epbx2w" path="res://art/transparent.png" id="10_domss"]
 [ext_resource type="Texture2D" uid="uid://bx7b5em0cgkl2" path="res://art/ReloadIcon-Sheet.png" id="10_ru4fm"]
 

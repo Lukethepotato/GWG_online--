@@ -56,7 +56,7 @@ max = 100.0
 default_value_enabled = true
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_0aqq5"]
-size = Vector2(3044, 2266)
+size = Vector2(1246.25, 813)
 title = "Brightness, Contrast, Saturation"
 attached_nodes = PackedInt32Array(15, 16, 14, 9, 8, 7, 6)
 
@@ -113,7 +113,7 @@ linked_parent_graph_frame = 4
 operator = 3
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_uafdx"]
-size = Vector2(3565, 2904)
+size = Vector2(1046.25, 681)
 title = "Vignette"
 attached_nodes = PackedInt32Array(10, 11, 13, 12, 254)
 
@@ -133,12 +133,12 @@ default_value_enabled = true
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_l1o88"]
 linked_parent_graph_frame = 151
-size = Vector2(1964, 908)
+size = Vector2(2106.25, 1037)
 title = "Main Color Correcton"
 attached_nodes = PackedInt32Array(25, 20, 27, 22, 21, 30, 29, 28, 26, 24, 23, 19, 18)
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_qepnh"]
-size = Vector2(3844, 1278)
+size = Vector2(706.25, 358)
 title = "Color Filter"
 attached_nodes = PackedInt32Array(31, 32)
 
@@ -392,4 +392,4 @@ nodes/fragment/254/node = SubResource("VisualShaderNodeInput_ndms7")
 nodes/fragment/254/position = Vector2(-1880, 40)
 nodes/fragment/255/node = SubResource("VisualShaderNodeInput_0g7pj")
 nodes/fragment/255/position = Vector2(-6340, 40)
-nodes/fragment/connections = PackedInt32Array(9, 0, 7, 1, 8, 0, 6, 1, 6, 0, 7, 0, 12, 0, 11, 2, 10, 0, 13, 1, 13, 0, 11, 1, 7, 0, 14, 0, 14, 0, 15, 0, 7, 0, 15, 1, 16, 0, 15, 2, 15, 0, 13, 0, 15, 0, 11, 0, 23, 0, 22, 1, 22, 0, 25, 1, 25, 0, 6, 0, 18, 0, 24, 0, 26, 0, 21, 1, 26, 0, 20, 1, 20, 0, 27, 0, 27, 0, 25, 2, 21, 0, 28, 0, 28, 0, 25, 0, 24, 0, 29, 0, 29, 0, 26, 0, 19, 0, 30, 0, 30, 0, 23, 0, 11, 0, 31, 0, 32, 0, 31, 1, 23, 0, 27, 1, 23, 0, 28, 1, 253, 1, 21, 0, 253, 2, 22, 0, 253, 3, 20, 0, 31, 0, 0, 0, 254, 0, 10, 0, 255, 0, 253, 0)
+nodes/fragment/connections = PackedInt32Array(9, 0, 7, 1, 8, 0, 6, 1, 6, 0, 7, 0, 12, 0, 11, 2, 10, 0, 13, 1, 13, 0, 11, 1, 7, 0, 14, 0, 14, 0, 15, 0, 7, 0, 15, 1, 16, 0, 15, 2, 15, 0, 13, 0, 15, 0, 11, 0, 23, 0, 22, 1, 22, 0, 25, 1, 25, 0, 6, 0, 18, 0, 24, 0, 26, 0, 21, 1, 26, 0, 20, 1, 20, 0, 27, 0, 27, 0, 25, 2, 21, 0, 28, 0, 28, 0, 25, 0, 24, 0, 29, 0, 29, 0, 26, 0, 19, 0, 30, 0, 30, 0, 23, 0, 11, 0, 31, 0, 32, 0, 31, 1, 23, 0, 27, 1, 23, 0, 28, 1, 31, 0, 0, 0, 253, 1, 21, 0, 253, 2, 22, 0, 253, 3, 20, 0, 254, 0, 10, 0, 255, 0, 253, 0)

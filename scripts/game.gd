@@ -191,6 +191,7 @@ func change_map(_new_map: int):
 	
 	RenderingServer.set_default_clear_color(Color(new_map.background_color))
 	
+	
 	if multiplayer.is_server():
 		_server_set_spawn_points(new_map)
 	
