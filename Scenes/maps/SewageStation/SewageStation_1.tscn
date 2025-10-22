@@ -6,7 +6,7 @@
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="4_626u8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ck5yl"]
-size = Vector2(745, 78)
+size = Vector2(745, 86)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
 size = Vector2(99, 577.5)
@@ -20,21 +20,22 @@ size = Vector2(67.25, 620.5)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_626u8"]
 resource_local_to_scene = true
 shader = ExtResource("4_626u8")
-shader_parameter/Main_Color_Temp = 6333.0
-shader_parameter/Main_Green_Tint = -7.0
-shader_parameter/Main_Brightness = 1.7
-shader_parameter/Main_Contrast = 2.0
+shader_parameter/Main_Color_Temp = 3935.5
+shader_parameter/Main_Green_Tint = -39.2
+shader_parameter/Main_Brightness = 2.0
+shader_parameter/Main_Contrast = 1.1
 shader_parameter/Main_Saturation = 2.0
 shader_parameter/Vignette = 2.0
-shader_parameter/Color_Filter = Color(0.655666, 0.562543, 0.528405, 1)
+shader_parameter/Color_Filter = Color(0.571586, 0.611002, 0.397932, 1)
 
 [node name="SewageStation1" type="Node2D"]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
+z_index = 3
 position = Vector2(153, 152)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(240.5, -143)
+position = Vector2(240.5, -139)
 shape = SubResource("RectangleShape2D_ck5yl")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
