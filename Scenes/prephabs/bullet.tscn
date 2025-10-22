@@ -30,13 +30,13 @@ properties/1/replication_mode = 0
 radius = 5.0
 
 [node name="Bullet" type="Area2D" groups=["BULLET"]]
+light_mask = 2
 visibility_layer = 2
 script = ExtResource("1_4m3oa")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-light_mask = 524288
-visibility_layer = 524288
-z_index = 1
+light_mask = 2
+visibility_layer = 2
 material = SubResource("CanvasItemMaterial_pocgc")
 sprite_frames = SubResource("SpriteFrames_cah7h")
 animation = &"idle"

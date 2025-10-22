@@ -1,11 +1,11 @@
+CanvasLayer
+SubViewport
 ColorRect
 SubViewportContainer
-SubViewport
 ShaderGlobalsOverride
 WorldEnvironment
 PostFX
 Panel
-CanvasLayer
 Marker2D
 CanvasGroup
 CollisionShape2D

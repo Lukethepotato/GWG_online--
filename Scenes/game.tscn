@@ -41,7 +41,6 @@ replication_config = SubResource("SceneReplicationConfig_wrm1d")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 physics_interpolation_mode = 1
-position = Vector2(207, 64)
 editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera2D"]
@@ -52,3 +51,17 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="AudioListener2D" type="AudioListener2D" parent="."]
 current = true
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+canvas_cull_mask = 4293918721
+size = Vector2i(480, 270)
+
+[node name="SubViewport2" type="SubViewport" parent="."]
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+canvas_cull_mask = 4293918722
+size = Vector2i(480, 270)

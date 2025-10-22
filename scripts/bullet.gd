@@ -8,6 +8,18 @@ class_name Bullet
 	"TYPE": ""
 }
 
+func _ready() -> void:
+	pass
+	#var bullet_viewport = SubViewport.new()
+	#bullet_viewport.transparent_bg = true
+	#add_child(bullet_viewport)
+#
+## Render viewport on top
+	#var viewport_display = Sprite2D.new()
+	#viewport_display.texture = bullet_viewport.get_texture()
+	#viewport_display.z_index = 9999
+	#add_child(viewport_display)
+
 
 func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	bullet_stats["OWNER_PID"] = PID
