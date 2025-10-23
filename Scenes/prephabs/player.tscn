@@ -19,7 +19,7 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_0kyhe"]
 [ext_resource type="Script" uid="uid://dlpli24tvw0n6" path="res://Scenes/prephabs/player_varible_stat_getter.gd" id="19_bh5jt"]
 [ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="19_jjmr6"]
-[ext_resource type="Script" uid="uid://do2kai6j3hgvc" path="res://scripts/on_player_ui.gd" id="19_qqp0i"]
+[ext_resource type="Script" path="res://Scenes/prephabs/on_player_ui.gd" id="19_qqp0i"]
 
 [sub_resource type="Resource" id="Resource_jjmr6"]
 script = ExtResource("17_0kyhe")
@@ -53,7 +53,7 @@ properties/6/replication_mode = 2
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bh5jt"]
 shader = ExtResource("6_jjmr6")
 shader_parameter/outline_color = Color(0, 0, 0, 1)
-shader_parameter/blink_color = Color(1, 1, 1, 1)
+shader_parameter/blink_color = Color(0.943655, 0, 0.155913, 1)
 shader_parameter/blink_time_scale = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uvnks"]
@@ -1117,11 +1117,15 @@ unsafe_roll_speed = 50
 health_node = NodePath("Health")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
-[node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent")]
+[node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
 script = ExtResource("19_jjmr6")
 count_for_stats = true
 object_is_player = true
 parent = NodePath("..")
+sprite = NodePath("../AnimatedSprite2D")
+damage_blink_length = 1.0
+damage_blink_mult = 7
+low_health_blink_gate = 2
 
 [node name="player_cam_man" type="Node2D" parent="."]
 script = ExtResource("16_0kyhe")
@@ -1168,7 +1172,7 @@ movie_quit_on_finish = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 
-[node name="on player UI" type="Control" parent="." node_paths=PackedStringArray("player_refrence", "name_text")]
+[node name="on player UI" type="Control" parent="." node_paths=PackedStringArray("player_refrence")]
 light_mask = 2
 visibility_layer = 2
 layout_mode = 3
@@ -1179,7 +1183,6 @@ offset_right = 21.0
 offset_bottom = -32.0
 script = ExtResource("19_qqp0i")
 player_refrence = NodePath("..")
-name_text = NodePath("name")
 
 [node name="name" type="RichTextLabel" parent="on player UI"]
 layout_mode = 1

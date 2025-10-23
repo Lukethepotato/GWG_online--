@@ -1,6 +1,7 @@
 extends Node2D
 class_name Bullet
 @export var bullet_break_effect: PackedScene
+var touched_player: bool = false
 
 @export var bullet_stats: Dictionary = {
 	"DAMAGE": 0,
@@ -41,17 +42,24 @@ func _physics_process(delta: float) -> void:
 	global_position += transform.x * bullet_stats["SPEED"]
 
 
-func _destroy_bullet():
-	var break_particles: Node2D = bullet_break_effect.instantiate()
+func _destroy_bullet(sender: String):
+	var break_particles: bullet_break_particles = bullet_break_effect.instantiate()
 	break_particles.global_position = global_position
+	match sender:
+		"PLAYER":
+			break_particles._continue_bullet_momentum(bullet_stats["SPEED"], rotation)
+			
 	GameAutoload.game_tree_node.add_child(break_particles)
 	queue_free()
 
-func _fake_destroy_bullet():
+func _fake_destroy_bullet(sender: String):
 	#do all fancy visual effects would normaly do 
-	_destroy_bullet()
+	_destroy_bullet(sender)
 
 
 func _on_body_entered(body: Node2D) -> void:
 	if  body != PLAYER: 	
-		_destroy_bullet()
+		_destroy_bullet("")
+	else:
+		touched_player = true
+		

@@ -5,6 +5,12 @@ class_name Health
 @export var count_for_stats: bool = false
 @export var object_is_player: bool = false
 @export var parent: Node
+@export var sprite: AnimatedSprite2D
+
+@export var damage_blink_length: float
+@export var damage_blink_mult: int
+
+@export var low_health_blink_gate: int
 # meant to be called from rpc functions so network wide
 func _ready() -> void:
 	PID = parent.stats["PID"]
@@ -23,6 +29,21 @@ func damage(victim_PID: int, persecutor_PID: int, damage: float):
 				
 		if count_for_stats:
 			GameAutoload.get_player_from_PID(persecutor_PID, get_tree()).game_stats["DAMAGE_DONE"] += damage
+			
+		if sprite != null:
+			#detecting if outline sprite
+			if sprite.material.get_shader_parameter("blink_time_scale") != null:
+				
+				if parent.stats["HEALTH"] - damage > 0:
+					var blink_time_scale = damage * damage_blink_mult
+					sprite.material.set_shader_parameter("blink_time_scale", 20.0)
+				
+					if (parent.stats["HEALTH"] - damage) > low_health_blink_gate:
+						var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
+						await cooldown_timer.timeout
+						sprite.material.set_shader_parameter("blink_time_scale", 0.0)
+				else:
+					sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 		
 		parent.stats["HEALTH"] -= damage
 		

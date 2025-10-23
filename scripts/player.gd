@@ -108,7 +108,7 @@ func _ready() -> void:
 	GameAutoload.alive_players.append(self)
 	GameAutoload.player_died.connect(on_player_died)
 	GameAutoload.new_round.connect(on_new_round)
-	GameAutoload.round_end.connect(on_new_round)
+	GameAutoload.round_end.connect(on_round_end)
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
 	GameAutoload.rematch_initiated.connect(on_rematch_initiated)
 		#return
@@ -227,14 +227,14 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		var bullet: Bullet = area.get_node(".") as Bullet
 		
 		if stats["PID"] != multiplayer.get_unique_id():
-			bullet._fake_destroy_bullet()
+			bullet._fake_destroy_bullet("PLAYER")
 			#in here we do all the soley visual stuff on other players computers
 			#that way when you shoot somone you feel the impact imeidotly (even if it has not hit them yet)
 			return
 			
 		#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
 		_on_shot.rpc(stats["PID"], bullet.bullet_stats, bullet.global_position)
-		bullet._destroy_bullet()
+		bullet._destroy_bullet("PLAYER")
 	
 @rpc("any_peer","call_local","reliable")
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
@@ -429,7 +429,11 @@ func on_new_round(new_map: map_class):
 	
 
 #called on all players on all devices at same time
-func on_round_end():
+func on_round_end(winning_team: int):
+	MPLogger.print_info("round ednd")
+	if winning_team != team_key_refrence:
+		gun_refrence.module_refrence.bullet_speed += 2
+		gun_refrence.module_refrence.bullet_damage += 1
 	_enable_player(false)
 
 #emmited from rpc so happens on clients at same time
