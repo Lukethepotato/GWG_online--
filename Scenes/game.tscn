@@ -10,8 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://bwloxrqtynucp" path="res://Scenes/lobby.tscn" id="6_ldgsr"]
 [ext_resource type="PackedScene" uid="uid://baf8ehekmj7sv" path="res://Scenes/disconected_scene.tscn" id="7_h4fw4"]
 [ext_resource type="PackedScene" uid="uid://dovbrhj2woiay" path="res://Scenes/end_screen.tscn" id="8_ldgsr"]
-[ext_resource type="Script" path="res://Scenes/camera_2d.gd" id="10_o5yvi"]
-[ext_resource type="Script" path="res://Scenes/screen_shake_operator.gd" id="10_rku1e"]
+[ext_resource type="Script" uid="uid://c7f4follafq63" path="res://Scenes/camera_2d.gd" id="10_o5yvi"]
+[ext_resource type="Script" uid="uid://ddgd52jbwoo70" path="res://Scenes/screen_shake_operator.gd" id="10_rku1e"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wrm1d"]
 properties/0/path = NodePath(".:active_game_sate")

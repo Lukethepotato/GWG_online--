@@ -1,3 +1,6 @@
+SubViewportContainer
+SubViewport
+CanvasLayer
 CollisionShape2D
 Area2D
 CPUParticles2D
@@ -6,10 +9,7 @@ Node2D
 RichTextLabel
 WorldEnvironment
 Control
-CanvasLayer
 ColorRect
-SubViewport
 TextureRect
 TileMapLayer
 AnimatedSprite2D
-SubViewportContainer
