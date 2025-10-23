@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://c2eda308bgiwh"]
+[gd_scene load_steps=7 format=3 uid="uid://c2eda308bgiwh"]
 
 [ext_resource type="Script" uid="uid://b0foomjoqsvts" path="res://scripts/bullet.gd" id="1_4m3oa"]
+[ext_resource type="PackedScene" uid="uid://dtxf63mcxt1tf" path="res://Scenes/prephabs/bullet_break_particles.tscn" id="2_lknym"]
 [ext_resource type="Texture2D" uid="uid://v8rrthb6vkjy" path="res://art/bullets/size#3.png" id="2_pocgc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cah7h"]
@@ -29,6 +30,7 @@ radius = 5.0
 light_mask = 2
 visibility_layer = 2
 script = ExtResource("1_4m3oa")
+bullet_break_effect = ExtResource("2_lknym")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 light_mask = 2

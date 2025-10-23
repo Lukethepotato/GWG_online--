@@ -115,8 +115,16 @@ func _ready() -> void:
 		
 	if stats["PID"] == multiplayer.get_unique_id():
 		NetworkAutoload.peer_connected.connect(_on_peer_connected)
-		steam_stats["NAME"] = Steam.getPersonaName()
-		steam_stats["PROFILE"] = Steam.AVATAR_MEDIUM
+		match NetworkAutoload.active_network_type:
+			
+			NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
+				
+				steam_stats["NAME"] = Steam.getPersonaName()
+				steam_stats["PROFILE"] = Steam.AVATAR_MEDIUM
+			NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.ENET:
+				steam_stats["NAME"] = name # PID
+				steam_stats["PROFILE"] = null
+				
 		
 		animation_changed.connect(sync_remote_puppet_animation.rpc)
 	
@@ -225,7 +233,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			return
 			
 		#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
-		_on_shot.rpc(stats["PID"], bullet.bullet_stats, bullet.position)
+		_on_shot.rpc(stats["PID"], bullet.bullet_stats, bullet.global_position)
 		bullet._destroy_bullet()
 	
 @rpc("any_peer","call_local","reliable")
@@ -233,7 +241,10 @@ func _on_shot(victim_PID: int, bullet_stats, bullet_pos):
 	if stats["PID"] == victim_PID:
 		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: "+ name + " was shot", true)
 		health_node.damage(victim_PID, bullet_stats["OWNER_PID"], bullet_stats["DAMAGE"])
-		GameAutoload.player_shot.emit(bullet_stats["DAMAGE"], bullet_pos, bullet_stats["TYPE"])
+		
+		#might need to change the speed varible to their speed in motion at that time
+		#cuz the speed of the bullet may change over time due to perks
+		GameAutoload.player_shot.emit(stats["PID"], bullet_stats["OWNER_PID"],bullet_stats["DAMAGE"], bullet_stats["SPEED"], bullet_pos)
 		if victim_PID == multiplayer.get_unique_id():
 			PersonalAutoload.your_player_shot.emit(bullet_stats["DAMAGE"], bullet_pos, bullet_stats["TYPE"])
 		

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_jaohv"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_1jkjh"]
 [ext_resource type="Texture2D" uid="uid://drjvvus3wyiy6" path="res://art/gun/Goblin_Pistal_Idle (1).png" id="2_w2s54"]
-[ext_resource type="PackedScene" uid="uid://btbdnpl25yidx" path="res://Scenes/module_parents/gun_module_container.tscn" id="3_6770m"]
+[ext_resource type="PackedScene" uid="uid://btbdnpl25yidx" path="res://Scenes/modular presets/module_parents/gun_module_container.tscn" id="3_6770m"]
 [ext_resource type="Script" uid="uid://btl3mcuphvnxm" path="res://scripts/Modules/gun/gun_module_container.gd" id="4_08qxd"]
 [ext_resource type="PackedScene" uid="uid://c2eda308bgiwh" path="res://Scenes/prephabs/bullet.tscn" id="4_6770m"]
 [ext_resource type="PackedScene" uid="uid://co7e0vmmlnm2v" path="res://Scenes/module_peices/fire_basic.tscn" id="4_w2s54"]

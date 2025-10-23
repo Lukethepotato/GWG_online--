@@ -1,4 +1,4 @@
-[gd_scene load_steps=108 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=109 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -19,11 +19,12 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_0kyhe"]
 [ext_resource type="Script" uid="uid://dlpli24tvw0n6" path="res://Scenes/prephabs/player_varible_stat_getter.gd" id="19_bh5jt"]
 [ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="19_jjmr6"]
+[ext_resource type="Script" uid="uid://do2kai6j3hgvc" path="res://scripts/on_player_ui.gd" id="19_qqp0i"]
 
 [sub_resource type="Resource" id="Resource_jjmr6"]
 script = ExtResource("17_0kyhe")
 duration = 1.0
-transition = 0
+transition = 6
 ease = 2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6lwbj"]
@@ -1167,7 +1168,7 @@ movie_quit_on_finish = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 
-[node name="on player UI" type="Control" parent="."]
+[node name="on player UI" type="Control" parent="." node_paths=PackedStringArray("player_refrence", "name_text")]
 light_mask = 2
 visibility_layer = 2
 layout_mode = 3
@@ -1176,6 +1177,29 @@ offset_left = -19.0
 offset_top = -72.0
 offset_right = 21.0
 offset_bottom = -32.0
+script = ExtResource("19_qqp0i")
+player_refrence = NodePath("..")
+name_text = NodePath("name")
+
+[node name="name" type="RichTextLabel" parent="on player UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_right = 36.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 7
+bbcode_enabled = true
+text = "JESUS"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="round_start_stat_getter" type="Node" parent="."]
 script = ExtResource("19_bh5jt")

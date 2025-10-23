@@ -1,5 +1,6 @@
 extends Node2D
 class_name Bullet
+@export var bullet_break_effect: PackedScene
 
 @export var bullet_stats: Dictionary = {
 	"DAMAGE": 0,
@@ -41,6 +42,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _destroy_bullet():
+	var break_particles: Node2D = bullet_break_effect.instantiate()
+	break_particles.global_position = global_position
+	GameAutoload.game_tree_node.add_child(break_particles)
 	queue_free()
 
 func _fake_destroy_bullet():

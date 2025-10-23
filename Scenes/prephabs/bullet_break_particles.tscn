@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3 uid="uid://dtxf63mcxt1tf"]
+
+[ext_resource type="Script" uid="uid://qs65hrf788hd" path="res://Scenes/prephabs/bullet_break_particles.gd" id="1_l6j1n"]
+[ext_resource type="Texture2D" uid="uid://bl4554ofvpd8k" path="res://art/white_circle_scaled_10x (1).png" id="1_qbsyr"]
+
+[sub_resource type="Curve" id="Curve_l6j1n"]
+_data = [Vector2(0.0701493, 0.485675), 0.0, 0.0, 0, 0, Vector2(0.422388, 0.438381), -0.554525, -0.554525, 0, 0, Vector2(0.813433, 0.0482037), -2.5192, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_cypd1"]
+offsets = PackedFloat32Array(0.205298, 1)
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 0.764706)
+
+[node name="BulletBreakParticles" type="Node2D" node_paths=PackedStringArray("all_CPU_particles")]
+z_index = 2
+y_sort_enabled = true
+script = ExtResource("1_l6j1n")
+all_CPU_particles = [NodePath("smoke"), NodePath("red")]
+
+[node name="smoke" type="CPUParticles2D" parent="."]
+emitting = false
+texture = ExtResource("1_qbsyr")
+lifetime = 0.29
+one_shot = true
+speed_scale = 1.2
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 3.8)
+initial_velocity_min = 11.05
+initial_velocity_max = 49.72
+angular_velocity_min = 100.0
+angular_velocity_max = 100.0
+linear_accel_min = -34.18
+linear_accel_max = 3.6
+tangential_accel_max = 99.45
+damping_min = 6.795
+damping_max = 50.0
+angle_max = 720.0
+scale_amount_min = 0.7
+scale_amount_curve = SubResource("Curve_l6j1n")
+
+[node name="red" type="CPUParticles2D" parent="."]
+emitting = false
+texture = ExtResource("1_qbsyr")
+lifetime = 0.29
+one_shot = true
+speed_scale = 1.2
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+angular_velocity_min = 100.0
+angular_velocity_max = 100.0
+linear_accel_min = -34.18
+linear_accel_max = 3.6
+tangential_accel_max = 99.45
+damping_min = 3.975
+damping_max = 23.204
+angle_max = 720.0
+scale_amount_min = 0.5
+scale_amount_curve = SubResource("Curve_l6j1n")
+color_ramp = SubResource("Gradient_cypd1")
