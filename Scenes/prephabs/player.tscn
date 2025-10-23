@@ -30,7 +30,7 @@ ease = 2
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6lwbj"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
-properties/0/replication_mode = 2
+properties/0/replication_mode = 1
 properties/1/path = NodePath(".:active_roll_state")
 properties/1/spawn = true
 properties/1/replication_mode = 2
@@ -48,7 +48,7 @@ properties/5/spawn = true
 properties/5/replication_mode = 1
 properties/6/path = NodePath(".:steam_stats")
 properties/6/spawn = true
-properties/6/replication_mode = 2
+properties/6/replication_mode = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bh5jt"]
 shader = ExtResource("6_jjmr6")
