@@ -4,6 +4,10 @@ class_name LOBBY
 @export var client_control: Control
 @export var server_control: Control
 
+@export var team_options:OptionButton
+@export var ready_up_but:Button
+@export var start_game_but:Button
+
 var is_readied_up: bool = false
 var game_started:bool = false
 
@@ -11,8 +15,8 @@ var game_started:bool = false
 var players_readied_up: int
 
 func _ready() -> void:
-	$all_visible/ready_up.pressed.connect(_on_ready_up_pressed)
-	$only_server/start_game.pressed.connect(_on_start_game_pressed)
+	ready_up_but.pressed.connect(_on_ready_up_pressed)
+	start_game_but.pressed.connect(_on_start_game_pressed)
 	
 	if !multiplayer.is_server():
 		server_control.queue_free()
@@ -35,7 +39,7 @@ func _ready() -> void:
 				#print(str(i["KEY"]) + "penis")
 				
 		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), team_with_least_players)	
-		$all_visible/OptionButton.select(team_with_least_players)
+		team_options.select(team_with_least_players)
 		
 	else:
 		#print("dokwowd")
@@ -45,7 +49,7 @@ func _ready() -> void:
 		await before_timer.timeout
 		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY)
 		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), 0)	
-		$all_visible/OptionButton.select(0)	
+		team_options.select(0)	
 	
 	
 		

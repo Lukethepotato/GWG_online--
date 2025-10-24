@@ -7,7 +7,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Control/TextureRect:position")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -19,7 +19,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Control/RichTextLabel:position")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -31,7 +31,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Control/TextureRect:scale")
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -46,19 +46,19 @@ resource_name = "end"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Control/TextureRect:position")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.166667, 0.566667, 0.756667, 0.996667),
-"transitions": PackedFloat32Array(0.170756, 0.170756, 3.86374, 1),
+"times": PackedFloat32Array(0.166667, 0.564939, 0.753037, 0.996667),
+"transitions": PackedFloat32Array(0.170756, 0.0544095, 12.1257, 1),
 "update": 0,
-"values": [Vector2(-1, -6), Vector2(194, 111), Vector2(194, 111), Vector2(-136, 111)]
+"values": [Vector2(-1, -6), Vector2(199, 116), Vector2(199, 116), Vector2(-136, 116)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Control/RichTextLabel:position")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -70,7 +70,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Control/TextureRect:scale")
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -86,26 +86,26 @@ length = 1.483
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Control/TextureRect:position")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.633333, 0.933333),
-"transitions": PackedFloat32Array(0.267943, 5.85634, 0.25),
+"times": PackedFloat32Array(0, 0.633333),
+"transitions": PackedFloat32Array(0.267943, 5.85634),
 "update": 0,
-"values": [Vector2(-1, 338), Vector2(-1, -54), Vector2(-1, -6)]
+"values": [Vector2(-1, 338), Vector2(-1, -54)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Control/RichTextLabel:position")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.8, 1.43333),
-"transitions": PackedFloat32Array(0.223812, 63.9997),
+"times": PackedFloat32Array(0.8, 1.44725),
+"transitions": PackedFloat32Array(0.223812, 14.42),
 "update": 0,
-"values": [Vector2(0, 382), Vector2(0, 108.43)]
+"values": [Vector2(0, 382), Vector2(0, 106)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0t5xw"]
@@ -122,7 +122,7 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 gradient = SubResource("Gradient_h5lxv")
 
 [node name="loading_screen" type="CanvasLayer"]
-layer = 3
+layer = 5
 script = ExtResource("1_oobaa")
 time_in_between_instantiates = 0.25
 nothing_timer = 2.0
@@ -132,7 +132,28 @@ libraries = {
 &"": SubResource("AnimationLibrary_0t5xw")
 }
 
-[node name="Control" type="Control" parent="."]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
+canvas_cull_mask = 4293918722
+size = Vector2i(480, 270)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
+light_mask = 0
+visibility_layer = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -142,30 +163,35 @@ grow_vertical = 2
 size_flags_horizontal = 4
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="Control"]
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport/Control"]
+light_mask = 0
+visibility_layer = 2
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -1.42708
-anchor_top = 4.03247
-anchor_right = -0.36875
-anchor_bottom = 5.18062
-offset_left = 683.998
-offset_top = -1094.77
-offset_right = 659.998
-offset_bottom = -1118.77
+anchor_left = -0.0411463
+anchor_top = -0.0418195
+anchor_right = 0.976047
+anchor_bottom = 1.00541
+offset_left = 18.7502
+offset_top = -42.7087
+offset_right = 72.5784
+offset_bottom = 10.819
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_oobaa")
 metadata/_edit_use_anchors_ = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Control"]
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control"]
+light_mask = 0
+visibility_layer = 2
 layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -29.0
-offset_bottom = 28.0
+anchors_preset = -1
+anchor_top = 0.406
+anchor_right = 1.002
+anchor_bottom = 0.594
+offset_top = -3.61996
+offset_right = -1.28003
+offset_bottom = -3.29997
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0, 0.392591, 0.688385, 1)
@@ -175,3 +201,4 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1]LOADING..."
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

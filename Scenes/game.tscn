@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://wjnu6y6kmqru"]
+[gd_scene load_steps=15 format=3 uid="uid://wjnu6y6kmqru"]
 
 [ext_resource type="Script" uid="uid://cs2twna8lsibf" path="res://scripts/multiplayer_spawner.gd" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://bjr8s8tgifoh7" path="res://scripts/game.gd" id="1_wrm1d"]
@@ -10,8 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://bwloxrqtynucp" path="res://Scenes/lobby.tscn" id="6_ldgsr"]
 [ext_resource type="PackedScene" uid="uid://baf8ehekmj7sv" path="res://Scenes/disconected_scene.tscn" id="7_h4fw4"]
 [ext_resource type="PackedScene" uid="uid://dovbrhj2woiay" path="res://Scenes/end_screen.tscn" id="8_ldgsr"]
-[ext_resource type="Script" path="res://Scenes/camera_2d.gd" id="10_o5yvi"]
-[ext_resource type="Script" path="res://Scenes/screen_shake_operator.gd" id="10_rku1e"]
+[ext_resource type="Script" uid="uid://brue60auw4ckx" path="res://Scenes/spectate_man.gd" id="9_rfjv2"]
+[ext_resource type="Script" uid="uid://c7f4follafq63" path="res://Scenes/camera_2d.gd" id="10_o5yvi"]
+[ext_resource type="Script" uid="uid://ddgd52jbwoo70" path="res://Scenes/screen_shake_operator.gd" id="10_rku1e"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wrm1d"]
 properties/0/path = NodePath(".:active_game_sate")
@@ -33,32 +34,59 @@ disconected_prephab = ExtResource("7_h4fw4")
 end_screen = ExtResource("8_ldgsr")
 rounds_to_win_game = 2
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+[node name="spectate_man" type="Node2D" parent="."]
+script = ExtResource("9_rfjv2")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
+canvas_cull_mask = 4293918951
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="CanvasLayer/SubViewportContainer/SubViewport"]
 _spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")
 spawn_path = NodePath("..")
 script = ExtResource("1_qxrlw")
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="CanvasLayer/SubViewportContainer/SubViewport"]
+root_path = NodePath("../../../..")
 replication_config = SubResource("SceneReplicationConfig_wrm1d")
 
-[node name="local shake operator" type="Node2D" parent="." node_paths=PackedStringArray("camera")]
+[node name="local shake operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("camera")]
 script = ExtResource("10_rku1e")
 camera = NodePath("../Camera2D")
 bullet_speed_damper = 3.0
+bullet_damage_damper = 3.0
 player_shot_damper = 4.0
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
 physics_interpolation_mode = 1
 editor_draw_limits = true
 script = ExtResource("10_o5yvi")
 max_offset = 50.0
 max_shake_distance = 700.0
 
-[node name="PhantomCameraHost" type="Node" parent="Camera2D"]
+[node name="PhantomCameraHost" type="Node" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera2D"]
 process_priority = 300
 process_physics_priority = 300
 script = ExtResource("5_wowpa")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
-[node name="AudioListener2D" type="AudioListener2D" parent="."]
+[node name="AudioListener2D" type="AudioListener2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
 current = true

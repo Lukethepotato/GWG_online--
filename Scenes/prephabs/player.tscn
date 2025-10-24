@@ -1,4 +1,4 @@
-[gd_scene load_steps=109 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=108 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
 [ext_resource type="AudioStream" uid="uid://crkl21gsjdhik" path="res://Sound/sound_effects/metroooo.mp3" id="14_xtrvg"]
-[ext_resource type="Script" uid="uid://bufkanewkk1pn" path="res://Scenes/prephabs/player_cam_man.gd" id="16_0kyhe"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="16_iwa1n"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_0kyhe"]
 [ext_resource type="Script" uid="uid://dlpli24tvw0n6" path="res://Scenes/prephabs/player_varible_stat_getter.gd" id="19_bh5jt"]
@@ -25,7 +24,7 @@
 script = ExtResource("17_0kyhe")
 duration = 1.0
 transition = 6
-ease = 2
+ease = 0
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6lwbj"]
 properties/0/path = NodePath(".:position")
@@ -602,12 +601,12 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jjmr6"]
-radius = 7.0
+radius = 3.0
 height = 14.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0kyhe"]
-radius = 8.5
-height = 24.0
+radius = 11.5
+height = 31.0
 
 [sub_resource type="Animation" id="Animation_hxkcl"]
 length = 0.001
@@ -1104,7 +1103,7 @@ _data = {
 &"run_forward_right": SubResource("Animation_ok50t")
 }
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_node") groups=["player_nodes"]]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_node", "phantom_cam_ref") groups=["player_nodes"]]
 z_index = 1
 y_sort_enabled = true
 motion_mode = 1
@@ -1115,6 +1114,7 @@ script = ExtResource("1_6lwbj")
 safe_roll_speed = 1
 unsafe_roll_speed = 50
 health_node = NodePath("Health")
+phantom_cam_ref = NodePath("PhantomCamera2D")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
@@ -1127,16 +1127,16 @@ damage_blink_length = 1.0
 damage_blink_mult = 7
 low_health_blink_gate = 2
 
-[node name="player_cam_man" type="Node2D" parent="."]
-script = ExtResource("16_0kyhe")
-
-[node name="PhantomCamera2D" type="Node2D" parent="player_cam_man" node_paths=PackedStringArray("follow_target")]
+[node name="PhantomCamera2D" type="Node2D" parent="." node_paths=PackedStringArray("follow_target")]
 top_level = true
 script = ExtResource("16_iwa1n")
 follow_mode = 5
-follow_target = NodePath("../..")
+follow_target = NodePath("..")
 tween_resource = SubResource("Resource_jjmr6")
 follow_damping = true
+follow_damping_value = Vector2(0.17, 0.17)
+dead_zone_width = 0.194
+dead_zone_height = 0.335
 draw_limits = true
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
@@ -1152,7 +1152,8 @@ offset = Vector2(0, -15.99)
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
 physics_interpolation_mode = 2
 z_index = 1
-position = Vector2(0, -6)
+position = Vector2(0, -3)
+rotation = 1.5708
 shape = SubResource("CapsuleShape2D_jjmr6")
 
 [node name="Area2D" type="Area2D" parent="."]

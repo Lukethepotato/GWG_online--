@@ -2,6 +2,7 @@ extends CanvasLayer
 class_name round_end_screen
 
 @export var time_till_queuefree: float
+@export var winner_text: RichTextLabel
 
 func _ready() -> void:
 	pass
@@ -10,7 +11,7 @@ func _ready() -> void:
 func initailize(team_won: int):
 	var game_tree: GAME = GameAutoload.game_tree_node
 	var team_dict: Dictionary = game_tree.teams[team_won]
-	$Control/RichTextLabel.text = team_dict["TEAM_NAME"]
+	winner_text.text = team_dict["TEAM_NAME"]
 	
 	$AnimationPlayer.play("round_end_animation")
 	

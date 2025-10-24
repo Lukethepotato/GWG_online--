@@ -12,7 +12,7 @@ length = 5.33333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/AnimatedSprite2D:animation")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -24,7 +24,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/AnimatedSprite2D:frame")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -40,7 +40,7 @@ length = 4.36667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/AnimatedSprite2D:animation")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -52,7 +52,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/AnimatedSprite2D:frame")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -68,7 +68,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/AnimatedSprite2D:animation")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -80,7 +80,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/AnimatedSprite2D:frame")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -95,7 +95,7 @@ length = 1.8
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/AnimatedSprite2D:animation")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -107,7 +107,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/AnimatedSprite2D:frame")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -2475,7 +2475,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lu7rn")
 }],
-"loop": false,
+"loop": true,
 "name": &"loop",
 "speed": 10.0
 }, {
@@ -2659,34 +2659,65 @@ libraries = {
 }
 speed_scale = 0.35
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(240, 135)
-sprite_frames = SubResource("SpriteFrames_jtpdb")
-animation = &"Lobby"
-
-[node name="Control" type="Control" parent="."]
-layout_mode = 3
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+stretch = true
+stretch_shrink = 4
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
-layout_mode = 0
-offset_left = 192.0
-offset_top = 198.0
-offset_right = 293.0
-offset_bottom = 238.0
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+canvas_cull_mask = 4294966503
+size = Vector2i(480, 270)
+render_target_update_mode = 4
 
-[node name="ready up" type="Button" parent="Control/HBoxContainer"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SubViewportContainer/SubViewport"]
+visibility_layer = 2
+position = Vector2(240, 135)
+sprite_frames = SubResource("SpriteFrames_jtpdb")
+animation = &"Quit"
+
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
+visibility_layer = 2
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control"]
+visibility_layer = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.363257
+anchor_right = 0.363257
+anchor_bottom = 0.936803
+offset_left = -58.0
+offset_top = -59.0
+offset_right = 68.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ready up" type="Button" parent="SubViewportContainer/SubViewport/Control/HBoxContainer"]
+visibility_layer = 2
 layout_mode = 2
 text = "Ready up"
 
-[node name="Quit" type="Button" parent="Control/HBoxContainer"]
+[node name="Quit" type="Button" parent="SubViewportContainer/SubViewport/Control/HBoxContainer"]
+visibility_layer = 2
 layout_mode = 2
 text = "Quit"
 
-[connection signal="pressed" from="Control/HBoxContainer/ready up" to="." method="_on_ready_up_pressed"]
-[connection signal="pressed" from="Control/HBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="SubViewportContainer/SubViewport/Control/HBoxContainer/ready up" to="." method="_on_ready_up_pressed"]
+[connection signal="pressed" from="SubViewportContainer/SubViewport/Control/HBoxContainer/Quit" to="." method="_on_quit_pressed"]

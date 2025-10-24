@@ -10,7 +10,7 @@ var detecting_inputs = false
 	
 func initialize(disconect_text: String):
 	if disconect_text != "":
-		$CanvasLayer/Control/Panel/RichTextLabel.text = disconect_text + disconect_text
+		$CanvasLayer/SubViewportContainer/SubViewport/Control/Panel/RichTextLabel.text = disconect_text + disconect_text
 		
 		
 	animation_player.play("intro")

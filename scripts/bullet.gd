@@ -49,7 +49,7 @@ func _destroy_bullet(sender: String):
 		"PLAYER":
 			break_particles._continue_bullet_momentum(bullet_stats["SPEED"], rotation)
 			
-	GameAutoload.game_tree_node.add_child(break_particles)
+	GameAutoload.game_viewport.add_child(break_particles)
 	queue_free()
 
 func _fake_destroy_bullet(sender: String):

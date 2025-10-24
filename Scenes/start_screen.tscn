@@ -177,60 +177,84 @@ _data = {
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1na2"]
 bg_color = Color(0.770449, 0.545508, 0.349026, 1)
 
-[node name="Start_screen" type="Node2D"]
+[node name="Start_screen" type="Node2D" node_paths=PackedStringArray("network_options", "general_options")]
 script = ExtResource("1_60ddj")
+network_options = NodePath("CanvasLayer/SubViewportContainer/SubViewport/network_options")
+general_options = NodePath("CanvasLayer/SubViewportContainer/SubViewport/general_options")
 background = Color(0.408329, 0.408329, 0.408329, 1)
 
-[node name="general_options" type="Control" parent="." node_paths=PackedStringArray("anima_player")]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+render_target_update_mode = 4
+
+[node name="general_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("anima_player")]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 479.0
-offset_bottom = 275.0
+anchor_right = 0.998
+anchor_bottom = 1.008
+offset_right = 0.279968
+offset_bottom = 0.119995
 script = ExtResource("2_mtlf8")
 anima_player = NodePath("AnimationPlayer")
 start_anim = "start"
 metadata/_edit_use_anchors_ = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="general_options"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options"]
 libraries = {
 &"": SubResource("AnimationLibrary_nqnrp")
 }
 
-[node name="PanelContainer" type="PanelContainer" parent="general_options"]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.785
-anchor_right = 1.0
+anchor_left = 0.831
+anchor_right = 1.046
 anchor_bottom = 0.964
-offset_left = -0.0150146
+offset_left = -22.3149
+offset_right = -22.2998
 offset_bottom = -0.100006
 grow_horizontal = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="general_options/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer"]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="VBoxContainer" type="VBoxContainer" parent="general_options/PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 size_flags_stretch_ratio = 116.25
 alignment = 1
 
-[node name="MarginContainer2" type="MarginContainer" parent="general_options/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme = SubResource("Theme_60ddj")
 theme_override_constants/margin_bottom = 7
 
-[node name="STEAM" type="Button" parent="general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2"]
+[node name="STEAM" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2"]
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/outline_size = 15
 text = "                 "
 
-[node name="RichTextLabel" type="RichTextLabel" parent="general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM"]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -248,18 +272,18 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] STEAM"
 vertical_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="general_options/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme = SubResource("Theme_60ddj")
 theme_override_constants/margin_bottom = 7
 
-[node name="ENET" type="Button" parent="general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer"]
+[node name="ENET" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/outline_size = 15
 text = "                 "
 
-[node name="RichTextLabel" type="RichTextLabel" parent="general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET"]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -277,7 +301,7 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] ENET"
 vertical_alignment = 1
 
-[node name="Settings" type="Button" parent="general_options/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Settings" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = SubResource("Theme_60ddj")
@@ -285,7 +309,7 @@ theme_override_constants/outline_size = 15
 text = "                 "
 alignment = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="general_options/PanelContainer/MarginContainer/VBoxContainer/Settings"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/Settings"]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -304,7 +328,7 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] Settings"
 vertical_alignment = 1
 
-[node name="card_selection" type="Button" parent="general_options/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="card_selection" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = SubResource("Theme_60ddj")
@@ -312,7 +336,7 @@ theme_override_constants/outline_size = 15
 text = "              "
 alignment = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="general_options/PanelContainer/MarginContainer/VBoxContainer/card_selection"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/card_selection"]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -331,7 +355,7 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] Deck"
 vertical_alignment = 1
 
-[node name="credits" type="Button" parent="general_options/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="credits" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = SubResource("Theme_60ddj")
@@ -339,7 +363,7 @@ theme_override_constants/outline_size = 15
 text = "                "
 alignment = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="general_options/PanelContainer/MarginContainer/VBoxContainer/credits"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/credits"]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -357,37 +381,39 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] Credits"
 vertical_alignment = 1
 
-[node name="network_options" type="Control" parent="."]
+[node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport"]
 visible = false
 layout_mode = 3
-anchors_preset = 0
+anchor_right = 1.002
+anchor_bottom = 1.022
 offset_left = -3.0
 offset_top = 3.0
-offset_right = 480.0
-offset_bottom = 272.0
+offset_right = -0.280029
+offset_bottom = 0.0799866
 script = ExtResource("2_5e717")
 lobby_list_text_size = 5
+metadata/_edit_use_anchors_ = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="network_options"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
 libraries = {
 &"": SubResource("AnimationLibrary_ssogg")
 }
 
-[node name="Steam" type="Panel" parent="network_options"]
+[node name="Steam" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
 visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.261
 anchor_right = 0.602
 anchor_bottom = 0.703
-offset_left = -0.0630035
-offset_right = 0.233978
-offset_bottom = -0.10701
+offset_left = -0.240486
+offset_right = 0.056488
+offset_bottom = -0.107025
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
 
-[node name="TextEdit" type="TextEdit" parent="network_options/Steam"]
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam"]
 visible = false
 layout_mode = 2
 offset_left = 17.0
@@ -396,7 +422,7 @@ offset_right = 124.0
 offset_bottom = 169.0
 text = "lobby name"
 
-[node name="Lobby_choice" type="VBoxContainer" parent="network_options/Steam"]
+[node name="Lobby_choice" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -406,25 +432,25 @@ offset_right = 34.0
 offset_bottom = 89.0
 grow_horizontal = 2
 
-[node name="Host" type="Button" parent="network_options/Steam/Lobby_choice"]
+[node name="Host" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice"]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Host
 "
 
-[node name="Refresh_lobbys" type="Button" parent="network_options/Steam/Lobby_choice"]
+[node name="Refresh_lobbys" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Refresh"
 
-[node name="back" type="Button" parent="network_options/Steam/Lobby_choice"]
+[node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "back"
 
-[node name="Lobbies" type="ScrollContainer" parent="network_options/Steam"]
+[node name="Lobbies" type="ScrollContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam"]
 layout_mode = 2
 anchor_left = 1.04242
 anchor_top = 0.00529101
@@ -433,10 +459,10 @@ anchor_bottom = 1.33862
 grow_horizontal = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="network_options/Steam/Lobbies"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobbies"]
 layout_mode = 2
 
-[node name="Lan" type="Panel" parent="network_options"]
+[node name="Lan" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -449,7 +475,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
 
-[node name="Lobby_choice" type="VBoxContainer" parent="network_options/Lan"]
+[node name="Lobby_choice" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -463,23 +489,23 @@ offset_bottom = 33.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="local_Host" type="Button" parent="network_options/Lan/Lobby_choice"]
+[node name="local_Host" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
 layout_mode = 2
 text = "Host
 "
 
-[node name="local_Client" type="Button" parent="network_options/Lan/Lobby_choice"]
+[node name="local_Client" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
 layout_mode = 2
 text = "Client
 "
 
-[node name="back" type="Button" parent="network_options/Lan/Lobby_choice"]
+[node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "back"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="network_options"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
 visible = false
 layout_mode = 0
 offset_left = 305.0
@@ -488,10 +514,10 @@ offset_right = 345.0
 offset_bottom = 14.0
 script = ExtResource("3_mtlf8")
 
-[connection signal="pressed" from="general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM" to="." method="_on_steam_pressed"]
-[connection signal="pressed" from="general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET" to="." method="_on_enet_pressed"]
-[connection signal="pressed" from="network_options/Steam/Lobby_choice/Refresh_lobbys" to="network_options" method="_on_refresh_lobbys_pressed"]
-[connection signal="pressed" from="network_options/Steam/Lobby_choice/back" to="network_options" method="_on_back_pressed"]
-[connection signal="pressed" from="network_options/Lan/Lobby_choice/local_Host" to="network_options" method="_on_local_host_pressed"]
-[connection signal="pressed" from="network_options/Lan/Lobby_choice/local_Client" to="network_options" method="_on_local_client_pressed"]
-[connection signal="pressed" from="network_options/Lan/Lobby_choice/back" to="network_options" method="_on_back_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM" to="." method="_on_steam_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET" to="." method="_on_enet_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice/Refresh_lobbys" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_refresh_lobbys_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice/back" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_back_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice/local_Host" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_local_host_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice/local_Client" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_local_client_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice/back" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_back_pressed"]

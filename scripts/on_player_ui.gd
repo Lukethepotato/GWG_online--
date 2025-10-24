@@ -1,5 +1,7 @@
 extends Control
 
 func _ready() -> void:
-	await PersonalAutoload.all_data_synced
+	var timer = GameAutoload.create_timer(3, true)
+	await timer.timeout
 	$name.text = $"..".steam_stats["NAME"]
+	
