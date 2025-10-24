@@ -27,6 +27,7 @@ func damage(victim_PID: int, persecutor_PID: int, damage: float):
 				#GameAutoload.get_player_from_PID(victim_PID, get_tree()).emit_signal("died")
 				GameAutoload.player_died.emit(PID)
 				
+				
 		if count_for_stats:
 			GameAutoload.get_player_from_PID(persecutor_PID, get_tree()).game_stats["DAMAGE_DONE"] += damage
 			

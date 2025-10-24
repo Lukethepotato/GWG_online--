@@ -1,3 +1,4 @@
+Node2D
 SubViewport
 SubViewportContainer
 CanvasLayer
@@ -5,7 +6,6 @@ CollisionShape2D
 Area2D
 CPUParticles2D
 GPUParticles2D
-Node2D
 RichTextLabel
 WorldEnvironment
 Control

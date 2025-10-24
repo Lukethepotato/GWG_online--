@@ -9,7 +9,7 @@ func _ready() -> void:
 	
 func _on_player_shot(shot_PID: int,shooter_PID: int, damage: int, speed: float, pos: Vector2):
 	if shooter_PID == multiplayer.get_unique_id():
-		var shake_amount: float = (damage/bullet_speed_damper) * (speed/bullet_speed_damper)
+		var shake_amount: float = (damage/bullet_damage_damper) * (speed/bullet_speed_damper)
 		shake_amount = shake_amount / player_shot_damper
 		
 		camera.shake(pos, shake_amount)

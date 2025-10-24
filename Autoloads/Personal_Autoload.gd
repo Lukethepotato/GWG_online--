@@ -3,11 +3,14 @@ extends Node
 var governed_player: PLAYER
 
 signal your_player_shot(damage: int, position: Vector2, bullet_type: String)
+signal your_player_really_died()
 signal your_player_spawned()
 signal network_data_synced() #emmits when data sync rpc in network manager happens
 signal player_data_synced(PID:int) #emmited when player data synced an the PID of the player who was synced
 signal all_data_synced()
 signal i_got_disconected
+
+signal non_mouse_input()
 
 var player_amount_synced: int = 0
 var is_network_data_synced: bool = false
@@ -32,7 +35,11 @@ func check_if_all_data_synced():
 		all_data_synced.emit()
 		MPLogger.print_info("PERSONAL: emmit all data synced")
 		
-		
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		return
+	non_mouse_input.emit()
+
 func gracefull_disconect():
 	var loading_screen:LOAD_SCREEN = preload("res://Scenes/loading_screen.tscn").instantiate()
 	loading_screen.initalize_scene_load("res://Scenes/start_screen.tscn")

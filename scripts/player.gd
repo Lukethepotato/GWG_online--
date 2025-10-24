@@ -90,6 +90,7 @@ var last_faced_direction : Vector2
 	}
 
 @export var team_key_refrence: int = -1
+@export var phantom_cam_ref:PhantomCamera2D
 
 signal animation_changed
 signal died #for when 
@@ -111,9 +112,11 @@ func _ready() -> void:
 	GameAutoload.round_end.connect(on_round_end)
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
 	GameAutoload.rematch_initiated.connect(on_rematch_initiated)
+	phantom_cam_ref = $PhantomCamera2D
 		#return
 		
 	if stats["PID"] == multiplayer.get_unique_id():
+		PersonalAutoload.governed_player = self
 		NetworkAutoload.peer_connected.connect(_on_peer_connected)
 		match NetworkAutoload.active_network_type:
 			
@@ -135,15 +138,15 @@ func _ready() -> void:
 		
 	
 func _on_peer_connected(PID):
-	_on_player_join_sync_stats.rpc_id(PID, stats, game_stats, team_key_refrence)
+	_on_player_join_sync_stats.rpc_id(PID, stats, game_stats, team_key_refrence, steam_stats)
 		
 #called when player joined on new players device
 #called from all players already in the game	
 @rpc("call_remote", "any_peer", "reliable")
-func _on_player_join_sync_stats(_player_stats: Dictionary, _game_stats_dict: Dictionary, _team_key: int):
+func _on_player_join_sync_stats(_player_stats: Dictionary, _game_stats_dict: Dictionary, _team_key: int, _steam_dict: Dictionary):
 	if stats["PID"] == _player_stats["PID"]:
 		stats = _player_stats
-		#steam_stats = _steam_dict
+		steam_stats = _steam_dict
 		game_stats = _game_stats_dict
 		team_key_refrence = _team_key
 		
@@ -362,6 +365,7 @@ func set_animation_set(set_name: String):
 #PID recoeved from sigals paramter
 func on_player_died(died_PID: int):
 	if died_PID == stats["PID"]:
+		
 		stats["LIVES"] -= 1
 		game_stats["DEATHS"] += 1
 		
@@ -373,6 +377,7 @@ func on_player_died(died_PID: int):
 				position = current_map.spawn_points[randf_range(0, current_map.spawn_points.size() -1)]
 		else:
 			#data for when player actually dies
+			PersonalAutoload.your_player_really_died.emit()
 			on_player_really_died(died_PID)
 
 #technicly the died PID check is pointless since its already filtered through
