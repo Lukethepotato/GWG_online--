@@ -32,6 +32,7 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 #meant to put fuctions called from sever here
 func _ready() -> void:
 	GameAutoload.game_tree_node = self
+	GameAutoload.game_viewport = $CanvasLayer/SubViewportContainer/SubViewport
 	GameAutoload.game_started.connect(on_game_started)
 	GameAutoload.rematch_initiated.connect(initiate_rematch.rpc)
 	
@@ -45,7 +46,7 @@ func on_party_started():
 	if multiplayer.is_server():
 		MPLogger.print_important("server started party")
 		GameAutoload.player_really_died.connect(round_win_check)
-		$MultiplayerSpawner.spawn(multiplayer.get_unique_id())
+		$CanvasLayer/SubViewportContainer/SubViewport/MultiplayerSpawner.spawn(multiplayer.get_unique_id())
 		change_game_state.rpc(SYNCED_GAME_STATE.LOBBY)
 		
 	var lobby: LOBBY = lobby_prephab.instantiate()
@@ -180,7 +181,6 @@ func change_map(_new_map: int):
 	var new_map: map_class = all_map_resources[_new_map]
 	_destroy_all_bullets()
 	#its set to the viewport node in the map script on ready
-	GameAutoload.current_map_viewport = null
 	
 	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
 	add_child(load_screen)

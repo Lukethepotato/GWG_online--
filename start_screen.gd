@@ -2,6 +2,9 @@ extends Node2D
 class_name START_SCREEN
 signal UI_switch_complete
 
+@export var network_options: Control
+@export var general_options: Control
+
 @export var background: Color
 #when party intiated emmit switch to game scene and play load animation
 # until party_started emmits
@@ -32,12 +35,12 @@ func switch_UI(old_UI, new_UI):
 
 
 func _on_steam_pressed() -> void:
-	switch_UI($CanvasLayer/general_options,$CanvasLayer/network_options)
-	$CanvasLayer/network_options._on_steam_pressed()
+	switch_UI(general_options,network_options)
+	network_options._on_steam_pressed()
 	#await UI_switch_complete
 
 
 func _on_enet_pressed() -> void:
-	switch_UI($CanvasLayer/general_options, $CanvasLayer/network_options)
-	$CanvasLayer/network_options._on_lan_pressed()
+	switch_UI(general_options, network_options)
+	network_options._on_lan_pressed()
 	#await UI_switch_complete

@@ -52,7 +52,7 @@ func instantiate_parts():
 	if to_instantiate != null:
 		for i in range(to_instantiate.size()):
 			var part = to_instantiate[i].instantiate()
-			GameAutoload.game_tree_node.add_child(part)
+			GameAutoload.game_viewport.add_child(part)
 			var cooldown_timer = GameAutoload.create_timer(time_in_between_instantiates,true)
 				
 			await cooldown_timer.timeout

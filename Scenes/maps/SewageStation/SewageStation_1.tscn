@@ -32,7 +32,7 @@ shader_parameter/Color_Filter = Color(0.571586, 0.611002, 0.397932, 1)
 offsets = PackedFloat32Array(0, 0.964758, 1)
 colors = PackedColorArray(0, 0, 0, 1, 1, 0.59968, 0.520567, 1, 0.968651, 0.69395, 0, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_1cyp7"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_626u8"]
 gradient = SubResource("Gradient_626u8")
 
 [sub_resource type="Environment" id="Environment_fn80t"]
@@ -42,7 +42,7 @@ glow_normalized = true
 glow_strength = 1.27
 glow_bloom = 0.47
 glow_blend_mode = 1
-glow_map = SubResource("GradientTexture2D_1cyp7")
+glow_map = SubResource("GradientTexture2D_626u8")
 
 [node name="SewageStation1" type="Node2D"]
 

@@ -166,7 +166,7 @@ animation_player = NodePath("AnimationPlayer")
 await_input_text = "awaiting input..."
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-root_node = NodePath("../CanvasLayer/Control")
+root_node = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Control")
 libraries = {
 &"": SubResource("AnimationLibrary_47113")
 }
@@ -174,7 +174,28 @@ libraries = {
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 2
 
-[node name="Control" type="Control" parent="CanvasLayer"]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport"]
+light_mask = 2
+visibility_layer = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -182,7 +203,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="black_back" type="Panel" parent="CanvasLayer/Control"]
+[node name="black_back" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/Control"]
+light_mask = 2
+visibility_layer = 2
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.00625
@@ -194,21 +217,25 @@ offset_right = 1.0
 offset_bottom = 0.0799866
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="CanvasLayer/Control"]
+[node name="Panel" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/Control"]
+light_mask = 2
+visibility_layer = 2
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.166031
 anchor_top = 0.15575
 anchor_right = 0.733031
 anchor_bottom = 0.74675
-offset_left = 16.992
-offset_top = 9.144
-offset_right = 17.0396
-offset_bottom = 9.10887
+offset_left = 59.305
+offset_top = 309.948
+offset_right = 59.3524
+offset_bottom = 309.912
 pivot_offset = Vector2(107, 60)
 theme_override_styles/panel = SubResource("StyleBoxFlat_fbirt")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control/Panel"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/Control/Panel"]
+light_mask = 2
+visibility_layer = 2
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0610329

@@ -602,12 +602,12 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jjmr6"]
-radius = 7.0
+radius = 3.0
 height = 14.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0kyhe"]
-radius = 8.5
-height = 24.0
+radius = 11.5
+height = 31.0
 
 [sub_resource type="Animation" id="Animation_hxkcl"]
 length = 0.001
@@ -1152,7 +1152,8 @@ offset = Vector2(0, -15.99)
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
 physics_interpolation_mode = 2
 z_index = 1
-position = Vector2(0, -6)
+position = Vector2(0, -3)
+rotation = 1.5708
 shape = SubResource("CapsuleShape2D_jjmr6")
 
 [node name="Area2D" type="Area2D" parent="."]

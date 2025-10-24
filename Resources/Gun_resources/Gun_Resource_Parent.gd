@@ -40,7 +40,7 @@ func fire(PID: int, gun_sprite:AnimatedSprite2D, fire_point: Marker2D, parent: N
 	bullet.initailize_bullet(PID, bullet_speed, bullet_damage)
 	bullet.set_multiplayer_authority(PID)
 	
-	GameAutoload.game_tree_node.add_child(bullet, true)
+	GameAutoload.game_viewport.add_child(bullet, true)
 	bullet.global_position = fire_point.global_position
 	bullet.rotation = parent.rotation
 	
