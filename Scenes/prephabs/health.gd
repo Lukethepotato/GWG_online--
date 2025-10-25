@@ -11,9 +11,14 @@ class_name Health
 @export var damage_blink_mult: int
 
 @export var low_health_blink_gate: int
+
+var time_since_last_damaged: float = 0
 # meant to be called from rpc functions so network wide
 func _ready() -> void:
 	PID = parent.stats["PID"]
+	
+func _process(delta: float) -> void:
+	time_since_last_damaged += delta
 
 func damage(victim_PID: int, persecutor_PID: int, damage: float):
 	#MPLogger.print_info("HEALTH: on player "+ str(PID) +" determined as victim (" + str(victim_PID) + ") with damage: " + str(damage))
@@ -46,5 +51,7 @@ func damage(victim_PID: int, persecutor_PID: int, damage: float):
 				else:
 					sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 		
+		time_since_last_damaged = 0
 		parent.stats["HEALTH"] -= damage
+		
 		

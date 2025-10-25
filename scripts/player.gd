@@ -238,16 +238,11 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			
 			if bullet.bullet_stats["OWNER_PID"] == multiplayer.get_unique_id():
 				
+				var bullet_damage = bullet.bullet_stats["DAMAGE"]
 				var ping = NetworkAutoload.get_ping(stats["PID"])
 				if ping < 80:
-					
-					var before_tick_health = stats["HEALTH"]
-					
-					var tick_wait = GameAutoload.create_timer_ms(ping + 100)
-					await tick_wait.timeout
-					
-					if before_tick_health == stats["HEALTH"] && stats["DEAD"] == false:
-						_on_shot.rpc(stats["PID"], bullet.bullet_stats, bullet.global_position)
+						_get_shot_request.rpc_id(stats["PID"],stats["PID"], (stats["HEALTH"] - bullet_damage),bullet.bullet_stats, bullet.global_position)
+				MPLogger.print_info("PLAYER: shot request sent")
 				#if you are the shooter and your ping between you and the victim is low enough
 				#you will send a 
 			
@@ -260,7 +255,15 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
 		_on_shot.rpc(stats["PID"], bullet.bullet_stats, bullet.global_position)
 		bullet._destroy_bullet("PLAYER")
-		
+	
+@rpc("any_peer","call_remote","reliable")
+func _get_shot_request(victim_PID: int, health_should_be: int, bullet_stats, bullet_pos):
+	#dectecting if the victim on their computer for sure was not shot on their own computer
+	#(preventing being damaged twice)
+	if stats["PID"] == victim_PID && stats["PID"] == multiplayer.get_unique_id():
+		if stats["HEALTH"] > health_should_be:
+			_on_shot.rpc(stats["PID"], bullet_stats, bullet_pos)
+			
 	
 @rpc("any_peer","call_local","reliable")
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
