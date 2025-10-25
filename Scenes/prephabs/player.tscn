@@ -45,9 +45,6 @@ properties/4/replication_mode = 1
 properties/5/path = NodePath("AnimationPlayer:current_animation")
 properties/5/spawn = true
 properties/5/replication_mode = 1
-properties/6/path = NodePath(".:steam_stats")
-properties/6/spawn = true
-properties/6/replication_mode = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bh5jt"]
 shader = ExtResource("6_jjmr6")
@@ -752,6 +749,29 @@ tracks/1/keys = {
 "update": 0,
 "values": [0, 1, 2, 3, 4, 5, 6, 7]
 }
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"values": []
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:active_roll_state")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.266667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
 
 [sub_resource type="Animation" id="Animation_2r5jx"]
 length = 0.266667
@@ -1111,8 +1131,9 @@ slide_on_ceiling = false
 floor_constant_speed = true
 platform_on_leave = 2
 script = ExtResource("1_6lwbj")
-safe_roll_speed = 1
-unsafe_roll_speed = 50
+roll_speed = 3.0
+ROLL_ACCELERATION_TIME = 0.1
+ROLL_DECELERATION_TIME = 0.4
 health_node = NodePath("Health")
 phantom_cam_ref = NodePath("PhantomCamera2D")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"

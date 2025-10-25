@@ -30,6 +30,18 @@ func create_timer(duration: float, one_shot: bool = true) -> Timer:
 	timer.start()
 	
 	return timer
+	
+# Millisecond timer version - takes int milliseconds instead of float seconds
+func create_timer_ms(duration_ms: int, one_shot: bool = true) -> Timer:
+	var timer = Timer.new()
+	timer.wait_time = duration_ms / 1000.0  # Convert milliseconds to seconds
+	timer.one_shot = one_shot
+	
+	add_child(timer)
+	timer.start()
+	
+	return timer
+
 
 #meant to only be called and received from server
 func get_random_map_index() -> int:

@@ -11,6 +11,13 @@ var lobby_locked: bool = false
 var is_monitoring =false
 var connection_monitor_timer
 
+var ping_times: Dictionary = {}  # Stores ping times per peer: {peer_id: ping_ms}
+var ping_requests: Dictionary = {}  # Tracks outgoing ping requests: {peer_id: timestamp}
+
+#not meant to edit here
+var ping_timer: Timer
+
+
 signal party_initiated #emmits if you press join or press host 
 signal party_started #emmits if you connect to a lobby or host one
 signal peer_connected(peer_id: int)
@@ -280,8 +287,69 @@ func _open_lobby_list():
 	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)
 	Steam.requestLobbyList()
 	
+	
+	
 func _on_got_disconected():
 	cleanup_network()
+	
+	
+	
+	
+
+func measure_ping(target_peer_id: int):
+	if not multiplayer.has_multiplayer_peer():
+		push_error("No multiplayer peer available")
+		return
+	
+	# Record when we sent the ping
+	ping_requests[target_peer_id] = Time.get_ticks_msec()
+	
+	# Send ping request to target peer
+	request_ping.rpc_id(target_peer_id, multiplayer.get_unique_id())
+
+# The target peer receives this and responds immediately
+@rpc("any_peer", "call_remote")
+func request_ping(requester_id: int):
+	# Send pong back to the requester
+	respond_ping.rpc_id(requester_id, multiplayer.get_unique_id())
+
+# The original requester receives the pong and calculates ping
+@rpc("any_peer", "call_remote")
+func respond_ping(responder_id: int):
+	if responder_id in ping_requests:
+		# Calculate round-trip time
+		var current_time = Time.get_ticks_msec()
+		var ping_ms = current_time - ping_requests[responder_id]
+		
+		# Store the ping time
+		ping_times[responder_id] = ping_ms
+		
+		# Clean up the request
+		ping_requests.erase(responder_id)
+		
+		print("Ping to peer %d: %d ms" % [responder_id, ping_ms])
+
+# Get the last measured ping to a peer
+func get_ping(peer_id: int) -> int:
+	return ping_times.get(peer_id, -1)  # Returns -1 if no ping data
+
+# Get all ping times
+func get_all_pings() -> Dictionary:
+	return ping_times.duplicate()
+
+# Continuously measure ping to all connected peers
+#started in game script
+func start_continuous_ping(interval: float = 2.0):
+	ping_timer = GameAutoload.create_timer(interval, false)
+	ping_timer.timeout.connect(_on_ping_timer_timeout)
+
+func _on_ping_timer_timeout():
+	if multiplayer.has_multiplayer_peer():
+		var peers = multiplayer.get_peers()
+		for peer_id in peers:
+			measure_ping(peer_id)
+	else:
+		ping_timer.stop()
 	
 			
 		
