@@ -327,7 +327,7 @@ func respond_ping(responder_id: int):
 		# Clean up the request
 		ping_requests.erase(responder_id)
 		
-		print("Ping to peer %d: %d ms" % [responder_id, ping_ms])
+		#print("Ping to peer %d: %d ms" % [responder_id, ping_ms])
 
 # Get the last measured ping to a peer
 func get_ping(peer_id: int) -> int:

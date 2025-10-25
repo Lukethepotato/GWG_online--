@@ -25,7 +25,7 @@ func on_switched_off():
 
 
 func _on_back_pressed() -> void:
-	$"../..".switch_UI(self, $"../general_options")
+	$"../../../..".switch_UI(self, $"../general_options")
 
 func _on_lan_pressed() -> void:
 	NetworkAutoload._intialize(NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.ENET)

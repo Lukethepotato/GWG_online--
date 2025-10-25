@@ -22,11 +22,14 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var lobby_prephab: PackedScene
 @export var disconected_prephab: PackedScene
 @export var end_screen: PackedScene
+@export var round_end_buffer: float
 
 @export var rounds_to_win_game: int = 5
 
-
 @export var upcoming_maps_indices: Array[int]
+
+@export var player_UI: PackedScene
+
 
 
 #meant to put fuctions called from sever here
@@ -84,8 +87,13 @@ func on_round_win(round_winner: int):
 	
 	if teams[round_winner]["ROUNDS_WON"] >= rounds_to_win_game:
 		if multiplayer.is_server():
+			
 			on_game_over.rpc()
 	else:
+		
+		var buffer = GameAutoload.create_timer(round_end_buffer, true)
+		await buffer.timeout
+		await GameAutoload.game_tree_node.get_tree().process_frame
 		MPLogger.print_info("GAME: end screen instatinated")
 		var round_win_screen: round_end_screen = round_win_screen_prephab.instantiate()
 		add_child(round_win_screen)
@@ -94,7 +102,10 @@ func on_round_win(round_winner: int):
 	
 @rpc("authority","call_local","reliable")
 func on_game_over():
+	var buffer = GameAutoload.create_timer(round_end_buffer, true)
+	await buffer.timeout
 	
+	await GameAutoload.game_tree_node.get_tree().process_frame
 	var _end_screen: END_SCREEN = end_screen.instantiate()
 	add_child(_end_screen)
 	
@@ -114,6 +125,9 @@ func on_game_started(new_map: map_class):
 	if multiplayer.is_server():
 		_initiate_map_change()
 		_server_set_spawn_points(new_map)
+	var player_ui = player_UI.instantiate()
+	add_child(player_ui)
+	
 		
 @rpc("authority", "call_local", "reliable")
 func initiate_rematch(keep_stats: bool):

@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
-[ext_resource type="Script" uid="uid://dq60rysukmdyv" path="res://scripts/camera_target.gd" id="3_bh5jt"]
+[ext_resource type="Script" path="res://scripts/camera_target.gd" id="3_bh5jt"]
 [ext_resource type="Texture2D" uid="uid://cd5m2f5udnp8k" path="res://art/Goblin/roll/Goblin_Bacward_Roll-Sheet.png" id="3_fbdvk"]
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://c6qceugiywaeb" path="res://art/Goblin/Run-idle/Goblin_Forward_Run-Sheet.png" id="3_qpnc7"]
@@ -46,6 +46,9 @@ properties/4/replication_mode = 1
 properties/5/path = NodePath("AnimationPlayer:current_animation")
 properties/5/spawn = true
 properties/5/replication_mode = 1
+properties/6/path = NodePath("on player UI/name:text")
+properties/6/spawn = true
+properties/6/replication_mode = 2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bh5jt"]
 shader = ExtResource("6_jjmr6")
@@ -1140,6 +1143,7 @@ phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
+position = Vector2(-5, -1)
 script = ExtResource("19_jjmr6")
 count_for_stats = true
 object_is_player = true
@@ -1151,7 +1155,9 @@ low_health_blink_gate = 2
 
 [node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("3_bh5jt")
-mouse_follow_max_distance = 100.0
+mouse_follow_strength = 10.0
+mouse_follow_max_distance = 50.0
+follow_smoothing = 10.0
 player = NodePath("..")
 
 [node name="PhantomCamera2D" type="Node2D" parent="follow target" node_paths=PackedStringArray("follow_target")]
@@ -1161,6 +1167,7 @@ follow_mode = 5
 follow_target = NodePath("..")
 tween_resource = SubResource("Resource_jjmr6")
 follow_damping_value = Vector2(0.17, 0.17)
+draw_limits = true
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]

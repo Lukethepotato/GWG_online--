@@ -1,0 +1,80 @@
+[gd_scene load_steps=12 format=3 uid="uid://crjry8efo886v"]
+
+[ext_resource type="Texture2D" uid="uid://bi40m2oh5v0jn" path="res://art/LifeIdle.png" id="1_hhgo3"]
+[ext_resource type="Texture2D" uid="uid://cdl03tedenfph" path="res://art/LifeDie-Sheet.png" id="3_udd1h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8yy2e"]
+atlas = ExtResource("3_udd1h")
+region = Rect2(0, 0, 121, 77)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t061s"]
+atlas = ExtResource("3_udd1h")
+region = Rect2(121, 0, 121, 77)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s16ya"]
+atlas = ExtResource("3_udd1h")
+region = Rect2(242, 0, 121, 77)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4avyw"]
+atlas = ExtResource("3_udd1h")
+region = Rect2(363, 0, 121, 77)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cviy"]
+atlas = ExtResource("3_udd1h")
+region = Rect2(484, 0, 121, 77)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3g37v"]
+atlas = ExtResource("3_udd1h")
+region = Rect2(605, 0, 121, 77)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4f8h"]
+atlas = ExtResource("3_udd1h")
+region = Rect2(726, 0, 121, 77)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wuuks"]
+atlas = ExtResource("3_udd1h")
+region = Rect2(847, 0, 121, 77)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jgk4d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_hhgo3")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8yy2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t061s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s16ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4avyw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cviy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3g37v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4f8h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wuuks")
+}],
+"loop": false,
+"name": &"health_loss",
+"speed": 10.0
+}]
+
+[node name="health_sprite" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_jgk4d")
+animation = &"health_loss"

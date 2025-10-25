@@ -16,6 +16,9 @@ var time_since_last_damaged: float = 0
 # meant to be called from rpc functions so network wide
 func _ready() -> void:
 	PID = parent.stats["PID"]
+	GameAutoload.game_started.connect(on_new_round)
+	GameAutoload.new_round.connect(on_new_round)
+	
 	
 func _process(delta: float) -> void:
 	time_since_last_damaged += delta
@@ -53,5 +56,8 @@ func damage(victim_PID: int, persecutor_PID: int, damage: float):
 		
 		time_since_last_damaged = 0
 		parent.stats["HEALTH"] -= damage
-		
+	
+func on_new_round(map):
+	if sprite.material.get_shader_parameter("blink_time_scale") != null:
+		sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 		

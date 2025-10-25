@@ -10,6 +10,7 @@ signal player_data_synced(PID:int) #emmited when player data synced an the PID o
 signal all_data_synced()
 signal i_got_disconected
 
+
 signal non_mouse_input()
 
 var player_amount_synced: int = 0

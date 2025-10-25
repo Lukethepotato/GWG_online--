@@ -1,10 +1,11 @@
 res://Scenes
+res://art
+res://Scenes/prephabs
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_4
 res://scripts
 res://Shaders
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/Export_1
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/godotsteam-g441-s162-gs416-mp-templates
-res://art
 res://addons/Materials and Shaders
 res://Scenes/maps/SewageStation
 res://
@@ -13,7 +14,6 @@ res://scripts/shaders
 res://Resources/maps
 res://scripts/Modules/gun
 res://Scenes/module_peices
-res://Scenes/prephabs
 res://animations
 res://art/Goblin/Run-idle
 res://Autoloads

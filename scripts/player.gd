@@ -237,12 +237,12 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		if stats["PID"] != multiplayer.get_unique_id():
 			
 			if bullet.bullet_stats["OWNER_PID"] == multiplayer.get_unique_id():
-				
-				var bullet_damage = bullet.bullet_stats["DAMAGE"]
-				var ping = NetworkAutoload.get_ping(stats["PID"])
-				if ping < 80:
-						_get_shot_request.rpc_id(stats["PID"],stats["PID"], (stats["HEALTH"] - bullet_damage),bullet.bullet_stats, bullet.global_position)
-				MPLogger.print_info("PLAYER: shot request sent")
+				pass
+				#var bullet_damage = bullet.bullet_stats["DAMAGE"]
+				#var ping = NetworkAutoload.get_ping(stats["PID"])
+				#if ping < 80:
+						#_get_shot_request.rpc_id(stats["PID"],(stats["HEALTH"] - bullet_damage),bullet.bullet_stats, bullet.global_position)
+				#MPLogger.print_info("PLAYER: shot request sent")
 				#if you are the shooter and your ping between you and the victim is low enough
 				#you will send a 
 			
@@ -257,13 +257,13 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		bullet._destroy_bullet("PLAYER")
 	
 @rpc("any_peer","call_remote","reliable")
-func _get_shot_request(victim_PID: int, health_should_be: int, bullet_stats, bullet_pos):
+func _get_shot_request(health_should_be: int, bullet_stats, bullet_pos):
 	#dectecting if the victim on their computer for sure was not shot on their own computer
 	#(preventing being damaged twice)
-	if stats["PID"] == victim_PID && stats["PID"] == multiplayer.get_unique_id():
+	if stats["PID"] == multiplayer.get_unique_id():
 		if stats["HEALTH"] > health_should_be:
 			_on_shot.rpc(stats["PID"], bullet_stats, bullet_pos)
-			
+			MPLogger.print_info("PLAYER: shot request received and passed")
 	
 @rpc("any_peer","call_local","reliable")
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
@@ -444,20 +444,20 @@ func on_player_really_died(died_PID: int):
 		GameAutoload.dead_players.append(self)
 		stats["DEAD"] = true
 		GameAutoload.player_really_died.emit(stats["PID"])
-		_enable_player(false)
+		_enable_player(false, true)
 
 #sets values of player to what you input
-func _enable_player(enable: bool):
+func _enable_player(enable: bool, _change_visible: bool):
 	match enable:
 		true:
-
-			visible = true
+			if _change_visible:
+				visible = true
 			set_process_input(true)
 			set_process_unhandled_input(true)
 			process_mode = Node.PROCESS_MODE_INHERIT
 		false:
-		
-			visible = false
+			if _change_visible:
+				visible = false
 			set_process_input(false)
 			set_process_unhandled_input(false)
 			process_mode = Node.PROCESS_MODE_DISABLED
@@ -485,7 +485,7 @@ func on_new_round(new_map: map_class):
 	current_state = AnimationState.IDLE
 	input_vector = Vector2(0,0)
 	
-	_enable_player(true)
+	_enable_player(true, true)
 	
 
 #called on all players on all devices at same time
@@ -494,7 +494,7 @@ func on_round_end(winning_team: int):
 	if winning_team != team_key_refrence:
 		gun_refrence.module_refrence.bullet_speed += 1
 		gun_refrence.module_refrence.bullet_damage += 1
-	_enable_player(false)
+	_enable_player(false, false)
 
 #emmited from rpc so happens on clients at same time
 func on_rematch_initiated(keeep_perks: bool):
