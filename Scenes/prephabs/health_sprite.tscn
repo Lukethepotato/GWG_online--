@@ -78,3 +78,4 @@ animations = [{
 [node name="health_sprite" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_jgk4d")
 animation = &"health_loss"
+offset = Vector2(1.24, -0.705)
