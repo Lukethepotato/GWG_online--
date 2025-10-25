@@ -5,14 +5,12 @@ class_name CAMERA_MAN
 var trauma = 0.0
 var trauma_power = 2
 var decay_rate = 2.0
-
 @export var max_offset = 100.0  # Maximum pixel offset
 @export var max_rotation = 10.0  # Maximum rotation in degrees
 @export var max_shake_distance = 500.0  # Maximum distance to feel shake
 
 var noise = FastNoiseLite.new()
 var noise_index = 0.0
-
 var original_offset = Vector2.ZERO
 
 func _ready():
@@ -57,7 +55,7 @@ func add_trauma(amount: float):
 	trauma = clamp(trauma + amount, 0.0, 1.0)
 
 func calculate_falloff(distance: float) -> float:
-	MPLogger.print_info("Caculated falloff of shake orgin at, Distance = "+ str(distance))
+	MPLogger.print_info("Calculated falloff of shake origin at, Distance = " + str(distance))
 	if distance >= max_shake_distance:
 		return 0.0
 	

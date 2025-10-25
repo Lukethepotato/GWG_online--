@@ -118,7 +118,6 @@ func _ready() -> void:
 	GameAutoload.round_end.connect(on_round_end)
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
 	GameAutoload.rematch_initiated.connect(on_rematch_initiated)
-	phantom_cam_ref = $PhantomCamera2D
 		#return
 		
 	if stats["PID"] == multiplayer.get_unique_id():
@@ -490,7 +489,7 @@ func on_new_round(new_map: map_class):
 func on_round_end(winning_team: int):
 	MPLogger.print_info("round ednd")
 	if winning_team != team_key_refrence:
-		gun_refrence.module_refrence.bullet_speed += 2
+		gun_refrence.module_refrence.bullet_speed += 1
 		gun_refrence.module_refrence.bullet_damage += 1
 	_enable_player(false)
 

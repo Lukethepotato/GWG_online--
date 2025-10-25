@@ -226,10 +226,10 @@ anchor_left = 0.166031
 anchor_top = 0.15575
 anchor_right = 0.733031
 anchor_bottom = 0.74675
-offset_left = 59.305
-offset_top = 309.948
-offset_right = 59.3524
-offset_bottom = 309.912
+offset_left = 22.3051
+offset_top = 11.9475
+offset_right = 22.3525
+offset_bottom = 11.9115
 pivot_offset = Vector2(107, 60)
 theme_override_styles/panel = SubResource("StyleBoxFlat_fbirt")
 
