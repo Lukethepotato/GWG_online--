@@ -49,8 +49,11 @@ func on_party_started():
 		$CanvasLayer/SubViewportContainer/SubViewport/MultiplayerSpawner.spawn(multiplayer.get_unique_id())
 		change_game_state.rpc(SYNCED_GAME_STATE.LOBBY)
 		
+	NetworkAutoload.start_continuous_ping(2)
+	
 	var lobby: LOBBY = lobby_prephab.instantiate()
 	add_child(lobby)
+	
 	
 #called on server every time a player has died 
 func round_win_check(PID):

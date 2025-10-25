@@ -53,8 +53,14 @@ enum ROLL_STATE {NOT_IN_ROLL, SAFE_ROLL, UNSAFE_ROLL}
 @export var active_roll_state: ROLL_STATE = ROLL_STATE.NOT_IN_ROLL
 
 #difrent speed values
-@export var safe_roll_speed = 400
-@export var unsafe_roll_speed = 100
+@export var roll_speed: float = 100
+
+var roll_tween: Tween
+var current_roll_speed: float = 0.0
+
+#these meant to be const
+@export var ROLL_ACCELERATION_TIME = .3 # Time to reach max speed
+@export var ROLL_DECELERATION_TIME = .1   # Time to slow down to 0
 
 @export var health_node: Health
 
@@ -229,7 +235,24 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		var bullet: Bullet = area.get_node(".") as Bullet
 		
 		if stats["PID"] != multiplayer.get_unique_id():
+			
+			if bullet.bullet_stats["OWNER_PID"] == multiplayer.get_unique_id():
+				
+				var ping = NetworkAutoload.get_ping(stats["PID"])
+				if ping < 80:
+					
+					var before_tick_health = stats["HEALTH"]
+					
+					var tick_wait = GameAutoload.create_timer_ms(ping + 100)
+					await tick_wait.timeout
+					
+					if before_tick_health == stats["HEALTH"] && stats["DEAD"] == false:
+						_on_shot.rpc(stats["PID"], bullet.bullet_stats, bullet.global_position)
+				#if you are the shooter and your ping between you and the victim is low enough
+				#you will send a 
+			
 			bullet._fake_destroy_bullet("PLAYER")
+			
 			#in here we do all the soley visual stuff on other players computers
 			#that way when you shoot somone you feel the impact imeidotly (even if it has not hit them yet)
 			return
@@ -237,6 +260,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
 		_on_shot.rpc(stats["PID"], bullet.bullet_stats, bullet.global_position)
 		bullet._destroy_bullet("PLAYER")
+		
 	
 @rpc("any_peer","call_local","reliable")
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
@@ -278,9 +302,17 @@ func start_roll(PID: int):
 	
 	current_state = AnimationState.ROLLING
 	
-	# Lock the roll direction
+	# Kill any existing tween
+	if roll_tween:
+		roll_tween.kill()
 	
-	# Play the roll animation once
+	# Create new tween for roll speed
+	roll_tween = create_tween()
+	
+	# Determine target speed based on roll state
+	var target_speed = roll_speed
+	
+	# Get roll animation duration
 	var roll_set = animation_sets[current_animation_set].get("ROLL_KEY", current_animation_set)
 	var direction_key = GameAutoload.get_direction_key(last_faced_direction)
 	var roll_anim = animation_sets[roll_set].get(direction_key)
@@ -288,15 +320,40 @@ func start_roll(PID: int):
 	if roll_anim:
 		$AnimationPlayer.play(roll_anim)
 		current_animation = roll_anim
-	# Capture input direction at start of roll
-	# Default roll direction
+		
+		# Get animation length for timing
+		var anim_length = $AnimationPlayer.get_animation(roll_anim).length
+		
+		# Tween speed up
+		roll_tween.tween_property(self, "current_roll_speed", target_speed, ROLL_ACCELERATION_TIME)
+		
+		# Hold at max speed
+		var hold_time = max(0, anim_length - ROLL_ACCELERATION_TIME - ROLL_DECELERATION_TIME)
+		if hold_time > 0:
+			roll_tween.tween_interval(hold_time)
+		
+		# Tween speed down
+		roll_tween.tween_property(self, "current_roll_speed", 0.0, ROLL_DECELERATION_TIME)
+	
 	can_roll = false
 	gun_refrence.disable_gun.rpc(false)
+	
+	MPLogger.print_info("PLAYER: roll begun")
+	#var roll_length = GameAutoload.create_timer($AnimationPlayer.get_animation(roll_anim).length, true)
+	#await roll_length.timeout
 	await $AnimationPlayer.animation_finished
+	
 	end_roll()
 		
 
 func end_roll():
+	MPLogger.print_info("PLAYER: roll end")
+	# Ensure speed is reset
+	current_roll_speed = 0.0
+	
+	if roll_tween:
+		roll_tween.kill()
+	
 	if input_vector.length() > 0:
 		current_state = AnimationState.RUNNING
 	else:
@@ -306,7 +363,6 @@ func end_roll():
 	var roll_cooldown = GameAutoload.create_timer(stats["ROLL_COOLDOWN"],true)
 	await roll_cooldown.timeout
 	can_roll = true
-
 #func _set_blend_positions():
 	#$AnimationTree.set("parameters/run/blend_position", velocity.normalized())
 	#$AnimationTree.set("parameters/roll/blend_position", last_faced_direction.normalized())
@@ -314,10 +370,7 @@ func end_roll():
 func update_animation_state(delta):
 	match current_state:
 		AnimationState.ROLLING:
-			if active_roll_state == ROLL_STATE.SAFE_ROLL:
-				velocity = last_faced_direction * safe_roll_speed
-			elif active_roll_state == ROLL_STATE.UNSAFE_ROLL:
-				velocity = last_faced_direction * unsafe_roll_speed
+			velocity = (last_faced_direction * current_roll_speed) * stats["ROLL_SPEED_MULT"]
 		
 		AnimationState.RUNNING:	
 			if input_vector.length() == 0:
