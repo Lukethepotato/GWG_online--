@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
-[ext_resource type="Script" path="res://scripts/camera_target.gd" id="3_bh5jt"]
+[ext_resource type="Script" uid="uid://dq60rysukmdyv" path="res://scripts/camera_target.gd" id="3_bh5jt"]
 [ext_resource type="Texture2D" uid="uid://cd5m2f5udnp8k" path="res://art/Goblin/roll/Goblin_Bacward_Roll-Sheet.png" id="3_fbdvk"]
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://c6qceugiywaeb" path="res://art/Goblin/Run-idle/Goblin_Forward_Run-Sheet.png" id="3_qpnc7"]

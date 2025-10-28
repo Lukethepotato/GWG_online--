@@ -11,7 +11,8 @@ var touched_player: bool = false
 	"DAMAGE": 0,
 	"OWNER_PID": 0,
 	"SPEED": 0,
-	"BOUNCES_LEFT": 0
+	"BOUNCES_LEFT": 5
+	
 }
 
 var last_collision_normal: Vector2 = Vector2.ZERO
@@ -76,22 +77,26 @@ func _bullet_bounce():
 	
 	# Update rotation to match new direction
 	rotation = reflected_direction.angle()
+	
+	# Reduce speed slightly on bounce (optional, makes it feel more realistic)
+	bullet_stats["SPEED"] *= bounce_speed_multiplier
+	MPLogger.print_info("BULLET: bullet reflect")
 
 func _on_body_entered(body: Node2D) -> void:
 	# Get collision information from the Area2D or CollisionShape2D
 	# You'll need to get the collision normal from the body
 	
-	if body.has_method("get_collision_normal"):
-		last_collision_normal = body.get_collision_normal(global_position)
-	else:
-		# Fallback: Calculate normal based on body position
-		var direction_to_body = (body.global_position - global_position).normalized()
-		last_collision_normal = -direction_to_body
+
+	# Fallback: Calculate normal based on body position
+	var direction_to_body = (body.global_position - global_position).normalized()
+	last_collision_normal = -direction_to_body
 	
 	# when hits walls
 	if  body != PLAYER: 	
-		if bullet_stats["BOUNCES_LEFT"] - 1 > 0:
+		if bullet_stats["BOUNCES_LEFT"] > 0:
 			_bullet_bounce()
+			bullet_stats["BOUNCES_LEFT"] = 0
+			MPLogger.print_info("BULLET BOUNCE")
 		else:
 			_destroy_bullet("")
 	else:

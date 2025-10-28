@@ -275,7 +275,7 @@ func _on_shot(victim_PID: int, bullet_stats, bullet_pos):
 		#cuz the speed of the bullet may change over time due to perks
 		GameAutoload.player_shot.emit(stats["PID"], bullet_stats["OWNER_PID"],bullet_stats["DAMAGE"], bullet_stats["SPEED"], bullet_pos)
 		if victim_PID == multiplayer.get_unique_id():
-			PersonalAutoload.your_player_shot.emit(bullet_stats["DAMAGE"], bullet_pos, bullet_stats["TYPE"])
+			PersonalAutoload.your_player_shot.emit(bullet_stats["DAMAGE"], bullet_pos)
 		
 	
 

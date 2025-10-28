@@ -2,7 +2,7 @@ extends Node
 
 var governed_player: PLAYER
 
-signal your_player_shot(damage: int, position: Vector2, bullet_type: String)
+signal your_player_shot(damage: int, position: Vector2)
 signal your_health_changed(damage: int, old_health: int, new_health: int)
 signal your_player_really_died()
 signal your_player_spawned()

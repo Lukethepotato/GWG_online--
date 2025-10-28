@@ -27,11 +27,11 @@ properties/1/replication_mode = 0
 radius = 5.0
 
 [node name="Bullet" type="Area2D" groups=["BULLET"]]
-light_mask = 2
+light_mask = 3
 visibility_layer = 3
 script = ExtResource("1_4m3oa")
 bullet_break_effect = ExtResource("2_lknym")
-max_bounces = 5
+max_bounces = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 light_mask = 2
@@ -45,7 +45,10 @@ animation = &"idle"
 replication_config = SubResource("SceneReplicationConfig_pocgc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+light_mask = 1023
+visibility_layer = 1023
+z_index = 4
+z_as_relative = false
 shape = SubResource("CircleShape2D_lknym")
 
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

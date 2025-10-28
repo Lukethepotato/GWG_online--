@@ -47,12 +47,20 @@ func _on_player_died(PID: int):
 			
 	
 func _on_input():
-	var game: GAME = GameAutoload.game_tree_node
-	if in_spectate && game.active_game_sate == game.SYNCED_GAME_STATE.GAME:
+	if in_spectate:
 		_intiate_change_spectation()
 
 	
 func _intiate_change_spectation():
+	var game: GAME = GameAutoload.game_tree_node
+	
+	if game.active_game_sate != game.SYNCED_GAME_STATE.GAME:
+		return
+	if GameAutoload.alive_players.size() == 0:
+		return
+	if multiplayer.multiplayer_peer == null:
+		return
+	
 	
 	if currently_spectating == null || !GameAutoload.alive_players.has(currently_spectating):
 		change_spectation(GameAutoload.alive_players[0])
@@ -66,6 +74,7 @@ func _intiate_change_spectation():
 		change_spectation(GameAutoload.alive_players[player_spec_index + 1])
 		
 func change_spectation(new_player:PLAYER):
+	
 	set_all_priority_to_0()
 	currently_spectating = new_player
 	new_player.phantom_cam_ref.set_priority(10)

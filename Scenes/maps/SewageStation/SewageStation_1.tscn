@@ -47,7 +47,6 @@ glow_map = SubResource("GradientTexture2D_626u8")
 [node name="SewageStation1" type="Node2D"]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
-visible = false
 z_index = 4
 position = Vector2(153, 152)
 
