@@ -3,12 +3,18 @@ class_name Bullet
 @export var bullet_break_effect: PackedScene
 var touched_player: bool = false
 
+#not sure how I will set this in game but probbaly not like this
+@export var max_bounces: int = 0
+@export var bounce_speed_multiplier: float = 0.9
+
 @export var bullet_stats: Dictionary = {
 	"DAMAGE": 0,
 	"OWNER_PID": 0,
 	"SPEED": 0,
-	"TYPE": ""
+	"BOUNCES_LEFT": 0
 }
+
+var last_collision_normal: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	pass
@@ -27,6 +33,7 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	bullet_stats["OWNER_PID"] = PID
 	bullet_stats["SPEED"] = speed_set
 	bullet_stats["DAMAGE"] = damage_set
+	bullet_stats["BOUNCES_LEFT"] = max_bounces
 	
 	if is_multiplayer_authority():
 		pass
@@ -56,10 +63,37 @@ func _fake_destroy_bullet(sender: String):
 	#do all fancy visual effects would normaly do 
 	_destroy_bullet(sender)
 
+func _bullet_bounce():
+	# Decrease bounce counter
+	bullet_stats["BOUNCES_LEFT"] -= 1
+	
+	# Get the current direction vector
+	var current_direction = transform.x
+	
+	# Calculate the reflected direction using the collision normal
+	# Formula: reflected = incident - 2 * (incident · normal) * normal
+	var reflected_direction = current_direction.reflect(last_collision_normal)
+	
+	# Update rotation to match new direction
+	rotation = reflected_direction.angle()
 
 func _on_body_entered(body: Node2D) -> void:
+	# Get collision information from the Area2D or CollisionShape2D
+	# You'll need to get the collision normal from the body
+	
+	if body.has_method("get_collision_normal"):
+		last_collision_normal = body.get_collision_normal(global_position)
+	else:
+		# Fallback: Calculate normal based on body position
+		var direction_to_body = (body.global_position - global_position).normalized()
+		last_collision_normal = -direction_to_body
+	
+	# when hits walls
 	if  body != PLAYER: 	
-		_destroy_bullet("")
+		if bullet_stats["BOUNCES_LEFT"] - 1 > 0:
+			_bullet_bounce()
+		else:
+			_destroy_bullet("")
 	else:
 		touched_player = true
 		

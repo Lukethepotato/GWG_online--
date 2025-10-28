@@ -58,7 +58,7 @@ func _fire():
 	if can_fire && bullets_loaded > 0:
 		
 		bullets_loaded -= 1
-		$Gun_module_container/FIRE.fire.rpc(get_multiplayer_authority())
+		$Gun_module_container/FIRE.fire.rpc(get_multiplayer_authority(), randi())
 		#current_gun.fire.rpc($Animated_gun_sprite, $Fire_point)
 		
 		can_fire = false

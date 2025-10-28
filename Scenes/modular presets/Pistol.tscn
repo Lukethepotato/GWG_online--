@@ -121,7 +121,6 @@ animations = [{
 
 [node name="Gun" type="Node2D" node_paths=PackedStringArray("module_refrence")]
 position = Vector2(0, -13)
-rotation = 2.68773
 script = ExtResource("1_jaohv")
 module_refrence = NodePath("Gun_module_container")
 
@@ -145,9 +144,12 @@ active_gun_type = 1
 fire_cooldown_time = 0.2
 chamber_size = 6
 reload_time = 2.0
+fire_pont_num = 1
+spread = 20.0
 sound_effects = {}
 
 [node name="FIRE" parent="Gun_module_container" instance=ExtResource("4_w2s54")]
+position = Vector2(21, -2)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_08qxd")

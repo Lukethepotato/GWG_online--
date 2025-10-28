@@ -16,6 +16,9 @@ enum TYPES_OF_GUNS {CHARGE_RELEASE, SINGLE_SHOT}
 @export var chamber_size: int
 @export var reload_time: float
 
+@export var	fire_pont_num: int
+@export var spread: float
+
 @export var animation: Dictionary = {
 	"FIRE": "",
 	"IDLE": "",
