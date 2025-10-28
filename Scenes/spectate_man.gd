@@ -47,11 +47,13 @@ func _on_player_died(PID: int):
 			
 	
 func _on_input():
-	if in_spectate && GameAutoload.game_tree_node.active_game_sate == GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME:
+	var game: GAME = GameAutoload.game_tree_node
+	if in_spectate && game.active_game_sate == game.SYNCED_GAME_STATE.GAME:
 		_intiate_change_spectation()
 
 	
 func _intiate_change_spectation():
+	
 	if currently_spectating == null || !GameAutoload.alive_players.has(currently_spectating):
 		change_spectation(GameAutoload.alive_players[0])
 		return

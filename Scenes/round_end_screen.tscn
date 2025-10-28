@@ -74,6 +74,7 @@ shader_parameter/height = -1.0
 shader_parameter/disable_pixel = false
 
 [node name="round_end_screen" type="CanvasLayer" node_paths=PackedStringArray("winner_text")]
+layer = 2
 script = ExtResource("1_jocha")
 time_till_queuefree = 1.0
 winner_text = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel")

@@ -6,8 +6,6 @@ extends Control
 var governed_player: PLAYER
 var last_health: int
 
-
-signal health_changed(old_health: float, new_health: float)
 var in_game = false
 
 func _ready() -> void:
@@ -15,25 +13,21 @@ func _ready() -> void:
 	#able to do this since this instaniated on game start
 	_on_new_round(null)
 	GameAutoload.new_round.connect(_on_new_round)
-	health_changed.connect(_on_health_change)
-	
-func _process(delta: float) -> void:
-	_health_change_check()
-	
-func _health_change_check():
-	var current_health = governed_player.stats["HEALTH"]
-	if current_health != last_health:
-		health_changed.emit(last_health, current_health)
-	last_health = current_health
+	PersonalAutoload.your_health_changed.connect(_on_health_change)
+
 		
-func _on_health_change(old_health: int, new_health: int): 
-	var damage = old_health - new_health
-	for i in range(0, damage):
+func _on_health_change(damage, old_health,new_health): 
+	
+	var min_health_loss_sprite = get_child_count() - damage
+	var max_health_loss_sprite = get_child_count() -1
+	
+	for i in range(new_health  ,old_health):
 		get_child(i).play("health_loss")
 
-	await get_child(0).animation_finished
-	for i in range(damage):
-		get_child(i).queue_free()
+	await get_child(new_health ).animation_finished
+	for i in range(new_health, old_health):
+		if get_child(i) != null:
+			get_child(i).queue_free()
 	
 func _on_new_round(map):
 	governed_player = PersonalAutoload.governed_player

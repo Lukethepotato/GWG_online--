@@ -8,7 +8,8 @@ var game_viewport: SubViewport
 signal game_started(new_map: map_class)
 signal player_died(PID: int)
 signal player_really_died(PID: int) #when player die with no lives left
-signal player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position: Vector2) 
+signal player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position: Vector2)
+signal player_health_changed(PID:int, damage: int) 
 signal round_end(winner_team: int) #emmited after win screen instantiated
 signal new_round(new_map: map_class)
 signal loaded #called once all intsiated but before "end" anim

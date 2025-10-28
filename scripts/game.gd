@@ -132,8 +132,10 @@ func on_game_started(new_map: map_class):
 @rpc("authority", "call_local", "reliable")
 func initiate_rematch(keep_stats: bool):
 	if multiplayer.is_server():
-		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
 		start_new_round.rpc(randf_range(0, all_map_resources.size() -1))
+		await GameAutoload.loaded
+		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
+	
 	reset_team_stats_on_rematch()
 		
 	

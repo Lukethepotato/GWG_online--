@@ -2648,7 +2648,7 @@ animations = [{
 }]
 
 [node name="end_screen" type="CanvasLayer" node_paths=PackedStringArray("anim_player")]
-layer = 2
+layer = 3
 script = ExtResource("1_8yanq")
 anim_player = NodePath("AnimationPlayer")
 loading_screen_prephab = ExtResource("2_fi2y0")

@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://crjry8efo886v" path="res://Scenes/prephabs/health_sprite.tscn" id="2_dxtgh"]
 
 [node name="player UI" type="CanvasLayer"]
-layer = 10
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 anchors_preset = 15
@@ -32,6 +31,7 @@ offset_left = 452.5
 offset_top = 21.25
 offset_right = 492.5
 offset_bottom = 61.25
+mouse_filter = 2
 script = ExtResource("1_ohrjl")
 health_sprite_prefab = ExtResource("2_dxtgh")
 pos_x_offset = -20.0
