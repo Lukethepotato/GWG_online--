@@ -63,6 +63,7 @@ func on_party_started():
 	
 #called on server every time a player has died 
 func round_win_check(PID):
+	GameAutoload.round_end_initiated.emit()
 	if !multiplayer.is_server():
 		return	
 	
@@ -81,7 +82,6 @@ func round_win_check(PID):
 @rpc("call_local","authority", "reliable")
 func on_round_win(round_winner: int):
 	MPLogger.print_important("GAME: team: " + str(round_winner) + " has won round")
-	GameAutoload.round_end_initiated.emit()
 	
 	var winning_team: Dictionary = teams[round_winner]
 	#for i in winning_team["TEAM_PLAYERS_PIDS"]:
