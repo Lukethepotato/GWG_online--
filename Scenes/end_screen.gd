@@ -4,7 +4,6 @@ class_name END_SCREEN
 @export var player_count: int
 #@export var every_players_stats: Array[Dictionary] need to use this in final version
 @export var anim_player: AnimationPlayer
-@export var loading_screen_prephab: PackedScene
 @export var players_readied_up: int = 0
 @export var ready_up_pressed: bool = false
 @export var quit_pressed: bool = false

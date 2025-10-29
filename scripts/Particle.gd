@@ -3,6 +3,9 @@ class_name PARTICLE_CLASS
 
 @export var all_CPU_particles: Array[CPUParticles2D]
 @export var all_GPU_particles: Array[GPUParticles2D]
+@export var destroy_when_all_particles_finished = true
+
+signal all_particles_finished
 
 func _ready() -> void:
 	pass
@@ -30,6 +33,30 @@ func restart_all_particles():
 		
 	for particle in all_GPU_particles:
 		particle.restart()
+
+# Wait for all particles to finish and emit signal
+func await_all_particles_finished():
+	var max_lifetime: float = 0.0
+	
+	# Check CPU particles for longest lifetime
+	for particle in all_CPU_particles:
+		if particle.lifetime > max_lifetime:
+			max_lifetime = particle.lifetime
+	
+	# Check GPU particles for longest lifetime
+	for particle in all_GPU_particles:
+		if particle.lifetime > max_lifetime:
+			max_lifetime = particle.lifetime
+	
+	# Wait for the longest lifetime to finish
+	if max_lifetime > 0:
+		await get_tree().create_timer(max_lifetime).timeout
+	
+	# Emit signal when all particles are done
+	all_particles_finished.emit()
+	
+	if destroy_when_all_particles_finished:
+		queue_free()
 
 # Change particle amount
 func set_particle_amount(particle_type: String, amount: int):
@@ -99,9 +126,8 @@ func set_direction(particle_type: String, direction_degrees: float):
 				particle.process_material.angle_max = direction_degrees
 
 # Set direction (angle in degrees)
-func set_node_direction( direction_degrees: float):
+func set_node_direction(direction_degrees: float):
 	rotation = direction_degrees
-	
 
 # Set spread (how wide the particle cone is, in degrees)
 func set_spread(particle_type: String, spread_degrees: float):
@@ -157,7 +183,7 @@ func multiply_scale(particle_type: String, multiplier: float):
 				particle.process_material.scale_max *= multiplier
 				
 func set_scale_and_range(new_scale: Vector2):
-	scale= new_scale
+	scale = new_scale
 	
 func multiply_scale_and_range(multipler: float):
 	scale *= multipler
@@ -191,25 +217,3 @@ func set_color(particle_type: String, color: Color):
 				particle.color = color
 			for particle in all_GPU_particles:
 				particle.process_material.color = color
-
-# Advanced: Apply settings from a dictionary
-#func apply_settings(particle_type: String, settings: Dictionary):
-	#if settings.has("velocity"):
-		#set_velocity(particle_type, settings.velocity.x, settings.velocity.y)
-	#if settings.has("direction"):
-		#set_direction(particle_type, settings.direction)
-	#if settings.has("spread"):
-		#set_spread(particle_type, settings.spread)
-	#if settings.has("scale"):
-		#_set_scale(particle_type, settings.scale.x, settings.scale.y)
-	#if settings.has("amount"):
-		#set_particle_amount(particle_type, settings.amount)
-	#if settings.has("lifetime"):
-		#set_lifetime(particle_type, settings.lifetime)
-	#if settings.has("color"):
-		#set_color(particle_type, settings.color)
-	#if settings.has("emitting"):
-		#if settings.emitting:
-			#turn_on_all_particles()
-		#else:
-			#turn_off_all_particles()

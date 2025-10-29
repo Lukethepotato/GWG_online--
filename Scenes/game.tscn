@@ -34,7 +34,7 @@ lobby_prephab = ExtResource("6_ldgsr")
 disconected_prephab = ExtResource("7_h4fw4")
 end_screen = ExtResource("8_ldgsr")
 round_end_buffer = 2.0
-rounds_to_win_game = 2
+rounds_to_win_game = 10
 player_UI = ExtResource("9_1phco")
 
 [node name="spectate_man" type="Node2D" parent="."]
@@ -80,6 +80,7 @@ player_shot_damper = 4.0
 
 [node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
 physics_interpolation_mode = 1
+editor_draw_limits = true
 script = ExtResource("10_o5yvi")
 max_rotation = 50.0
 max_shake_distance = 300.0

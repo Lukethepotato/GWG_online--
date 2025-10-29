@@ -29,7 +29,7 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	bullet_stats["BOUNCES_LEFT"] = max_bounces
 	
 	if is_multiplayer_authority():
-		pass
+		return
 		set_network_wide_starting_pos(position, rotation)
 		#might wanna do time stamp thing (roll back netcode)
 
@@ -43,6 +43,23 @@ func _physics_process(delta: float) -> void:
 	raycast.target_position = Vector2(bullet_stats["SPEED"] * 1.5, 0)
 	raycast.force_raycast_update()
 	
+	# Check for collision BEFORE moving
+	if raycast.is_colliding():
+		var collider = raycast.get_collider()
+		
+		# Check if it's a wall (not a player)
+		if collider and not collider is PLAYER:
+			last_collision_normal = raycast.get_collision_normal()
+			
+			if bullet_stats["BOUNCES_LEFT"] > 0:
+				_bullet_bounce()
+				#queue_redraw() #debuging, shows normals
+			else:
+				MPLogger.print_info("BULLET_DESTROY")
+				_destroy_bullet("")
+				return
+	
+	# Move bullet
 	global_position += GameAutoload.rotation_to_direction(rotation) * bullet_stats["SPEED"]
 
 func _destroy_bullet(sender: String):
@@ -75,67 +92,11 @@ func _bullet_bounce():
 	
 	MPLogger.print_info("BULLET: bullet reflect - normal: " + str(last_collision_normal) + " new direction: " + str(reflected_direction))
 
-func _get_collision_normal_raycast(body: Node2D) -> Vector2:
-	# Raycast FROM previous position TO current position
-	# This catches the exact collision point as the bullet moves
-	var space_state = get_world_2d().direct_space_state
-	var bullet_direction = GameAutoload.rotation_to_direction(rotation)
-	
-	# Cast from slightly behind the bullet to slightly ahead
-	var ray_start = global_position - bullet_direction * bullet_stats["SPEED"] * 1.5
-	var ray_end = global_position + bullet_direction * bullet_stats["SPEED"] * 0.5
-	
-	var query = PhysicsRayQueryParameters2D.create(ray_start, ray_end)
-	query.collide_with_bodies = true
-	query.collide_with_areas = false
-	query.exclude = [self]
-	
-	var result = space_state.intersect_ray(query)
-	
-	if result:
-		MPLogger.print_info("Raycast hit! Normal: " + str(result.normal) + " at position: " + str(result.position))
-		# Got the proper collision normal from the exact hit point!
-		return result.normal
-	
-	# Fallback: Shape cast to find the closest collision point
-	MPLogger.print_error("Raycast missed, using shape cast fallback")
-	var shape_query = PhysicsPointQueryParameters2D.new()
-	shape_query.position = global_position
-	shape_query.collide_with_bodies = true
-	shape_query.collide_with_areas = false
-	
-	var shape_results = space_state.intersect_point(shape_query, 1)
-	
-	if shape_results.size() > 0:
-		# Calculate normal based on closest point on the collider
-		var collider = shape_results[0].collider
-		var normal = (global_position - collider.global_position).normalized()
-		return normal
-	
-	# Last resort fallback
-	return -bullet_direction
-
 func _on_body_entered(body: Node2D) -> void:
-	# when hits walls
-	if body != PLAYER:
-		if bullet_stats["BOUNCES_LEFT"] > 0:
-			# Get collision normal from RayCast2D
-			if raycast.is_colliding():
-				last_collision_normal = raycast.get_collision_normal()
-				MPLogger.print_info("RayCast normal: " + str(last_collision_normal) + " at " + str(raycast.get_collision_point()))
-			else:
-				# Shouldn't happen, but fallback just in case
-				MPLogger.print_error("RayCast not colliding, using bullet direction fallback")
-				last_collision_normal = -GameAutoload.rotation_to_direction(rotation)
-			
-			_bullet_bounce()
-			queue_redraw()  # Debug visualization
-			
-			MPLogger.print_info("BULLET BOUNCE at position: " + str(global_position))
-		else:
-			_destroy_bullet("")
-	else:
-		touched_player = true
+	# Handle player hits
+	if body is PLAYER:
+		# Let player handle the bullet collision
+		pass
 
 # BONUS: Debug visualization - add this to see the normals
 func _draw():

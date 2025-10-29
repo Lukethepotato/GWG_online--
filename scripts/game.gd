@@ -30,6 +30,9 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 
 @export var player_UI: PackedScene
 
+var active_map_node = null
+
+
 
 
 #meant to put fuctions called from sever here
@@ -78,6 +81,8 @@ func round_win_check(PID):
 @rpc("call_local","authority", "reliable")
 func on_round_win(round_winner: int):
 	MPLogger.print_important("GAME: team: " + str(round_winner) + " has won round")
+	GameAutoload.round_end_initiated.emit()
+	
 	var winning_team: Dictionary = teams[round_winner]
 	#for i in winning_team["TEAM_PLAYERS_PIDS"]:
 		#var winning_player: PLAYER = GameAutoload.get_player_from_PID(i, get_tree())
@@ -132,7 +137,7 @@ func on_game_started(new_map: map_class):
 @rpc("authority", "call_local", "reliable")
 func initiate_rematch(keep_stats: bool):
 	if multiplayer.is_server():
-		start_new_round.rpc(randf_range(0, all_map_resources.size() -1))
+		start_new_round.rpc()
 		await GameAutoload.loaded
 		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
 	
@@ -145,21 +150,18 @@ func reset_team_stats_on_rematch():
 	
 
 @rpc("call_local", "authority", "reliable")
-func start_new_round(new_map: int):
+func start_new_round():
 	GameAutoload.alive_players.clear()
 	GameAutoload.dead_players.clear()
 	#players all apened to alive players on "new_round" func
 	
-	current_map = all_map_resources[new_map]
 	
-	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
-	add_child(load_screen)
-	load_screen.initailize_part_load(current_map.map_prephab_parts)
+	#var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
+	#add_child(load_screen)
+	_initiate_map_change()
 	
 	await GameAutoload.loaded
 	GameAutoload.new_round.emit(current_map)
-	if multiplayer.is_server():
-		_server_set_spawn_points(current_map)
 		
 func _server_set_spawn_points(map: map_class):
 	var shuffled_spawn_points: Array[Vector2] = GameAutoload.shuffle_array(map.spawn_points)
@@ -196,7 +198,7 @@ func _initiate_map_change():
 
 @rpc("call_local","authority")
 func change_map(_new_map: int):
-	
+	MPLogger.print_important("GAME: map change")
 	var new_map: map_class = all_map_resources[_new_map]
 	_destroy_all_bullets()
 	#its set to the viewport node in the map script on ready

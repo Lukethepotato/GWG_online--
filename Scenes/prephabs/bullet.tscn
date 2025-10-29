@@ -16,12 +16,6 @@ animations = [{
 }]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_pocgc"]
-properties/0/path = NodePath(".:damage")
-properties/0/spawn = false
-properties/0/replication_mode = 0
-properties/1/path = NodePath(".:owner_pid")
-properties/1/spawn = false
-properties/1/replication_mode = 0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lknym"]
 radius = 5.0
@@ -29,6 +23,7 @@ radius = 5.0
 [node name="Bullet" type="Area2D" groups=["BULLET"]]
 light_mask = 3
 visibility_layer = 3
+z_index = 4
 script = ExtResource("1_4m3oa")
 bullet_break_effect = ExtResource("2_lknym")
 max_bounces = 5
@@ -52,7 +47,9 @@ z_as_relative = false
 shape = SubResource("CircleShape2D_lknym")
 
 [node name="RayCast2D" type="RayCast2D" parent="."]
-exclude_parent = false
-target_position = Vector2(50, 0)
+target_position = Vector2(176, 0)
+collision_mask = 255
+hit_from_inside = true
+collide_with_areas = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

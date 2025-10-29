@@ -12,6 +12,8 @@ class_name Health
 
 @export var low_health_blink_gate: int
 
+var can_damage: bool
+
 signal object_died
 
 # meant to be called from rpc functions so network wide
@@ -22,6 +24,8 @@ func _ready() -> void:
 	#object
 	GameAutoload.game_started.connect(on_new_round)
 	GameAutoload.new_round.connect(on_new_round)
+	GameAutoload.round_end_initiated.connect(on_round_end_initiated)
+	GameAutoload.game_state_changed.connect(on_game_state_change)
 	
 func damage(victim_PID: int, persecutor_PID: int, damage: float):
 	#MPLogger.print_info("HEALTH: on player "+ str(PID) +" determined as victim (" + str(victim_PID) + ") with damage: " + str(damage))
@@ -36,6 +40,9 @@ func damage(victim_PID: int, persecutor_PID: int, damage: float):
 		change_health(victim_PID,persecutor_PID,damage)
 		
 func change_health(victim_PID: int, persecutor_PID: int, damage: float):
+	if !can_damage:
+		return
+		
 	if object_is_player:
 		GameAutoload.player_health_changed.emit(victim_PID, damage)
 		
@@ -85,4 +92,21 @@ func _shader_code(victim_PID: int, persecutor_PID: int, damage: float):
 func on_new_round(map):
 	if sprite.material.get_shader_parameter("blink_time_scale") != null:
 		sprite.material.set_shader_parameter("blink_time_scale", 0.0)
-		
+	
+	can_damage = true
+	
+func on_round_end_initiated():
+	can_damage = false
+
+func on_game_state_change(new_game_state: int, old_game_state: int):
+	match new_game_state:
+		GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY:
+			can_damage = false
+			
+		GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME:
+			can_damage = true
+			
+		GameAutoload.game_tree_node.SYNCED_GAME_STATE.END_SCREEN:
+			can_damage = false
+			
+	

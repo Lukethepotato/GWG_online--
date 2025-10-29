@@ -1,12 +1,13 @@
-[gd_scene load_steps=11 format=4 uid="uid://box1girhalnb4"]
+[gd_scene load_steps=13 format=4 uid="uid://box1girhalnb4"]
 
 [ext_resource type="TileSet" uid="uid://c1ruoeo5xe32v" path="res://art/tile_sets_and_data/SewageStation/SewageStation_floor1.tres" id="1_ck5yl"]
 [ext_resource type="TileSet" uid="uid://x7vylutxdbn3" path="res://art/tile_sets_and_data/SewageStation/SewageStation_walls1.tres" id="2_626u8"]
 [ext_resource type="TileSet" uid="uid://bni140ie5nm0r" path="res://art/tile_sets_and_data/SewageStation/SewageStation_Ceiling1.tres" id="3_1cyp7"]
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="4_626u8"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ck5yl"]
-size = Vector2(917, 156)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
+resource_local_to_scene = true
+size = Vector2(706, 156)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_626u8"]
 resource_local_to_scene = true
@@ -35,7 +36,16 @@ glow_bloom = 0.47
 glow_blend_mode = 1
 glow_map = SubResource("GradientTexture2D_626u8")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1cyp7"]
+resource_local_to_scene = true
+size = Vector2(706, 156)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fn80t"]
+resource_local_to_scene = true
+size = Vector2(179, 641)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tyxok"]
+resource_local_to_scene = true
 size = Vector2(179, 641)
 
 [node name="SewageStation1" type="Node2D"]
@@ -45,8 +55,8 @@ z_index = 4
 position = Vector2(384, -29)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(-4, 9)
-shape = SubResource("RectangleShape2D_ck5yl")
+position = Vector2(-9, 9)
+shape = SubResource("RectangleShape2D_626u8")
 
 [node name="Tileset" type="Node2D" parent="."]
 position = Vector2(151, 160)
@@ -82,8 +92,8 @@ z_index = 4
 position = Vector2(369, 610)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
-position = Vector2(1, 1)
-shape = SubResource("RectangleShape2D_ck5yl")
+position = Vector2(5.5, 1)
+shape = SubResource("RectangleShape2D_1cyp7")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="."]
 z_index = 4
@@ -91,7 +101,7 @@ position = Vector2(801, 240)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
 position = Vector2(18.5, 31.5)
-shape = SubResource("RectangleShape2D_626u8")
+shape = SubResource("RectangleShape2D_fn80t")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="."]
 z_index = 4
@@ -99,4 +109,4 @@ position = Vector2(-90, 225)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
 position = Vector2(18.5, 31.5)
-shape = SubResource("RectangleShape2D_626u8")
+shape = SubResource("RectangleShape2D_tyxok")

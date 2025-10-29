@@ -1,9 +1,8 @@
-[gd_scene load_steps=370 format=3 uid="uid://dovbrhj2woiay"]
+[gd_scene load_steps=369 format=3 uid="uid://dovbrhj2woiay"]
 
 [ext_resource type="Script" uid="uid://c0btl42f3pvg2" path="res://Scenes/end_screen.gd" id="1_8yanq"]
 [ext_resource type="Texture2D" uid="uid://da7y6v6k0bfiy" path="res://art/end_screeen/Rematch.png" id="1_gdxnu"]
 [ext_resource type="Texture2D" uid="uid://c5o2kdfdvawig" path="res://art/end_screeen/Quit.png" id="2_8yanq"]
-[ext_resource type="PackedScene" uid="uid://bs5ipgy7nead4" path="res://Scenes/loading_screen.tscn" id="2_fi2y0"]
 [ext_resource type="Texture2D" uid="uid://o6jl00j61y6s" path="res://art/end_screeen/loop.png" id="3_fi2y0"]
 [ext_resource type="Texture2D" uid="uid://chu3tj13s7i1q" path="res://art/end_screeen/start.png" id="4_em7vc"]
 
@@ -2651,7 +2650,6 @@ animations = [{
 layer = 3
 script = ExtResource("1_8yanq")
 anim_player = NodePath("AnimationPlayer")
-loading_screen_prephab = ExtResource("2_fi2y0")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

@@ -3,6 +3,7 @@ class_name LOAD_SCREEN
 @export var time_in_between_instantiates: float = .5
 @export var nothing_timer: float =1
 var to_instantiate: Array[PackedScene]
+var last_parts_loaded: Array
 
 func _enter_tree() -> void:
 	hide()
@@ -16,6 +17,7 @@ func _ready() -> void:
 
 func initailize_part_load(what_to_instantiate: Array[PackedScene]):
 	MPLogger.print_info("LOAD_SCREEN: started part load")
+	
 	to_instantiate = what_to_instantiate
 	await GameAutoload.game_tree_node.get_tree().process_frame
 	show()
@@ -48,14 +50,20 @@ func change_scene(scene_load_file_path: String):
 func instantiate_parts():
 	var before_timer = GameAutoload.create_timer(nothing_timer,true)
 	await before_timer.timeout
-	#those where for if theres nothing to intantiate
+	#those where for if theres nothing to intantiate\
+	for i in last_parts_loaded:
+		i.queue_free()
+	last_parts_loaded.clear()
+	
 	if to_instantiate != null:
 		for i in range(to_instantiate.size()):
 			var part = to_instantiate[i].instantiate()
 			GameAutoload.game_viewport.add_child(part)
 			var cooldown_timer = GameAutoload.create_timer(time_in_between_instantiates,true)
 				
+			last_parts_loaded.append(part)
 			await cooldown_timer.timeout
+			
 	
 	$AnimationPlayer.play("end")
 	GameAutoload.loaded.emit()

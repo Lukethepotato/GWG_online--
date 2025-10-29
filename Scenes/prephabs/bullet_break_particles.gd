@@ -8,6 +8,7 @@ class_name bullet_break_particles
 
 func _ready() -> void:
 	turn_on_all_particles()
+	
 
 func _continue_bullet_momentum(bullet_speed: float, bullet_direction: float):
 	var spread = momentum_spread / bullet_speed
@@ -18,3 +19,7 @@ func _continue_bullet_momentum(bullet_speed: float, bullet_direction: float):
 	var max_vel = mult_speed + velocity_sep
 	set_velocity("CPU", min_vel, max_vel)
 	multiply_scale_and_range(3)
+	
+	
+	
+	
