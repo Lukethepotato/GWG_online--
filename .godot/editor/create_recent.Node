@@ -1,8 +1,9 @@
-CharacterBody2D
-RigidBody2D
-Area2D
-Node2D
 RayCast2D
+Node2D
+CollisionShape2D
+CharacterBody2D
+Area2D
+RigidBody2D
 SubViewport
 SubViewportContainer
 AnimatedSprite2D
@@ -11,4 +12,3 @@ TextureRect
 Container
 Panel
 PanelContainer
-CanvasLayer

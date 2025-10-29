@@ -91,6 +91,9 @@ func get_direction_key(direction: Vector2) -> String:
 # jeremy I did NOT USE AI for this
 #I swear
 
+func rotation_to_direction(rot: float) -> Vector2:
+	return Vector2(cos(rot), sin(rot))
+
 #returns all the indexs of an array in an array
 func get_indices(array: Array) -> Array[int]:
 	var indices: Array[int] = []
