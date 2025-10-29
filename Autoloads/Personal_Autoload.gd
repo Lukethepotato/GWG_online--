@@ -3,7 +3,8 @@ extends Node
 var governed_player: PLAYER
 
 signal your_player_shot(damage: int, position: Vector2)
-signal your_health_changed(damage: int, old_health: int, new_health: int)
+signal your_player_damaged(damage: int, old_health: int, new_health: int)
+signal your_player_healed(heal: int, old_health: int, new_health: int)
 signal your_player_really_died()
 signal your_player_spawned()
 signal network_data_synced() #emmits when data sync rpc in network manager happens

@@ -1,7 +1,7 @@
 extends Node2D
 class_name GAME
 
-enum SYNCED_GAME_STATE { LOBBY, GAME, END_SCREEN}
+enum SYNCED_GAME_STATE { LOBBY, GAME, ROUND_END, CARD_SELECTION, END_SCREEN}
 enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var active_in_game_state: IN_GAME_STATE = IN_GAME_STATE.DORMENT
 @export var active_game_sate: SYNCED_GAME_STATE = SYNCED_GAME_STATE.LOBBY
@@ -63,9 +63,10 @@ func on_party_started():
 	
 #called on server every time a player has died 
 func round_win_check(PID):
-	GameAutoload.round_end_initiated.emit()
 	if !multiplayer.is_server():
 		return	
+	if active_game_sate != SYNCED_GAME_STATE.GAME:
+		return
 	
 	var current_winner_team = -1
 	
@@ -76,6 +77,8 @@ func round_win_check(PID):
 			continue
 		if player.team_key_refrence != current_winner_team:
 			return
+			
+	change_game_state.rpc(SYNCED_GAME_STATE.ROUND_END)		
 	on_round_win.rpc(current_winner_team)
 	
 			
@@ -151,6 +154,8 @@ func reset_team_stats_on_rematch():
 
 @rpc("call_local", "authority", "reliable")
 func start_new_round():
+	if multiplayer.is_server():
+		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
 	GameAutoload.alive_players.clear()
 	GameAutoload.dead_players.clear()
 	#players all apened to alive players on "new_round" func

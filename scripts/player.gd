@@ -269,7 +269,7 @@ func _get_shot_request(health_should_be: int, bullet_stats, bullet_pos):
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
 	if stats["PID"] == victim_PID:
 		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: "+ name + " was shot", true)
-		health_node.damage(victim_PID, bullet_stats["OWNER_PID"], bullet_stats["DAMAGE"])
+		health_node.change_health(victim_PID, bullet_stats["OWNER_PID"], bullet_stats["DAMAGE"], false)
 		
 		#might need to change the speed varible to their speed in motion at that time
 		#cuz the speed of the bullet may change over time due to perks
@@ -292,11 +292,15 @@ func _detect_inputs():
 		#print("m,opme")
 		#$AnimationTree.set("parameters/conditions/roll", true)	
 		#active_roll_state = GameAutoload.ROLL_STATE.SAFE_ROLL
+	if Input.is_action_just_pressed("debug but 1"):
+		_on_debug_1_pressed.rpc(stats["PID"])
 		
+	
 	input_vector = Vector2(
 		Input.get_axis("left", "right"),
 		Input.get_axis("up", "down")
 	).normalized()
+
 	
 @rpc("any_peer","call_local")
 func start_roll(PID: int):
@@ -524,3 +528,11 @@ func remove_player(remove_PID: int):
 		queue_free()
 	#else:
 		#print("shouldn't being destroying players should just disconect them, unless its end of game")
+
+
+
+
+@rpc("call_local","reliable", "any_peer")
+func _on_debug_1_pressed(PID: int):
+	if PID == stats["PID"]:
+		health_node.change_health(PID, PID, 5, true)

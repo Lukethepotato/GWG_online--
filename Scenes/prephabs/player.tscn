@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
-[ext_resource type="Script" uid="uid://dq60rysukmdyv" path="res://scripts/camera_target.gd" id="3_bh5jt"]
+[ext_resource type="Script" path="res://scripts/camera_target.gd" id="3_bh5jt"]
 [ext_resource type="Texture2D" uid="uid://cd5m2f5udnp8k" path="res://art/Goblin/roll/Goblin_Bacward_Roll-Sheet.png" id="3_fbdvk"]
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://c6qceugiywaeb" path="res://art/Goblin/Run-idle/Goblin_Forward_Run-Sheet.png" id="3_qpnc7"]
@@ -1152,6 +1152,8 @@ sprite = NodePath("../AnimatedSprite2D")
 damage_blink_length = 1.0
 damage_blink_mult = 7
 low_health_blink_gate = 2
+damage_blink_color = Color(0.978287, 0, 0.24679, 1)
+heal_blink_color = Color(0, 0.74559, 0.228649, 1)
 
 [node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("3_bh5jt")
@@ -1163,8 +1165,9 @@ player = NodePath("..")
 [node name="PhantomCamera2D" type="Node2D" parent="follow target" node_paths=PackedStringArray("follow_target")]
 top_level = true
 script = ExtResource("16_iwa1n")
-follow_mode = 5
+follow_mode = 2
 follow_target = NodePath("..")
+snap_to_pixel = true
 tween_resource = SubResource("Resource_jjmr6")
 follow_damping_value = Vector2(0.17, 0.17)
 draw_limits = true

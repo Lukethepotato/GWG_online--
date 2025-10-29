@@ -12,6 +12,9 @@ class_name Health
 
 @export var low_health_blink_gate: int
 
+@export var damage_blink_color: Color
+@export var heal_blink_color: Color
+
 var can_damage: bool
 
 signal object_died
@@ -27,33 +30,54 @@ func _ready() -> void:
 	GameAutoload.round_end_initiated.connect(on_round_end_initiated)
 	GameAutoload.game_state_changed.connect(on_game_state_change)
 	
-func damage(victim_PID: int, persecutor_PID: int, damage: float):
+func change_health(victim_PID: int, persecutor_PID: int, damage: float, heal: bool):
 	#MPLogger.print_info("HEALTH: on player "+ str(PID) +" determined as victim (" + str(victim_PID) + ") with damage: " + str(damage))
 	if PID == victim_PID:
 		
-		if (parent.stats["HEALTH"] - damage) <= 0: 
-			_on_death(victim_PID,persecutor_PID,damage)
-
-		_count_stats(persecutor_PID, "DAMAGE", damage)
-		_shader_code(victim_PID,persecutor_PID,damage)
+		if heal == false:
+			
+			if (parent.stats["HEALTH"] - damage) <= 0: 
+				_on_death(victim_PID,persecutor_PID,damage)
+				
+			_count_stats(persecutor_PID, "DAMAGE", damage)	
+			inflict_damage(victim_PID,persecutor_PID,damage)
+			
+		else:
+			#called damage but really is heal amount
+			_count_stats(persecutor_PID, "HEAL", damage)	
+			inflict_heal(victim_PID,persecutor_PID,damage)
+			
 		
-		change_health(victim_PID,persecutor_PID,damage)
-		
-func change_health(victim_PID: int, persecutor_PID: int, damage: float):
+func inflict_damage(victim_PID: int, persecutor_PID: int, damage: int):
 	if !can_damage:
 		return
+	
+	_damage_shader(victim_PID,persecutor_PID,damage)
 		
 	if object_is_player:
-		GameAutoload.player_health_changed.emit(victim_PID, damage)
+		GameAutoload.player_damaged.emit(victim_PID, damage)
 		
 		if victim_PID == multiplayer.get_unique_id():
 			var old_health = parent.stats["HEALTH"]
 			var new_health = parent.stats["HEALTH"] - damage
-			PersonalAutoload.your_health_changed.emit(damage, old_health, new_health)
+			PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health)
 			
 	parent.stats["HEALTH"] -= damage
+	
+func inflict_heal(victim_PID: int, persecutor_PID: int, heal: int):
+	_heal_shader(victim_PID,persecutor_PID,heal)
+	if object_is_player:
+		GameAutoload.player_healed.emit(victim_PID, heal)
 		
-func _on_death(victim_PID: int, persecutor_PID: int, damage: float):
+		if victim_PID == multiplayer.get_unique_id():
+			var old_health = parent.stats["HEALTH"]
+			var new_health = parent.stats["HEALTH"] + heal
+			PersonalAutoload.your_player_healed.emit(heal, old_health, new_health)
+			
+	parent.stats["HEALTH"] += heal
+	#need to add somthing to prohibbit healing over max health
+			
+func _on_death(victim_PID: int, persecutor_PID: int, damage: int):
 	if object_is_player:
 		GameAutoload.player_died.emit(PID)
 	
@@ -66,13 +90,23 @@ func _count_stats(reciver_PID: int, type: String, damage: int):
 		
 	match type:
 		"DAMAGE":
+
 			GameAutoload.get_player_from_PID(reciver_PID, get_tree()).game_stats["DAMAGE_DONE"] += damage
 	
 		"KILL":
 			GameAutoload.get_player_from_PID(reciver_PID, get_tree()).game_stats["KILLS"] += 1
 			
+		"HEAL":
+			pass
+			
+			#track this as well maybe (:
+			
+			#keep in mind the persicuter is the one being credited
+			#so if you wanna make some stat show of who was the best healer
+			#or who healed themselfs the most you would have to have some
+			#specifications and input the victim as well			
 
-func _shader_code(victim_PID: int, persecutor_PID: int, damage: float):
+func _damage_shader(victim_PID: int, persecutor_PID: int, damage: int):
 	if sprite == null:
 		return
 		
@@ -80,6 +114,7 @@ func _shader_code(victim_PID: int, persecutor_PID: int, damage: float):
 				
 		if parent.stats["HEALTH"] - damage > 0:
 			var blink_time_scale = damage * damage_blink_mult
+			sprite.material.set_shader_parameter("blink_color", damage_blink_color)
 			sprite.material.set_shader_parameter("blink_time_scale", 20.0)
 				
 			if (parent.stats["HEALTH"] - damage) > low_health_blink_gate:
@@ -88,7 +123,21 @@ func _shader_code(victim_PID: int, persecutor_PID: int, damage: float):
 				sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 			else:
 				sprite.material.set_shader_parameter("blink_time_scale", 0.0)
-	
+
+func _heal_shader(victim_PID: int, persecutor_PID: int, heal: int):
+	if sprite == null:
+		return
+		
+	if sprite.material.get_shader_parameter("blink_time_scale") != null:
+				
+			sprite.material.set_shader_parameter("blink_color", heal_blink_color)
+			sprite.material.set_shader_parameter("blink_time_scale", 20.0)
+			
+			var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
+			await cooldown_timer.timeout
+			sprite.material.set_shader_parameter("blink_time_scale", 0.0)
+
+
 func on_new_round(map):
 	if sprite.material.get_shader_parameter("blink_time_scale") != null:
 		sprite.material.set_shader_parameter("blink_time_scale", 0.0)
