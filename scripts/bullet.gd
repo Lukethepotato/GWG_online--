@@ -115,7 +115,7 @@ func _get_collision_normal_raycast(body: Node2D) -> Vector2:
 	# Last resort fallback
 	return -bullet_direction
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
+func _on_body_entered(body: Node2D) -> void:
 	# when hits walls
 	if body != PLAYER:
 		if bullet_stats["BOUNCES_LEFT"] > 0:
