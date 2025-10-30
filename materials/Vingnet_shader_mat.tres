@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://w1o65anbany3"]
+
+[ext_resource type="Shader" uid="uid://ntjlnobdpyo8" path="res://addons/postfx/shaders/color_vingnet.gdshader" id="1_3serf"]
+
+[resource]
+shader = ExtResource("1_3serf")
+shader_parameter/vignette_intensity = 0.0
+shader_parameter/vignette_opacity = 0.412
+shader_parameter/vignette_rgb = Color(0, 0.647531, 0.344073, 1)

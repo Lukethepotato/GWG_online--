@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://clie6bexqrbar"]
+
+[ext_resource type="Shader" uid="uid://co2sd4beeubxm" path="res://Scenes/screen_edge_shader.gdshader" id="1_vj205"]
+
+[resource]
+shader = ExtResource("1_vj205")
+shader_parameter/flash_color = Color(1, 0, 0, 1)
+shader_parameter/intensity = 0.0
+shader_parameter/edge_power = 1.067
+shader_parameter/inner_ratio = 0.75
+shader_parameter/feather = 0.4
