@@ -237,7 +237,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		if stats["PID"] != multiplayer.get_unique_id():
 			
 			if bullet.bullet_stats["OWNER_PID"] == multiplayer.get_unique_id():
-				pass
+				PersonalAutoload.you_shot_player.emit(stats["PID"], bullet.bullet_stats["DAMAGE"], bullet.bullet_stats["SPEED"], bullet.global_position)
 				#var bullet_damage = bullet.bullet_stats["DAMAGE"]
 				#var ping = NetworkAutoload.get_ping(stats["PID"])
 				#if ping < 80:

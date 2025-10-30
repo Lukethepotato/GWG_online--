@@ -25,8 +25,10 @@ func _on_damaged(damage, old_health,new_health):
 	for i in range(new_health  ,old_health):
 		if get_child(i) != null:
 			get_child(i).play("health_loss")
-
-	await get_child(new_health ).animation_finished
+			
+	if get_child(new_health ) != null:
+		await get_child(new_health ).animation_finished
+		
 	for i in range(new_health, old_health):
 		if get_child(i) != null:
 			get_child(i).queue_free()

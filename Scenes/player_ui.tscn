@@ -1,9 +1,18 @@
-[gd_scene load_steps=3 format=3 uid="uid://yxcwui4de3r3"]
+[gd_scene load_steps=6 format=3 uid="uid://yxcwui4de3r3"]
 
 [ext_resource type="Script" uid="uid://dwfhg0j7uqq73" path="res://Scenes/prephabs/health_veiw_man.gd" id="1_ohrjl"]
 [ext_resource type="PackedScene" uid="uid://crjry8efo886v" path="res://Scenes/prephabs/health_sprite.tscn" id="2_dxtgh"]
+[ext_resource type="Shader" uid="uid://ntjlnobdpyo8" path="res://addons/postfx/shaders/color_vingnet.gdshader" id="3_qipxh"]
+[ext_resource type="Script" uid="uid://c13ljhg1l4ie" path="res://scripts/health_change_vingnet.gd" id="4_46yqn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vi3dy"]
+shader = ExtResource("3_qipxh")
+shader_parameter/vignette_intensity = 0.0
+shader_parameter/vignette_opacity = 0.412
+shader_parameter/vignette_rgb = Color(0, 0.647531, 0.344073, 1)
 
 [node name="player UI" type="CanvasLayer"]
+layer = 3
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 anchors_preset = 15
@@ -35,3 +44,20 @@ mouse_filter = 2
 script = ExtResource("1_ohrjl")
 health_sprite_prefab = ExtResource("2_dxtgh")
 pos_x_offset = -20.0
+
+[node name="ColorRect" type="ColorRect" parent="."]
+light_mask = 1023
+visibility_layer = 2047
+z_index = 5
+z_as_relative = false
+material = SubResource("ShaderMaterial_vi3dy")
+anchors_preset = -1
+anchor_right = 1.00208
+anchor_bottom = 1.0
+script = ExtResource("4_46yqn")
+damage_color = Color(0.965592, 0, 0.140236, 1)
+heal_color = Color(2.5028e-06, 0.771425, 0.322502, 1)
+heal_intensity_damp = 5.0
+damage_intensity_damp = 5.0
+heal_tween_time = 0.4
+metadata/_edit_use_anchors_ = true

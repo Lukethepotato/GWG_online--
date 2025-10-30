@@ -6,6 +6,7 @@ signal your_player_shot(damage: int, position: Vector2)
 signal your_player_damaged(damage: int, old_health: int, new_health: int)
 signal your_player_healed(heal: int, old_health: int, new_health: int)
 signal your_player_really_died()
+signal you_shot_player(victim_PID: int, damage: int,speed: int, position: Vector2)
 signal your_player_spawned()
 signal network_data_synced() #emmits when data sync rpc in network manager happens
 signal player_data_synced(PID:int) #emmited when player data synced an the PID of the player who was synced

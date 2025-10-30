@@ -90,7 +90,6 @@ func _count_stats(reciver_PID: int, type: String, damage: int):
 		
 	match type:
 		"DAMAGE":
-
 			GameAutoload.get_player_from_PID(reciver_PID, get_tree()).game_stats["DAMAGE_DONE"] += damage
 	
 		"KILL":

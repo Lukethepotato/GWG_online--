@@ -51,7 +51,7 @@ size = Vector2(179, 641)
 [node name="SewageStation1" type="Node2D"]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
-z_index = 4
+visible = false
 position = Vector2(384, -29)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
@@ -88,7 +88,7 @@ offset_bottom = 584.0
 environment = SubResource("Environment_fn80t")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="."]
-z_index = 4
+visible = false
 position = Vector2(369, 610)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
@@ -96,7 +96,7 @@ position = Vector2(5.5, 1)
 shape = SubResource("RectangleShape2D_1cyp7")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="."]
-z_index = 4
+visible = false
 position = Vector2(801, 240)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
@@ -104,7 +104,7 @@ position = Vector2(18.5, 31.5)
 shape = SubResource("RectangleShape2D_fn80t")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="."]
-z_index = 4
+visible = false
 position = Vector2(-90, 225)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]

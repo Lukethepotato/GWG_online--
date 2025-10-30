@@ -83,7 +83,7 @@ physics_interpolation_mode = 1
 editor_draw_limits = true
 script = ExtResource("10_o5yvi")
 max_rotation = 50.0
-max_shake_distance = 300.0
+max_shake_distance = 400.0
 
 [node name="PhantomCameraHost" type="Node" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera2D"]
 process_priority = 300
