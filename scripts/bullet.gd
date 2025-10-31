@@ -55,7 +55,7 @@ func _physics_process(delta: float) -> void:
 				_bullet_bounce()
 				#queue_redraw() #debuging, shows normals
 			else:
-				MPLogger.print_info("BULLET_DESTROY")
+				#MPLogger.print_info("BULLET_DESTROY")
 				_destroy_bullet("")
 				return
 	
@@ -90,7 +90,7 @@ func _bullet_bounce():
 	# Reduce speed on bounce
 	bullet_stats["SPEED"] *= bounce_speed_multiplier
 	
-	MPLogger.print_info("BULLET: bullet reflect - normal: " + str(last_collision_normal) + " new direction: " + str(reflected_direction))
+	#MPLogger.print_info("BULLET: bullet reflect - normal: " + str(last_collision_normal) + " new direction: " + str(reflected_direction))
 
 func _on_body_entered(body: Node2D) -> void:
 	# Handle player hits

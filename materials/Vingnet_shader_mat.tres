@@ -4,6 +4,8 @@
 
 [resource]
 shader = ExtResource("1_3serf")
-shader_parameter/vignette_intensity = 0.0
-shader_parameter/vignette_opacity = 0.412
-shader_parameter/vignette_rgb = Color(0, 0.647531, 0.344073, 1)
+shader_parameter/radius = 0.654
+shader_parameter/softness = 0.706
+shader_parameter/intensity = 0.0
+shader_parameter/contrast = 2.2
+shader_parameter/vignette_color = Color(0, 0.772271, 0.253436, 1)

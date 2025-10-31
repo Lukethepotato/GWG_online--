@@ -4,8 +4,8 @@
 
 [resource]
 shader = ExtResource("1_vj205")
-shader_parameter/flash_color = Color(1, 0, 0, 1)
-shader_parameter/intensity = 0.0
-shader_parameter/edge_power = 1.067
-shader_parameter/inner_ratio = 0.75
-shader_parameter/feather = 0.4
+shader_parameter/flash_color = Color(0, 0.579802, 0.232092, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/edge_power = 0.208
+shader_parameter/inner_ratio = 0.755
+shader_parameter/feather = 1.0

@@ -436,7 +436,9 @@ func on_player_died(died_PID: int):
 				position = current_map.spawn_points[randf_range(0, current_map.spawn_points.size() -1)]
 		else:
 			#data for when player actually dies
-			PersonalAutoload.your_player_really_died.emit()
+			if multiplayer.get_unique_id() == died_PID:
+				PersonalAutoload.your_player_really_died.emit()
+				
 			on_player_really_died(died_PID)
 
 #technicly the died PID check is pointless since its already filtered through
@@ -535,4 +537,4 @@ func remove_player(remove_PID: int):
 @rpc("call_local","reliable", "any_peer")
 func _on_debug_1_pressed(PID: int):
 	if PID == stats["PID"]:
-		health_node.change_health(PID, PID, 5, true)
+		health_node.change_health(PID, PID, 1, true)

@@ -1,30 +1,31 @@
 shader_type canvas_item;
 
-uniform float vignette_intensity = 0.4;
-uniform float vignette_opacity : hint_range(0.0, 1.0) = 0.5;
-uniform vec4 vignette_rgb : source_color = vec4(0.0, 0.0, 0.0, 1.0);
-uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+// Stronger defaults
+uniform float radius:    hint_range(0.0, 1.0) = 0.22;  // where darkening starts (smaller = more encroachment)
+uniform float softness:  hint_range(0.0, 1.0) = 0.38;  // feather width toward center
+uniform float intensity: hint_range(0.0, 3.0) = 2.00;  // overall darkness
+uniform float contrast:  hint_range(0.5, 4.0) = 2.20;  // >1.0 sharpens falloff
+uniform vec4 vignette_color: source_color = vec4(0.0, 0.0, 0.0, 1.0);
 
-float vignette(vec2 uv){
-	uv *= 1.0 - uv.xy;
-	float vignette_value = uv.x * uv.y * 15.0;
-	return pow(vignette_value, vignette_intensity * vignette_opacity);
-}
+void fragment() {
+    vec2 uv = SCREEN_UV;
+    vec2 centered = uv - vec2(0.5);
 
-void fragment(){
-	// Sample the screen texture - THIS IS THE GAME BACKGROUND
-	vec4 screen_color = texture(SCREEN_TEXTURE, SCREEN_UV);
+    // Edge-driven shape (0 at center, 1 at edges):
+    // Chebyshev distance = pushes from ALL edges uniformly
+    float edge_box = max(abs(centered.x) * 2.0, abs(centered.y) * 2.0);
 
-	// Calculate vignette falloff (1.0 = center, 0.0 = edges)
-	float vig = vignette(UV);
+    // Blend a little radial in to avoid a "boxy" look (optional)
+    float edge_radial = length(centered) * 2.0; // 0 center -> ~1 corners
+    float shape = mix(edge_box, edge_radial, 0.25);
 
-	// Invert so edges are 1.0 and center is 0.0
-	float vignette_amount = 1.0 - vig;
+    // Darken from radius inward with feather = softness
+    float v = smoothstep(radius, radius + softness, shape);
+    v = pow(v, contrast);
 
-	// Mix screen color with vignette color at the edges
-	// Screen texture is preserved, just tinted at edges
-	vec3 final_color = mix(screen_color.rgb, vignette_rgb.rgb, vignette_amount * vignette_opacity);
+    vec4 overlay = vignette_color;
+    overlay.a = clamp(v * intensity, 0.0, 1.0);
 
-	// Output final color with screen texture fully visible
-	COLOR = vec4(final_color, 1.0);
+    // Output just the vignette color/alpha (use on a full-screen ColorRect)
+    COLOR = overlay;
 }

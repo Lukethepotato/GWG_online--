@@ -2,6 +2,7 @@ extends Node
 
 var timer
 var game_tree_node: GAME
+var player_UI_node: PLAYER_UI
 var game_viewport: SubViewport
 
 #these should be synced across network, meaing there called from rpc functions
