@@ -13,8 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://yxcwui4de3r3" path="res://Scenes/player_ui.tscn" id="9_1phco"]
 [ext_resource type="Script" uid="uid://brue60auw4ckx" path="res://Scenes/spectate_man.gd" id="9_rfjv2"]
 [ext_resource type="Script" uid="uid://c7f4follafq63" path="res://Scenes/camera_2d.gd" id="10_o5yvi"]
-[ext_resource type="Script" uid="uid://df7ivi30e5tpl" path="res://Scenes/local_cool_operator.gd" id="12_1phco"]
-[ext_resource type="Script" uid="uid://43gnmoaev2av" path="res://Scenes/local_lame_operator.gd" id="13_nb51f"]
+[ext_resource type="Script" path="res://Scenes/local_cool_operator.gd" id="12_1phco"]
+[ext_resource type="Script" path="res://Scenes/local_lame_operator.gd" id="13_nb51f"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wrm1d"]
 properties/0/path = NodePath(".:active_game_sate")
@@ -75,20 +75,20 @@ replication_config = SubResource("SceneReplicationConfig_wrm1d")
 [node name="local cool operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("camera")]
 script = ExtResource("12_1phco")
 camera = NodePath("../Camera2D")
-bullet_speed_damper = 3.0
-bullet_damage_damper = 3.0
+bullet_speed_damper = 4.0
+bullet_damage_damper = 3.5
 
 [node name="local lame operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("camera")]
 script = ExtResource("13_nb51f")
 camera = NodePath("../Camera2D")
-bullet_damage_damper = 4.0
+bullet_damage_damper = 4.5
 
 [node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
 physics_interpolation_mode = 1
 editor_draw_limits = true
 script = ExtResource("10_o5yvi")
 max_rotation = 50.0
-max_shake_distance = 400.0
+max_shake_distance = 300.0
 
 [node name="PhantomCameraHost" type="Node" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera2D"]
 process_priority = 300

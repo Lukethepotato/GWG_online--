@@ -49,6 +49,10 @@ func _physics_process(delta: float) -> void:
 		
 		# Check if it's a wall (not a player)
 		if collider and not collider is PLAYER:
+			
+			if collider is GROUND_COLLIDER:
+				return
+				
 			last_collision_normal = raycast.get_collision_normal()
 			
 			if bullet_stats["BOUNCES_LEFT"] > 0:

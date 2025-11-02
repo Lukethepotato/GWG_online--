@@ -9,6 +9,7 @@ class_name DISCONECTED_SCENE
 var detecting_inputs = false
 	
 func initialize(disconect_text: String):
+	# i need to add somthing to disable everything else like freeze time maybe i dunno
 	if disconect_text != "":
 		$CanvasLayer/SubViewportContainer/SubViewport/Control/Panel/RichTextLabel.text = disconect_text + disconect_text
 		

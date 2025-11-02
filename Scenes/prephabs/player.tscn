@@ -1,8 +1,8 @@
-[gd_scene load_steps=109 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=110 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
-[ext_resource type="Script" path="res://scripts/camera_target.gd" id="3_bh5jt"]
+[ext_resource type="Script" uid="uid://dq60rysukmdyv" path="res://scripts/camera_target.gd" id="3_bh5jt"]
 [ext_resource type="Texture2D" uid="uid://cd5m2f5udnp8k" path="res://art/Goblin/roll/Goblin_Bacward_Roll-Sheet.png" id="3_fbdvk"]
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://c6qceugiywaeb" path="res://art/Goblin/Run-idle/Goblin_Forward_Run-Sheet.png" id="3_qpnc7"]
@@ -17,6 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://crkl21gsjdhik" path="res://Sound/sound_effects/metroooo.mp3" id="14_xtrvg"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="16_iwa1n"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_0kyhe"]
+[ext_resource type="Script" uid="uid://ci4odl5u0ku3x" path="res://Scenes/prephabs/ground_collider.gd" id="18_qqp0i"]
 [ext_resource type="Script" uid="uid://dlpli24tvw0n6" path="res://Scenes/prephabs/player_varible_stat_getter.gd" id="19_bh5jt"]
 [ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="19_jjmr6"]
 [ext_resource type="Script" uid="uid://dy4inxmq41aug" path="res://scripts/on_player_ui.gd" id="19_qqp0i"]
@@ -606,8 +607,8 @@ radius = 3.0
 height = 14.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0kyhe"]
-radius = 11.5
-height = 31.0
+radius = 8.5
+height = 26.0
 
 [sub_resource type="Animation" id="Animation_hxkcl"]
 length = 0.001
@@ -1135,10 +1136,12 @@ slide_on_ceiling = false
 floor_constant_speed = true
 platform_on_leave = 2
 script = ExtResource("1_6lwbj")
-roll_speed = 2.0
-ROLL_ACCELERATION_TIME = 0.01
-ROLL_DECELERATION_TIME = 0.4
+roll_speed = 500.0
+ROLL_ACCELERATION_TIME = 0.02
+ROLL_DECELERATION_TIME = 0.5
 health_node = NodePath("Health")
+acceleration = 10000.0
+friction = 10000.0
 phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
@@ -1182,12 +1185,13 @@ sprite_frames = SubResource("SpriteFrames_6lwbj")
 animation = &"idle"
 offset = Vector2(0, -15.99)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+[node name="ground_collider" type="CollisionShape2D" parent="." groups=["bullet_ignore"]]
 physics_interpolation_mode = 2
 z_index = 1
 position = Vector2(0, -3)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_jjmr6")
+script = ExtResource("18_qqp0i")
 
 [node name="Area2D" type="Area2D" parent="."]
 z_index = 1

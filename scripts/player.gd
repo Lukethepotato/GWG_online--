@@ -64,6 +64,11 @@ var current_roll_speed: float = 0.0
 
 @export var health_node: Health
 
+# NEW: Movement feel improvements
+@export var acceleration: float = 2000.0  # How fast you reach max speed
+@export var friction: float = 1500.0  # How fast you stop
+@export var strafe_multiplier: float = 0.85  # Slightly slower diagonal movement for balance
+
 #current stats at runtime
 #stat getter gets the values to SET to on round start
 @export var stats: Dictionary = {
@@ -370,6 +375,7 @@ func end_roll():
 	var roll_cooldown = GameAutoload.create_timer(stats["ROLL_COOLDOWN"],true)
 	await roll_cooldown.timeout
 	can_roll = true
+
 #func _set_blend_positions():
 	#$AnimationTree.set("parameters/run/blend_position", velocity.normalized())
 	#$AnimationTree.set("parameters/roll/blend_position", last_faced_direction.normalized())
@@ -383,14 +389,23 @@ func update_animation_state(delta):
 			if input_vector.length() == 0:
 				current_state = AnimationState.IDLE
 			
-			velocity = input_vector * stats["SPEED"]
+			# IMPROVED: Smooth acceleration instead of instant speed
+			var target_velocity = input_vector * stats["SPEED"]
 			
-			last_faced_direction = velocity
+			# Apply strafe penalty for diagonal movement (bullet hell feel)
+			if abs(input_vector.x) > 0.1 and abs(input_vector.y) > 0.1:
+				target_velocity *= strafe_multiplier
+			
+			velocity = velocity.move_toward(target_velocity, acceleration * delta)
+			
+			last_faced_direction = input_vector
 		
 		AnimationState.IDLE:
 			if input_vector.length() > 0:
 				current_state = AnimationState.RUNNING
-			velocity = Vector2(0,0)
+			
+			# IMPROVED: Friction for smooth stopping
+			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 		
 	
 
@@ -498,8 +513,9 @@ func on_new_round(new_map: map_class):
 func on_round_end(winning_team: int):
 	MPLogger.print_info("round ednd")
 	if winning_team != team_key_refrence:
-		gun_refrence.module_refrence.bullet_speed += 1
-		gun_refrence.module_refrence.bullet_damage += 1
+		pass
+		#gun_refrence.module_refrence.bullet_speed += 1
+		#gun_refrence.module_refrence.bullet_damage += 1
 	_enable_player(false, false)
 
 #emmited from rpc so happens on clients at same time
