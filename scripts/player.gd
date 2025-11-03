@@ -16,6 +16,9 @@ var current_animation: String
 var base_z_index = 1
 var roll_z_index = 5
 
+#counted localy
+var UIDS_health_effected: Array[int]
+
 #var input_buffer: float = .5
 
 @export var animation_sets: Dictionary ={
@@ -246,12 +249,12 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		
 		if stats["PID"] != multiplayer.get_unique_id():
 			
-			if bullet.bullet_stats["OWNER_PID"] == multiplayer.get_unique_id():
-				PersonalAutoload.you_shot_player.emit(stats["PID"], bullet.bullet_stats["DAMAGE"], bullet.bullet_stats["SPEED"], bullet.global_position)
-				#var bullet_damage = bullet.bullet_stats["DAMAGE"]
+			if bullet.stats["OWNER_PID"] == multiplayer.get_unique_id():
+				PersonalAutoload.you_shot_player.emit(stats["PID"], bullet.stats["DAMAGE"], bullet.stats["SPEED"], bullet.global_position)
+				#var bullet_damage = bullet.stats["DAMAGE"]
 				#var ping = NetworkAutoload.get_ping(stats["PID"])
 				#if ping < 80:
-						#_get_shot_request.rpc_id(stats["PID"],(stats["HEALTH"] - bullet_damage),bullet.bullet_stats, bullet.global_position)
+						#_get_shot_request.rpc_id(stats["PID"],(stats["HEALTH"] - bullet_damage),bullet.stats, bullet.global_position)
 				#MPLogger.print_info("PLAYER: shot request sent")
 				#if you are the shooter and your ping between you and the victim is low enough
 				#you will send a 
@@ -263,23 +266,38 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			return
 			
 		#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
-		_on_shot.rpc(stats["PID"], bullet.bullet_stats, bullet.global_position)
+		_im_shot_request.rpc_id(bullet.stats["OWNER_PID"], stats, bullet.stats, bullet.global_position)
+		_on_shot.rpc(stats["PID"], bullet.stats, bullet.global_position)
 		bullet._destroy_bullet("PLAYER")
+
+#called remotly from victim PC to be run only on shooter PC
+@rpc("any_peer", "call_remote", "reliable")
+func _im_shot_request(victim_stats: Dictionary,bullet_stats: Dictionary, bullet_pos: Vector2):
+	if stats["PID"] == victim_stats["PID"]:
+		#checking that this player on this device was not infact shot by this bullet yet
+		if UIDS_health_effected.find(bullet_stats["UID"]) == -1:
+			PersonalAutoload.you_shot_player.emit(stats["PID"], bullet_stats["DAMAGE"],bullet_stats["SPEED"], bullet_pos)
+			var bullet = GameAutoload.get_object_from_UID(bullet_stats["UID"])
+			
+			if bullet != null:
+				bullet._destroy_bullet("PLAYER")
+	
 	
 @rpc("any_peer","call_remote","reliable")
-func _get_shot_request(health_should_be: int, bullet_stats, bullet_pos):
+func _get_shot_request(health_should_be: int,  bullet_stats, bullet_pos):
 	#dectecting if the victim on their computer for sure was not shot on their own computer
 	#(preventing being damaged twice)
 	if stats["PID"] == multiplayer.get_unique_id():
 		if stats["HEALTH"] > health_should_be:
-			_on_shot.rpc(stats["PID"], bullet_stats, bullet_pos)
+			_on_shot.rpc(stats["PID"],  bullet_stats, bullet_pos)
 			MPLogger.print_info("PLAYER: shot request received and passed")
+		
 	
 @rpc("any_peer","call_local","reliable")
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
 	if stats["PID"] == victim_PID:
 		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: "+ name + " was shot", true)
-		health_node.change_health(victim_PID, bullet_stats["OWNER_PID"], bullet_stats["DAMAGE"], false)
+		health_node.change_health(victim_PID,  bullet_stats["OWNER_PID"],  bullet_stats["DAMAGE"], false, bullet_stats["UID"])
 		
 		#might need to change the speed varible to their speed in motion at that time
 		#cuz the speed of the bullet may change over time due to perks
@@ -502,6 +520,7 @@ func _enable_player(enable: bool, _change_visible: bool):
 #called on all players on all devices at same time
 func on_new_round(new_map: map_class):
 	
+	UIDS_health_effected.clear()
 	var current_map: map_class = new_map
 	GameAutoload.alive_players.append(self)
 	#alive players is cleared in "start_new_round" in GAME
@@ -563,4 +582,5 @@ func remove_player(remove_PID: int):
 @rpc("call_local","reliable", "any_peer")
 func _on_debug_1_pressed(PID: int):
 	if PID == stats["PID"]:
-		health_node.change_health(PID, PID, 1, true)
+		health_node.change_health(PID, PID, 1, true, -1)
+		#put negitive one cuz not changed by an object

@@ -5,7 +5,7 @@ class_name Bullet
 var touched_player: bool = false
 @export var max_bounces: int = 0
 @export var bounce_speed_multiplier: float = 0.9
-@export var bullet_stats: Dictionary = {
+@export var stats: Dictionary = {
 	"DAMAGE": 0,
 	"OWNER_PID": 0,
 	"SPEED": 0,
@@ -21,12 +21,14 @@ func _ready() -> void:
 	raycast.collide_with_areas = false
 	raycast.collide_with_bodies = true
 	raycast.exclude_parent = true
+	
 
 func initailize_bullet(PID: int, speed_set: float, damage_set: int):
-	bullet_stats["OWNER_PID"] = PID
-	bullet_stats["SPEED"] = speed_set
-	bullet_stats["DAMAGE"] = damage_set
-	bullet_stats["BOUNCES_LEFT"] = max_bounces
+	$"object UID setter".set_object_UID(GameAutoload.generate_unique_id())
+	stats["OWNER_PID"] = PID
+	stats["SPEED"] = speed_set
+	stats["DAMAGE"] = damage_set
+	stats["BOUNCES_LEFT"] = max_bounces
 	
 	if is_multiplayer_authority():
 		return
@@ -40,7 +42,7 @@ func set_network_wide_starting_pos(position_set: Vector2, rotation_set):
 
 func _physics_process(delta: float) -> void:
 	# Update raycast to point forward based on bullet speed
-	raycast.target_position = Vector2(bullet_stats["SPEED"] * 1.5, 0)
+	raycast.target_position = Vector2(stats["SPEED"] * 1.5, 0)
 	raycast.force_raycast_update()
 	
 	# Check for collision BEFORE moving
@@ -55,7 +57,7 @@ func _physics_process(delta: float) -> void:
 				
 			last_collision_normal = raycast.get_collision_normal()
 			
-			if bullet_stats["BOUNCES_LEFT"] > 0:
+			if stats["BOUNCES_LEFT"] > 0:
 				_bullet_bounce()
 				#queue_redraw() #debuging, shows normals
 			else:
@@ -64,14 +66,14 @@ func _physics_process(delta: float) -> void:
 				return
 	
 	# Move bullet
-	global_position += GameAutoload.rotation_to_direction(rotation) * bullet_stats["SPEED"]
+	global_position += GameAutoload.rotation_to_direction(rotation) * stats["SPEED"]
 
 func _destroy_bullet(sender: String):
 	var break_particles: bullet_break_particles = bullet_break_effect.instantiate()
 	break_particles.global_position = global_position
 	match sender:
 		"PLAYER":
-			break_particles._continue_bullet_momentum(bullet_stats["SPEED"], rotation)
+			break_particles._continue_bullet_momentum(stats["SPEED"], rotation)
 			
 	GameAutoload.game_viewport.add_child(break_particles)
 	queue_free()
@@ -80,7 +82,7 @@ func _fake_destroy_bullet(sender: String):
 	_destroy_bullet(sender)
 
 func _bullet_bounce():
-	bullet_stats["BOUNCES_LEFT"] -= 1
+	stats["BOUNCES_LEFT"] -= 1
 	
 	# Get the current direction vector
 	var current_direction = GameAutoload.rotation_to_direction(rotation)
@@ -92,7 +94,7 @@ func _bullet_bounce():
 	rotation = reflected_direction.angle()
 	
 	# Reduce speed on bounce
-	bullet_stats["SPEED"] *= bounce_speed_multiplier
+	stats["SPEED"] *= bounce_speed_multiplier
 	
 	#MPLogger.print_info("BULLET: bullet reflect - normal: " + str(last_collision_normal) + " new direction: " + str(reflected_direction))
 

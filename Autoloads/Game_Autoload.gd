@@ -62,6 +62,14 @@ func get_player_from_PID(search_PID: int, tree: SceneTree) -> PLAYER:
 				
 	return null
 	
+func get_object_from_UID(search_UID: int) -> Node:
+	for i in game_tree_node.get_tree().get_nodes_in_group("has_UID"):
+		var object: Node = i
+		if i.stats["UID"] == search_UID:
+			return i
+				
+	return null
+	
 func get_direction_key(direction: Vector2) -> String:
 	if direction.length() < 0.1:
 		return "IDLE"
@@ -120,10 +128,14 @@ func shuffle_array(array: Array) -> Array:
 	
 
 func generate_unique_id() -> int:
-	_id_counter += 1
+	#_id_counter += 1
+	#commented this out cuz do it in OBJECT_UID_SETTER
+	
 	var timestamp = Time.get_ticks_msec()
 	# Combine timestamp with counter
 	return (timestamp * 10000) + _id_counter
+	
+	
 
 
 				

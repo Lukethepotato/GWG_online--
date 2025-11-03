@@ -39,6 +39,7 @@ enabled=PackedStringArray("res://addons/AutoKey_SpriteFrames/plugin.cfg", "res:/
 
 player_nodes=""
 game_tree=""
+has_UID=""
 
 [input]
 

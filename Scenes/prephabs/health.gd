@@ -22,15 +22,15 @@ signal object_died
 # meant to be called from rpc functions so network wide
 func _ready() -> void:
 	PID = parent.stats["PID"]
-	#if its a cpu they would have their own unique PID as well
-	#some randomly generated number that would be same for all intances of that
-	#object
+	#if its a cpu they would have their own UID
+	# and that would be set in place of PID
+
 	GameAutoload.game_started.connect(on_new_round)
 	GameAutoload.new_round.connect(on_new_round)
 	GameAutoload.round_end_initiated.connect(on_round_end_initiated)
 	GameAutoload.game_state_changed.connect(on_game_state_change)
 	
-func change_health(victim_PID: int, persecutor_PID: int, damage: float, heal: bool):
+func change_health(victim_PID: int, persecutor_PID: int, damage: float, heal: bool, object_UID: int):
 	#MPLogger.print_info("HEALTH: on player "+ str(PID) +" determined as victim (" + str(victim_PID) + ") with damage: " + str(damage))
 	if PID == victim_PID:
 		
@@ -46,6 +46,12 @@ func change_health(victim_PID: int, persecutor_PID: int, damage: float, heal: bo
 			#called damage but really is heal amount
 			_count_stats(persecutor_PID, "HEAL", damage)	
 			inflict_heal(victim_PID,persecutor_PID,damage)
+		
+		if object_is_player:
+			#put -1 when health effected by non object
+			#example: player used active to heal them selfs
+			if object_UID != -1:
+				parent.UIDS_health_effected.append(object_UID)
 			
 		
 func inflict_damage(victim_PID: int, persecutor_PID: int, damage: int):
@@ -62,6 +68,7 @@ func inflict_damage(victim_PID: int, persecutor_PID: int, damage: int):
 			var new_health = parent.stats["HEALTH"] - damage
 			PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health)
 			
+	
 	parent.stats["HEALTH"] -= damage
 	
 func inflict_heal(victim_PID: int, persecutor_PID: int, heal: int):
