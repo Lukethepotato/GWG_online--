@@ -5,6 +5,8 @@ var game_tree_node: GAME
 var player_UI_node: PLAYER_UI
 var game_viewport: SubViewport
 
+var _id_counter = 0
+
 #these should be synced across network, meaing there called from rpc functions
 signal game_started(new_map: map_class)
 signal player_died(PID: int)
@@ -115,6 +117,13 @@ func shuffle_array(array: Array) -> Array:
 		shuffled[j] = temp
 	
 	return shuffled
+	
+
+func generate_unique_id() -> int:
+	_id_counter += 1
+	var timestamp = Time.get_ticks_msec()
+	# Combine timestamp with counter
+	return (timestamp * 10000) + _id_counter
 
 
 				

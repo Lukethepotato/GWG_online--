@@ -17,7 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://crkl21gsjdhik" path="res://Sound/sound_effects/metroooo.mp3" id="14_xtrvg"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="16_iwa1n"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_0kyhe"]
-[ext_resource type="Script" uid="uid://ci4odl5u0ku3x" path="res://Scenes/prephabs/ground_collider.gd" id="18_qqp0i"]
+[ext_resource type="Script" path="res://Scenes/prephabs/ground_collider.gd" id="18_qqp0i"]
 [ext_resource type="Script" uid="uid://dlpli24tvw0n6" path="res://Scenes/prephabs/player_varible_stat_getter.gd" id="19_bh5jt"]
 [ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="19_jjmr6"]
 [ext_resource type="Script" uid="uid://dy4inxmq41aug" path="res://scripts/on_player_ui.gd" id="19_qqp0i"]
@@ -1136,8 +1136,8 @@ slide_on_ceiling = false
 floor_constant_speed = true
 platform_on_leave = 2
 script = ExtResource("1_6lwbj")
-roll_speed = 500.0
-ROLL_ACCELERATION_TIME = 0.02
+roll_speed = 550.0
+ROLL_ACCELERATION_TIME = 0.0
 ROLL_DECELERATION_TIME = 0.5
 health_node = NodePath("Health")
 acceleration = 10000.0

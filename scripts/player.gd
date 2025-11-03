@@ -13,6 +13,9 @@ var last_state: AnimationState = AnimationState.IDLE
 var current_animation_set: String = "BASIC" # Animation sets for different player states (normal, powered up, etc.)
 var current_animation: String
 
+var base_z_index = 1
+var roll_z_index = 5
+
 #var input_buffer: float = .5
 
 @export var animation_sets: Dictionary ={
@@ -43,6 +46,7 @@ var current_animation: String
 		"FIRE": null,
 	},
 }
+
 
 #roll_stuff
 
@@ -105,6 +109,7 @@ var last_faced_direction : Vector2
 
 signal animation_changed
 signal died #for when 
+
 
 func _ready() -> void:
 	
@@ -344,6 +349,7 @@ func start_roll(PID: int):
 		if hold_time > 0:
 			roll_tween.tween_interval(hold_time)
 		
+		
 		# Tween speed down
 		roll_tween.tween_property(self, "current_roll_speed", 0.0, ROLL_DECELERATION_TIME)
 	
@@ -353,12 +359,14 @@ func start_roll(PID: int):
 	MPLogger.print_info("PLAYER: roll begun")
 	#var roll_length = GameAutoload.create_timer($AnimationPlayer.get_animation(roll_anim).length, true)
 	#await roll_length.timeout
+	z_index = roll_z_index
 	await $AnimationPlayer.animation_finished
 	
 	end_roll()
 		
 
 func end_roll():
+	z_index = base_z_index
 	MPLogger.print_info("PLAYER: roll end")
 	# Ensure speed is reset
 	current_roll_speed = 0.0
@@ -388,6 +396,7 @@ func update_animation_state(delta):
 		AnimationState.RUNNING:	
 			if input_vector.length() == 0:
 				current_state = AnimationState.IDLE
+				
 			
 			# IMPROVED: Smooth acceleration instead of instant speed
 			var target_velocity = input_vector * stats["SPEED"]
@@ -401,6 +410,7 @@ func update_animation_state(delta):
 			last_faced_direction = input_vector
 		
 		AnimationState.IDLE:
+			z_index = base_z_index
 			if input_vector.length() > 0:
 				current_state = AnimationState.RUNNING
 			

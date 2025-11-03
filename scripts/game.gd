@@ -158,6 +158,7 @@ func start_new_round():
 		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
 	GameAutoload.alive_players.clear()
 	GameAutoload.dead_players.clear()
+
 	#players all apened to alive players on "new_round" func
 	
 	
@@ -207,6 +208,9 @@ func change_map(_new_map: int):
 	var new_map: map_class = all_map_resources[_new_map]
 	_destroy_all_bullets()
 	#its set to the viewport node in the map script on ready
+	
+	#make sure all objects with UIDS destroyed before do this
+	GameAutoload._id_counter = 0
 	
 	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
 	add_child(load_screen)
