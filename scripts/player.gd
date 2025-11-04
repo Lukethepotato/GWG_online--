@@ -266,8 +266,8 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			return
 			
 		#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
-		_im_shot_request.rpc_id(bullet.stats["OWNER_PID"], stats, bullet.stats, bullet.global_position)
 		_on_shot.rpc(stats["PID"], bullet.stats, bullet.global_position)
+		_im_shot_request.rpc_id(bullet.stats["OWNER_PID"], stats, bullet.stats, bullet.global_position)
 		bullet._destroy_bullet("PLAYER")
 
 #called remotly from victim PC to be run only on shooter PC

@@ -6,6 +6,7 @@ var touched_player: bool = false
 @export var max_bounces: int = 0
 @export var bounce_speed_multiplier: float = 0.9
 @export var stats: Dictionary = {
+	"UID": 0,
 	"DAMAGE": 0,
 	"OWNER_PID": 0,
 	"SPEED": 0,

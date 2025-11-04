@@ -15,7 +15,7 @@ func on_player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position
 		return
 		#if they die will do die cool effects not both
 	
-	var cool_input = damage * speed
+	var cool_input = damage * (speed / 75)
 	var cool_level: String = GameAutoload.get_cool_level(cool_input)
 
 	match cool_level:
