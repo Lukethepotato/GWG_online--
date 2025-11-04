@@ -250,6 +250,10 @@ func on_disconection(type: String, peer_id: int):
 			match active_game_sate:
 				SYNCED_GAME_STATE.GAME:
 					PersonalAutoload.i_got_disconected.emit()
+				SYNCED_GAME_STATE.ROUND_END:
+					PersonalAutoload.i_got_disconected.emit()
+				SYNCED_GAME_STATE.CARD_SELECTION:
+					PersonalAutoload.i_got_disconected.emit()
 				
 				SYNCED_GAME_STATE.LOBBY:
 					if multiplayer.is_server():
