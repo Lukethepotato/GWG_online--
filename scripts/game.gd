@@ -41,6 +41,7 @@ func _ready() -> void:
 	GameAutoload.game_viewport = $CanvasLayer/SubViewportContainer/SubViewport
 	GameAutoload.game_started.connect(on_game_started)
 	GameAutoload.rematch_initiated.connect(initiate_rematch.rpc)
+	GameAutoload.hitstop_man = $"CanvasLayer/SubViewportContainer/SubViewport/hitstop man"
 	
 	NetworkAutoload.party_started.connect(on_party_started)
 	NetworkAutoload.disconection.connect(on_disconection)

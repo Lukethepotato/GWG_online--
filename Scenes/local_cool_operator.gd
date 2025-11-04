@@ -1,5 +1,6 @@
 extends Node2D
 @export var camera: CAMERA_MAN
+@export var hitstop_man: HITSTOP_MAN
 
 #shake controlls
 @export var bullet_speed_damper: float = 1
@@ -8,11 +9,18 @@ extends Node2D
 
 
 
+
+
 func _ready() -> void:
 	PersonalAutoload.you_shot_player.connect(_you_shot_player)
 	PersonalAutoload.your_player_healed.connect(_you_healed)
 
 func _you_shot_player(shot_PID: int, damage: int, speed: float, pos: Vector2):
+	var shake_await = GameAutoload.create_timer(.2,true)
+	await shake_await.timeout
+	if hitstop_man.is_time_effect_active() == false:
+		await hitstop_man.slowmo_finished
+	
 	var shake_amount: float = (damage/bullet_damage_damper) * (speed/bullet_speed_damper)
 	shake_amount = shake_amount / shot_player_damper
 		
@@ -22,3 +30,5 @@ func _you_shot_player(shot_PID: int, damage: int, speed: float, pos: Vector2):
 func _you_healed(heal: int, old_health: int, new_health: int):
 	var health_overlay:HEALTH_CHANGE_OVERLAY= GameAutoload.player_UI_node.health_change_overlay
 	health_overlay.apply_heal_overlay(heal)
+	
+	

@@ -87,6 +87,8 @@ func inflict_heal(victim_PID: int, persecutor_PID: int, heal: int):
 func _on_death(victim_PID: int, persecutor_PID: int, damage: int):
 	if object_is_player:
 		GameAutoload.player_died.emit(PID)
+		if GameAutoload.alive_players.size() == 2:
+			GameAutoload.last_player_died.emit()
 	
 	_count_stats(persecutor_PID,"KILL", damage)
 	object_died.emit()

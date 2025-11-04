@@ -2,6 +2,7 @@ extends Node
 
 var timer
 var game_tree_node: GAME
+var hitstop_man: HITSTOP_MAN
 var player_UI_node: PLAYER_UI
 var game_viewport: SubViewport
 
@@ -11,6 +12,7 @@ var _id_counter = 0
 signal game_started(new_map: map_class)
 signal player_died(PID: int)
 signal player_really_died(PID: int) #when player die with no lives left
+signal last_player_died(PID: int)
 signal player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position: Vector2)
 signal player_damaged(PID:int, damage: int)
 signal player_healed(PID:int, heal:int) 
@@ -134,6 +136,29 @@ func generate_unique_id() -> int:
 	var timestamp = Time.get_ticks_msec()
 	# Combine timestamp with counter
 	return (timestamp * 10000) + _id_counter
+	
+func get_cool_level(input: float) -> String:
+	var cool_level_return: String
+	
+	if input < 25:
+		cool_level_return = "COOL_1"
+
+	elif input < 50:
+		cool_level_return= "COOL_2"
+		
+	elif input < 75:
+		cool_level_return= "COOL_3"
+	
+	elif input < 125:
+		cool_level_return= "COOL_4"
+	
+	else:
+		cool_level_return= "COOL_5"
+		
+	MpLogger.print_info("GAME_AUTO: cool input = " + str(input)+  " returned cool level = " + cool_level_return)
+	return cool_level_return
+		
+		
 	
 	
 
