@@ -120,6 +120,7 @@ animations = [{
 }]
 
 [node name="Gun" type="Node2D" node_paths=PackedStringArray("module_refrence")]
+z_index = 2
 position = Vector2(0, -13)
 script = ExtResource("1_jaohv")
 module_refrence = NodePath("Gun_module_container")
