@@ -107,6 +107,7 @@ var last_faced_direction : Vector2
 	#"GAMES_WON": 0 #held in team stats
 	}
 
+@export var dead_player_ghost: PackedScene
 @export var team_key_refrence: int = -1
 @export var phantom_cam_ref:PhantomCamera2D
 
@@ -470,6 +471,9 @@ func set_animation_set(set_name: String):
 #PID recoeved from sigals paramter
 func on_player_died(died_PID: int):
 	if died_PID == stats["PID"]:
+		
+		var player_ghost: Node2D = dead_player_ghost.instantiate()
+		add_child(player_ghost)
 		
 		stats["LIVES"] -= 1
 		game_stats["DEATHS"] += 1
