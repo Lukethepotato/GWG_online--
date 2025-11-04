@@ -13,7 +13,7 @@ func _ready() -> void:
 	slowmo_timer = Timer.new()
 	slowmo_timer.one_shot = true
 	slowmo_timer.timeout.connect(_on_slowmo_end)
-	slowmo_timer.process_mode = Node.PROCESS_MODE_ALWAYS  # ← Fix: Always process
+	slowmo_timer.ignore_time_scale = true  # ← Fix: Always process
 	add_child(slowmo_timer)
 	
 # ========== HITSTOP FUNCTIONS ==========
@@ -23,16 +23,17 @@ func start_slowmo(duration: float, time_scale: float = 0.3):
 	if is_slowmo_active:
 		slowmo_timer.stop()  # Reset timer if already active
 	
+	
+	slowmo_timer.wait_time = duration
+	slowmo_timer.start()
+	
 	is_slowmo_active = true
 	Engine.time_scale = time_scale
-	
-	slowmo_timer.wait_time = duration * time_scale
-	slowmo_timer.start()
 
 func _on_slowmo_end():
+	Engine.time_scale = original_time_scale
 	slowmo_finished.emit()
 	is_slowmo_active = false
-	Engine.time_scale = original_time_scale
 
 # Stop slow-mo early
 func stop_slowmo():

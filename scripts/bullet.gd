@@ -42,7 +42,7 @@ func set_network_wide_starting_pos(position_set: Vector2, rotation_set):
 
 func _physics_process(delta: float) -> void:
 	# Update raycast to point forward based on bullet speed
-	raycast.target_position = Vector2(stats["SPEED"] * 1.5, 0)
+	raycast.target_position = Vector2(stats["SPEED"] * 1.5  * delta, 0)
 	raycast.force_raycast_update()
 	
 	# Check for collision BEFORE moving
@@ -66,7 +66,7 @@ func _physics_process(delta: float) -> void:
 				return
 	
 	# Move bullet
-	global_position += GameAutoload.rotation_to_direction(rotation) * stats["SPEED"]
+	global_position += GameAutoload.rotation_to_direction(rotation) * stats["SPEED"] * delta
 
 func _destroy_bullet(sender: String):
 	var break_particles: bullet_break_particles = bullet_break_effect.instantiate()
