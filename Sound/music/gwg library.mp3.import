@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cpcpy363vjcvk"
+path="res://.godot/imported/gwg library.mp3-8029a7840d9fd704e9c13aa6362876f1.mp3str"
+
+[deps]
+
+source_file="res://Sound/music/gwg library.mp3"
+dest_files=["res://.godot/imported/gwg library.mp3-8029a7840d9fd704e9c13aa6362876f1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

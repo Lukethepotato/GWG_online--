@@ -10,6 +10,6 @@ type = 0
 sound_effect = ExtResource("2_xf5wi")
 audio_bus = 2
 volume = 1.0
-pitch_scale = 0.59
+pitch_scale = 1.47
 pitch_randomness = 0.39
 metadata/_custom_type_script = "uid://2jv0wppn8ci3"

@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3 uid="uid://bwb4hesjq03j3"]
+
+[ext_resource type="AudioStream" uid="uid://dh3gg0a2sha76" path="res://Sound/music/gwg jazzy.mp3" id="1_t8c6x"]
+[ext_resource type="AudioStream" uid="uid://cpcpy363vjcvk" path="res://Sound/music/gwg library.mp3" id="2_y4tye"]
+[ext_resource type="AudioStream" uid="uid://br7q4jgsrm6pi" path="res://Sound/music/swamp_gwg_demo_2.mp3" id="3_3twj0"]
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_15dwl"]
+shuffle = true
+fade_time = 0.75
+stream_count = 3
+stream_0 = ExtResource("1_t8c6x")
+stream_1 = ExtResource("2_y4tye")
+stream_2 = ExtResource("3_3twj0")
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_6jeyj"]
+clip_count = 1
+clip_0/name = &"game_playlist"
+clip_0/stream = SubResource("AudioStreamPlaylist_15dwl")
+clip_0/auto_advance = 0
+
+[node name="Music Man" type="AudioStreamPlayer"]
+stream = SubResource("AudioStreamInteractive_6jeyj")
+bus = &"Music"

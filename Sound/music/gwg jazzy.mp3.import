@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dh3gg0a2sha76"
+path="res://.godot/imported/gwg jazzy.mp3-bfb7ecfe5f38f08ccc5508eab034f501.mp3str"
+
+[deps]
+
+source_file="res://Sound/music/gwg jazzy.mp3"
+dest_files=["res://.godot/imported/gwg jazzy.mp3-bfb7ecfe5f38f08ccc5508eab034f501.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -4,7 +4,7 @@ extends Node2D
 func fire(shooter_PID : int, spreed_seed: int):
 	
 	if shooter_PID == $"../..".get_multiplayer_authority():
-		AudioManager.create_audio($"..".sound_effects["FIRE"])
+		AudioParent.SFX_man.create_2d_audio_at_location(global_position,$"..".sound_effects["FIRE"])
 		#AudioManager.create_2d_audio_at_location($"../..".position, $"..".sound_effects["FIRE"])
 		for i in range(0, $"..".fire_pont_num):
 			var bullet:Bullet = $"..".bullet_prephab.instantiate()
