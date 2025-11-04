@@ -473,7 +473,8 @@ func on_player_died(died_PID: int):
 	if died_PID == stats["PID"]:
 		
 		var player_ghost: Node2D = dead_player_ghost.instantiate()
-		add_child(player_ghost)
+		player_ghost.global_position = global_position
+		GameAutoload.game_viewport.add_child(player_ghost)
 		
 		stats["LIVES"] -= 1
 		game_stats["DEATHS"] += 1

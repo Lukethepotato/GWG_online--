@@ -1179,6 +1179,7 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 replication_config = SubResource("SceneReplicationConfig_6lwbj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+visibility_layer = 1023
 z_index = 1
 y_sort_enabled = true
 material = ExtResource("3_unmj5")
