@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bwb4hesjq03j3"]
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_15dwl"]
+stream_count = 1
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_6jeyj"]
+clip_count = 2
+clip_0/name = &"game_playlist"
+clip_0/stream = SubResource("AudioStreamPlaylist_15dwl")
+clip_0/auto_advance = 1
+clip_0/next_clip = 0
+clip_1/name = &""
+clip_1/auto_advance = 0
+
+[node name="Music Man" type="AudioStreamPlayer"]
+stream = SubResource("AudioStreamInteractive_6jeyj")
+bus = &"Music"

@@ -29,10 +29,9 @@ enum TYPES_OF_GUNS {CHARGE_RELEASE, SINGLE_SHOT}
 }# Plays the animation name asigned to that key at the aprotiate moment
 
 @export var sound_effects: Dictionary = {
-	"FIRE": AudioStreamMP3,
-	"IDLE": AudioStreamMP3,
-	"RELOAD": AudioStreamMP3,
-	"CHARGE": AudioStreamMP3,
-	#"RELEASE": AudioStreamMP3,
-	"AUTOMATIC": AudioStreamMP3,
+	"FIRE": SoundEffect.SOUND_EFFECT_TYPE.FIRE,
+	"RELOAD": SoundEffect.SOUND_EFFECT_TYPE.RELOAD,
+	"CHARGE": SoundEffect.SOUND_EFFECT_TYPE.CHARGE,
+	##"RELEASE": AudioStreamMP3,
+	"AUTOMATIC": SoundEffect.SOUND_EFFECT_TYPE.AUTOMATIC,
 }

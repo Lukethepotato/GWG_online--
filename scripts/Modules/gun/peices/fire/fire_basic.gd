@@ -4,6 +4,8 @@ extends Node2D
 func fire(shooter_PID : int, spreed_seed: int):
 	
 	if shooter_PID == $"../..".get_multiplayer_authority():
+		AudioManager.create_audio($"..".sound_effects["FIRE"])
+		#AudioManager.create_2d_audio_at_location($"../..".position, $"..".sound_effects["FIRE"])
 		for i in range(0, $"..".fire_pont_num):
 			var bullet:Bullet = $"..".bullet_prephab.instantiate()
 			bullet.initailize_bullet(shooter_PID, $"..".bullet_speed, $"..".bullet_damage)
@@ -14,6 +16,7 @@ func fire(shooter_PID : int, spreed_seed: int):
 			
 			var spread_offset = get_random_spread(spreed_seed + i)
 			bullet.rotation = $"../..".rotation + spread_offset
+		
 
 # In your GUN_MODULE script - add this helper function
 func get_random_spread(spread_seed: int) -> float:

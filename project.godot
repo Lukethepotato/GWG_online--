@@ -22,6 +22,7 @@ PersonalAutoload="*res://Autoloads/Personal_Autoload.gd"
 GGS="*res://addons/ggs/plugin/singleton/ggs.tscn"
 PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
 MpLogger="*res://Autoloads/mp_logger.gd"
+AudioManager="*res://Autoloads/audio_manager.tscn"
 
 [display]
 

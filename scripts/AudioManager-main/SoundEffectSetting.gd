@@ -1,0 +1,51 @@
+class_name SoundEffect 
+extends Resource
+
+enum SOUND_EFFECT_TYPE {
+	FIRE, AUTOMATIC, CHARGE, RELOAD,
+	HIT_PLAYER, KILL, DAMAGED, HEALED,
+	STEPS, ROLL,
+	EXPLOSION,
+	UI_CLICK, UI_HOVER,
+}
+
+# Add bus enum for dropdown selection
+enum AUDIO_BUS {
+	MASTER,
+	MUSIC,
+	SFX,
+	UI,
+	VOICE,
+}
+
+@export_range(0, 10) var limit: int = 5
+@export var type: SOUND_EFFECT_TYPE
+@export var sound_effect: AudioStreamMP3
+
+# Use enum for easy selection in inspector
+@export var audio_bus: AUDIO_BUS = AUDIO_BUS.SFX  # ← Better option
+
+@export_range(-40, 20) var volume: float = 0
+@export_range(0.0, 4.0, 0.01) var pitch_scale: float = 1.0
+@export_range(0.0, 1.0, 0.01) var pitch_randomness: float = 0.0
+
+var audio_count: int = 0
+
+func change_audio_count(amount: int) -> void:
+	audio_count = max(0, audio_count + amount)
+
+func has_open_limit() -> bool:
+	return audio_count < limit
+
+func on_audio_finished() -> void:
+	change_audio_count(-1)
+
+# Convert enum to bus name
+func get_bus_name() -> String:
+	match audio_bus:
+		AUDIO_BUS.MASTER: return "Master"
+		AUDIO_BUS.MUSIC: return "Music"
+		AUDIO_BUS.SFX: return "SFX"
+		AUDIO_BUS.UI: return "UI"
+		AUDIO_BUS.VOICE: return "Voice"
+		_: return "Master"
