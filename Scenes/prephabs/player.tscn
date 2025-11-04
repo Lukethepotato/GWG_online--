@@ -1131,20 +1131,12 @@ slide_on_ceiling = false
 floor_constant_speed = true
 platform_on_leave = 2
 script = ExtResource("1_6lwbj")
-current_state = null
-animation_sets = null
 roll_speed = 550.0
 ROLL_ACCELERATION_TIME = 0.0
 ROLL_DECELERATION_TIME = 0.5
 health_node = NodePath("Health")
 acceleration = 10000.0
 friction = 10000.0
-strafe_multiplier = null
-stats = null
-steam_stats = null
-input_vector = null
-game_stats = null
-team_key_refrence = null
 phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
@@ -1185,6 +1177,8 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 replication_config = SubResource("SceneReplicationConfig_6lwbj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 1
+y_sort_enabled = true
 material = ExtResource("3_unmj5")
 sprite_frames = SubResource("SpriteFrames_6lwbj")
 animation = &"idle"

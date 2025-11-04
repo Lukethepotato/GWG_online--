@@ -93,7 +93,7 @@ hitstop_man = NodePath("../../../../hitstop man")
 [node name="local lame operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("camera")]
 script = ExtResource("13_nb51f")
 camera = NodePath("../Camera2D")
-bullet_damage_damper = 4.5
+bullet_damage_damper = 6.0
 
 [node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
 physics_interpolation_mode = 1

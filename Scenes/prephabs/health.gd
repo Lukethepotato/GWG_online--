@@ -148,16 +148,16 @@ func _heal_shader(victim_PID: int, persecutor_PID: int, heal: int):
 	if sprite == null:
 		return
 		
-		sprite.material  =outline_mat.duplicate()
-		if object_is_player:
-			parent._reset_outline_color()
+	sprite.material  =outline_mat.duplicate()
+	if object_is_player:
+		parent._reset_outline_color()
 				
-		sprite.material.set_shader_parameter("blink_color", heal_blink_color)
-		sprite.material.set_shader_parameter("blink_time_scale", 20.0)
+	sprite.material.set_shader_parameter("blink_color", heal_blink_color)
+	sprite.material.set_shader_parameter("blink_time_scale", 20.0)
 			
-		var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
-		await cooldown_timer.timeout
-		sprite.material.set_shader_parameter("blink_time_scale", 0.0)
+	var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
+	await cooldown_timer.timeout
+	sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 
 
 func on_new_round(map):

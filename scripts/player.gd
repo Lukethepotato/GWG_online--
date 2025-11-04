@@ -334,6 +334,9 @@ func _detect_inputs():
 func start_roll(PID: int):
 	if stats["PID"] != PID || can_roll == false:
 		return
+		
+	if !input_vector:
+		return
 	
 	current_state = AnimationState.ROLLING
 	
