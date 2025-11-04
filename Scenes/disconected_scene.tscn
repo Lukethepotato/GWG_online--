@@ -159,6 +159,7 @@ anti_aliasing_size = 0.01
 
 [node name="Disconected_scene" type="Node2D" node_paths=PackedStringArray("animation_player")]
 process_mode = 3
+process_priority = 10
 script = ExtResource("1_4wvn5")
 loading_screen_prephab = ExtResource("2_5o5mf")
 start_screen_scene_path = "res://Scenes/start_screen.tscn"
@@ -172,7 +173,7 @@ libraries = {
 }
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
-layer = 2
+layer = 7
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer"]
 anchors_preset = 15

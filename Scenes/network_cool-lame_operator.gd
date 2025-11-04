@@ -20,7 +20,7 @@ func on_player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position
 
 	match cool_level:
 		"COOL_1":
-			hitstop_man.start_slowmo(1, .001)
+			hitstop_man.start_slowmo(.05, .001)
 			MPLogger.print_info("NET_COOL/LAME: cool level one happened")
 			
 		"COOL_2":
