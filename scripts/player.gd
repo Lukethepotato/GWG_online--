@@ -554,6 +554,11 @@ func on_rematch_initiated(keeep_perks: bool):
 	game_stats["DAMAGE_DONE"] = 0
 	#start new round is emmited shortly after this so all that inportant stuff happens as well
 
+func _reset_outline_color():
+	
+	$AnimatedSprite2D.material.set_shader_parameter("outline_color", get_tree().current_scene.teams[team_key_refrence]["TEAM_COLOR"])	
+		
+
 @rpc("call_local","reliable")
 func change_gun(PID: int, new_gun_prephab: PackedScene):
 	if PID == get_multiplayer_authority():

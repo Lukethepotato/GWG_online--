@@ -12,6 +12,9 @@ class_name Health
 
 @export var low_health_blink_gate: int
 
+@export var outline_mat: Material
+@export var color_mask_mat: Material
+
 @export var damage_blink_color: Color
 @export var heal_blink_color: Color
 
@@ -117,33 +120,44 @@ func _count_stats(reciver_PID: int, type: String, damage: int):
 func _damage_shader(victim_PID: int, persecutor_PID: int, damage: int):
 	if sprite == null:
 		return
+
+	
+	if parent.stats["HEALTH"] - damage > 0:
+		sprite.material = color_mask_mat
 		
-	if sprite.material.get_shader_parameter("blink_time_scale") != null:
+		var cool_timer = GameAutoload.create_timer(.1,true)
+		await cool_timer.timeout
+		sprite.material  = outline_mat.duplicate()
+		if object_is_player:
+			parent._reset_outline_color()
+		
+		var blink_time_scale = damage * damage_blink_mult
+		sprite.material.set_shader_parameter("blink_color", damage_blink_color)
+		sprite.material.set_shader_parameter("blink_time_scale", blink_time_scale)
 				
-		if parent.stats["HEALTH"] - damage > 0:
-			var blink_time_scale = damage * damage_blink_mult
-			sprite.material.set_shader_parameter("blink_color", damage_blink_color)
-			sprite.material.set_shader_parameter("blink_time_scale", 20.0)
-				
-			if (parent.stats["HEALTH"] - damage) > low_health_blink_gate:
-				var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
-				await cooldown_timer.timeout
-				sprite.material.set_shader_parameter("blink_time_scale", 0.0)
-			else:
-				sprite.material.set_shader_parameter("blink_time_scale", 0.0)
+		var timer = GameAutoload.create_timer(1,true)
+		await timer.timeout
+		if (parent.stats["HEALTH"] - damage) > low_health_blink_gate:
+			var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
+			await cooldown_timer.timeout
+			sprite.material.set_shader_parameter("blink_time_scale", 0.0)
+		else:
+			sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 
 func _heal_shader(victim_PID: int, persecutor_PID: int, heal: int):
 	if sprite == null:
 		return
 		
-	if sprite.material.get_shader_parameter("blink_time_scale") != null:
+		sprite.material  =outline_mat.duplicate()
+		if object_is_player:
+			parent._reset_outline_color()
 				
-			sprite.material.set_shader_parameter("blink_color", heal_blink_color)
-			sprite.material.set_shader_parameter("blink_time_scale", 20.0)
+		sprite.material.set_shader_parameter("blink_color", heal_blink_color)
+		sprite.material.set_shader_parameter("blink_time_scale", 20.0)
 			
-			var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
-			await cooldown_timer.timeout
-			sprite.material.set_shader_parameter("blink_time_scale", 0.0)
+		var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
+		await cooldown_timer.timeout
+		sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 
 
 func on_new_round(map):

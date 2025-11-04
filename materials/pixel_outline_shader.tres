@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://c7ibvvmba14n6"]
+
+[ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="1_74w5w"]
+
+[resource]
+shader = ExtResource("1_74w5w")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/blink_color = Color(0.943655, 0, 0.155913, 1)
+shader_parameter/blink_time_scale = 0.0

@@ -7,11 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://c6qceugiywaeb" path="res://art/Goblin/Run-idle/Goblin_Forward_Run-Sheet.png" id="3_qpnc7"]
 [ext_resource type="Texture2D" uid="uid://kbbtnj837omf" path="res://art/Goblin/Run-idle/Goblin_Back_Run-Sheet.png" id="3_t5eye"]
+[ext_resource type="Material" uid="uid://c7ibvvmba14n6" path="res://materials/pixel_outline_shader.tres" id="3_unmj5"]
 [ext_resource type="Texture2D" uid="uid://1cw5nj411v4n" path="res://art/Goblin/roll/goblin_Left_Roll-Sheet.png" id="4_cdmlv"]
 [ext_resource type="Texture2D" uid="uid://dpj4lpmh8c1dv" path="res://art/Goblin/Run-idle/Goblin_BackLeft_Run-Sheet.png" id="4_ml3jg"]
 [ext_resource type="Texture2D" uid="uid://bt7r38vj26aj1" path="res://art/Goblin/roll/Goblin_Forward_Roll-Sheet.png" id="4_xtrvg"]
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
-[ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="6_jjmr6"]
+[ext_resource type="Material" uid="uid://can0jwikvgous" path="res://materials/color_mask_mat.tres" id="6_qqp0i"]
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
 [ext_resource type="AudioStream" uid="uid://crkl21gsjdhik" path="res://Sound/sound_effects/metroooo.mp3" id="14_xtrvg"]
@@ -50,12 +51,6 @@ properties/5/replication_mode = 1
 properties/6/path = NodePath("on player UI/name:text")
 properties/6/spawn = true
 properties/6/replication_mode = 2
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bh5jt"]
-shader = ExtResource("6_jjmr6")
-shader_parameter/outline_color = Color(0, 0, 0, 1)
-shader_parameter/blink_color = Color(0.943655, 0, 0.155913, 1)
-shader_parameter/blink_time_scale = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uvnks"]
 atlas = ExtResource("3_fbdvk")
@@ -1136,12 +1131,20 @@ slide_on_ceiling = false
 floor_constant_speed = true
 platform_on_leave = 2
 script = ExtResource("1_6lwbj")
+current_state = null
+animation_sets = null
 roll_speed = 550.0
 ROLL_ACCELERATION_TIME = 0.0
 ROLL_DECELERATION_TIME = 0.5
 health_node = NodePath("Health")
 acceleration = 10000.0
 friction = 10000.0
+strafe_multiplier = null
+stats = null
+steam_stats = null
+input_vector = null
+game_stats = null
+team_key_refrence = null
 phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
@@ -1155,6 +1158,8 @@ sprite = NodePath("../AnimatedSprite2D")
 damage_blink_length = 1.0
 damage_blink_mult = 7
 low_health_blink_gate = 2
+outline_mat = ExtResource("3_unmj5")
+color_mask_mat = ExtResource("6_qqp0i")
 damage_blink_color = Color(0.978287, 0, 0.24679, 1)
 heal_blink_color = Color(0, 0.74559, 0.228649, 1)
 
@@ -1180,7 +1185,7 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 replication_config = SubResource("SceneReplicationConfig_6lwbj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-material = SubResource("ShaderMaterial_bh5jt")
+material = ExtResource("3_unmj5")
 sprite_frames = SubResource("SpriteFrames_6lwbj")
 animation = &"idle"
 offset = Vector2(0, -15.99)

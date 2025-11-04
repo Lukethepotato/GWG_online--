@@ -37,7 +37,6 @@ lobby_prephab = ExtResource("6_ldgsr")
 disconected_prephab = ExtResource("7_h4fw4")
 end_screen = ExtResource("8_ldgsr")
 round_end_buffer = 2.0
-rounds_to_win_game = 10
 player_UI = ExtResource("9_1phco")
 
 [node name="hitstop man" type="Node2D" parent="."]
@@ -82,8 +81,9 @@ replication_config = SubResource("SceneReplicationConfig_wrm1d")
 script = ExtResource("12_1phco")
 camera = NodePath("../Camera2D")
 hitstop_man = NodePath("../../../../hitstop man")
-bullet_speed_damper = 75.0
+bullet_speed_damper = 100.0
 bullet_damage_damper = 3.5
+shot_player_damper = 1.5
 
 [node name="network cool-lame operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("hitstop_man")]
 process_mode = 3
