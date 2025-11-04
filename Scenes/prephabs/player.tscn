@@ -1,7 +1,8 @@
-[gd_scene load_steps=110 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=111 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
+[ext_resource type="PackedScene" uid="uid://d11hf2j71pdi2" path="res://Scenes/prephabs/dead_player_ghost.tscn" id="2_scv7n"]
 [ext_resource type="Script" uid="uid://dq60rysukmdyv" path="res://scripts/camera_target.gd" id="3_bh5jt"]
 [ext_resource type="Texture2D" uid="uid://cd5m2f5udnp8k" path="res://art/Goblin/roll/Goblin_Bacward_Roll-Sheet.png" id="3_fbdvk"]
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
@@ -1137,6 +1138,7 @@ ROLL_DECELERATION_TIME = 0.5
 health_node = NodePath("Health")
 acceleration = 10000.0
 friction = 10000.0
+dead_player_ghost = ExtResource("2_scv7n")
 phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
@@ -1177,6 +1179,7 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 replication_config = SubResource("SceneReplicationConfig_6lwbj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+visibility_layer = 1023
 z_index = 1
 y_sort_enabled = true
 material = ExtResource("3_unmj5")

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 res://Autoloads
 res://
 res://Resources/sound_effects
@@ -5,6 +6,16 @@ res://Scenes
 res://materials
 res://art
 res://Scenes/prephabs
+=======
+res://Scenes/prephabs
+res://art/Goblin
+res://materials
+C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_5
+C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports
+res://scripts
+res://art
+res://Scenes
+>>>>>>> b269aba0f40deb607bc205284793b5b16bec3f22
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_4
 res://scripts
 res://Shaders
