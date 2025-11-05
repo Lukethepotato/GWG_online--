@@ -17,6 +17,7 @@ func _ready() -> void:
 
 func _you_shot_player(shot_PID: int, damage: int, speed: float, pos: Vector2):
 	#await GameAutoload.game_tree_node.get_tree().process_frame
+	AudioParent.SFX_man.create_2d_audio_at_location(pos, SoundEffect.SOUND_EFFECT_TYPE.HIT_PLAYER)
 	var shake_await = GameAutoload.create_timer((NetworkAutoload.get_ping(shot_PID) / 1000 ) * 2 + 0.1,true)
 	await shake_await.timeout
 	if hitstop_man.is_time_effect_active():

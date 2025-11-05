@@ -1,9 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://vkrvu71tgl1a"]
+[gd_scene load_steps=5 format=3 uid="uid://vkrvu71tgl1a"]
 
 [ext_resource type="Script" uid="uid://bs4x7g7pl7bdg" path="res://scripts/AudioManager-main/AudioManager.gd" id="1_apnpw"]
 [ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="2_h43j6"]
 [ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/COOL_1 fire.tres" id="3_amsdr"]
+[ext_resource type="Resource" uid="uid://cwrt6sigwe144" path="res://Resources/sound_effects/1_damaged.tres" id="4_qixve"]
 
 [node name="Audio Manager" type="Node2D"]
 script = ExtResource("1_apnpw")
-sound_effects = Array[ExtResource("2_h43j6")]([ExtResource("3_amsdr")])
+sound_effects = Array[ExtResource("2_h43j6")]([ExtResource("3_amsdr"), ExtResource("4_qixve")])

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bx0casexdsxti"
-path="res://.godot/imported/temp_kill.wav-21fafb37a68446b7ca233fb17ff6af05.sample"
+path="res://.godot/imported/temp_kill.wav-f28c16d06a8fe70de51287c00d917033.sample"
 
 [deps]
 
-source_file="res://Sound/sound_effects/temp_kill.wav"
-dest_files=["res://.godot/imported/temp_kill.wav-21fafb37a68446b7ca233fb17ff6af05.sample"]
+source_file="res://Sound/sound_effects/temp/temp_kill.wav"
+dest_files=["res://.godot/imported/temp_kill.wav-f28c16d06a8fe70de51287c00d917033.sample"]
 
 [params]
 

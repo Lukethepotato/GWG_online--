@@ -1,11 +1,15 @@
-[gd_scene load_steps=12 format=3 uid="uid://cba8enscbxhaw"]
+[gd_scene load_steps=16 format=3 uid="uid://cba8enscbxhaw"]
 
 [ext_resource type="Script" uid="uid://bnimlv6r26ur6" path="res://audio_parent.gd" id="1_nufvj"]
 [ext_resource type="PackedScene" uid="uid://vkrvu71tgl1a" path="res://Scenes/audio_manager.tscn" id="2_4yhf0"]
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="3_kb1dd"]
 [ext_resource type="AudioStream" uid="uid://ybaf5uw3i602" path="res://Sound/music/bincel collection/Cherry Blossom Ice Tea.mp3" id="3_qly1g"]
+[ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/COOL_1 fire.tres" id="4_gmidb"]
 [ext_resource type="AudioStream" uid="uid://bd6grs55trhw3" path="res://Sound/music/bincel collection/BubbleBoppin' (Unreleased).mp3" id="4_mh16a"]
+[ext_resource type="Resource" uid="uid://cwrt6sigwe144" path="res://Resources/sound_effects/1_damaged.tres" id="5_mu5r2"]
 [ext_resource type="AudioStream" uid="uid://cey8ndfbm5wf8" path="res://Sound/music/bincel collection/Bounsanova - Bincell - SoundLoadMate.com.mp3" id="5_yqld0"]
 [ext_resource type="AudioStream" uid="uid://c2vwfpn4aknsg" path="res://Sound/music/bincel collection/Rice Krispy.mp3" id="6_3ymbo"]
+[ext_resource type="Resource" uid="uid://dx1d4s0srlopi" path="res://Resources/sound_effects/1_hit_sound.tres" id="6_bfrub"]
 [ext_resource type="AudioStream" uid="uid://fca20eakwnr8" path="res://Sound/music/bincel collection/My Bounce Is Forever.mp3 - Bincell - SoundLoadMate.com.mp3" id="6_yqld0"]
 [ext_resource type="AudioStream" uid="uid://c2vkrg2l7ksrq" path="res://Sound/music/bincel collection/Are You Experienced_.mp3" id="7_lxij3"]
 [ext_resource type="Script" uid="uid://bbsuh3at7nyvw" path="res://Autoloads/music_man.gd" id="8_mh16a"]
@@ -78,6 +82,7 @@ SFX_man = NodePath("SFX Man")
 music_man = NodePath("Music Man")
 
 [node name="SFX Man" parent="." instance=ExtResource("2_4yhf0")]
+sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResource("5_mu5r2"), ExtResource("6_bfrub")])
 
 [node name="Music Man" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamInteractive_6jeyj")

@@ -3,9 +3,13 @@ extends Resource
 
 enum SOUND_EFFECT_TYPE {
 	FIRE, AUTOMATIC, CHARGE, RELOAD,
+	
 	HIT_PLAYER, KILL, DAMAGED, HEALED,
+	
 	STEPS, ROLL,
+	
 	EXPLOSION,
+	
 	UI_CLICK, UI_HOVER,
 }
 
@@ -23,7 +27,8 @@ enum AUDIO_BUS {
 
 @export_range(0, 10) var limit: int = 5
 @export var type: SOUND_EFFECT_TYPE
-@export var sound_effect: AudioStreamMP3
+@export var sound_effect: AudioStream
+
 
 # Use enum for easy selection in inspector
 @export var audio_bus: AUDIO_BUS = AUDIO_BUS.SFX  # ← Better option

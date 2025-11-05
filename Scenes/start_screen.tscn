@@ -1,9 +1,10 @@
-[gd_scene load_steps=15 format=3 uid="uid://cjfle5ktieoyd"]
+[gd_scene load_steps=16 format=3 uid="uid://cjfle5ktieoyd"]
 
 [ext_resource type="Script" uid="uid://bjyupvac80xsv" path="res://start_screen.gd" id="1_60ddj"]
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="2_5e717"]
 [ext_resource type="Script" uid="uid://cpjfdd5nxkuf5" path="res://Scenes/general_options.gd" id="2_mtlf8"]
 [ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="3_mtlf8"]
+[ext_resource type="Script" uid="uid://cw3e6f6dunjjc" path="res://Scenes/mute.gd" id="3_nqnrp"]
 
 [sub_resource type="Animation" id="Animation_mtlf8"]
 length = 0.001
@@ -381,6 +382,33 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] Credits"
 vertical_alignment = 1
 
+[node name="MUTE" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = SubResource("Theme_60ddj")
+theme_override_constants/outline_size = 15
+text = "                "
+alignment = 2
+script = ExtResource("3_nqnrp")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MUTE"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.387
+anchor_right = 1.051
+anchor_bottom = 1.194
+offset_top = -3.003
+offset_right = 9.481
+offset_bottom = -0.0139999
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+bbcode_enabled = true
+text = " [wave amp=50.0 freq=7.0 connected=1] MUTE"
+vertical_alignment = 1
+
 [node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport"]
 visible = false
 layout_mode = 3
@@ -406,7 +434,7 @@ anchors_preset = -1
 anchor_left = 0.261
 anchor_right = 0.602
 anchor_bottom = 0.703
-offset_left = -0.240486
+offset_left = -0.240471
 offset_right = 0.056488
 offset_bottom = -0.107025
 grow_horizontal = 2
@@ -516,6 +544,7 @@ script = ExtResource("3_mtlf8")
 
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM" to="." method="_on_steam_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET" to="." method="_on_enet_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MUTE" to="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MUTE" method="_mute_press"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice/Refresh_lobbys" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_refresh_lobbys_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice/back" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_back_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice/local_Host" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_local_host_pressed"]

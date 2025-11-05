@@ -64,13 +64,14 @@ func inflict_damage(victim_PID: int, persecutor_PID: int, damage: int):
 	_damage_shader(victim_PID,persecutor_PID,damage)
 		
 	if object_is_player:
+	
 		GameAutoload.player_damaged.emit(victim_PID, damage)
 		
 		if victim_PID == multiplayer.get_unique_id():
 			var old_health = parent.stats["HEALTH"]
 			var new_health = parent.stats["HEALTH"] - damage
 			PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health)
-			
+			AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.DAMAGED)
 	
 	parent.stats["HEALTH"] -= damage
 	
