@@ -1,5 +1,6 @@
-AudioStreamPlayer
+AudioListener2D
 AudioStreamPlayer2D
+AudioStreamPlayer
 Node2D
 ColorRect
 TextureRect
@@ -11,4 +12,3 @@ RigidBody2D
 SubViewport
 SubViewportContainer
 AnimatedSprite2D
-Control

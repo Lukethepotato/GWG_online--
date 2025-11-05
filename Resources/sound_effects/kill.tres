@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=3 format=3 uid="uid://0xmcmgntuvmv"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_m1f57"]
+[ext_resource type="AudioStream" uid="uid://bx0casexdsxti" path="res://Sound/sound_effects/temp/temp_kill.wav" id="2_y217s"]
+
+[resource]
+script = ExtResource("1_m1f57")
+limit = 5
+type = 5
+sound_effect = ExtResource("2_y217s")
+audio_bus = 2
+volume = 0.0
+pitch_scale = 1.0
+pitch_randomness = 0.1
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

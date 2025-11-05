@@ -108,5 +108,5 @@ process_physics_priority = 300
 script = ExtResource("5_wowpa")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
-[node name="AudioListener2D" type="AudioListener2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
+[node name="AudioListener2D" type="AudioListener2D" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera2D"]
 current = true

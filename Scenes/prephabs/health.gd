@@ -91,6 +91,11 @@ func inflict_heal(victim_PID: int, persecutor_PID: int, heal: int):
 func _on_death(victim_PID: int, persecutor_PID: int, damage: int):
 	if object_is_player:
 		GameAutoload.player_died.emit(PID)
+		
+		if multiplayer.get_unique_id() == persecutor_PID:
+			var player = GameAutoload.get_player_from_PID(victim_PID, get_tree())
+			AudioParent.SFX_man.create_2d_audio_at_location(player.global_position, SoundEffect.SOUND_EFFECT_TYPE.KILL)
+			
 		if GameAutoload.alive_players.size() == 2:
 			GameAutoload.last_player_died.emit()
 	
