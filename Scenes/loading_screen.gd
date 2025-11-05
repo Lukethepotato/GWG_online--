@@ -40,7 +40,7 @@ func change_scene(scene_load_file_path: String):
 	await before_timer.timeout
 
 	get_tree().call_deferred("change_scene_to_file", scene_load_file_path)
-	GameAutoload.loaded.emit()
+	GameAutoload.loaded.emit(scene_load_file_path)
 	$AnimationPlayer.play("end")
 	MPLogger.print_info("LOAD_SCREEN: emmit loaded")
 	await $AnimationPlayer.animation_finished
@@ -66,7 +66,7 @@ func instantiate_parts():
 			
 	
 	$AnimationPlayer.play("end")
-	GameAutoload.loaded.emit()
+	GameAutoload.loaded.emit("PARTS")
 	MPLogger.print_info("LOAD_SCREEN: emmit loaded")
 	await $AnimationPlayer.animation_finished
 	MPLogger.print_info("LOAD_SCREEN: quefree")

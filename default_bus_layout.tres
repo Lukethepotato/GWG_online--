@@ -1,4 +1,10 @@
-[gd_resource type="AudioBusLayout" load_steps=3 format=3 uid="uid://neiecd5yb4g7"]
+[gd_resource type="AudioBusLayout" load_steps=4 format=3 uid="uid://neiecd5yb4g7"]
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_g28q7"]
+resource_name = "Reverb"
+predelay_msec = 20.0
+predelay_feedback = 0.12
+room_size = 0.1
 
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
 resource_name = "reverb"
@@ -31,8 +37,10 @@ bus/4/name = &"Music"
 bus/4/solo = false
 bus/4/mute = false
 bus/4/bypass_fx = false
-bus/4/volume_db = 0.0
+bus/4/volume_db = 0.464998
 bus/4/send = &"Master"
+bus/4/effect/0/effect = SubResource("AudioEffectReverb_g28q7")
+bus/4/effect/0/enabled = false
 bus/5/name = &"RaytracedReverb"
 bus/5/solo = false
 bus/5/mute = false

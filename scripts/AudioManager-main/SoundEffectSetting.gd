@@ -16,6 +16,9 @@ enum AUDIO_BUS {
 	SFX,
 	UI,
 	VOICE,
+	RAYTRACED_REVERB,
+	RAYTRACED_AMBIENT,
+	
 }
 
 @export_range(0, 10) var limit: int = 5
@@ -48,4 +51,6 @@ func get_bus_name() -> String:
 		AUDIO_BUS.SFX: return "SFX"
 		AUDIO_BUS.UI: return "UI"
 		AUDIO_BUS.VOICE: return "Voice"
+		AUDIO_BUS.RAYTRACED_REVERB: return "RaytracedReverb"
+		AUDIO_BUS.RAYTRACED_AMBIENT: return "RaytracedAmbient"
 		_: return "Master"

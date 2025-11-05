@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://fca20eakwnr8"
+path="res://.godot/imported/My Bounce Is Forever.mp3 - Bincell - SoundLoadMate.com.mp3-e7045a360efb8b3cae04a9a89eac6468.mp3str"
+
+[deps]
+
+source_file="res://Sound/music/bincel collection/My Bounce Is Forever.mp3 - Bincell - SoundLoadMate.com.mp3"
+dest_files=["res://.godot/imported/My Bounce Is Forever.mp3 - Bincell - SoundLoadMate.com.mp3-e7045a360efb8b3cae04a9a89eac6468.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

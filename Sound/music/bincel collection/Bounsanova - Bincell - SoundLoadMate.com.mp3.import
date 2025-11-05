@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cey8ndfbm5wf8"
+path="res://.godot/imported/Bounsanova - Bincell - SoundLoadMate.com.mp3-d78db98cfc0a45215c423f37f205f792.mp3str"
+
+[deps]
+
+source_file="res://Sound/music/bincel collection/Bounsanova - Bincell - SoundLoadMate.com.mp3"
+dest_files=["res://.godot/imported/Bounsanova - Bincell - SoundLoadMate.com.mp3-d78db98cfc0a45215c423f37f205f792.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ybaf5uw3i602"
+path="res://.godot/imported/Cherry Blossom Ice Tea.mp3-d7c2f6886454618fb6f3c31a0c01b632.mp3str"
+
+[deps]
+
+source_file="res://Sound/music/bincel collection/Cherry Blossom Ice Tea.mp3"
+dest_files=["res://.godot/imported/Cherry Blossom Ice Tea.mp3-d7c2f6886454618fb6f3c31a0c01b632.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
