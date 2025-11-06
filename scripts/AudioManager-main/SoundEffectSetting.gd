@@ -19,8 +19,9 @@ enum AUDIO_BUS {
 	MUSIC,
 	SFX,
 	UI,
-	VOICE,
-	RAYTRACED_REVERB,
+	ANOUNCERS,
+	MUSIC_RAYTRACED_REVERB,
+	SFX_RAYTRACED_REVERB,
 	RAYTRACED_AMBIENT,
 	
 }
@@ -55,7 +56,8 @@ func get_bus_name() -> String:
 		AUDIO_BUS.MUSIC: return "Music"
 		AUDIO_BUS.SFX: return "SFX"
 		AUDIO_BUS.UI: return "UI"
-		AUDIO_BUS.VOICE: return "Voice"
-		AUDIO_BUS.RAYTRACED_REVERB: return "RaytracedReverb"
+		AUDIO_BUS.ANOUNCERS: return "Anouncers"
+		AUDIO_BUS.SFX_RAYTRACED_REVERB: return "SFX_RaytracedReverb"
+		AUDIO_BUS.MUSIC_RAYTRACED_REVERB: return "Music_RaytracedReverb"
 		AUDIO_BUS.RAYTRACED_AMBIENT: return "RaytracedAmbient"
 		_: return "Master"

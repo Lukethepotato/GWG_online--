@@ -19,10 +19,11 @@ func _ready() -> void:
 # ========== HITSTOP FUNCTIONS ==========
 
 # Slow down time
-func start_slowmo(duration: float, time_scale: float = 0.3):
+func start_slowmo(duration: float, time_scale: float = 0.3, slow_sound: bool = false):
 	if is_slowmo_active:
 		slowmo_timer.stop()  # Reset timer if already active
-	
+	if slow_sound:
+		AudioParent.apply_slowmo_effect()
 	is_slowmo_active = true
 	Engine.time_scale = time_scale
 	
@@ -33,6 +34,8 @@ func _on_slowmo_end():
 	slowmo_finished.emit()
 	is_slowmo_active = false
 	Engine.time_scale = original_time_scale
+	AudioParent.remove_slowmo_effect()
+	
 
 # Stop slow-mo early
 func stop_slowmo():
@@ -59,10 +62,10 @@ func start_slowmo_smooth(duration: float, target_scale: float = 0.3, transition_
 # ========== COMBO FUNCTIONS ==========
 
 # Hitstop then slow-mo (good for big hits)
-func hitstop_then_slowmo(hitstop_duration: float = 0.1, slowmo_duration: float = 0.5, slowmo_scale: float = 0.5):
-	start_slowmo( hitstop_duration, .001)
+func hitstop_then_slowmo(hitstop_duration: float = 0.1, slowmo_duration: float = 0.5, slowmo_scale: float = 0.5, slow_sound: bool = false):
+	start_slowmo( hitstop_duration, .001, false)
 	await slowmo_timer.timeout
-	start_slowmo(slowmo_duration, slowmo_scale)
+	start_slowmo(slowmo_duration, slowmo_scale, slow_sound)
 	
 # === PRESETS ===
 
@@ -76,7 +79,7 @@ func heavy_impact():
 
 # Critical hit effect (dramatic)
 func critical_impact():
-	hitstop_then_slowmo(0.2, 1.5, 0.2)
+	hitstop_then_slowmo(0.2, 1.5, 0.2, true)
 	
 
 # ========== UTILITY FUNCTIONS ==========

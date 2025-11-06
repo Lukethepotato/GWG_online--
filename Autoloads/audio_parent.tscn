@@ -89,5 +89,5 @@ sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResour
 stream = SubResource("AudioStreamInteractive_6jeyj")
 autoplay = true
 mix_target = 1
-bus = &"RaytracedReverb"
+bus = &"Music_RaytracedReverb"
 script = ExtResource("8_mh16a")

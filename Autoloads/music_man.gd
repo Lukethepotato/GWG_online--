@@ -73,6 +73,7 @@ func manual_playlist_shuffle():
 	for i in range(0,shuffled_streams.size()):
 		var stream = shuffled_streams[i]
 		playlist.set_list_stream(i, stream)
+		
 	
 	MPLogger.print_info("MUSIC: Playlist shuffled with " + str(shuffled_streams.size()) + " songs")
 	
