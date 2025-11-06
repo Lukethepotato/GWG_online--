@@ -1,7 +1,7 @@
 [gd_scene load_steps=38 format=3 uid="uid://d11hf2j71pdi2"]
 
 [ext_resource type="Texture2D" uid="uid://di8fk6m2gi62" path="res://art/Goblin/Goblin_Death-Sheet.png" id="1_8xj8m"]
-[ext_resource type="Script" uid="uid://bijuii1ds6dqi" path="res://Scenes/prephabs/dead_player_ghost.gd" id="1_70shh"]
+[ext_resource type="Script" path="res://Scenes/prephabs/dead_player_ghost.gd" id="1_70shh"]
 [ext_resource type="AudioStream" uid="uid://dq0d4wn1dct13" path="res://Sound/sound_effects/temp/GWG_DeathAngelSFX.mp3" id="3_e8rgc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_70shh"]

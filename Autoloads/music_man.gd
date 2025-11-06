@@ -15,6 +15,7 @@ func _ready() -> void:
 
 	
 func _on_game_state_change(new_state, old_state):
+	MPLogger.print_info("MUSIC_MAN: game state changed")
 	match new_state:
 		GAME.SYNCED_GAME_STATE.LOBBY:
 			music.switch_to_clip_by_name("lobby")
@@ -32,6 +33,7 @@ func _on_game_state_change(new_state, old_state):
 			pass
 			
 		GAME.SYNCED_GAME_STATE.END_SCREEN:
+			MPLogger.print_info("MUSIC_MAN: End screen play")
 			music.switch_to_clip_by_name("end_screen")
 			
 func _on_loaded(scene_path: String):

@@ -94,7 +94,7 @@ func tween_bus_volume_percent(bus_name: String, target_percentage: float, durati
 	active_tweens[bus_name] = tween
 	
 # Fade out bus (to percentage of chosen volume)
-func fade_out_bus(bus_name: String, duration: float = 1.0, target_percentage: float = 0.0):
+func fade_out_bus(bus_name: String, target_percentage: float = 0.0, duration: float = 1.0):
 	tween_bus_volume_percent(bus_name, target_percentage, duration)
 
 # Fade in bus (to percentage of chosen volume, default 100%)
@@ -526,15 +526,16 @@ func remove_pause_effect():
 	clear_bus_effects("Master")
 	
 func apply_load_effect():
-	fade_in_bus("SFX", 0, 1)
-	fade_in_bus("Music", 0.75, 1)
-	add_lowpass_filter("Master", 600, 1)
+	fade_out_bus("SFX", 0, 1)
+	fade_out_bus("Music", 0.75, 1)
+	add_lowpass_filter("Master", 1000, 1)
 
 # Remove pause effect - back to 100% of chosen volume
 func remove_load_effect():
-	fade_out_bus("SFX", 1.0, 0.5)
-	fade_out_bus("Music", 1.0, 0.5)
-	add_lowpass_filter("Master", 20000.0, .5)
+	fade_in_bus("SFX", 1.0, 1)
+	fade_in_bus("Music", 1.0, 1)
+	add_lowpass_filter("Master", 20000.0, 1)
+	remove_bus_effect_by_type("Master",AudioEffectLowPassFilter.new())
 	
 
 # Slow-motion effect

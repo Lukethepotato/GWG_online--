@@ -14,6 +14,11 @@ config/name="GWG_online!"
 run/main_scene="uid://cjfle5ktieoyd"
 config/features=PackedStringArray("4.4", "Forward Plus")
 
+[audio]
+
+general/2d_panning_strength=1.0
+general/3d_panning_strength=1.0
+
 [autoload]
 
 GameAutoload="*res://Autoloads/Game_Autoload.gd"
@@ -35,6 +40,17 @@ window/stretch/mode="viewport"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/AutoKey_SpriteFrames/plugin.cfg", "res://addons/fancy_editor_sounds/plugin.cfg", "res://addons/fancy_folder_colors/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/raytraced_audio/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://Autoloads/": "blue",
+"res://Resources/": "red",
+"res://Scenes/": "green",
+"res://Sound/": "yellow",
+"res://art/": "orange",
+"res://scripts/": "gray"
+}
 
 [global_group]
 

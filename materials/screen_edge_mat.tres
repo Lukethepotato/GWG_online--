@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://clie6bexqrbar"]
 
-[ext_resource type="Shader" uid="uid://co2sd4beeubxm" path="res://Scenes/screen_edge_shader.gdshader" id="1_vj205"]
+[ext_resource type="Shader" uid="uid://co2sd4beeubxm" path="res://Shaders/screen_edge_shader.gdshader" id="1_vj205"]
 
 [resource]
 shader = ExtResource("1_vj205")

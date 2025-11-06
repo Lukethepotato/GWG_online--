@@ -123,7 +123,8 @@ func on_game_over():
 	#this is temmparary untill I get final rankings and can use that
 	_end_screen.initialize(player_count)
 	
-	active_game_sate = SYNCED_GAME_STATE.END_SCREEN
+	if multiplayer.is_server():
+		change_game_state.rpc(SYNCED_GAME_STATE.END_SCREEN)
 	
 	GameAutoload.game_ended.emit(final_rankings)
 	#if multiplayer.is_server():

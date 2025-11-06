@@ -122,7 +122,7 @@ func _ready() -> void:
 	health_node.PID = stats["PID"]
 	
 	add_to_group("player_nodes")
-	change_gun(get_multiplayer_authority(),preload("res://Scenes/modular presets/Pistol.tscn"))
+	change_gun(get_multiplayer_authority(),preload("res://Scenes/prephabs/Gun.tscn"))
 	#animation_tree.animation_started.connect(sync_remote_puppet_animation.rpc)
 	#state_machine.changed
 	#if !is_multiplayer_authority()s:
