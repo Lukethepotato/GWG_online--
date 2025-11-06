@@ -71,4 +71,4 @@ Vector2i(4, 1): {
 
 [node name="Music Man" type="AudioStreamPlayer"]
 stream = SubResource("AudioStreamInteractive_6jeyj")
-bus = &"Music"
+bus = &"Music_RaytracedReverb"

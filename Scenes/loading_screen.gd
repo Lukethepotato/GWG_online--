@@ -9,10 +9,12 @@ func _enter_tree() -> void:
 	hide()
 
 func _ready() -> void:
+	GameAutoload.load_initiated.emit()
 	var parent = get_parent()
 	if parent != get_tree().root:
 		parent.remove_child(self)
 		GameAutoload.game_tree_node.make_persistent(self)
+	
 	# Now it won't be destroyed when scenes change
 
 func initailize_part_load(what_to_instantiate: Array[PackedScene]):

@@ -19,6 +19,7 @@ signal player_healed(PID:int, heal:int)
 signal round_end_initiated
 signal round_end(winner_team: int) #emmited after win screen instantiated
 signal new_round(new_map: map_class)
+signal load_initiated()
 signal loaded(scene_path: String) #called once all intsiated but before "end" anim
 #if load scene thene returns scene path else returns "PARTS"
 signal game_state_changed(new_state, old_state)
