@@ -179,5 +179,5 @@ offset = Vector2(0, 16.01)
 [node name="gun perk container" type="Node2D" parent="."]
 script = ExtResource("11_onukf")
 
-[node name="round start stat setter" type="Node2D" parent="."]
+[node name="round start stat getter" type="Node2D" parent="."]
 script = ExtResource("12_8cgkc")
