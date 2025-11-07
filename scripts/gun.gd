@@ -22,7 +22,7 @@ signal gun_disabled
 @export var module_refrence: GUN_MODULE
 
 func _ready() -> void:
-	bullets_loaded = module_refrence.chamber_size
+	bullets_loaded = module_refrence.stats["CHAMBER_SIZE"]
 
 func _process(delta: float) -> void:
 	if !is_multiplayer_authority():
@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 	_gun_handling()
 	
 func _handling_inputs():
-	match module_refrence.active_gun_type:
+	match module_refrence.gun_type:
 		module_refrence.TYPES_OF_GUNS.SINGLE_SHOT:
 			if Input.is_action_pressed("fire"):
 				_fire()
@@ -39,6 +39,7 @@ func _handling_inputs():
 			pass
 			#input.held or sum
 			#road work ahead
+			#lead to diffrent fire module though as well
 	if Input.is_action_pressed("reload"):
 		reload()
 		
@@ -58,13 +59,13 @@ func _fire():
 	if can_fire && bullets_loaded > 0:
 		
 		bullets_loaded -= 1
-		$Gun_module_container/FIRE.fire.rpc(get_multiplayer_authority(), randi())
+		$"Gun Module/SINGLE SHOT".fire.rpc(get_multiplayer_authority(), randi())
 		#current_gun.fire.rpc($Animated_gun_sprite, $Fire_point)
 		
 		can_fire = false
 		
-		
-		cooldown_timer = GameAutoload.create_timer(module_refrence.fire_cooldown_time,true)
+		var cooldown_time = module_refrence.stats["FIRE_COOLDOWN"]
+		cooldown_timer = GameAutoload.create_timer(cooldown_time,true)
 		
 		await cooldown_timer.timeout
 		cooldown_over.emit()
@@ -72,8 +73,8 @@ func _fire():
 		if is_reloading == false:
 			#the can fire will be set back to true once their done reloading
 			can_fire = true
+			
 	elif bullets_loaded <= 0:
-		
 		reload()
 		
 func reload():
@@ -86,11 +87,12 @@ func reload():
 	is_reloading = true
 	can_fire = false
 	
-	reload_timer = GameAutoload.create_timer(module_refrence.reload_time,true)
+	var reload_time = module_refrence.stats["RELOAD_TIME"]
+	reload_timer = GameAutoload.create_timer(reload_time,true)
 	await reload_timer.timeout
 
 	MPLogger.print_info("GUN: Reloaded")
-	bullets_loaded = module_refrence.chamber_size
+	bullets_loaded = module_refrence.stats["CHAMBER_SIZE"]
 	can_fire = true
 	is_reloading = false
 	

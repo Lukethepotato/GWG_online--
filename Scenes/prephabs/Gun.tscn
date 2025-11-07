@@ -1,17 +1,18 @@
-[gd_scene load_steps=25 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=26 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_onukf"]
 [ext_resource type="Texture2D" uid="uid://drjvvus3wyiy6" path="res://art/gun/Goblin_Pistal_Idle (1).png" id="3_8cgkc"]
 [ext_resource type="Script" uid="uid://btl3mcuphvnxm" path="res://scripts/Modules/gun/gun_module_container.gd" id="5_lwck1"]
 [ext_resource type="PackedScene" uid="uid://c2eda308bgiwh" path="res://Scenes/prephabs/bullet.tscn" id="6_6clxd"]
-[ext_resource type="PackedScene" uid="uid://co7e0vmmlnm2v" path="res://Scenes/fire_modules/fire_basic.tscn" id="7_c0fhj"]
+[ext_resource type="PackedScene" uid="uid://co7e0vmmlnm2v" path="res://Scenes/fire_modules/single shot.tscn" id="7_c0fhj"]
 [ext_resource type="Script" uid="uid://cdx5uwtf62nm" path="res://scripts/on_gun_UI.gd" id="8_vx6pl"]
 [ext_resource type="Shader" uid="uid://c5ibmi6syp2s" path="res://Shaders/palete_swap.gdshader" id="9_qeocn"]
 [ext_resource type="Texture2D" uid="uid://d22r548epbx2w" path="res://art/transparent.png" id="10_i4rwe"]
 [ext_resource type="Texture2D" uid="uid://bx7b5em0cgkl2" path="res://art/ReloadIcon-Sheet.png" id="11_bhs8a"]
 [ext_resource type="Script" uid="uid://g0gfsb025pyi" path="res://Scenes/prephabs/gun_perk_container.gd" id="11_onukf"]
 [ext_resource type="Script" uid="uid://cu534r154yw2k" path="res://Scenes/prephabs/gun_round_start_stat_setter.gd" id="12_8cgkc"]
+[ext_resource type="PackedScene" uid="uid://dr5v41raa2s5n" path="res://Scenes/perks/gun/gun perk preset.tscn" id="12_pilxa"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_opcp5"]
 shader = ExtResource("2_onukf")
@@ -124,7 +125,7 @@ animations = [{
 z_index = 2
 position = Vector2(0, -13)
 script = ExtResource("1_0jlvh")
-module_refrence = NodePath("Gun_module_container")
+module_refrence = NodePath("Gun Module")
 
 [node name="Fire_point" type="Marker2D" parent="."]
 position = Vector2(21, -1)
@@ -136,20 +137,13 @@ position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
 animation = &"pistol_fire"
 
-[node name="Gun_module_container" type="Node2D" parent="."]
+[node name="Gun Module" type="Node2D" parent="." node_paths=PackedStringArray("round_start_stat_getter")]
 script = ExtResource("5_lwck1")
 gun_name = "PISTOL"
 bullet_prephab = ExtResource("6_6clxd")
-bullet_speed = 270.0
-bullet_damage = 3
-active_gun_type = 1
-fire_cooldown_time = 0.2
-chamber_size = 6
-reload_time = 2.0
-fire_pont_num = 1
-spread = 20.0
+round_start_stat_getter = NodePath("../round start stat getter")
 
-[node name="FIRE" parent="Gun_module_container" instance=ExtResource("7_c0fhj")]
+[node name="SINGLE SHOT" parent="Gun Module" instance=ExtResource("7_c0fhj")]
 position = Vector2(21, -2)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
@@ -179,5 +173,8 @@ offset = Vector2(0, 16.01)
 [node name="gun perk container" type="Node2D" parent="."]
 script = ExtResource("11_onukf")
 
-[node name="round start stat getter" type="Node2D" parent="."]
+[node name="gun perk preset" parent="gun perk container" instance=ExtResource("12_pilxa")]
+
+[node name="round start stat getter" type="Node2D" parent="." node_paths=PackedStringArray("perk_container")]
 script = ExtResource("12_8cgkc")
+perk_container = NodePath("../gun perk container")

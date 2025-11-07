@@ -1,5 +1,5 @@
 extends Node2D
-
+class_name GUN_PERK_CONTAINER
 
 func _on_fire():
 	pass

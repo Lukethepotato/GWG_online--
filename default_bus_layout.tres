@@ -1,10 +1,14 @@
-[gd_resource type="AudioBusLayout" load_steps=3 format=3 uid="uid://neiecd5yb4g7"]
+[gd_resource type="AudioBusLayout" load_steps=4 format=3 uid="uid://neiecd5yb4g7"]
 
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
 resource_name = "reverb"
 hipass = 1.0
 
-[sub_resource type="AudioEffectPanner" id="AudioEffectPanner_g28q7"]
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_g28q7"]
+resource_name = "reverb"
+hipass = 1.0
+
+[sub_resource type="AudioEffectPanner" id="AudioEffectPanner_n8wo2"]
 resource_name = "pan"
 
 [resource]
@@ -49,11 +53,19 @@ bus/6/volume_db = 0.0
 bus/6/send = &"SFX"
 bus/6/effect/0/effect = SubResource("AudioEffectReverb_j3pel")
 bus/6/effect/0/enabled = true
-bus/7/name = &"RaytracedAmbient"
+bus/7/name = &"RaytracedReverb"
 bus/7/solo = false
 bus/7/mute = false
 bus/7/bypass_fx = false
 bus/7/volume_db = 0.0
 bus/7/send = &"Master"
-bus/7/effect/0/effect = SubResource("AudioEffectPanner_g28q7")
+bus/7/effect/0/effect = SubResource("AudioEffectReverb_g28q7")
 bus/7/effect/0/enabled = true
+bus/8/name = &"RaytracedAmbient"
+bus/8/solo = false
+bus/8/mute = false
+bus/8/bypass_fx = false
+bus/8/volume_db = 0.0
+bus/8/send = &"Master"
+bus/8/effect/0/effect = SubResource("AudioEffectPanner_n8wo2")
+bus/8/effect/0/enabled = true

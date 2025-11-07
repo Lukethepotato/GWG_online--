@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dr5v41raa2s5n"]
+
+[ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_tnxef"]
+
+[node name="gun perk preset" type="Node2D"]
+script = ExtResource("1_tnxef")
