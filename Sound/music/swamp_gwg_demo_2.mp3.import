@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/swamp_gwg_demo_2.mp3-f679a48d6511f727d5690fec
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

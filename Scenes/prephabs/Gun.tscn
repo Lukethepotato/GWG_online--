@@ -1,9 +1,9 @@
-[gd_scene load_steps=27 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=29 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_onukf"]
-[ext_resource type="Texture2D" uid="uid://drjvvus3wyiy6" path="res://art/gun/Goblin_Pistal_Idle (1).png" id="3_8cgkc"]
-[ext_resource type="Texture2D" uid="uid://t4howhedxc7d" path="res://art/gun/Goblin_Shotty (1).png" id="3_pilxa"]
+[ext_resource type="Texture2D" uid="uid://drjvvus3wyiy6" path="res://art/gun/idle/Goblin_Pistal_Idle (1).png" id="3_8cgkc"]
+[ext_resource type="Texture2D" uid="uid://bcb63rg3u3brq" path="res://art/gun/fire/Goblin_Pistal-Sheet.png" id="4_pilxa"]
 [ext_resource type="Script" uid="uid://btl3mcuphvnxm" path="res://scripts/Modules/gun/gun_module_container.gd" id="5_lwck1"]
 [ext_resource type="PackedScene" uid="uid://c2eda308bgiwh" path="res://Scenes/prephabs/bullet.tscn" id="6_6clxd"]
 [ext_resource type="PackedScene" uid="uid://co7e0vmmlnm2v" path="res://Scenes/fire_modules/single shot.tscn" id="7_c0fhj"]
@@ -21,18 +21,29 @@ shader_parameter/outline_color = Color(0, 0, 0, 1)
 shader_parameter/blink_color = Color(1, 1, 1, 1)
 shader_parameter/blink_time_scale = 0.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwck1"]
+atlas = ExtResource("4_pilxa")
+region = Rect2(0, 0, 41, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6clxd"]
+atlas = ExtResource("4_pilxa")
+region = Rect2(41, 0, 41, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_1jkjh"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_pilxa")
+"texture": SubResource("AtlasTexture_lwck1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6clxd")
 }, {
 "duration": 1.0,
 "texture": ExtResource("3_8cgkc")
 }],
 "loop": false,
 "name": &"pistol_fire",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -141,7 +152,7 @@ material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
 animation = &"pistol_fire"
-frame = 1
+frame = 2
 frame_progress = 1.0
 
 [node name="Gun Module" type="Node2D" parent="." node_paths=PackedStringArray("round_start_stat_getter")]
@@ -181,6 +192,15 @@ offset = Vector2(0, 16.01)
 script = ExtResource("11_onukf")
 
 [node name="gun perk preset" parent="gun perk container" instance=ExtResource("12_pilxa")]
+round_start_stat_mod = {
+"CHAMBER_SIZE": 0,
+"FIRE_COOLDOWN": 0.0,
+"FIRE_POINT_NUM": 0,
+"RELOAD_TIME": 0.0,
+"SPAWN_BULLET_DAMAGE": 0,
+"SPAWN_BULLET_SPEED": 0.0,
+"SPREAD": 0
+}
 OFA_stat_mod = {
 "ANIMATION_SET": {
 "AUTOMATIC": "",

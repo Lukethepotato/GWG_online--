@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drjvvus3wyiy6"
-path="res://.godot/imported/Goblin_Pistal_Idle (1).png-c46b9a2ad74209c6a8d5452d66e56a04.ctex"
+uid="uid://sr1so7sa13fd"
+path="res://.godot/imported/GrenadePill-Sheet.png-c109596596c79e88c1ad0299fbc18cdf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/gun/Goblin_Pistal_Idle (1).png"
-dest_files=["res://.godot/imported/Goblin_Pistal_Idle (1).png-c46b9a2ad74209c6a8d5452d66e56a04.ctex"]
+source_file="res://art/bullets/GrenadePill-Sheet.png"
+dest_files=["res://.godot/imported/GrenadePill-Sheet.png-c109596596c79e88c1ad0299fbc18cdf.ctex"]
 
 [params]
 

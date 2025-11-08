@@ -5,23 +5,23 @@
 [ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="3_kb1dd"]
 [ext_resource type="AudioStream" uid="uid://ybaf5uw3i602" path="res://Sound/music/bincel collection/Cherry Blossom Ice Tea.mp3" id="3_qly1g"]
 [ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/COOL_1 fire.tres" id="4_gmidb"]
-[ext_resource type="AudioStream" uid="uid://bd6grs55trhw3" path="res://Sound/music/bincel collection/BubbleBoppin' (Unreleased).mp3" id="4_mh16a"]
 [ext_resource type="Resource" uid="uid://cwrt6sigwe144" path="res://Resources/sound_effects/1_damaged.tres" id="5_mu5r2"]
-[ext_resource type="AudioStream" uid="uid://cey8ndfbm5wf8" path="res://Sound/music/bincel collection/Bounsanova - Bincell - SoundLoadMate.com.mp3" id="5_yqld0"]
 [ext_resource type="AudioStream" uid="uid://c2vwfpn4aknsg" path="res://Sound/music/bincel collection/Rice Krispy.mp3" id="6_3ymbo"]
 [ext_resource type="Resource" uid="uid://dx1d4s0srlopi" path="res://Resources/sound_effects/1_hit_sound.tres" id="6_bfrub"]
-[ext_resource type="AudioStream" uid="uid://fca20eakwnr8" path="res://Sound/music/bincel collection/My Bounce Is Forever.mp3 - Bincell - SoundLoadMate.com.mp3" id="6_yqld0"]
 [ext_resource type="Resource" uid="uid://0xmcmgntuvmv" path="res://Resources/sound_effects/kill.tres" id="7_gmidb"]
 [ext_resource type="AudioStream" uid="uid://c2vkrg2l7ksrq" path="res://Sound/music/bincel collection/Are You Experienced_.mp3" id="7_lxij3"]
 [ext_resource type="Script" uid="uid://bbsuh3at7nyvw" path="res://Autoloads/music_man.gd" id="8_mh16a"]
+[ext_resource type="AudioStream" uid="uid://cvfc0jnhwfiuh" path="res://Sound/music/gwg sewage station.mp3" id="9_mu5r2"]
+[ext_resource type="AudioStream" uid="uid://dh3gg0a2sha76" path="res://Sound/music/gwg jazzy.mp3" id="10_bfrub"]
+[ext_resource type="AudioStream" uid="uid://cpcpy363vjcvk" path="res://Sound/music/gwg library.mp3" id="11_lwrai"]
 [ext_resource type="Script" uid="uid://styiird53ra3" path="res://runtime_audio_man.gd" id="15_mu5r2"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_15dwl"]
 fade_time = 0.0
 stream_count = 3
-stream_0 = ExtResource("4_mh16a")
-stream_1 = ExtResource("5_yqld0")
-stream_2 = ExtResource("6_yqld0")
+stream_0 = ExtResource("9_mu5r2")
+stream_1 = ExtResource("10_bfrub")
+stream_2 = ExtResource("11_lwrai")
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_6jeyj"]
 clip_count = 5
@@ -94,6 +94,7 @@ sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResour
 
 [node name="Music Man" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamInteractive_6jeyj")
+volume_db = -32.705
 autoplay = true
 mix_target = 1
 bus = &"Music"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://t4howhedxc7d"
-path="res://.godot/imported/Goblin_Shotty (1).png-00b97e480ac68f9f509fdb3d5c25e1e7.ctex"
+uid="uid://bir7gqa6ytslp"
+path="res://.godot/imported/Goblin_MiniGunt-Sheet.png-2591300f460645549b1e6709d86ed883.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/gun/Goblin_Shotty (1).png"
-dest_files=["res://.godot/imported/Goblin_Shotty (1).png-00b97e480ac68f9f509fdb3d5c25e1e7.ctex"]
+source_file="res://art/gun/automatic/Goblin_MiniGunt-Sheet.png"
+dest_files=["res://.godot/imported/Goblin_MiniGunt-Sheet.png-2591300f460645549b1e6709d86ed883.ctex"]
 
 [params]
 
