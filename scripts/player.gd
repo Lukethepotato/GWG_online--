@@ -573,7 +573,8 @@ func change_gun(PID: int, new_gun_prephab: PackedScene):
 		if gun_refrence != null:
 			gun_refrence.queue_free()
 			
-		var new_gun: Node2D = new_gun_prephab.instantiate()
+		var new_gun: GUN = new_gun_prephab.instantiate()
+		new_gun.initailize(stats)
 		add_child(new_gun)
 		
 		new_gun.set_multiplayer_authority(int(str(name)))

@@ -17,9 +17,37 @@ var stacks: int = 1
 	"SPREAD": 50,
 }
 
+@export var OFA_stat_mod: Dictionary = {
+	"USE?": false,
+	"GUN_TYPE": GUN_MODULE.TYPES_OF_GUNS.SINGLE_SHOT,
+	
+	"ANIMATION_SET":  {
+		"USE?": false, # if false everything in the dict will be ignore
+		"FIRE": "",
+		"IDLE": "",
+		"RELOAD": "",
+		"CHARGE": "",
+		"RELEASE": "", 
+		"AUTOMATIC": "",
+	},
+	
+	"SFX_SET": {
+		"USE?": false,  # if false everything in the dict will be ignore
+		"FIRE": SoundEffect.SOUND_EFFECT_TYPE.FIRE,
+		"RELOAD": SoundEffect.SOUND_EFFECT_TYPE.RELOAD,
+		"CHARGE": SoundEffect.SOUND_EFFECT_TYPE.CHARGE,
+		"RELEASE": SoundEffect.SOUND_EFFECT_TYPE.RELEASE,
+		"AUTOMATIC": SoundEffect.SOUND_EFFECT_TYPE.AUTOMATIC,
+	},
+}
+
+
+
 func get_stat_mod() -> Dictionary:
 	return round_start_stat_mod # maybe multplied by stacks
 	
+func get_OFA_stat_mod()-> Dictionary:
+	return OFA_stat_mod
 
 func on_process():
 	pass

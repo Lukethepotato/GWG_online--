@@ -20,6 +20,28 @@ enum TYPES_OF_GUNS {CHARGE_RELEASE, SINGLE_SHOT}
 	"SPREAD": 20,
 }
 
+@export var one_for_all_stats: Dictionary = {
+	
+	"GUN_TYPE": TYPES_OF_GUNS.SINGLE_SHOT,
+	"ANIMATION_SET":  {
+		"FIRE": "",
+		"IDLE": "",
+		"RELOAD": "",
+		"CHARGE": "",
+		"RELEASE": "", 
+		"AUTOMATIC": "",
+	},
+	
+	"SFX_SET": {
+		"FIRE": SoundEffect.SOUND_EFFECT_TYPE.FIRE,
+		"RELOAD": SoundEffect.SOUND_EFFECT_TYPE.RELOAD,
+		"CHARGE": SoundEffect.SOUND_EFFECT_TYPE.CHARGE,
+		"RELEASE": SoundEffect.SOUND_EFFECT_TYPE.RELEASE,
+		"AUTOMATIC": SoundEffect.SOUND_EFFECT_TYPE.AUTOMATIC,
+	},
+	
+}
+
 
 @export var animation: Dictionary = {
 	"FIRE": "",
@@ -47,5 +69,5 @@ func _ready() -> void:
 	
 func on_new_round(new_map):
 	stats = round_start_stat_getter.get_round_start_stats()
-	
+	one_for_all_stats = round_start_stat_getter.get_one_for_all_stats()
 	

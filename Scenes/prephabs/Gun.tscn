@@ -1,8 +1,9 @@
-[gd_scene load_steps=26 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=27 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_onukf"]
 [ext_resource type="Texture2D" uid="uid://drjvvus3wyiy6" path="res://art/gun/Goblin_Pistal_Idle (1).png" id="3_8cgkc"]
+[ext_resource type="Texture2D" uid="uid://t4howhedxc7d" path="res://art/gun/Goblin_Shotty (1).png" id="3_pilxa"]
 [ext_resource type="Script" uid="uid://btl3mcuphvnxm" path="res://scripts/Modules/gun/gun_module_container.gd" id="5_lwck1"]
 [ext_resource type="PackedScene" uid="uid://c2eda308bgiwh" path="res://Scenes/prephabs/bullet.tscn" id="6_6clxd"]
 [ext_resource type="PackedScene" uid="uid://co7e0vmmlnm2v" path="res://Scenes/fire_modules/single shot.tscn" id="7_c0fhj"]
@@ -24,9 +25,12 @@ shader_parameter/blink_time_scale = 0.0
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("3_pilxa")
+}, {
+"duration": 1.0,
 "texture": ExtResource("3_8cgkc")
 }],
-"loop": true,
+"loop": false,
 "name": &"pistol_fire",
 "speed": 5.0
 }, {
@@ -121,11 +125,12 @@ animations = [{
 "speed": 12.0
 }]
 
-[node name="Gun" type="Node2D" node_paths=PackedStringArray("module_refrence")]
+[node name="Gun" type="Node2D" node_paths=PackedStringArray("module_refrence", "sprite")]
 z_index = 2
 position = Vector2(0, -13)
 script = ExtResource("1_0jlvh")
 module_refrence = NodePath("Gun Module")
+sprite = NodePath("Animated_gun_sprite")
 
 [node name="Fire_point" type="Marker2D" parent="."]
 position = Vector2(21, -1)
@@ -136,6 +141,8 @@ material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
 animation = &"pistol_fire"
+frame = 1
+frame_progress = 1.0
 
 [node name="Gun Module" type="Node2D" parent="." node_paths=PackedStringArray("round_start_stat_getter")]
 script = ExtResource("5_lwck1")
@@ -174,6 +181,27 @@ offset = Vector2(0, 16.01)
 script = ExtResource("11_onukf")
 
 [node name="gun perk preset" parent="gun perk container" instance=ExtResource("12_pilxa")]
+OFA_stat_mod = {
+"ANIMATION_SET": {
+"AUTOMATIC": "",
+"CHARGE": "",
+"FIRE": "pistol_fire",
+"IDLE": "pistol_idle",
+"RELEASE": "",
+"RELOAD": "",
+"USE?": false
+},
+"GUN_TYPE": 1,
+"SFX_SET": {
+"AUTOMATIC": 1,
+"CHARGE": 2,
+"FIRE": 0,
+"RELEASE": 3,
+"RELOAD": 4,
+"USE?": false
+},
+"USE?": false
+}
 
 [node name="round start stat getter" type="Node2D" parent="." node_paths=PackedStringArray("perk_container")]
 script = ExtResource("12_8cgkc")

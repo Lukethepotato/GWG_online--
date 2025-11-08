@@ -4,6 +4,7 @@ class_name GUN
 #enum gun_state {IDLE, COOLDOWN, RELOADING}
 #@export var active_gun_state: gun_state = gun_state.IDLE
 
+var owner_stats: Dictionary
 var bullets_loaded: int
 var can_fire: bool = true
 var is_reloading: bool = false
@@ -20,9 +21,13 @@ signal reloaded
 signal gun_disabled
 
 @export var module_refrence: GUN_MODULE
+@export var sprite: AnimatedSprite2D
 
 func _ready() -> void:
 	bullets_loaded = module_refrence.stats["CHAMBER_SIZE"]
+
+func initailize(stats: Dictionary):
+	owner_stats = stats #this will update because its adress not duplicate
 
 func _process(delta: float) -> void:
 	if !is_multiplayer_authority():
@@ -59,6 +64,7 @@ func _fire():
 	if can_fire && bullets_loaded > 0:
 		
 		bullets_loaded -= 1
+		play_fire_anim.rpc(get_multiplayer_authority())
 		$"Gun Module/SINGLE SHOT".fire.rpc(get_multiplayer_authority(), randi())
 		#current_gun.fire.rpc($Animated_gun_sprite, $Fire_point)
 		
@@ -76,6 +82,17 @@ func _fire():
 			
 	elif bullets_loaded <= 0:
 		reload()
+		
+@rpc("any_peer","call_local","unreliable")
+func play_fire_anim(shooter_pid: int):
+	if owner_stats["PID"] == shooter_pid:
+		var fire_anim = module_refrence.one_for_all_stats["ANIMATION_SET"]["FIRE"]
+		sprite.play(fire_anim)
+		
+		await sprite.animation_finished
+		
+		var idle_anim = module_refrence.one_for_all_stats["ANIMATION_SET"]["IDLE"]
+		sprite.play(idle_anim)
 		
 func reload():
 	if is_reloading:

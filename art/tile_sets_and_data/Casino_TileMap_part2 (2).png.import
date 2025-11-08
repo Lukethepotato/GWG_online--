@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dja6u7su2kuog"
-path="res://.godot/imported/Casino_TileMap_part2.png-8ce12d3d4558d3aa7b123795be7d91d4.ctex"
+path="res://.godot/imported/Casino_TileMap_part2 (2).png-6365d2b866dd9a3fc4a1391ca5ec6c09.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/gun/Casino_TileMap_part2.png"
-dest_files=["res://.godot/imported/Casino_TileMap_part2.png-8ce12d3d4558d3aa7b123795be7d91d4.ctex"]
+source_file="res://art/tile_sets_and_data/Casino_TileMap_part2 (2).png"
+dest_files=["res://.godot/imported/Casino_TileMap_part2 (2).png-6365d2b866dd9a3fc4a1391ca5ec6c09.ctex"]
 
 [params]
 
