@@ -1,8 +1,8 @@
+Node2D
+CPUParticles2D
 Area2D
 CollisionShape2D
-CPUParticles2D
 PLAYER
-Node2D
 AudioListener2D
 AudioStreamPlayer2D
 AudioStreamPlayer
