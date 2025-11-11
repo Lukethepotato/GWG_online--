@@ -4,6 +4,9 @@ class_name EXPLOSION_CONTAINER
 @export var zone_draw: DangerZoneDrawer
 @export var coll_hold: float = .15
 @export var explo_prephab: PackedScene =  preload("res://Scenes/prephabs/explosion_container.tscn")
+@export var explo_2_thres: float = 20.0
+@export var explsion_sets: Array[Node2D]
+
 var warn_zone
 var explo_delay: float
 var stats : Dictionary = {
@@ -37,6 +40,13 @@ func initilize(_explo_delay: float, explo_stats: Dictionary, player_stats : Dict
 	stats = explo_stats.duplicate()
 	stats["OWNER_PID"] = player_stats["PID"]
 	collider.scale *= stats["SIZE"]  # Fixed: was missing =
+	
+	if (stats["DAMAGE"] * stats["SIZE"]) >= explo_2_thres:
+		explsion_sets[0].visible = false
+		explsion_sets[1].visible = true
+	else:
+		explsion_sets[0].visible = true
+		explsion_sets[1].visible = false
 	
 	if explo_delay > .1:
 		warn_zone = zone_draw.add_from_collision_shape(collider)

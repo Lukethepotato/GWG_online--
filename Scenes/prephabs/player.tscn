@@ -1142,12 +1142,12 @@ acceleration = 10000.0
 friction = 10000.0
 second_hand_stats = {
 "EXPLOSION": {
-"DAMAGE": 2,
+"DAMAGE": 5,
 "DEFENSE": 1.0,
 "DELAY": 0.5,
 "DUPLICATIONS": 3,
 "PUSH_BACK": 1.0,
-"SIZE": 1.0
+"SIZE": 2.0
 },
 "FIRE": null,
 "HEALING": {

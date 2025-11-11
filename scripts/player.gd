@@ -283,6 +283,8 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		if stats["PID"] != multiplayer.get_unique_id():
 			return
 		
+		if active_roll_state == ROLL_STATE.SAFE_ROLL:
+			return
 		var explosion: EXPLOSION_CONTAINER = area.get_node(".").get_parent() as EXPLOSION_CONTAINER
 		_on_exploded.rpc(stats["PID"],explosion.stats, global_position)
 		
