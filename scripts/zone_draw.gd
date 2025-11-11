@@ -212,7 +212,7 @@ func remove_zone_by_index(index: int, remove_duration: float = -1.0):
 	var tween = create_tween()
 	tween.tween_property(zone, "current_scale", 0.0, tween_time).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
 	await tween.finished
-	
+	MpLogger.print_info("ZONE_DRAW: zone removed")
 	# Remove from array
 	active_zones.remove_at(index)
 

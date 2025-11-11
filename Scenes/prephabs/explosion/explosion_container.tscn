@@ -48,7 +48,6 @@ z_index = 3
 script = ExtResource("1_qljd5")
 collider = NodePath("CollisionShape2D")
 zone_draw = NodePath("zone draw")
-explo_prephab = null
 all_CPU_particles = [NodePath("Node2D/back_black"), NodePath("Node2D/red balls"), NodePath("Node2D/spikes"), NodePath("Node2D/front yellow balls"), NodePath("Node2D/circle")]
 
 [node name="zone draw" type="Node2D" parent="."]
