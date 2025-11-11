@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://bxsg4xl1xx7jl" path="res://art/Sprite-0001.png" id="4_qs102"]
 [ext_resource type="Texture2D" uid="uid://bu14iehu0fmxy" path="res://art/white circle.png" id="5_fn2nf"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_8nnt5"]
+radius = 57.0088
+
 [sub_resource type="Curve" id="Curve_ksny7"]
 _data = [Vector2(0.00719425, 0.624312), 0.0, 0.786517, 0, 0, Vector2(0.930612, 0), 0.205433, 0.0, 0, 0]
 point_count = 2
@@ -40,24 +43,38 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
 offsets = PackedFloat32Array(0.163683, 0.219949, 0.242967, 0.539642, 0.905371)
 colors = PackedColorArray(1, 1, 1, 1, 0.97748, 0.805765, 1.30916e-05, 1, 0.952302, 0.556585, 3.85046e-07, 1, 0.956863, 0.6, 0.0470588, 1, 0.258044, 0.135065, 4.81308e-08, 1)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qljd5"]
-radius = 54.0
-height = 108.0
-
-[node name="explosion_container" type="Node2D" node_paths=PackedStringArray("all_CPU_particles")]
+[node name="explosion_container" type="Node2D" node_paths=PackedStringArray("collider", "zone_draw", "all_CPU_particles")]
+z_index = 3
 script = ExtResource("1_qljd5")
+collider = NodePath("CollisionShape2D")
+zone_draw = NodePath("zone draw")
+explo_prephab = null
 all_CPU_particles = [NodePath("Node2D/back_black"), NodePath("Node2D/red balls"), NodePath("Node2D/spikes"), NodePath("Node2D/front yellow balls"), NodePath("Node2D/circle")]
 
 [node name="zone draw" type="Node2D" parent="."]
+z_index = 3
 script = ExtResource("2_8nnt5")
+default_spawn_duration = 0.1
+default_remove_duration = 0.5
+default_color = Color(1, 0, 0, 0.537255)
+default_line_width = 2.0
 
 [node name="GoblinIdle" type="Sprite2D" parent="."]
 visible = false
 texture = ExtResource("2_fn2nf")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8nnt5")
+disabled = true
+debug_color = Color(0.816489, 0, 0.324671, 0.482353)
+
+[node name="Area2D" type="Area2D" parent="CollisionShape2D"]
+
 [node name="Node2D" type="Node2D" parent="."]
+z_index = 3
 
 [node name="back_black" type="CPUParticles2D" parent="Node2D"]
+z_index = 3
 emitting = false
 amount = 20
 texture = ExtResource("3_pd1mv")
@@ -86,6 +103,7 @@ anim_offset_min = 0.434
 anim_offset_max = 0.434
 
 [node name="red balls" type="CPUParticles2D" parent="Node2D"]
+z_index = 3
 emitting = false
 amount = 20
 texture = ExtResource("3_pd1mv")
@@ -113,6 +131,7 @@ anim_offset_min = 0.434
 anim_offset_max = 0.434
 
 [node name="spikes" type="CPUParticles2D" parent="Node2D"]
+z_index = 3
 emitting = false
 amount = 20
 texture = ExtResource("4_qs102")
@@ -139,6 +158,7 @@ anim_offset_min = 0.434
 anim_offset_max = 0.434
 
 [node name="circle" type="CPUParticles2D" parent="Node2D"]
+z_index = 3
 emitting = false
 amount = 1
 texture = ExtResource("5_fn2nf")
@@ -150,6 +170,7 @@ scale_amount_curve = SubResource("Curve_pd1mv")
 color_ramp = SubResource("Gradient_qs102")
 
 [node name="front yellow balls" type="CPUParticles2D" parent="Node2D"]
+z_index = 3
 emitting = false
 amount = 20
 texture = ExtResource("3_pd1mv")
@@ -175,11 +196,3 @@ color_ramp = SubResource("Gradient_3v2ve")
 anim_speed_max = 128.0
 anim_offset_min = 0.434
 anim_offset_max = 0.434
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D"]
-visible = false
-shape = SubResource("CapsuleShape2D_qljd5")
-disabled = true
-debug_color = Color(0.978476, 0, 0.395874, 0.42)
-
-[node name="Area2D" type="Area2D" parent="Node2D/CollisionShape2D"]

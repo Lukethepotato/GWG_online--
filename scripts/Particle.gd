@@ -74,25 +74,31 @@ func set_particle_amount(particle_type: String, amount: int):
 				particle.amount = amount
 
 # Increase particle amount
-func increase_particle_amount(particle_type: String, amount: int):
+func increase_particle_amount(particle_type: String, amount: int, excluded_cpu: Array[CPUParticles2D]):
 	match particle_type:
 		"CPU":
 			for particle in all_CPU_particles:
+				if excluded_cpu.has(particle):
+					continue
 				particle.amount += amount
 		"GPU":
 			for particle in all_GPU_particles:
 				particle.amount += amount
 		"ALL":
 			for particle in all_CPU_particles:
+				if excluded_cpu.has(particle):
+					continue
 				particle.amount += amount
 			for particle in all_GPU_particles:
 				particle.amount += amount
 
 # Set velocity (initial velocity)
-func set_velocity(particle_type: String, min_velocity: float, max_velocity: float):
+func set_velocity(particle_type: String, min_velocity: float, max_velocity: float, excluded_cpu: Array[CPUParticles2D]):
 	match particle_type:
 		"CPU":
 			for particle in all_CPU_particles:
+				if excluded_cpu.has(particle):
+					continue
 				particle.initial_velocity_min = min_velocity
 				particle.initial_velocity_max = max_velocity
 		"GPU":
@@ -101,11 +107,35 @@ func set_velocity(particle_type: String, min_velocity: float, max_velocity: floa
 				particle.process_material.initial_velocity_max = max_velocity
 		"ALL":
 			for particle in all_CPU_particles:
+				if excluded_cpu.has(particle):
+					continue
 				particle.initial_velocity_min = min_velocity
 				particle.initial_velocity_max = max_velocity
 			for particle in all_GPU_particles:
 				particle.process_material.initial_velocity_min = min_velocity
 				particle.process_material.initial_velocity_max = max_velocity
+
+func mult_velocity(particle_type: String, mult: float, excluded_cpu: Array[CPUParticles2D] ):
+	match particle_type:
+		"CPU":
+			for particle in all_CPU_particles:
+				if excluded_cpu.has(particle):
+					continue
+				particle.initial_velocity_min *= mult
+				particle.initial_velocity_max *= mult
+		"GPU":
+			for particle in all_GPU_particles:
+				particle.process_material.initial_velocity_min *= mult
+				particle.process_material.initial_velocity_max *= mult
+		"ALL":
+			for particle in all_CPU_particles:
+				if excluded_cpu.has(particle):
+					continue
+				particle.initial_velocity_min *= mult
+				particle.initial_velocity_max *= mult
+			for particle in all_GPU_particles:
+				particle.process_material.initial_velocity_min *= mult
+				particle.process_material.initial_velocity_max *= mult
 
 # Set direction (angle in degrees)
 func set_direction(particle_type: String, direction_degrees: float):

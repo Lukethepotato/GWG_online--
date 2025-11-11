@@ -88,6 +88,13 @@ var current_roll_speed: float = 0.0
 	"ROLL_SPEED_MULT": 1,
 	}
 	
+@export var second_hand_stats: Dictionary = {
+	
+	"EXPLOSION": {"DAMAGE": 2, "SIZE": 1.0, "PUSH_BACK": 1.0, "DUPLICATIONS": 1, "DEFENSE": 1.0},
+	"FIRE": null,
+	"HEALING": {"MULT": 1, }
+}
+	
 @export var steam_stats: Dictionary = {
 	"NAME": "",
 	"PROFILE": null
@@ -596,5 +603,10 @@ func remove_player(remove_PID: int):
 @rpc("call_local","reliable", "any_peer")
 func _on_debug_1_pressed(PID: int):
 	if PID == stats["PID"]:
-		health_node.change_health(PID, PID, 1, true, -1)
+		var explo = preload("res://Scenes/prephabs/explosion/explosion_container.tscn").instantiate()
+		GameAutoload.game_viewport.add_child(explo)
+		explo.global_position = global_position
+		explo.initilize(1, second_hand_stats["EXPLOSION"])
+		print("mone")
+		#health_node.change_health(PID, PID, 1, true, -1)
 		#put negitive one cuz not changed by an object

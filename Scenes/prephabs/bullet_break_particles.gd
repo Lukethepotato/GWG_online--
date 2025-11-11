@@ -17,7 +17,8 @@ func _continue_bullet_momentum(bullet_speed: float, bullet_direction: float):
 	var mult_speed = bullet_speed / 2
 	var min_vel = mult_speed - velocity_sep
 	var max_vel = mult_speed + velocity_sep
-	set_velocity("CPU", min_vel, max_vel)
+	var excluded_partic: Array[CPUParticles2D]
+	set_velocity("CPU", min_vel, max_vel, excluded_partic)
 	multiply_scale_and_range(3)
 	
 	
