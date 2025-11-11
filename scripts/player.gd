@@ -90,7 +90,7 @@ var current_roll_speed: float = 0.0
 	
 @export var second_hand_stats: Dictionary = {
 	
-	"EXPLOSION": {"DAMAGE": 2, "SIZE": 1.0, "PUSH_BACK": 1.0, "DUPLICATIONS": 1, "DEFENSE": 1.0},
+	"EXPLOSION": {"DAMAGE": 2, "SIZE": 1.0, "PUSH_BACK": 1.0,"DELAY": .5, "DUPLICATIONS": 1, "DEFENSE": 1.0},
 	"FIRE": null,
 	"HEALING": {"MULT": 1, }
 }
@@ -277,6 +277,17 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		_on_shot.rpc(stats["PID"], bullet.stats, bullet.global_position)
 		_im_shot_request.rpc_id(bullet.stats["OWNER_PID"], stats, bullet.stats, bullet.global_position)
 		bullet._destroy_bullet("PLAYER")
+		
+	if area.is_in_group("EXPLOSION"):
+		MPLogger.print_info("PLAYER: collided with explo")
+		if stats["PID"] != multiplayer.get_unique_id():
+			return
+		
+		var explosion: EXPLOSION_CONTAINER = area.get_node(".").get_parent() as EXPLOSION_CONTAINER
+		_on_exploded.rpc(stats["PID"],explosion.stats, global_position)
+		
+		
+		
 
 #called remotly from victim PC to be run only on shooter PC
 @rpc("any_peer", "call_remote", "reliable")
@@ -313,7 +324,15 @@ func _on_shot(victim_PID: int, bullet_stats, bullet_pos):
 		if victim_PID == multiplayer.get_unique_id():
 			PersonalAutoload.your_player_shot.emit(bullet_stats["DAMAGE"], bullet_pos)
 		
-	
+@rpc("any_peer","call_local","reliable")
+func _on_exploded(victim_pid: int, explosion_stats, player_pos):	
+	if stats["PID"] != victim_pid:
+		return
+		
+	MPLogger.print_info("PENIS")
+	var owner_pid = explosion_stats["OWNER_PID"]
+	var damage = explosion_stats["DAMAGE"]
+	health_node.change_health(victim_pid, owner_pid, damage, false, -1)
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -603,10 +622,10 @@ func remove_player(remove_PID: int):
 @rpc("call_local","reliable", "any_peer")
 func _on_debug_1_pressed(PID: int):
 	if PID == stats["PID"]:
-		var explo = preload("res://Scenes/prephabs/explosion/explosion_container.tscn").instantiate()
+		var explo = preload("res://Scenes/prephabs/explosion_container.tscn").instantiate()
 		GameAutoload.game_viewport.add_child(explo)
 		explo.global_position = global_position
-		explo.initilize(1, second_hand_stats["EXPLOSION"])
+		explo.initilize(-1, second_hand_stats["EXPLOSION"], stats)
 		print("mone")
 		#health_node.change_health(PID, PID, 1, true, -1)
 		#put negitive one cuz not changed by an object

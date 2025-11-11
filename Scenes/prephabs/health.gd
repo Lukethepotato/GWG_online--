@@ -53,7 +53,7 @@ func change_health(victim_PID: int, persecutor_PID: int, damage: float, heal: bo
 		if object_is_player:
 			#put -1 when health effected by non object
 			#example: player used active to heal them selfs
-			if object_UID != -1:
+			if object_UID > 0:
 				parent.UIDS_health_effected.append(object_UID)
 			
 		

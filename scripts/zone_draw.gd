@@ -45,7 +45,7 @@ func _ready():
 		push_error("GameAutoload.game_viewport not found!")
 	
 	# Make sure we're drawing on top
-	z_index = 100
+	z_index = 2
 
 func _process(delta):
 	# Update lifetimes
@@ -234,6 +234,7 @@ func remove_zone_by_index(index: int, remove_duration: float = -1.0):
 
 # Remove all zones
 func clear_all_zones(remove_duration: float = -1.0):
+	MPLogger.print_info("hodgydyfw")
 	for i in range(active_zones.size() - 1, -1, -1):
 		remove_zone_by_index(i, remove_duration)
 

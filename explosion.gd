@@ -1,43 +1,60 @@
 extends PARTICLE_CLASS
 class_name EXPLOSION_CONTAINER
-
 @export var collider: CollisionShape2D
 @export var zone_draw: DangerZoneDrawer
 @export var coll_hold: float = .15
-
-@export var explo_prephab: PackedScene
+@export var explo_prephab: PackedScene =  preload("res://Scenes/prephabs/explosion_container.tscn")
 var warn_zone
-
 var explo_delay: float
 var stats : Dictionary = {
 	"DAMAGE": 2,
- 	"SIZE": 1.0, 
+	"SIZE": 1.0, 
 	"PUSH_BACK": 1.0,
+	"DELAY": .5,
 	"DUPLICATIONS": 1,
-	"DEFENSE": 1.0 # ignore this one only for player sending it
+	"DEFENSE": 1.0, # ignore this one only for player sending it
+	"OWNER_PID": -1, # new to this script
 	}
 
-func initilize(_explo_delay: float, explo_stats: Dictionary):
-	stats = explo_stats
-	explo_delay = _explo_delay
-	collider.scale * stats["SIZE"]
+func initilize(_explo_delay: float, explo_stats: Dictionary, player_stats : Dictionary):
+	# Wait for the node to be fully ready
+	if not is_node_ready():
+		await ready
 	
-	if explo_delay > .24:
+	# Safety check for exported variables
+	if collider == null:
+		push_error("EXPLOSION_CONTAINER: collider is null!")
+		return
+	if zone_draw == null:
+		push_error("EXPLOSION_CONTAINER: zone_draw is null!")
+		return
+	
+	if _explo_delay < 0:
+		explo_delay = explo_stats["DELAY"]
+	else:
+		explo_delay = _explo_delay
+		
+	stats = explo_stats.duplicate()
+	stats["OWNER_PID"] = player_stats["PID"]
+	collider.scale *= stats["SIZE"]  # Fixed: was missing =
+	
+	if explo_delay > .1:
 		warn_zone = zone_draw.add_from_collision_shape(collider)
 	
 	var particle_increase: int = (int)(stats["DAMAGE"] * stats["SIZE"])
 	var velocity_mult: float = stats["PUSH_BACK"]
 	var excluded_cpu: Array[CPUParticles2D]
-	excluded_cpu.append($Node2D/circle)
+	excluded_cpu.append($Explo_1/circle)
+	excluded_cpu.append($Explo_2/circle)
 	
-	mult_velocity("ALL",velocity_mult, excluded_cpu)
+	mult_velocity("ALL", velocity_mult, excluded_cpu)
 	increase_particle_amount("ALL", particle_increase, excluded_cpu)
-	multiply_scale("ALL",stats["SIZE"] / 2)
+	#multiply_scale("ALL", stats["SIZE"] / 2, excluded_cpu)
+	
 	multiply_scale_and_range(stats["SIZE"])
 	
 	var delay = GameAutoload.create_timer(explo_delay, true)
 	await delay.timeout
-	
 	
 	enable_explosion()
 
@@ -47,21 +64,22 @@ func enable_explosion():
 	
 	if stats["DUPLICATIONS"] > 1:
 		stats["DUPLICATIONS"] -= 1
-		var explo_dupe:EXPLOSION_CONTAINER = explo_prephab.instantiate()
+		var explo_dupe: EXPLOSION_CONTAINER = explo_prephab.instantiate()
 		get_parent().add_child(explo_dupe)
-		explo_dupe.initilize(.3, stats)
+		
+		# Set the duplicated explosion's position to match this one
+		explo_dupe.global_position = global_position
+		
+		# Call deferred to ensure the node is fully in the tree
+		explo_dupe.call_deferred("initilize", .3, stats)
+		
+	var coll_hold_timer = GameAutoload.create_timer(coll_hold, true)
+	await coll_hold_timer.timeout
 	
-	var coll_hold = GameAutoload.create_timer(coll_hold, true)
-	await coll_hold.timeout
-	if warn_zone:
+	if warn_zone != null:
 		zone_draw.clear_all_zones()
 	
-	collider.disabled = false
+	collider.disabled = true  # Changed: should be true to disable after explosion
 	
 	await_all_particles_finished()
 	await all_particles_finished
-	
-	queue_free()
-	
-	
-	

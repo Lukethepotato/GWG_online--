@@ -194,10 +194,12 @@ func _set_scale(particle_type: String, min_scale: float, max_scale: float):
 				particle.process_material.scale_max = max_scale
 
 # Multiply scale (useful for gradual increases)
-func multiply_scale(particle_type: String, multiplier: float):
+func multiply_scale(particle_type: String, multiplier: float, excluded_cpu: Array[CPUParticles2D] ):
 	match particle_type:
 		"CPU":
 			for particle in all_CPU_particles:
+				if excluded_cpu.has(particle):
+					continue
 				particle.scale_amount_min *= multiplier
 				particle.scale_amount_max *= multiplier
 		"GPU":
@@ -206,6 +208,8 @@ func multiply_scale(particle_type: String, multiplier: float):
 				particle.process_material.scale_max *= multiplier
 		"ALL":
 			for particle in all_CPU_particles:
+				if excluded_cpu.has(particle):
+					continue
 				particle.scale_amount_min *= multiplier
 				particle.scale_amount_max *= multiplier
 			for particle in all_GPU_particles:
