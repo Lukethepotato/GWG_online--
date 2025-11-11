@@ -626,6 +626,5 @@ func _on_debug_1_pressed(PID: int):
 		GameAutoload.game_viewport.add_child(explo)
 		explo.global_position = global_position
 		explo.initilize(-1, second_hand_stats["EXPLOSION"], stats)
-		print("mone")
 		#health_node.change_health(PID, PID, 1, true, -1)
 		#put negitive one cuz not changed by an object
