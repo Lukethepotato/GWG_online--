@@ -53,10 +53,6 @@ all_CPU_particles = [NodePath("Node2D/back_black"), NodePath("Node2D/red balls")
 [node name="zone draw" type="Node2D" parent="."]
 z_index = 3
 script = ExtResource("2_8nnt5")
-default_spawn_duration = 0.1
-default_remove_duration = 0.5
-default_color = Color(1, 0, 0, 0.537255)
-default_line_width = 2.0
 
 [node name="GoblinIdle" type="Sprite2D" parent="."]
 visible = false

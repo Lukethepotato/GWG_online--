@@ -4,6 +4,9 @@ class_name DangerZoneDrawer
 # Store active danger zones
 var active_zones: Array[DangerZone] = []
 
+# Reference to the canvas layer for viewport drawing
+var canvas_layer: CanvasLayer
+
 # Inner class to store zone data
 class DangerZone:
 	var shape_type: String  # "circle", "rectangle", "polygon"
@@ -28,6 +31,19 @@ class DangerZone:
 @export var use_parent_relative: bool = true  # If true, drawings follow parent movement
 
 func _ready():
+	# Create a CanvasLayer to draw in the viewport
+	canvas_layer = CanvasLayer.new()
+	canvas_layer.layer = 100  # Draw on top
+	
+	# Get the game viewport and add our canvas layer to it
+	if GameAutoload.game_viewport:
+		GameAutoload.game_viewport.add_child(canvas_layer)
+		# Add self to the canvas layer so we draw in the viewport
+		get_parent().remove_child(self)
+		canvas_layer.add_child(self)
+	else:
+		push_error("GameAutoload.game_viewport not found!")
+	
 	# Make sure we're drawing on top
 	z_index = 100
 
@@ -212,7 +228,7 @@ func remove_zone_by_index(index: int, remove_duration: float = -1.0):
 	var tween = create_tween()
 	tween.tween_property(zone, "current_scale", 0.0, tween_time).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
 	await tween.finished
-	MpLogger.print_info("ZONE_DRAW: zone removed")
+	
 	# Remove from array
 	active_zones.remove_at(index)
 
