@@ -164,7 +164,7 @@ func add_from_collision_shape(collision_shape: CollisionShape2D, color: Color = 
 		return -1
 	
 	var shape = collision_shape.shape
-	var pos = collision_shape.global_position
+	var pos = collision_shape.position
 	var rotation_deg = rad_to_deg(collision_shape.global_rotation)
 	
 	if shape is CircleShape2D:
