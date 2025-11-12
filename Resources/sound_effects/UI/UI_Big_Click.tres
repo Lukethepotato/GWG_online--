@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=3 format=3 uid="uid://bna20ptsvcl7s"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_cj878"]
+[ext_resource type="AudioStream" uid="uid://bpe7c62udcikr" path="res://Sound/sound_effects/UI/big selection.mp3" id="2_ow4bg"]
+
+[resource]
+script = ExtResource("1_cj878")
+limit = 1
+type = 15
+sound_effect = ExtResource("2_ow4bg")
+audio_bus = 3
+volume = 1.0
+pitch_scale = 1.0
+pitch_randomness = 0.0
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

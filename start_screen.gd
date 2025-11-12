@@ -25,7 +25,7 @@ func on_party_initated():
 #"on_switch_on" usuallu includes show() and plays "start"
 
 func switch_UI(old_UI, new_UI):
-
+	
 	old_UI.on_switched_off()
 	await old_UI.switch_off_complete
 	

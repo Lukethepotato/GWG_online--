@@ -119,6 +119,7 @@ var last_faced_direction : Vector2
 @export var phantom_cam_ref:PhantomCamera2D
 
 signal animation_changed
+@warning_ignore("unused_signal")
 signal died #for when 
 
 
@@ -204,6 +205,7 @@ func sync_remote_puppet_animation():
 		$AnimationPlayer.play($AnimationPlayer.current_animation)
 	
 
+@warning_ignore("unused_parameter")
 func on_synced_game_state_change(new_game_state: int, old_game_state: int):
 	match new_game_state:
 		GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY:
@@ -233,6 +235,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	update_animation_state(delta)
 
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	update_animation_parameters()
 	_update_game_state()
@@ -327,6 +330,7 @@ func _on_shot(victim_PID: int, bullet_stats, bullet_pos):
 			PersonalAutoload.your_player_shot.emit(bullet_stats["DAMAGE"], bullet_pos)
 		
 @rpc("any_peer","call_local","reliable")
+@warning_ignore("unused_parameter")
 func _on_exploded(victim_pid: int, explosion_stats, player_pos):	
 	if stats["PID"] != victim_pid:
 		return
@@ -337,6 +341,7 @@ func _on_exploded(victim_pid: int, explosion_stats, player_pos):
 	health_node.change_health(victim_pid, owner_pid, damage, false, -1)
 
 
+@warning_ignore("unused_parameter")
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.
 	
@@ -490,6 +495,7 @@ func remove_powerup():
 	set_animation_set("BASIC")
 
 	# Function to switch animation sets (normal, powered up, etc.)
+@warning_ignore("shadowed_variable_base_class")
 func set_animation_set(set_name: String):
 	current_animation_set = set_name
 	
@@ -557,6 +563,7 @@ func _enable_player(enable: bool, _change_visible: bool):
 func on_new_round(new_map: map_class):
 	
 	UIDS_health_effected.clear()
+	@warning_ignore("unused_variable")
 	var current_map: map_class = new_map
 	GameAutoload.alive_players.append(self)
 	#alive players is cleared in "start_new_round" in GAME
@@ -584,6 +591,7 @@ func on_round_end(winning_team: int):
 	_enable_player(false, false)
 
 #emmited from rpc so happens on clients at same time
+@warning_ignore("unused_parameter")
 func on_rematch_initiated(keeep_perks: bool):
 	game_stats["DEATHS"] = 0
 	game_stats["KILLS"] = 0
@@ -627,6 +635,6 @@ func _on_debug_1_pressed(PID: int):
 		var explo = preload("res://Scenes/prephabs/explosion_container.tscn").instantiate()
 		GameAutoload.game_viewport.add_child(explo)
 		explo.global_position = global_position
-		explo.initilize(-1, second_hand_stats["EXPLOSION"], stats)
+		explo.initilize(-1, second_hand_stats["EXPLOSION"], stats["PID"])
 		#health_node.change_health(PID, PID, 1, true, -1)
 		#put negitive one cuz not changed by an object

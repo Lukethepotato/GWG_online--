@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=3 uid="uid://cjfle5ktieoyd"]
+[gd_scene load_steps=17 format=3 uid="uid://cjfle5ktieoyd"]
 
 [ext_resource type="Script" uid="uid://bjyupvac80xsv" path="res://start_screen.gd" id="1_60ddj"]
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="2_5e717"]
 [ext_resource type="Script" uid="uid://cpjfdd5nxkuf5" path="res://Scenes/general_options.gd" id="2_mtlf8"]
 [ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="3_mtlf8"]
 [ext_resource type="Script" uid="uid://cw3e6f6dunjjc" path="res://Scenes/mute.gd" id="3_nqnrp"]
+[ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="5_nqnrp"]
 
 [sub_resource type="Animation" id="Animation_mtlf8"]
 length = 0.001
@@ -254,6 +255,9 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/outline_size = 15
 text = "                 "
+script = ExtResource("5_nqnrp")
+hover_scale = 1.2
+click_sfx = 14
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM"]
 layout_mode = 1
@@ -283,6 +287,9 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/outline_size = 15
 text = "                 "
+script = ExtResource("5_nqnrp")
+hover_scale = 1.2
+click_sfx = 14
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET"]
 layout_mode = 1
@@ -309,6 +316,7 @@ theme = SubResource("Theme_60ddj")
 theme_override_constants/outline_size = 15
 text = "                 "
 alignment = 2
+script = ExtResource("5_nqnrp")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/Settings"]
 layout_mode = 1
@@ -336,6 +344,7 @@ theme = SubResource("Theme_60ddj")
 theme_override_constants/outline_size = 15
 text = "              "
 alignment = 2
+script = ExtResource("5_nqnrp")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/card_selection"]
 layout_mode = 1
@@ -363,6 +372,7 @@ theme = SubResource("Theme_60ddj")
 theme_override_constants/outline_size = 15
 text = "                "
 alignment = 2
+script = ExtResource("5_nqnrp")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/credits"]
 layout_mode = 1
@@ -465,18 +475,23 @@ layout_mode = 2
 size_flags_vertical = 0
 text = "Host
 "
+script = ExtResource("5_nqnrp")
+click_sfx = 15
 
 [node name="Refresh_lobbys" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Refresh"
+script = ExtResource("5_nqnrp")
 
 [node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "back"
+script = ExtResource("5_nqnrp")
+click_sfx = 16
 
 [node name="Lobbies" type="ScrollContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam"]
 layout_mode = 2
@@ -521,17 +536,23 @@ grow_vertical = 2
 layout_mode = 2
 text = "Host
 "
+script = ExtResource("5_nqnrp")
+click_sfx = 15
 
 [node name="local_Client" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
 layout_mode = 2
 text = "Client
 "
+script = ExtResource("5_nqnrp")
+click_sfx = 15
 
 [node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "back"
+script = ExtResource("5_nqnrp")
+click_sfx = 16
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
 visible = false

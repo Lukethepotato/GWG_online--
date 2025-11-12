@@ -1,4 +1,4 @@
-extends Button
+extends BUTTON_CLASS
 var is_mute: bool = false
 
 	

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=3 format=3 uid="uid://c7b0s7lysai0d"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_48ahj"]
+[ext_resource type="AudioStream" uid="uid://bb6v4ynr4djx3" path="res://Sound/sound_effects/UI/are sure selection.mp3" id="2_4ev11"]
+
+[resource]
+script = ExtResource("1_48ahj")
+limit = 5
+type = 14
+sound_effect = ExtResource("2_4ev11")
+audio_bus = 3
+volume = 1.0
+pitch_scale = 1.0
+pitch_randomness = 0.0
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

@@ -85,10 +85,12 @@ bullet_speed_damper = 100.0
 bullet_damage_damper = 3.5
 shot_player_damper = 1.5
 
-[node name="network cool-lame operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("hitstop_man")]
+[node name="network cool-lame operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("hitstop_man", "camera")]
 process_mode = 3
 script = ExtResource("14_ewbju")
 hitstop_man = NodePath("../../../../hitstop man")
+camera = NodePath("../Camera2D")
+explo_shake_levels = Array[float]([0.5, 1.0, 2.0, 5.0, 6.5])
 
 [node name="local lame operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("camera")]
 script = ExtResource("13_nb51f")

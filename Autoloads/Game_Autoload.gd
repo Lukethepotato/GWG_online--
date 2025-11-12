@@ -14,6 +14,7 @@ signal player_died(PID: int)
 signal player_really_died(PID: int) #when player die with no lives left
 signal last_player_died(PID: int)
 signal player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position: Vector2)
+signal explosion(owner_PID: int, damage: int, size: float, pos: Vector2)
 signal player_damaged(PID:int, damage: int)
 signal player_healed(PID:int, heal:int) 
 signal round_end_initiated

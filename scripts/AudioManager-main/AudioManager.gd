@@ -9,15 +9,12 @@ class_name SFX_MAN
 ## @tutorial: https://www.youtube.com/watch?v=Egf2jgET3nQ
 
 var sound_effect_dict: Dictionary = {} ## Loads all registered SoundEffects on ready as a reference.
-
 @export var sound_effects: Array[SoundEffect] ## Stores all possible SoundEffects that can be played.
-
 
 func _ready() -> void:
 	for sound_effect: SoundEffect in sound_effects:
 		print(sound_effect.audio_count)
 		sound_effect_dict[sound_effect.type] = sound_effect
-
 
 ## Creates a sound effect at a specific location if the limit has not been reached. Pass [param location] for the global position of the audio effect, and [param type] for the SoundEffect to be queued.
 func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
@@ -28,11 +25,21 @@ func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SOUND_EFFE
 			var new_2D_audio: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
 			add_child(new_2D_audio)
 			new_2D_audio.position = location
+			
+			# Handle AudioStreamRandomizer or regular stream
 			new_2D_audio.stream = sound_effect.sound_effect
+			
 			new_2D_audio.volume_db = sound_effect.volume
-			new_2D_audio.pitch_scale = sound_effect.pitch_scale
-			new_2D_audio.pitch_scale += randf_range(-sound_effect.pitch_randomness, sound_effect.pitch_randomness )
 			new_2D_audio.bus = sound_effect.get_bus_name()
+			
+			# Only apply manual pitch randomness if NOT using AudioStreamRandomizer
+			if not sound_effect.sound_effect is AudioStreamRandomizer:
+				new_2D_audio.pitch_scale = sound_effect.pitch_scale
+				new_2D_audio.pitch_scale += randf_range(-sound_effect.pitch_randomness, sound_effect.pitch_randomness)
+			else:
+				# AudioStreamRandomizer handles its own randomization
+				new_2D_audio.pitch_scale = sound_effect.pitch_scale
+			
 			new_2D_audio.finished.connect(sound_effect.on_audio_finished)
 			new_2D_audio.finished.connect(new_2D_audio.queue_free)
 			new_2D_audio.play()
@@ -43,7 +50,6 @@ func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SOUND_EFFE
 	else:
 		push_error("Audio Manager failed to find setting for type ", type)
 
-
 ## Creates a sound effect if the limit has not been reached. Pass [param type] for the SoundEffect to be queued.
 func create_audio(type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
 	if sound_effect_dict.has(type):
@@ -52,10 +58,21 @@ func create_audio(type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
 			sound_effect.change_audio_count(1)
 			var new_audio: AudioStreamPlayer = AudioStreamPlayer.new()
 			add_child(new_audio)
+			
+			# Handle AudioStreamRandomizer or regular stream
 			new_audio.stream = sound_effect.sound_effect
+			
 			new_audio.volume_db = sound_effect.volume
-			new_audio.pitch_scale = sound_effect.pitch_scale
-			new_audio.pitch_scale += randf_range(-sound_effect.pitch_randomness, sound_effect.pitch_randomness )
+			new_audio.bus = sound_effect.get_bus_name()
+			
+			# Only apply manual pitch randomness if NOT using AudioStreamRandomizer
+			if not sound_effect.sound_effect is AudioStreamRandomizer:
+				new_audio.pitch_scale = sound_effect.pitch_scale
+				new_audio.pitch_scale += randf_range(-sound_effect.pitch_randomness, sound_effect.pitch_randomness)
+			else:
+				# AudioStreamRandomizer handles its own randomization
+				new_audio.pitch_scale = sound_effect.pitch_scale
+			
 			new_audio.finished.connect(sound_effect.on_audio_finished)
 			new_audio.finished.connect(new_audio.queue_free)
 			new_audio.play()

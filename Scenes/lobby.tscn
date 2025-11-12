@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://bwloxrqtynucp"]
+[gd_scene load_steps=7 format=3 uid="uid://bwloxrqtynucp"]
 
 [ext_resource type="Texture2D" uid="uid://drlviqh38vkch" path="res://art/UI/red.png" id="1_avk8s"]
 [ext_resource type="Script" uid="uid://dvv82hdf87p76" path="res://Scenes/lobby.gd" id="1_ruji2"]
+[ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="2_jigxi"]
 [ext_resource type="Texture2D" uid="uid://ytdc4on3y1c6" path="res://art/UI/blue.png" id="2_ruji2"]
 [ext_resource type="Texture2D" uid="uid://mpvb3gixfjcq" path="res://art/UI/Green.png" id="3_jigxi"]
 [ext_resource type="Texture2D" uid="uid://qlshn15ojn7h" path="res://art/UI/yellow.png" id="4_4233d"]
@@ -53,6 +54,7 @@ offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "ready up"
+script = ExtResource("2_jigxi")
 
 [node name="OptionButton" type="OptionButton" parent="SubViewportContainer/SubViewport/all_visible"]
 layout_mode = 0
@@ -106,6 +108,8 @@ offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "start game"
+script = ExtResource("2_jigxi")
+click_sfx = 15
 
 [node name="Label" type="Label" parent="SubViewportContainer/SubViewport/only_server"]
 layout_mode = 0

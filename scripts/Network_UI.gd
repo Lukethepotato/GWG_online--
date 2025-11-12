@@ -84,6 +84,7 @@ func on_lobby_match_list(lobbies):
 			$Steam/Lobbies/VBoxContainer.add_child(but)
 
 func lobby_button_pressed():
+	AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_INPORTANT_CLICK)
 	$Steam.hide()
 
 func _clear_lobby_list():
