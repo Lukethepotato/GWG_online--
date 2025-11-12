@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bpe7c62udcikr"
+path="res://.godot/imported/big selection.mp3-2ec02e6564e8d7ea661a8ece5baa8f16.mp3str"
+
+[deps]
+
+source_file="res://Sound/UI/big selection.mp3"
+dest_files=["res://.godot/imported/big selection.mp3-2ec02e6564e8d7ea661a8ece5baa8f16.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
