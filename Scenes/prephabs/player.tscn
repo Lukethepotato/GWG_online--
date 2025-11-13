@@ -1,4 +1,4 @@
-[gd_scene load_steps=111 format=4 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=112 format=4 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bt7r38vj26aj1" path="res://art/Goblin/roll/Goblin_Forward_Roll-Sheet.png" id="4_xtrvg"]
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
 [ext_resource type="Material" uid="uid://can0jwikvgous" path="res://materials/color_mask_mat.tres" id="6_qqp0i"]
+[ext_resource type="Script" uid="uid://mmleuftguf6a" path="res://bounce_control.gd" id="6_scv7n"]
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="16_iwa1n"]
@@ -1172,6 +1173,13 @@ outline_mat = ExtResource("3_unmj5")
 color_mask_mat = ExtResource("6_qqp0i")
 damage_blink_color = Color(0.978287, 0, 0.24679, 1)
 heal_blink_color = Color(0, 0.74559, 0.228649, 1)
+
+[node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
+script = ExtResource("6_scv7n")
+explosion_base_power = 1000.0
+explosion_base_dist = 1000.0
+bullet_base_power = 1000.0
+area_2d = NodePath("../Area2D")
 
 [node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("3_bh5jt")

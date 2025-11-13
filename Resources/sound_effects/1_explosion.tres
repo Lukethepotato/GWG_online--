@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SoundEffect" load_steps=6 format=3 uid="uid://lf03r7qdm7xr"]
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=6 format=3 uid="uid://0fjfc1sjixqg"]
 
 [ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_ey32c"]
 [ext_resource type="AudioStream" uid="uid://p38sphke8dad" path="res://Sound/sound_effects/explosions/GWG_explo1.mp3" id="2_6fwyv"]

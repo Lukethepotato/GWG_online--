@@ -19,7 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://cpcpy363vjcvk" path="res://Sound/music/gwg library.mp3" id="11_lwrai"]
 [ext_resource type="Resource" uid="uid://dvl1glhqtpu1m" path="res://Resources/sound_effects/UI/UI_Reverse_Click.tres" id="11_r0gpy"]
 [ext_resource type="Resource" uid="uid://4cultc1bkb0e" path="res://Resources/sound_effects/UI/UI_scroll.tres" id="12_fauqe"]
-[ext_resource type="Resource" uid="uid://lf03r7qdm7xr" path="res://Resources/sound_effects/1_explosion.tres" id="13_4pvf1"]
+[ext_resource type="Resource" uid="uid://0fjfc1sjixqg" path="res://Resources/sound_effects/1_explosion.tres" id="13_4pvf1"]
 [ext_resource type="Script" uid="uid://styiird53ra3" path="res://runtime_audio_man.gd" id="15_mu5r2"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_15dwl"]
