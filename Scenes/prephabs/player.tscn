@@ -1140,7 +1140,21 @@ ROLL_ACCELERATION_TIME = 0.0
 ROLL_DECELERATION_TIME = 0.5
 health_node = NodePath("Health")
 acceleration = 10000.0
-friction = 1.5e+06
+friction = 10000.0
+second_hand_stats = {
+"EXPLOSION": {
+"DAMAGE": 0,
+"DEFENSE": 1.0,
+"DELAY": 0.5,
+"DUPLICATIONS": 1,
+"PUSH_BACK": 1.0,
+"SIZE": 1.0
+},
+"FIRE": null,
+"HEALING": {
+"MULT": 1
+}
+}
 dead_player_ghost = ExtResource("2_scv7n")
 phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
@@ -1162,9 +1176,10 @@ heal_blink_color = Color(0, 0.74559, 0.228649, 1)
 
 [node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
 script = ExtResource("6_scv7n")
-explosion_base_power = 1000.0
-explosion_base_dist = 1000.0
-bullet_base_power = 1000.0
+squash_and_stretch = true
+explosion_base_power = 10.0
+explosion_base_dist = 50.0
+bullet_base_power = 10.0
 area_2d = NodePath("../Area2D")
 
 [node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]
