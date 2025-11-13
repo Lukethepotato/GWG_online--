@@ -193,13 +193,13 @@ script = ExtResource("11_onukf")
 
 [node name="gun perk preset" parent="gun perk container" instance=ExtResource("12_pilxa")]
 round_start_stat_mod = {
-"CHAMBER_SIZE": 0,
-"FIRE_COOLDOWN": 0.0,
+"CHAMBER_SIZE": 3,
+"FIRE_COOLDOWN": -0.1,
 "FIRE_POINT_NUM": 0,
 "RELOAD_TIME": 0.0,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": 0
+"SPREAD": 50
 }
 OFA_stat_mod = {
 "ANIMATION_SET": {
@@ -226,3 +226,12 @@ OFA_stat_mod = {
 [node name="round start stat getter" type="Node2D" parent="." node_paths=PackedStringArray("perk_container")]
 script = ExtResource("12_8cgkc")
 perk_container = NodePath("../gun perk container")
+base_stats = {
+"CHAMBER_SIZE": 6,
+"FIRE_COOLDOWN": 0.25,
+"FIRE_POINT_NUM": 1,
+"RELOAD_TIME": 2.0,
+"SPAWN_BULLET_DAMAGE": 0,
+"SPAWN_BULLET_SPEED": 0.0,
+"SPREAD": 20
+}

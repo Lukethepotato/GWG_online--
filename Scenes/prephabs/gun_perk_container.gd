@@ -1,11 +1,18 @@
 extends Node2D
 class_name GUN_PERK_CONTAINER
 
-func _on_fire():
+func _ready() -> void:
+	#connect the signals to these functions
 	pass
+
+func _on_fire():
+	for perk_node: GUN_PERK in get_children():
+		perk_node.on_fire()
 
 func _on_reload():
-	pass
+	for perk_node: GUN_PERK in get_children():
+		perk_node.on_reload()
 
 func _process(delta: float) -> void:
-	pass
+	for perk_node: GUN_PERK in get_children():
+		perk_node.on_process()

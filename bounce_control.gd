@@ -9,7 +9,6 @@ class_name BOUNCE_CONTROLL
 @export var squash_and_stretch: bool = false
 @export var squash_amount: float = 0.2
 
-
 @export_group("Explosion Settings")
 @export var explosion_base_power: float
 @export var explosion_base_dist: float
@@ -17,15 +16,21 @@ class_name BOUNCE_CONTROLL
 @export_group("Bullet Settings")
 @export var bullet_base_power: float
 
-
 @export_group("")
 @export var area_2d: Area2D
+
 var active_tween: Tween
 var target_node: Node2D
+var position_addition: Vector2 = Vector2.ZERO
 
 func _ready():
 	area_2d.area_entered.connect(on_area_entered)
 	target_node = get_parent()
+
+func _process(_delta):
+	# Apply position addition
+	if position_addition.length() > 0.01:
+		target_node.global_position += position_addition
 
 # Main bounce function
 func bounce(power: float, direction: float, duration: float = 0.5):
@@ -37,9 +42,9 @@ func bounce(power: float, direction: float, duration: float = 0.5):
 	if active_tween and active_tween.is_running():
 		active_tween.kill()
 	
-	# Calculate direction vector and target position
+	# Calculate direction vector
 	var direction_vector = Vector2.RIGHT.rotated(direction)
-	var target_position = target_node.global_position + (direction_vector * power)
+	var target_offset = direction_vector * power
 	
 	# Create tween
 	active_tween = create_tween()
@@ -49,52 +54,36 @@ func bounce(power: float, direction: float, duration: float = 0.5):
 	# Squash and stretch effect
 	if squash_and_stretch:
 		apply_squash_stretch(direction_vector, duration)
-		
-	MpLogger.print_info("BOUCE_CONTROL: bouced yeah")
-	# Animate position
-	active_tween.tween_property(target_node, "global_position", target_position, duration)
+	
+	MPLogger.print_info("BOUNCE_CONTROL: bounced yeah")
+	
+	# Tween position_addition from target to zero
+	position_addition = target_offset
+	active_tween.tween_property(self, "position_addition", Vector2.ZERO, duration)
 
 func apply_squash_stretch(direction_vector: Vector2, duration: float):
 	var squash_tween = create_tween()
 	squash_tween.set_parallel(true)
 	
-	# Squash in direction of movement, stretch perpendicular
 	var squash_scale = Vector2(1.0 - squash_amount, 1.0 + squash_amount)
 	
-	# Rotate scale to match bounce direction
 	var angle = direction_vector.angle()
 	if abs(angle) > PI/4 and abs(angle) < 3*PI/4:
-		# Vertical-ish bounce
 		squash_scale = Vector2(1.0 + squash_amount, 1.0 - squash_amount)
 	
 	squash_tween.tween_property(target_node, "scale", squash_scale, duration * 0.2)
 	squash_tween.tween_property(target_node, "scale", Vector2.ONE, duration * 0.3).set_delay(duration * 0.2)
 
-# Bounce towards a position
-func bounce_to_position(target_pos: Vector2, power_multiplier: float = 1.0, duration: float = 0.5):
-	var direction_to_target = (target_pos - target_node.global_position).normalized()
-	var distance = target_node.global_position.distance_to(target_pos)
-	bounce(distance * power_multiplier, direction_to_target.angle(), duration)
-
 # Bounce away from a position
-# Bounce away from a position with power scaling based on distance
 func bounce_away_from(source_pos: Vector2, max_power: float, duration: float = 0.5, max_distance: float = 500.0):
-	pass
-
-
-# Stop current bounce
-func stop_bounce():
-	if active_tween and active_tween.is_running():
-		active_tween.kill()
-
-# Check if bouncing
-func is_bouncing() -> bool:
-	return active_tween != null and active_tween.is_running()
-
-# Set target node manually if needed
-func set_target(node: Node2D):
-	target_node = node
+	var direction_away = (target_node.global_position - source_pos).normalized()
+	var distance = target_node.global_position.distance_to(source_pos)
 	
+	var falloff = 1.0 - clamp(distance / max_distance, 0.0, 1.0)
+	var actual_power = max_power * falloff
+	
+	bounce(actual_power, direction_away.angle(), duration)
+
 func on_area_entered(area: Area2D):
 	if $"..".stats["PID"] != multiplayer.get_unique_id():
 		return
@@ -103,16 +92,13 @@ func on_area_entered(area: Area2D):
 		var container = area.get_parent()
 		var push_back = container.stats["PUSH_BACK"]
 		
-		var max_dist = explosion_base_dist * push_back
-		var max_power = explosion_base_power
+		var max_dist = explosion_base_dist
+		var max_power = explosion_base_power * push_back
 		
-		
-		bounce_away_from(container.global_position, max_power, max_dist)
+		bounce_away_from(container.global_position, max_power, 0.5, max_dist)
 		
 	if area.is_in_group("BULLET"):
 		var push_back = area.stats["PUSH_BACK"]
-		
 		var power = bullet_base_power * push_back
 		
-		bounce(power, area.rotation)
-		
+		bounce(power, area.rotation, 0.3)

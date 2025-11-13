@@ -5,16 +5,30 @@ class_name Bullet
 var touched_player: bool = false
 @export var max_bounces: int = 0
 @export var bounce_speed_multiplier: float = 0.9
+#changing this will technilly do nothing since all these stats
+#set by spawn stat getter and initilize
 @export var stats: Dictionary = {
 	"UID": 0,
-	"DAMAGE": 0,
 	"OWNER_PID": 0,
+	
+	"DAMAGE": 0,
 	"SPEED": 0,
-	"BOUNCES_LEFT": 5
+	"SPEED_CHANGE": 0,
+	"PUSH_BACK": 0.0,
+	
+	"BOUNCES_LEFT": 0
 }
+
+#nothing here since its just set from spawn stat getter
+@export var OFA_stats: Dictionary = {}
+
+@export var spawn_stat_getter: BULLET_SPAWN_STAT_GETTER
 
 var last_collision_normal: Vector2 = Vector2.ZERO
 @onready var raycast: RayCast2D = $RayCast2D
+signal bullet_initailized	
+signal bullet_bounced
+signal bullet_break
 
 func _ready() -> void:
 	# Configure the RayCast2D
@@ -25,30 +39,27 @@ func _ready() -> void:
 	
 
 func initailize_bullet(PID: int, speed_set: float, damage_set: int):
+	stats = spawn_stat_getter.get_spawn_stats()
+	OFA_stats = spawn_stat_getter.get_one_for_all_stats()
 	$"object UID setter".set_object_UID(GameAutoload.generate_unique_id())
-	stats["OWNER_PID"] = PID
-	stats["SPEED"] = speed_set
-	stats["DAMAGE"] = damage_set
-	stats["BOUNCES_LEFT"] = max_bounces
 	
-	if is_multiplayer_authority():
-		return
-		set_network_wide_starting_pos(position, rotation)
-		#might wanna do time stamp thing (roll back netcode)
+	stats["OWNER_PID"] = PID
+	stats["SPEED"] += speed_set
+	stats["DAMAGE"] += damage_set 
+	stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
+	#might wanna do time stamp thing (roll back netcode)
+	
+	bullet_initailized.emit()
 
-@rpc("any_peer", "call_remote")
-func set_network_wide_starting_pos(position_set: Vector2, rotation_set):
-	rotation = rotation_set 
-	position = position_set
 
 func _physics_process(delta: float) -> void:
 	# Update raycast to point forward based on bullet speed
 	raycast.target_position = Vector2(stats["SPEED"] * 1.5  * delta, 0)
-	raycast.force_raycast_update()
+	raycast.force_raycast_update() 
 	
 	# Check for collision BEFORE moving
-	if raycast.is_colliding():
-		var collider = raycast.get_collider()
+	if raycast.is_colliding(): 
+		var collider = raycast.get_collider() 
 		
 		# Check if it's a wall (not a player)
 		if collider and not collider is PLAYER:
@@ -67,9 +78,13 @@ func _physics_process(delta: float) -> void:
 				return
 	
 	# Move bullet
+	stats["SPEED"] += (stats["SPEED_CHANGE"] * delta)
+	# never change global position (outside of this)
+	# just change speed and rotation
 	global_position += GameAutoload.rotation_to_direction(rotation) * stats["SPEED"] * delta
 
 func _destroy_bullet(sender: String):
+	bullet_break.emit()
 	var break_particles: bullet_break_particles = bullet_break_effect.instantiate()
 	break_particles.global_position = global_position
 	match sender:
@@ -98,6 +113,7 @@ func _bullet_bounce():
 	stats["SPEED"] *= bounce_speed_multiplier
 	
 	#MPLogger.print_info("BULLET: bullet reflect - normal: " + str(last_collision_normal) + " new direction: " + str(reflected_direction))
+	bullet_bounced.emit()
 
 func _on_body_entered(body: Node2D) -> void:
 	# Handle player hits
