@@ -1,4 +1,4 @@
-[gd_scene load_steps=112 format=4 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=113 format=4 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://dlpli24tvw0n6" path="res://Scenes/prephabs/player_varible_stat_getter.gd" id="19_bh5jt"]
 [ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="19_jjmr6"]
 [ext_resource type="Script" uid="uid://dy4inxmq41aug" path="res://scripts/on_player_ui.gd" id="19_qqp0i"]
+[ext_resource type="Script" uid="uid://cdmo6635vnha8" path="res://Scenes/prephabs/passive_perk_container.gd" id="24_fuq8d"]
 
 [sub_resource type="Resource" id="Resource_jjmr6"]
 script = ExtResource("17_0kyhe")
@@ -1268,9 +1269,45 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="round_start_stat_getter" type="Node" parent="."]
+[node name="round start stat getter" type="Node" parent="." node_paths=PackedStringArray("perk_container")]
 script = ExtResource("19_bh5jt")
-base_speed = 300.0
+perk_container = NodePath("../Passive Perk Container")
+base_stats = {
+"MAX_HEALTH": 8,
+"MAX_LIVES": 1,
+"ROLL_COOLDOWN": 0.5,
+"ROLL_SPEED_MULT": 1.0,
+"SPEED": 300.0
+}
+base_OFA_stats = {
+"ANIMATION_SETS": {
+"BASIC": {
+"DOWN": "run_forward",
+"FIRE": null,
+"IDLE": "idle",
+"LEFT": "run_forward_left",
+"L_UP": "run_backward_left",
+"RIGHT": "run_forward_right",
+"R_DOWN": "run_forward_right",
+"R_UP": "run_backward_right",
+"UP": "run_backward"
+},
+"ROLL": {
+"DOWN": "roll_forward",
+"FIRE": null,
+"LEFT": "roll_left",
+"L_DOWN": "roll_forwar",
+"L_UP": "roll_back",
+"RIGHT": "roll_right",
+"R_DOWN": "roll_forward_right",
+"R_UP": "roll_back",
+"UP": "roll_back"
+}
+}
+}
+
+[node name="Passive Perk Container" type="Node2D" parent="."]
+script = ExtResource("24_fuq8d")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

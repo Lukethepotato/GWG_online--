@@ -39,7 +39,7 @@ func _ready() -> void:
 	
 
 func initailize_bullet(PID: int, speed_set: float, damage_set: int):
-	stats = spawn_stat_getter.get_spawn_stats()
+	stats = spawn_stat_getter.get_spawn_base_stats()
 	OFA_stats = spawn_stat_getter.get_one_for_all_stats()
 	$"object UID setter".set_object_UID(GameAutoload.generate_unique_id())
 	

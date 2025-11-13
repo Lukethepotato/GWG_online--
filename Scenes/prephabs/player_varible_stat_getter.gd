@@ -1,27 +1,50 @@
-extends Node
+extends GenericStatGetter
+class_name PLAYER_ROUND_START_STAT_GETTER
+	#"BASIC": 
+	#{	
+		#"UP": "run_backward",
+		#"L_UP": "run_backward_left",
+		#"R_UP": "run_backward_right",
+		#"LEFT": "run_forward_left",
+		#"RIGHT": "run_forward_right",
+		#"L_DOWN": "run_forward_left",
+		#"R_DOWN": "run_forward_right",
+		#"DOWN": "run_forward",
+		#"IDLE": "idle",
+		#"FIRE": null,
+	#},
+	#"BASIC_ROLL":
+	#{	
+		#"UP": "roll_back",
+		#"L_UP": "roll_back",
+		#"R_UP": "roll_back",
+		#"LEFT": "roll_left",
+		#"RIGHT": "roll_right",
+		#"L_DOWN": "roll_forward",
+		#"R_DOWN": "roll_forward",
+		#"DOWN": "roll_forward",
+		#"FIRE": null,
+	#},
 
-#the values used before any perks applied on round start
-@export var base_max_health: float = 8
-@export var base_speed: float
-@export var base_roll_speed_mult:float = 1
-@export var base_roll_cooldown: float = .5
-@export var base_max_lives: int #lives set on new round
+@export var base_sencond_hand_stats: Dictionary = {
+	"EXPLOSION": {"DAMAGE": 2, "SIZE": 1.0, "PUSH_BACK": 1.0,"DELAY": .5, "DUPLICATIONS": 1, "DEFENSE": 1.0},
+	"FIRE": null,
+	"WATER": null,
+	"ELECTRICITY": null,
+	"HEALING": {"MULT": 1, }
+}
 
-#get values to set on round start
 
-#right now they just give base values but when complete they will loop through
-#passive perks to find any changes needed
-func get_max_health() -> float:
-	return base_max_health
-
-func get_speed() -> float:
-	return base_speed
+func _ready() -> void:
+	pass
 	
-func get_roll_speed_mult() -> float:
-	return base_roll_speed_mult
+func get_round_start_stats() -> Dictionary:
 	
-func get_roll_cooldown()-> float:
-	return base_roll_cooldown
+	var stats = get_start_stats(base_stats)
+	stats["PID"] = int(str($"..".name))
 	
-func get_max_lives() -> int:
-	return base_max_lives
+	return get_start_stats(stats)
+	
+func get_second_hand_stats() -> Dictionary:
+	return get_start_stats(base_sencond_hand_stats)
+	

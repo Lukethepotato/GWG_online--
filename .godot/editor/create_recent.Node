@@ -1,5 +1,5 @@
-BULLET_PERK
 Node2D
+BULLET_PERK
 CPUParticles2D
 Area2D
 CollisionShape2D
@@ -12,4 +12,3 @@ TextureRect
 RayCast2D
 CharacterBody2D
 RigidBody2D
-SubViewport

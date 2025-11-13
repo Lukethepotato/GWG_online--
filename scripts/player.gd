@@ -20,36 +20,7 @@ var roll_z_index = 5
 var UIDS_health_effected: Array[int]
 
 #var input_buffer: float = .5
-
-@export var animation_sets: Dictionary ={
-	"BASIC": 
-	{	
-		"UP": "run_backward",
-		"L_UP": "run_backward_left",
-		"R_UP": "run_backward_right",
-		"LEFT": "run_forward_left",
-		"RIGHT": "run_forward_right",
-		"L_DOWN": "run_forward_left",
-		"R_DOWN": "run_forward_right",
-		"DOWN": "run_forward",
-		"IDLE": "idle",
-		"FIRE": null,
-		"ROLL_KEY": "BASIC_ROLL"
-	},
-	"BASIC_ROLL":
-	{	
-		"UP": "roll_back",
-		"L_UP": "roll_back",
-		"R_UP": "roll_back",
-		"LEFT": "roll_left",
-		"RIGHT": "roll_right",
-		"L_DOWN": "roll_forward",
-		"R_DOWN": "roll_forward",
-		"DOWN": "roll_forward",
-		"FIRE": null,
-	},
-}
-
+var OFA_stats: Dictionary = {}
 
 #roll_stuff
 
@@ -136,6 +107,8 @@ func _ready() -> void:
 	#if !is_multiplayer_authority()s:
 	GameAutoload.alive_players.append(self)
 	GameAutoload.player_died.connect(on_player_died)
+	
+	GameAutoload.game_started.connect(on_new_round)
 	GameAutoload.new_round.connect(on_new_round)
 	GameAutoload.round_end.connect(on_round_end)
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
@@ -385,9 +358,10 @@ func start_roll(PID: int):
 	var target_speed = roll_speed
 	
 	# Get roll animation duration
-	var roll_set = animation_sets[current_animation_set].get("ROLL_KEY", current_animation_set)
+	var animation_sets = OFA_stats["ANIMATION_SETS"].duplicate()
+	var roll_set = animation_sets["ROLL"].duplicate()
 	var direction_key = GameAutoload.get_direction_key(last_faced_direction)
-	var roll_anim = animation_sets[roll_set].get(direction_key)
+	var roll_anim = animation_sets[roll_set][get(direction_key)]
 	
 	if roll_anim:
 		$AnimationPlayer.play(roll_anim)
@@ -483,6 +457,7 @@ func update_animation_parameters():
 		
 	# Determine which direction to use
 	var direction_key = GameAutoload.get_direction_key(input_vector)
+	var animation_sets = OFA_stats["ANIMATION_SETS"]
 	var anim_name = animation_sets[current_animation_set].get(direction_key)
 	
 	if anim_name != null and anim_name != current_animation:
@@ -568,12 +543,14 @@ func on_new_round(new_map: map_class):
 	GameAutoload.alive_players.append(self)
 	#alive players is cleared in "start_new_round" in GAME
 	
-	stats["HEALTH"] = $round_start_stat_getter.get_max_health()
-	stats["LIVES"] =  $round_start_stat_getter.get_max_lives()
+	stats = $"round start stat getter".get_round_start_stats()
+	stats["LIVES"] = stats["MAX_LIVES"]
+	stats["HEALTH"] = stats["MAX_HEALTH"]
 	stats["DEAD"] = false
-	stats["ROLL_COOLDOWN"] = $round_start_stat_getter.get_roll_cooldown()
-	stats["ROLL_SPEED_MULT"] = $round_start_stat_getter.get_roll_speed_mult()
-	stats["SPEED"] = $round_start_stat_getter.get_speed()
+	
+	second_hand_stats = $"round start stat getter".get_second_hand_stats()
+	OFA_stats = $"round start stat getter".get_one_for_all_stats()
+	
 	active_roll_state = ROLL_STATE.NOT_IN_ROLL
 	current_state = AnimationState.IDLE
 	input_vector = Vector2(0,0)

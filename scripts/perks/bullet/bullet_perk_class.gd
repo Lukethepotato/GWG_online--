@@ -24,6 +24,11 @@ var stacks: int = 1
 	}
 }
 
+@export var OFA_type: String = "" #if not "", when added will remove all other perks 
+#of this type
+
+# types: "MOVMENT", "STATUS EFFECT", esc
+
 func get_stat_mod() -> Dictionary:
 	return spawn_stat_mod # maybe multplied by stacks
 	
