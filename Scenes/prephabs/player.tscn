@@ -1268,7 +1268,7 @@ sencond_hand_stat_mod = {
 "DELAY": 0.0,
 "DUPLICATIONS": 2,
 "PUSH_BACK": 0.25,
-"SIZE": 2.0
+"SIZE": 1.0
 },
 "FIRE": null,
 "HEALING": {
