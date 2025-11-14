@@ -65,7 +65,7 @@ func initilize(_explo_delay: float, explo_stats: Dictionary, owner_PID :int):
 	increase_particle_amount("ALL", particle_increase, excluded_cpu)
 	multiply_scale("ALL", stats["SIZE"] / 2, excluded_cpu)
 	
-	#multiply_scale_and_range(stats["SIZE"])
+	multiply_scale_and_range(stats["SIZE"])
 	
 	var delay = GameAutoload.create_timer(explo_delay, true)
 	await delay.timeout

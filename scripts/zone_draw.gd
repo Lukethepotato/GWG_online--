@@ -77,7 +77,7 @@ func _draw():
 				_draw_polygon_zone(zone)
 
 func _draw_circle_zone(zone: DangerZone):
-	var radius = (zone.size.x * zone.current_scale) * hit_box_kindnes
+	var radius = (zone.size.x * zone.current_scale) * (($"..".scale.x * $"..".scale.y) /2)
 	draw_arc(zone.local_position, radius, 0, TAU, 32, zone.color, zone.line_width, true)
 
 func _draw_rectangle_zone(zone: DangerZone):
