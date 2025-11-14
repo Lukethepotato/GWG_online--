@@ -7,6 +7,10 @@ class_name EXPLOSION_CONTAINER
 @export var explo_2_thres: float = 20.0
 @export var explsion_sets: Array[Node2D]
 
+@export_group("Particle Damps")
+@export var push_back_vel_damp: float
+
+
 var warn_zone
 var explo_delay: float
 var stats : Dictionary = {
@@ -47,21 +51,21 @@ func initilize(_explo_delay: float, explo_stats: Dictionary, owner_PID :int):
 	else:
 		explsion_sets[0].visible = true
 		explsion_sets[1].visible = false
-	
+		
 	if explo_delay > .1:
 		warn_zone = zone_draw.add_from_collision_shape(collider)
 	
 	var particle_increase: int = (int)(stats["DAMAGE"] * stats["SIZE"])
-	var velocity_mult: float = stats["PUSH_BACK"]
+	var velocity_mult: float = stats["PUSH_BACK"] / push_back_vel_damp
 	var excluded_cpu: Array[CPUParticles2D]
 	excluded_cpu.append($Explo_1/circle)
 	excluded_cpu.append($Explo_2/circle)
 	
 	mult_velocity("ALL", velocity_mult, excluded_cpu)
 	increase_particle_amount("ALL", particle_increase, excluded_cpu)
-	#multiply_scale("ALL", stats["SIZE"] / 2, excluded_cpu)
+	multiply_scale("ALL", stats["SIZE"] / 2, excluded_cpu)
 	
-	multiply_scale_and_range(stats["SIZE"])
+	#multiply_scale_and_range(stats["SIZE"])
 	
 	var delay = GameAutoload.create_timer(explo_delay, true)
 	await delay.timeout

@@ -69,14 +69,15 @@ collider = NodePath("Area2D/CollisionShape2D")
 zone_draw = NodePath("zone draw")
 explo_2_thres = 10.0
 explsion_sets = [NodePath("Explo_1"), NodePath("Explo_2")]
+push_back_vel_damp = 1.0
 all_CPU_particles = [NodePath("Explo_1/back_black"), NodePath("Explo_1/red balls"), NodePath("Explo_1/spikes"), NodePath("Explo_1/circle"), NodePath("Explo_1/front yellow balls"), NodePath("Explo_2/back_blue"), NodePath("Explo_2/blue balls"), NodePath("Explo_2/spikes"), NodePath("Explo_2/circle"), NodePath("Explo_2/front blue balls")]
 
 [node name="zone draw" type="Node2D" parent="."]
 z_index = 2
 script = ExtResource("2_r2232")
+hit_box_kindnes = 1.5
 
 [node name="Explo_1" type="Node2D" parent="."]
-visible = false
 z_index = 3
 
 [node name="back_black" type="CPUParticles2D" parent="Explo_1"]
@@ -206,7 +207,6 @@ anim_offset_min = 0.434
 anim_offset_max = 0.434
 
 [node name="Explo_2" type="Node2D" parent="."]
-visible = false
 z_index = 3
 
 [node name="back_blue" type="CPUParticles2D" parent="Explo_2"]

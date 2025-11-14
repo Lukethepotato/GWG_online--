@@ -7,7 +7,7 @@ func fire(shooter_PID : int, spreed_seed: int):
 	if shooter_PID == $"../..".get_multiplayer_authority():
 		
 		var fire_sound_effect = $"..".one_for_all_stats["SFX_SET"]["FIRE"]
-		AudioParent.SFX_man.create_2d_audio_at_location(global_position, fire_sound_effect)
+		AudioParent.SFX_man.create_2d_audio_at_location(global_position, fire_sound_effect.type)
 	
 		var spawn_bullet_speed: float = $"..".stats["SPAWN_BULLET_SPEED"]
 		var spawn_bullet_damage: int = $"..".stats["SPAWN_BULLET_DAMAGE"]

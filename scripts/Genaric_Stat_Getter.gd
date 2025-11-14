@@ -13,7 +13,7 @@ class_name GenericStatGetter
 @export_group("Settings")
 
 # Get additive stats - finds keys anywhere in nested structure
-func get_start_stats(base_dict: Dictionary = {}) -> Dictionary:
+func get_start_stats(base_dict: Dictionary = {}, stat_get_func: String = "") -> Dictionary:
 	var real_stats: Dictionary
 	if base_dict.is_empty():
 		real_stats = deep_duplicate(base_stats)
@@ -21,10 +21,10 @@ func get_start_stats(base_dict: Dictionary = {}) -> Dictionary:
 		real_stats = deep_duplicate(base_dict)
 	
 	for perk in perk_container.get_children():
-		if not perk.has_method("get_stat_mod"):
+		if not perk.has_method(stat_get_func):
 			continue
-		
-		var perk_stat_mod: Dictionary = perk.get_stat_mod()
+		var callable = Callable(perk, stat_get_func)
+		var perk_stat_mod: Dictionary = callable.call()
 		
 		# Add each stat by finding it anywhere in the nested structure
 		add_stats_by_key_search(real_stats, perk_stat_mod)

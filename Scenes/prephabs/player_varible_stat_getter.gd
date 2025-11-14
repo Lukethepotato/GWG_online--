@@ -39,12 +39,12 @@ func _ready() -> void:
 	pass
 	
 func get_round_start_stats() -> Dictionary:
-	
 	var stats = get_start_stats(base_stats)
 	stats["PID"] = int(str($"..".name))
-	
-	return get_start_stats(stats)
+			
+	return get_start_stats(stats, "get_stat_mod")
+			
 	
 func get_second_hand_stats() -> Dictionary:
-	return get_start_stats(base_sencond_hand_stats)
+	return get_start_stats(base_sencond_hand_stats, "get_second_hand_stat_mod")
 	

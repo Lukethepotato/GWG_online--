@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=30 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_onukf"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://g0gfsb025pyi" path="res://Scenes/prephabs/gun_perk_container.gd" id="11_onukf"]
 [ext_resource type="Script" uid="uid://cu534r154yw2k" path="res://Scenes/prephabs/gun_round_start_stat_setter.gd" id="12_8cgkc"]
 [ext_resource type="PackedScene" uid="uid://dr5v41raa2s5n" path="res://Scenes/perks/gun/gun perk preset.tscn" id="12_pilxa"]
+[ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/COOL_1 fire.tres" id="15_lwck1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_opcp5"]
 shader = ExtResource("2_onukf")
@@ -37,9 +38,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6clxd")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_8cgkc")
 }],
 "loop": false,
 "name": &"pistol_fire",
@@ -151,9 +149,7 @@ z_index = 1
 material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
-animation = &"pistol_fire"
-frame = 2
-frame_progress = 1.0
+animation = &"pistol_idle"
 
 [node name="Gun Module" type="Node2D" parent="." node_paths=PackedStringArray("round_start_stat_getter")]
 script = ExtResource("5_lwck1")
@@ -193,13 +189,13 @@ script = ExtResource("11_onukf")
 
 [node name="gun perk preset" parent="gun perk container" instance=ExtResource("12_pilxa")]
 round_start_stat_mod = {
-"CHAMBER_SIZE": 3,
-"FIRE_COOLDOWN": -0.1,
+"CHAMBER_SIZE": 0,
+"FIRE_COOLDOWN": 0.0,
 "FIRE_POINT_NUM": 0,
 "RELOAD_TIME": 0.0,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": -20
+"SPREAD": 0
 }
 OFA_stat_mod = {
 "ANIMATION_SET": {
@@ -226,3 +222,30 @@ OFA_stat_mod = {
 [node name="round start stat getter" type="Node2D" parent="." node_paths=PackedStringArray("perk_container")]
 script = ExtResource("12_8cgkc")
 perk_container = NodePath("../gun perk container")
+base_stats = {
+"CHAMBER_SIZE": 6,
+"FIRE_COOLDOWN": 0.25,
+"FIRE_POINT_NUM": 1,
+"RELOAD_TIME": 2.0,
+"SPAWN_BULLET_DAMAGE": 0,
+"SPAWN_BULLET_SPEED": 0.0,
+"SPREAD": 20
+}
+base_OFA_stats = {
+"ANIMATION_SET": {
+"AUTOMATIC": "",
+"CHARGE": "",
+"FIRE": "pistol_fire",
+"IDLE": "pistol_idle",
+"RELEASE": "",
+"RELOAD": ""
+},
+"GUN_TYPE": 0,
+"SFX_SET": {
+"AUTOMATIC": null,
+"CHARGE": null,
+"FIRE": ExtResource("15_lwck1"),
+"RELEASE": null,
+"RELOAD": null
+}
+}

@@ -98,7 +98,8 @@ func on_area_entered(area: Area2D):
 		bounce_away_from(container.global_position, max_power, 0.5, max_dist)
 		
 	if area.is_in_group("BULLET"):
-		var push_back = area.stats["PUSH_BACK"]
-		var power = bullet_base_power * push_back
-		
-		bounce(power, area.rotation, 0.3)
+		if target_node.active_roll_state != target_node.ROLL_STATE.SAFE_ROLL:
+			var push_back = area.stats["PUSH_BACK"]
+			var power = bullet_base_power * push_back
+			
+			bounce(power, area.rotation, 0.3)

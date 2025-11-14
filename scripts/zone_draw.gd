@@ -27,6 +27,9 @@ class DangerZone:
 @export var default_color: Color = Color(1.0, 0.0, 0.0, 0.5)  # Red semi-transparent
 @export var default_line_width: float = 3.0
 
+#amount radius is over by
+@export var hit_box_kindnes: float = 2
+
 # Position mode
 @export var use_parent_relative: bool = true  # If true, drawings follow parent movement
 
@@ -74,7 +77,7 @@ func _draw():
 				_draw_polygon_zone(zone)
 
 func _draw_circle_zone(zone: DangerZone):
-	var radius = zone.size.x * zone.current_scale
+	var radius = (zone.size.x * zone.current_scale) * hit_box_kindnes
 	draw_arc(zone.local_position, radius, 0, TAU, 32, zone.color, zone.line_width, true)
 
 func _draw_rectangle_zone(zone: DangerZone):

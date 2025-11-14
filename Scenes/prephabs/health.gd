@@ -84,8 +84,11 @@ func inflict_heal(victim_PID: int, persecutor_PID: int, heal: int):
 			var old_health = parent.stats["HEALTH"]
 			var new_health = parent.stats["HEALTH"] + heal
 			PersonalAutoload.your_player_healed.emit(heal, old_health, new_health)
-			
-	parent.stats["HEALTH"] += heal
+	
+	var heal_mult = 1
+	if parent.second_hand_stats["HEALING"]["MULT"] != null:
+		heal_mult =  parent.second_hand_stats["HEALING"]["MULT"]
+	parent.stats["HEALTH"] += heal * heal_mult
 	#need to add somthing to prohibbit healing over max health
 			
 func _on_death(victim_PID: int, persecutor_PID: int, damage: int):

@@ -61,9 +61,6 @@ var current_roll_speed: float = 0.0
 	
 @export var second_hand_stats: Dictionary = {
 	
-	"EXPLOSION": {"DAMAGE": 2, "SIZE": 1.0, "PUSH_BACK": 1.0,"DELAY": .5, "DUPLICATIONS": 1, "DEFENSE": 1.0},
-	"FIRE": null,
-	"HEALING": {"MULT": 1, }
 }
 	
 @export var steam_stats: Dictionary = {
@@ -359,9 +356,14 @@ func start_roll(PID: int):
 	
 	# Get roll animation duration
 	var animation_sets = OFA_stats["ANIMATION_SETS"].duplicate()
-	var roll_set = animation_sets["ROLL"].duplicate()
 	var direction_key = GameAutoload.get_direction_key(last_faced_direction)
-	var roll_anim = animation_sets[roll_set][get(direction_key)]
+	var roll_anim
+	
+	if direction_key != "IDLE":
+		roll_anim = animation_sets["ROLL"][direction_key]
+	else:
+		return
+		
 	
 	if roll_anim:
 		$AnimationPlayer.play(roll_anim)
