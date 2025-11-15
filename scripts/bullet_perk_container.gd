@@ -9,7 +9,11 @@ func ready():
 # this just adds the perks to storage
 # not meant to count stacks or any of that here
 # thats for on bullet TEMP container to do
-func add_perk(perk: PackedScene):
+
+@rpc("call_local","any_peer","reliable")
+func add_perk(PID:int, perk: PackedScene):
+	if PID != $"..".owner_stats["PID"]:
+		return
 	perk_storage.append(perk_storage)
 	
 func transfer_perks(bullet: Node):

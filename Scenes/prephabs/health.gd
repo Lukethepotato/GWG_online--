@@ -61,7 +61,7 @@ func change_health(victim_PID: int, persecutor_PID: int, damage: float, heal: bo
 # returns damage after defense subracted and plays sheild animation if done	
 func defense_acounting(pre_damage: int, source: String) -> int:
 	var post_dam: int = pre_damage
-	var defense = parent.defense[source]
+	var defense = parent.defense.get(source)
 	if defense != null:
 		if defense > 0:
 			pass

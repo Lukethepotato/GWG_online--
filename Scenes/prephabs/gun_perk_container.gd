@@ -5,7 +5,11 @@ func _ready() -> void:
 	#connect the signals to these functions
 	pass
 	
-func add_perk(_perk: PackedScene):
+@rpc("call_local", "any_peer","reliable")
+func add_perk(PID: int, _perk: PackedScene):
+	if PID != $"..".owner_stats["PID"]:
+		return
+		
 	var new_perk: GUN_PERK = _perk.instantiate()
 	var new_OFA_type = new_perk.OFA_type
 	
