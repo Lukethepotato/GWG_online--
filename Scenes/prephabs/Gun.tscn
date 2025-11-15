@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=31 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_onukf"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://g0gfsb025pyi" path="res://Scenes/prephabs/gun_perk_container.gd" id="11_onukf"]
 [ext_resource type="Script" uid="uid://cu534r154yw2k" path="res://Scenes/prephabs/gun_round_start_stat_setter.gd" id="12_8cgkc"]
 [ext_resource type="PackedScene" uid="uid://dr5v41raa2s5n" path="res://Scenes/perks/gun/gun perk preset.tscn" id="12_pilxa"]
+[ext_resource type="Script" uid="uid://beqbal10f171m" path="res://scripts/bullet_perk_container.gd" id="14_6clxd"]
 [ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/COOL_1 fire.tres" id="15_lwck1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_opcp5"]
@@ -155,7 +156,7 @@ animation = &"pistol_idle"
 script = ExtResource("5_lwck1")
 gun_name = "PISTOL"
 bullet_prephab = ExtResource("6_6clxd")
-round_start_stat_getter = NodePath("../round start stat getter")
+round_start_stat_getter = NodePath("../Round Start Stat Getter")
 
 [node name="SINGLE SHOT" parent="Gun Module" instance=ExtResource("7_c0fhj")]
 position = Vector2(21, -2)
@@ -184,10 +185,10 @@ sprite_frames = SubResource("SpriteFrames_aiymq")
 animation = &"reload"
 offset = Vector2(0, 16.01)
 
-[node name="gun perk container" type="Node2D" parent="."]
+[node name="Gun Perk Container" type="Node2D" parent="."]
 script = ExtResource("11_onukf")
 
-[node name="gun perk preset" parent="gun perk container" instance=ExtResource("12_pilxa")]
+[node name="gun perk preset" parent="Gun Perk Container" instance=ExtResource("12_pilxa")]
 round_start_stat_mod = {
 "CHAMBER_SIZE": 0,
 "FIRE_COOLDOWN": 0.0,
@@ -219,9 +220,12 @@ OFA_stat_mod = {
 "USE?": false
 }
 
-[node name="round start stat getter" type="Node2D" parent="." node_paths=PackedStringArray("perk_container")]
+[node name="Bullet Perk Container" type="Node2D" parent="."]
+script = ExtResource("14_6clxd")
+
+[node name="Round Start Stat Getter" type="Node2D" parent="." node_paths=PackedStringArray("perk_container")]
 script = ExtResource("12_8cgkc")
-perk_container = NodePath("../gun perk container")
+perk_container = NodePath("../Gun Perk Container")
 base_stats = {
 "CHAMBER_SIZE": 6,
 "FIRE_COOLDOWN": 0.25,

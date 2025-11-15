@@ -292,7 +292,7 @@ func _get_shot_request(health_should_be: int,  bullet_stats, bullet_pos):
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
 	if stats["PID"] == victim_PID:
 		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: "+ name + " was shot", true)
-		health_node.change_health(victim_PID,  bullet_stats["OWNER_PID"],  bullet_stats["DAMAGE"], false, bullet_stats["UID"])
+		health_node.change_health(victim_PID,  bullet_stats["OWNER_PID"],  bullet_stats["DAMAGE"], false, bullet_stats["UID"], "BULLET")
 		
 		#might need to change the speed varible to their speed in motion at that time
 		#cuz the speed of the bullet may change over time due to perks
@@ -309,7 +309,7 @@ func _on_exploded(victim_pid: int, explosion_stats, player_pos):
 	MPLogger.print_info("PENIS")
 	var owner_pid = explosion_stats["OWNER_PID"]
 	var damage = explosion_stats["DAMAGE"]
-	health_node.change_health(victim_pid, owner_pid, damage, false, -1)
+	health_node.change_health(victim_pid, owner_pid, damage, false, -1, "EXPLOSION")
 
 
 @warning_ignore("unused_parameter")

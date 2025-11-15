@@ -1,41 +1,36 @@
-extends Node2D
+extends Node
 class_name BULLET_PERK_CONTAINER
 
+var perk_storage: Array[PackedScene]
 
 func ready():
-	$"..".bullet_initailized.connect(on_spawn)
-	$"..".bullet_bounced.connect(on_bounce)
-	$"..".bullet_break.connect(on_break)
+	pass
 	
+# this just adds the perks to storage
+# not meant to count stacks or any of that here
+# thats for on bullet TEMP container to do
+func add_perk(perk: PackedScene):
+	perk_storage.append(perk_storage)
 	
-func add_perk(_perk: PackedScene):
-	var new_perk: BULLET_PERK = _perk.instantiate()
-	var new_OFA_type = new_perk.OFA_type
-	
-
-	for perk: BULLET_PERK in get_children():
-		if perk.OFA_type == new_OFA_type:
-			perk.queue_free()
-			
-	add_child(new_perk)
-	
-	
-	
-	
-func on_spawn():
-	for perk_node: BULLET_PERK in get_children():
-		perk_node.on_spawn()
+func transfer_perks(bullet: Node):
+	for perk_scene in perk_storage:
+		var new_perk: BULLET_PERK = perk_scene.instantiate()
 		
-func _process(delta: float) -> void:
-	for perk_node: BULLET_PERK in get_children():
-		perk_node.on_process()
-	
-func on_bounce():
-	for perk_node: BULLET_PERK in get_children():
-		perk_node.on_bounce()
+		var new_OFA_type = new_perk.OFA_type
 		
-func on_break():
-	for perk_node: BULLET_PERK in get_children():
-		perk_node.on_break()
+		# STACK CHECKING
+		for perk_: BULLET_PERK in bullet.get_children():
+			if perk_.perk_name == new_perk.perk_name:
+				perk_.remove_perk()
+				new_perk.stacks += 1
+		
+		# CHECKING FOR PERKS THAT TAKE UP SAME OFA TYPE TO REMOVE
+		for _perk: BULLET_PERK in bullet.get_children():
+			if _perk.OFA_type == new_OFA_type && _perk.OFA_type != "":
+				_perk.remove_perk()
+				
+		
+		bullet.find_child("Bullet TEMP Perk Container").add_child(new_perk)
+	
 		
 		

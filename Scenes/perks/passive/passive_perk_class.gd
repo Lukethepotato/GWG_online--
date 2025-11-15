@@ -12,7 +12,7 @@ var stacks: int = 1
 }
 
 @export var sencond_hand_stat_mod: Dictionary = {
-	"EXPLOSION": {"DAMAGE": 2, "SIZE": 1.0, "PUSH_BACK": 1.0,"DELAY": .5, "DUPLICATIONS": 1, "DEFENSE": 1.0},
+	"EXPLOSION": {"DAMAGE": 2, "SIZE": 1.0, "PUSH_BACK": 1.0,"DELAY": .5, "DUPLICATIONS": 1},
 	"FIRE": null,
 	"WATER": null,
 	"ELECTRICITY": null,

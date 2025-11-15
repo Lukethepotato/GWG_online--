@@ -53,7 +53,10 @@ func initilize(_explo_delay: float, explo_stats: Dictionary, owner_PID :int):
 
 	
 	var particle_increase: int = (int)(stats["DAMAGE"] * stats["SIZE"])
-	var velocity_mult: float = stats["PUSH_BACK"] / push_back_vel_damp
+	var velocity_mult: float = stats["PUSH_BACK"] / push_back_vel_damp 
+	if velocity_mult < .5:
+		velocity_mult = .5
+		
 	var excluded_cpu: Array[CPUParticles2D]
 	excluded_cpu.append($Explo_1/circle)
 	excluded_cpu.append($Explo_2/circle)

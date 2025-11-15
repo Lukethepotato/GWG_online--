@@ -1,6 +1,7 @@
 extends Node2D
 class_name BULLET_PERK
 
+@export var perk_name: String = "" # neccary to change for stack checking
 var stacks: int = 1
 
 @export var spawn_stat_mod: Dictionary = {
@@ -34,9 +35,12 @@ func get_stat_mod() -> Dictionary:
 	
 func get_OFA_stat_mod()-> Dictionary:
 	return OFA_stat_mod
+	
+func remove_perk():
+	queue_free()
 
 
-func on_spawn():
+func on_stats_set():
 	pass
 
 func on_process():

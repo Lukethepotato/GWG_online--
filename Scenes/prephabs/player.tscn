@@ -1165,8 +1165,8 @@ heal_blink_color = Color(0, 0.74559, 0.228649, 1)
 [node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
 script = ExtResource("6_scv7n")
 squash_and_stretch = true
-explosion_base_power = 10.0
-explosion_base_dist = 50.0
+explosion_base_power = 12.0
+explosion_base_dist = 100.0
 bullet_base_power = 10.0
 area_2d = NodePath("../Area2D")
 
@@ -1264,17 +1264,22 @@ sencond_hand_stat_mod = {
 "ELECTRICITY": null,
 "EXPLOSION": {
 "DAMAGE": 2,
-"DEFENSE": 2.0,
-"DELAY": 0.0,
-"DUPLICATIONS": 2,
-"PUSH_BACK": 0.0,
-"SIZE": 0.0
+"DELAY": 0.5,
+"DUPLICATIONS": 1,
+"PUSH_BACK": 1.0,
+"SIZE": 1.5
 },
 "FIRE": null,
 "HEALING": {
-"MULT": 0
+"MULT": 1
 },
 "WATER": null
+}
+defense_mod = {
+"ELECTRICITY": 0,
+"EXPLOSION": 5,
+"FIRE": 0,
+"WATER": 0
 }
 
 [node name="round start stat getter" type="Node" parent="." node_paths=PackedStringArray("perk_container")]

@@ -29,4 +29,3 @@ func _ready() -> void:
 #these set on initlize
 func get_spawn_base_stats()-> Dictionary:
 	return get_start_stats(base_stats, "get_stat_mod")
-	

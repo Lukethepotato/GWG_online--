@@ -1,12 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://c2eda308bgiwh"]
+[gd_scene load_steps=10 format=3 uid="uid://c2eda308bgiwh"]
 
 [ext_resource type="Script" uid="uid://b0foomjoqsvts" path="res://scripts/bullet.gd" id="1_4m3oa"]
 [ext_resource type="PackedScene" uid="uid://dtxf63mcxt1tf" path="res://Scenes/prephabs/bullet_break_particles.tscn" id="2_lknym"]
 [ext_resource type="Texture2D" uid="uid://v8rrthb6vkjy" path="res://art/bullets/size#3.png" id="2_pocgc"]
 [ext_resource type="Script" uid="uid://bi40be1vq7hd2" path="res://Scenes/prephabs/object_uid_setter.gd" id="4_h4u7t"]
-[ext_resource type="Script" uid="uid://beqbal10f171m" path="res://scripts/bullet_perk_container.gd" id="5_kkuos"]
+[ext_resource type="Script" uid="uid://ut7ha3bkvxao" path="res://Scenes/prephabs/bullet_perk_temp_contan.gd" id="5_514sg"]
 [ext_resource type="Script" uid="uid://b5y47n875cxt1" path="res://Scenes/prephabs/bullet_spawn_stat_getter.gd" id="6_514sg"]
-[ext_resource type="Script" uid="uid://bw5jeuohwvjwf" path="res://scripts/perks/bullet/bullet_perk_class.gd" id="6_gsq24"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cah7h"]
 animations = [{
@@ -60,23 +59,12 @@ collide_with_areas = true
 script = ExtResource("4_h4u7t")
 object_to_set = NodePath("..")
 
-[node name="Perk Container" type="Node2D" parent="."]
-script = ExtResource("5_kkuos")
-
-[node name="bullet perk preset" type="Node2D" parent="Perk Container"]
-script = ExtResource("6_gsq24")
-spawn_stat_mod = {
-"DAMAGE": 0,
-"MAX_BOUNCES": 1,
-"PUSH_BACK": 2.0,
-"SPEED": 0.0,
-"SPEED_CHANGE": 0.0
-}
-metadata/_custom_type_script = "uid://bw5jeuohwvjwf"
+[node name="Bullet TEMP Perk Container" type="Node2D" parent="."]
+script = ExtResource("5_514sg")
 
 [node name="spawn stat getter" type="Node2D" parent="." node_paths=PackedStringArray("perk_container")]
 script = ExtResource("6_514sg")
-perk_container = NodePath("../Perk Container")
+perk_container = NodePath("../Bullet TEMP Perk Container")
 base_stats = {
 "DAMAGE": 3,
 "MAX_BOUNCES": 0,
