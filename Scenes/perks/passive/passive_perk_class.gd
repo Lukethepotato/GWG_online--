@@ -19,6 +19,13 @@ var stacks: int = 1
 	"HEALING": {"MULT": 1, }
 }
 
+@export var defense_mod: Dictionary = {
+	"EXPLOSION": 0,
+	"FIRE": 0,
+	"WATER": 0,
+	"ELECTRICITY": 0,
+}
+
 @export var OFA_stat_mod: Dictionary = {
 	"BASIC":
 	{	
@@ -57,8 +64,13 @@ func get_stat_mod() -> Dictionary:
 func get_second_hand_stat_mod() -> Dictionary:
 	return sencond_hand_stat_mod
 	
+func get_defense_mod() -> Dictionary:
+	return defense_mod
+	
 func get_OFA_stat_mod()-> Dictionary:
 	return OFA_stat_mod
+	
+
 	
 func _process(delta: float) -> void:
 	pass

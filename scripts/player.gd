@@ -59,9 +59,9 @@ var current_roll_speed: float = 0.0
 	"ROLL_SPEED_MULT": 1,
 	}
 	
-@export var second_hand_stats: Dictionary = {
-	
-}
+@export var second_hand_stats: Dictionary = {}
+
+@export var defense: Dictionary = {}
 	
 @export var steam_stats: Dictionary = {
 	"NAME": "",
@@ -552,6 +552,7 @@ func on_new_round(new_map: map_class):
 	
 	second_hand_stats = $"round start stat getter".get_second_hand_stats()
 	OFA_stats = $"round start stat getter".get_one_for_all_stats()
+	defense = $"round start stat getter".get_defense()
 	
 	active_roll_state = ROLL_STATE.NOT_IN_ROLL
 	current_state = AnimationState.IDLE

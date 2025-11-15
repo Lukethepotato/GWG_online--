@@ -60,7 +60,7 @@ offsets = PackedFloat32Array(0.163683, 0.219949, 0.242967, 0.539642, 0.905371)
 colors = PackedColorArray(1, 1, 1, 1, 0.576471, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0.346224, 0.684051, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8nnt5"]
-radius = 57.0088
+radius = 48.0937
 
 [node name="explosion_container" type="Node2D" node_paths=PackedStringArray("collider", "zone_draw", "explsion_sets", "all_CPU_particles") groups=["EXPLOSION"]]
 z_index = 3

@@ -42,8 +42,7 @@ func initilize(_explo_delay: float, explo_stats: Dictionary, owner_PID :int):
 		explo_delay = _explo_delay
 		
 	stats = explo_stats.duplicate()
-	stats["OWNER_PID"] = owner_PID
-	collider.scale *= stats["SIZE"]  # Fixed: was missing =
+	stats["OWNER_PID"] = owner_PID  # Fixed: was missing =
 	
 	if (stats["DAMAGE"] * stats["SIZE"]) >= explo_2_thres:
 		explsion_sets[0].visible = false
@@ -51,9 +50,7 @@ func initilize(_explo_delay: float, explo_stats: Dictionary, owner_PID :int):
 	else:
 		explsion_sets[0].visible = true
 		explsion_sets[1].visible = false
-		
-	if explo_delay > .1:
-		warn_zone = zone_draw.add_from_collision_shape(collider)
+
 	
 	var particle_increase: int = (int)(stats["DAMAGE"] * stats["SIZE"])
 	var velocity_mult: float = stats["PUSH_BACK"] / push_back_vel_damp
@@ -65,8 +62,13 @@ func initilize(_explo_delay: float, explo_stats: Dictionary, owner_PID :int):
 	increase_particle_amount("ALL", particle_increase, excluded_cpu)
 	multiply_scale("ALL", stats["SIZE"] / 2, excluded_cpu)
 	
-	multiply_scale_and_range(stats["SIZE"])
+	scale *= stats["SIZE"]
 	
+	if explo_delay > .05:
+		warn_zone = zone_draw.add_from_collision_shape(collider)
+	else:
+		explo_delay = 0
+		
 	var delay = GameAutoload.create_timer(explo_delay, true)
 	await delay.timeout
 	

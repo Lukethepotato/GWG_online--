@@ -1263,12 +1263,12 @@ script = ExtResource("24_fuq8d")
 sencond_hand_stat_mod = {
 "ELECTRICITY": null,
 "EXPLOSION": {
-"DAMAGE": -2,
-"DEFENSE": 10.0,
+"DAMAGE": 2,
+"DEFENSE": 2.0,
 "DELAY": 0.0,
 "DUPLICATIONS": 2,
-"PUSH_BACK": 0.25,
-"SIZE": 1.0
+"PUSH_BACK": 0.0,
+"SIZE": 0.0
 },
 "FIRE": null,
 "HEALING": {

@@ -55,7 +55,23 @@ func change_health(victim_PID: int, persecutor_PID: int, damage: float, heal: bo
 			#example: player used active to heal them selfs
 			if object_UID > 0:
 				parent.UIDS_health_effected.append(object_UID)
+		
+# returns damage after defense subracted and plays sheild animation if done	
+func defense_acounting(pre_damage: int, source: String) -> int:
+	var post_dam: int = pre_damage
+	var defense = parent.defense[source]
+	if defense != null:
+		if defense > 0:
+			pass
+			# has defense!
+			# maybe do sheild anim here
+		else:
+			pass
+			# has weakness ):
+			# maybe do sad weak shader
 			
+		post_dam -= defense
+	return post_dam
 		
 func inflict_damage(victim_PID: int, persecutor_PID: int, damage: int):
 	if !can_damage:
