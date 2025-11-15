@@ -102,10 +102,11 @@ func _ready() -> void:
 	#animation_tree.animation_started.connect(sync_remote_puppet_animation.rpc)
 	#state_machine.changed
 	#if !is_multiplayer_authority()s:
+	reset_stats()
 	GameAutoload.alive_players.append(self)
 	GameAutoload.player_died.connect(on_player_died)
 	
-	GameAutoload.game_started.connect(on_new_round)
+	
 	GameAutoload.new_round.connect(on_new_round)
 	GameAutoload.round_end.connect(on_round_end)
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
@@ -207,8 +208,8 @@ func _physics_process(delta: float) -> void:
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
-	update_animation_parameters()
 	_update_game_state()
+	update_animation_parameters()
 	if stats["PID"] != multiplayer.get_unique_id():
 		return
 	_detect_inputs()
@@ -544,7 +545,15 @@ func on_new_round(new_map: map_class):
 	var current_map: map_class = new_map
 	GameAutoload.alive_players.append(self)
 	#alive players is cleared in "start_new_round" in GAME
+	reset_stats()
 	
+	active_roll_state = ROLL_STATE.NOT_IN_ROLL
+	current_state = AnimationState.IDLE
+	input_vector = Vector2(0,0)
+	
+	_enable_player(true, true)
+	
+func reset_stats():
 	stats = $"round start stat getter".get_round_start_stats()
 	stats["LIVES"] = stats["MAX_LIVES"]
 	stats["HEALTH"] = stats["MAX_HEALTH"]
@@ -553,13 +562,6 @@ func on_new_round(new_map: map_class):
 	second_hand_stats = $"round start stat getter".get_second_hand_stats()
 	OFA_stats = $"round start stat getter".get_one_for_all_stats()
 	defense = $"round start stat getter".get_defense()
-	
-	active_roll_state = ROLL_STATE.NOT_IN_ROLL
-	current_state = AnimationState.IDLE
-	input_vector = Vector2(0,0)
-	
-	_enable_player(true, true)
-	
 
 #called on all players on all devices at same time
 func on_round_end(winning_team: int):

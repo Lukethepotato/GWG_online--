@@ -9,6 +9,7 @@ func _enter_tree() -> void:
 	hide()
 
 func _ready() -> void:
+	AudioParent.print_audio_state()
 	GameAutoload.load_initiated.emit()
 	var parent = get_parent()
 	if parent != get_tree().root:
@@ -72,4 +73,5 @@ func instantiate_parts():
 	MPLogger.print_info("LOAD_SCREEN: emmit loaded")
 	await $AnimationPlayer.animation_finished
 	MPLogger.print_info("LOAD_SCREEN: quefree")
+	AudioParent.print_audio_state()
 	queue_free()

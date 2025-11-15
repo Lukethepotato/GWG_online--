@@ -4,16 +4,28 @@ extends Node2D
 @export var music_man: AudioStreamPlayer
 
 # User's chosen volumes (0.0 to 1.0)
-var chosen_bus_volumes: Dictionary = {
-	"Master" : 1.0,
-	"Music": 1.0,
-	"SFX": 1.0,
-	"UI": 1.0,
-	"Anouncers": 1.0
-}
+var chosen_bus_volumes: Dictionary = {}
 
 # Store active tweens to prevent conflicts
 var active_tweens: Dictionary = {}
+
+# Track if we've been initialized
+var initialized: bool = false
+
+func _ready():
+	# Wait one frame to let Godot set up AudioServer from editor values
+	await get_tree().process_frame
+	
+	# Initialize ALL buses to their current AudioServer volumes
+	for i in range(AudioServer.bus_count):
+		var bus_name = AudioServer.get_bus_name(i)
+		var current_db = AudioServer.get_bus_volume_db(i)
+		var current_linear = db_to_linear(current_db)
+		chosen_bus_volumes[bus_name] = current_linear
+	
+	initialized = true
+	print("AudioBusManager initialized with volumes:")
+	print_audio_state()
 
 # ========== VOLUME CONTROL FUNCTIONS ==========
 
@@ -22,8 +34,11 @@ func set_bus_volume_linear(bus_name: String, linear_value: float):
 	# Store the chosen volume
 	chosen_bus_volumes[bus_name] = linear_value
 	
-	# Apply it at 100%
+	# Apply it at 100% IMMEDIATELY (force it)
 	_apply_bus_volume(bus_name, 1.0)
+	
+	# Debug log
+	MPLogger.print_info("AUDIO: Set " + bus_name + " chosen volume to " + str(linear_value))
 
 # Internal function - applies chosen volume * percentage
 func _apply_bus_volume(bus_name: String, percentage: float):
@@ -32,15 +47,28 @@ func _apply_bus_volume(bus_name: String, percentage: float):
 		push_error("Bus not found: ", bus_name)
 		return
 	
+	# Make sure bus is in dictionary
+	if bus_name not in chosen_bus_volumes and initialized:
+		var current_db = AudioServer.get_bus_volume_db(bus_index)
+		chosen_bus_volumes[bus_name] = db_to_linear(current_db)
+	
 	var base_volume = chosen_bus_volumes.get(bus_name, 1.0)
 	var final_volume = base_volume * percentage
 	
+	# FORCE the volume - unmute first, then set
+	AudioServer.set_bus_mute(bus_index, false)
+	
 	if final_volume <= 0.001:
 		AudioServer.set_bus_mute(bus_index, true)
+		AudioServer.set_bus_volume_db(bus_index, linear_to_db(0.001))  # Set to near-zero
 	else:
-		AudioServer.set_bus_mute(bus_index, false)
 		var db_value = linear_to_db(final_volume)
 		AudioServer.set_bus_volume_db(bus_index, db_value)
+	
+	# Debug log for Master
+	if bus_name == "Master":
+		var actual = db_to_linear(AudioServer.get_bus_volume_db(bus_index))
+		MPLogger.print_info("AUDIO: Master - Chosen=" + str(base_volume) + " Percent=" + str(percentage) + " Final=" + str(final_volume) + " Actual=" + str(actual))
 
 # Set volume as percentage of chosen volume (0.0 to 1.0)
 func set_bus_volume_percent(bus_name: String, percentage: float):
@@ -60,6 +88,12 @@ func get_bus_volume_linear(bus_name: String) -> float:
 
 # Get the chosen base volume (what player set)
 func get_bus_chosen_volume(bus_name: String) -> float:
+	if bus_name not in chosen_bus_volumes and initialized:
+		var bus_index = AudioServer.get_bus_index(bus_name)
+		if bus_index != -1:
+			var current_db = AudioServer.get_bus_volume_db(bus_index)
+			chosen_bus_volumes[bus_name] = db_to_linear(current_db)
+	
 	return chosen_bus_volumes.get(bus_name, 1.0)
 	
 func set_master_volume_linear(value: float):
@@ -78,10 +112,22 @@ func tween_bus_volume_percent(bus_name: String, target_percentage: float, durati
 	if bus_name in active_tweens and is_instance_valid(active_tweens[bus_name]):
 		active_tweens[bus_name].kill()
 	
-	# Get current percentage
+	# Get chosen volume - initialize if needed
+	if bus_name not in chosen_bus_volumes and initialized:
+		var current_db = AudioServer.get_bus_volume_db(bus_index)
+		chosen_bus_volumes[bus_name] = db_to_linear(current_db)
+	
 	var chosen = chosen_bus_volumes.get(bus_name, 1.0)
+	
+	# If chosen volume is zero, don't tween
+	if chosen <= 0.001:
+		MPLogger.print_info("AUDIO: Cannot tween " + bus_name + " - chosen volume is zero")
+		# Set to muted state
+		_apply_bus_volume(bus_name, 0.0)
+		return
+	
 	var current_actual = get_bus_volume_linear(bus_name)
-	var current_percentage = current_actual / chosen if chosen > 0 else 0.0
+	var current_percentage = current_actual / chosen
 	
 	var tween = create_tween()
 	tween.tween_method(
@@ -210,6 +256,7 @@ func get_bus_effect_count(bus_name: String) -> int:
 
 # ========== PRESET EFFECT FUNCTIONS ==========
 
+# (Keeping all the effect functions the same - they're fine)
 # Add reverb effect (or tween existing one)
 func add_reverb(bus_name: String, room_size: float = 0.8, damping: float = 0.5, wet: float = 0.5, tween_duration: float = 0.0):
 	var bus_index = AudioServer.get_bus_index(bus_name)
@@ -217,7 +264,6 @@ func add_reverb(bus_name: String, room_size: float = 0.8, damping: float = 0.5, 
 		push_error("Bus not found: ", bus_name)
 		return
 	
-	# Try to find existing reverb
 	var reverb: AudioEffectReverb = null
 	var effect_index = -1
 	for i in range(AudioServer.get_bus_effect_count(bus_index)):
@@ -227,17 +273,14 @@ func add_reverb(bus_name: String, room_size: float = 0.8, damping: float = 0.5, 
 			effect_index = i
 			break
 	
-	# Create new if doesn't exist
 	if reverb == null:
 		reverb = AudioEffectReverb.new()
 		add_bus_effect(bus_name, reverb)
 		effect_index = AudioServer.get_bus_effect_count(bus_index) - 1
 	
-	# Enable it if it was disabled
 	AudioServer.set_bus_effect_enabled(bus_index, effect_index, true)
 	
 	if tween_duration > 0.0:
-		# Tween to target values
 		var tween = create_tween()
 		tween.set_parallel(true)
 		tween.tween_property(reverb, "room_size", room_size, tween_duration)
@@ -245,20 +288,17 @@ func add_reverb(bus_name: String, room_size: float = 0.8, damping: float = 0.5, 
 		tween.tween_property(reverb, "wet", wet, tween_duration)
 		tween.tween_property(reverb, "dry", 1.0 - wet, tween_duration)
 	else:
-		# Instant
 		reverb.room_size = room_size
 		reverb.damping = damping
 		reverb.wet = wet
 		reverb.dry = 1.0 - wet
 
-# Add low-pass filter (or tween existing one)
 func add_lowpass_filter(bus_name: String, cutoff_hz: float = 500.0, tween_duration: float = 0.0):
 	var bus_index = AudioServer.get_bus_index(bus_name)
 	if bus_index == -1:
 		push_error("Bus not found: ", bus_name)
 		return
 	
-	# Try to find existing lowpass
 	var lowpass: AudioEffectLowPassFilter = null
 	var effect_index = -1
 	for i in range(AudioServer.get_bus_effect_count(bus_index)):
@@ -268,31 +308,26 @@ func add_lowpass_filter(bus_name: String, cutoff_hz: float = 500.0, tween_durati
 			effect_index = i
 			break
 	
-	# Create new if doesn't exist
 	if lowpass == null:
 		lowpass = AudioEffectLowPassFilter.new()
 		lowpass.cutoff_hz = 20000.0 if tween_duration > 0.0 else cutoff_hz
 		add_bus_effect(bus_name, lowpass)
 		effect_index = AudioServer.get_bus_effect_count(bus_index) - 1
 	
-	# Enable it if it was disabled
 	AudioServer.set_bus_effect_enabled(bus_index, effect_index, true)
 	
 	if tween_duration > 0.0:
-		# Tween to target cutoff
 		var tween = create_tween()
 		tween.tween_property(lowpass, "cutoff_hz", cutoff_hz, tween_duration)
 	else:
 		lowpass.cutoff_hz = cutoff_hz
 
-# Add high-pass filter (or tween existing one)
 func add_highpass_filter(bus_name: String, cutoff_hz: float = 100.0, tween_duration: float = 0.0):
 	var bus_index = AudioServer.get_bus_index(bus_name)
 	if bus_index == -1:
 		push_error("Bus not found: ", bus_name)
 		return
 	
-	# Try to find existing highpass
 	var highpass: AudioEffectHighPassFilter = null
 	var effect_index = -1
 	for i in range(AudioServer.get_bus_effect_count(bus_index)):
@@ -302,31 +337,26 @@ func add_highpass_filter(bus_name: String, cutoff_hz: float = 100.0, tween_durat
 			effect_index = i
 			break
 	
-	# Create new if doesn't exist
 	if highpass == null:
 		highpass = AudioEffectHighPassFilter.new()
 		highpass.cutoff_hz = 20.0 if tween_duration > 0.0 else cutoff_hz
 		add_bus_effect(bus_name, highpass)
 		effect_index = AudioServer.get_bus_effect_count(bus_index) - 1
 	
-	# Enable it if it was disabled
 	AudioServer.set_bus_effect_enabled(bus_index, effect_index, true)
 	
 	if tween_duration > 0.0:
-		# Tween to target cutoff
 		var tween = create_tween()
 		tween.tween_property(highpass, "cutoff_hz", cutoff_hz, tween_duration)
 	else:
 		highpass.cutoff_hz = cutoff_hz
 
-# Add distortion (or tween existing one)
 func add_distortion(bus_name: String, drive: float = 0.5, tween_duration: float = 0.0):
 	var bus_index = AudioServer.get_bus_index(bus_name)
 	if bus_index == -1:
 		push_error("Bus not found: ", bus_name)
 		return
 	
-	# Try to find existing distortion
 	var distortion: AudioEffectDistortion = null
 	var effect_index = -1
 	for i in range(AudioServer.get_bus_effect_count(bus_index)):
@@ -336,31 +366,26 @@ func add_distortion(bus_name: String, drive: float = 0.5, tween_duration: float 
 			effect_index = i
 			break
 	
-	# Create new if doesn't exist
 	if distortion == null:
 		distortion = AudioEffectDistortion.new()
 		distortion.drive = 0.0 if tween_duration > 0.0 else drive
 		add_bus_effect(bus_name, distortion)
 		effect_index = AudioServer.get_bus_effect_count(bus_index) - 1
 	
-	# Enable it if it was disabled
 	AudioServer.set_bus_effect_enabled(bus_index, effect_index, true)
 	
 	if tween_duration > 0.0:
-		# Tween to target drive
 		var tween = create_tween()
 		tween.tween_property(distortion, "drive", drive, tween_duration)
 	else:
 		distortion.drive = drive
 
-# Add echo/delay (or tween existing one)
 func add_echo(bus_name: String, delay_ms: float = 500.0, feedback: float = 0.5, tween_duration: float = 0.0):
 	var bus_index = AudioServer.get_bus_index(bus_name)
 	if bus_index == -1:
 		push_error("Bus not found: ", bus_name)
 		return
 	
-	# Try to find existing delay
 	var delay: AudioEffectDelay = null
 	var effect_index = -1
 	for i in range(AudioServer.get_bus_effect_count(bus_index)):
@@ -370,7 +395,6 @@ func add_echo(bus_name: String, delay_ms: float = 500.0, feedback: float = 0.5, 
 			effect_index = i
 			break
 	
-	# Create new if doesn't exist
 	if delay == null:
 		delay = AudioEffectDelay.new()
 		delay.tap1_active = true
@@ -379,26 +403,22 @@ func add_echo(bus_name: String, delay_ms: float = 500.0, feedback: float = 0.5, 
 		add_bus_effect(bus_name, delay)
 		effect_index = AudioServer.get_bus_effect_count(bus_index) - 1
 	
-	# Enable it if it was disabled
 	AudioServer.set_bus_effect_enabled(bus_index, effect_index, true)
 	delay.tap1_active = true
 	
 	if tween_duration > 0.0:
-		# Tween to target feedback
 		var tween = create_tween()
 		tween.tween_property(delay, "tap1_level_db", linear_to_db(feedback), tween_duration)
 	else:
 		delay.tap1_delay_ms = delay_ms
 		delay.tap1_level_db = linear_to_db(feedback)
 
-# Add chorus (or tween existing one)
 func add_chorus(bus_name: String, tween_duration: float = 0.0):
 	var bus_index = AudioServer.get_bus_index(bus_name)
 	if bus_index == -1:
 		push_error("Bus not found: ", bus_name)
 		return
 	
-	# Try to find existing chorus
 	var chorus: AudioEffectChorus = null
 	var effect_index = -1
 	for i in range(AudioServer.get_bus_effect_count(bus_index)):
@@ -408,7 +428,6 @@ func add_chorus(bus_name: String, tween_duration: float = 0.0):
 			effect_index = i
 			break
 	
-	# Create new if doesn't exist
 	if chorus == null:
 		chorus = AudioEffectChorus.new()
 		chorus.voice_count = 2
@@ -416,24 +435,20 @@ func add_chorus(bus_name: String, tween_duration: float = 0.0):
 		add_bus_effect(bus_name, chorus)
 		effect_index = AudioServer.get_bus_effect_count(bus_index) - 1
 	
-	# Enable it if it was disabled
 	AudioServer.set_bus_effect_enabled(bus_index, effect_index, true)
 	
 	if tween_duration > 0.0:
-		# Tween to wet
 		var tween = create_tween()
 		tween.tween_property(chorus, "dry", 0.5, tween_duration)
 	else:
 		chorus.dry = 0.5
 
-# Add phaser (or tween existing one)
 func add_phaser(bus_name: String, range_min: float = 440.0, range_max: float = 1600.0, tween_duration: float = 0.0):
 	var bus_index = AudioServer.get_bus_index(bus_name)
 	if bus_index == -1:
 		push_error("Bus not found: ", bus_name)
 		return
 	
-	# Try to find existing phaser
 	var phaser: AudioEffectPhaser = null
 	var effect_index = -1
 	for i in range(AudioServer.get_bus_effect_count(bus_index)):
@@ -443,7 +458,6 @@ func add_phaser(bus_name: String, range_min: float = 440.0, range_max: float = 1
 			effect_index = i
 			break
 	
-	# Create new if doesn't exist
 	if phaser == null:
 		phaser = AudioEffectPhaser.new()
 		if tween_duration > 0.0:
@@ -455,11 +469,9 @@ func add_phaser(bus_name: String, range_min: float = 440.0, range_max: float = 1
 		add_bus_effect(bus_name, phaser)
 		effect_index = AudioServer.get_bus_effect_count(bus_index) - 1
 	
-	# Enable it if it was disabled
 	AudioServer.set_bus_effect_enabled(bus_index, effect_index, true)
 	
 	if tween_duration > 0.0:
-		# Tween to target range
 		var tween = create_tween()
 		tween.set_parallel(true)
 		tween.tween_property(phaser, "range_min_hz", range_min, tween_duration)
@@ -468,14 +480,12 @@ func add_phaser(bus_name: String, range_min: float = 440.0, range_max: float = 1
 		phaser.range_min_hz = range_min
 		phaser.range_max_hz = range_max
 
-# Add compressor (or tween existing one)
 func add_compressor(bus_name: String, threshold: float = -20.0, ratio: float = 4.0, tween_duration: float = 0.0):
 	var bus_index = AudioServer.get_bus_index(bus_name)
 	if bus_index == -1:
 		push_error("Bus not found: ", bus_name)
 		return
 	
-	# Try to find existing compressor
 	var compressor: AudioEffectCompressor = null
 	var effect_index = -1
 	for i in range(AudioServer.get_bus_effect_count(bus_index)):
@@ -485,7 +495,6 @@ func add_compressor(bus_name: String, threshold: float = -20.0, ratio: float = 4
 			effect_index = i
 			break
 	
-	# Create new if doesn't exist
 	if compressor == null:
 		compressor = AudioEffectCompressor.new()
 		if tween_duration > 0.0:
@@ -497,11 +506,9 @@ func add_compressor(bus_name: String, threshold: float = -20.0, ratio: float = 4
 		add_bus_effect(bus_name, compressor)
 		effect_index = AudioServer.get_bus_effect_count(bus_index) - 1
 	
-	# Enable it if it was disabled
 	AudioServer.set_bus_effect_enabled(bus_index, effect_index, true)
 	
 	if tween_duration > 0.0:
-		# Tween to target compression
 		var tween = create_tween()
 		tween.set_parallel(true)
 		tween.tween_property(compressor, "threshold", threshold, tween_duration)
@@ -511,34 +518,35 @@ func add_compressor(bus_name: String, threshold: float = -20.0, ratio: float = 4
 		compressor.ratio = ratio
 	
 
-# ========== PRESET SCENARIOS (Now use percentages) ==========
+# ========== PRESET SCENARIOS ==========
 
-# Pause menu effect (muffle game audio) - 30% of chosen volume
 func apply_pause_effect():
 	tween_bus_volume_percent("SFX", 0.3, 0.2)
 	tween_bus_volume_percent("Music", 0.5, 0.2)
-	add_lowpass_filter("Master", 1000.0)
+	add_lowpass_filter("Master", 1000.0, 0.2)
 
-# Remove pause effect - back to 100% of chosen volume
 func remove_pause_effect():
 	tween_bus_volume_percent("SFX", 1.0, 0.2)
 	tween_bus_volume_percent("Music", 1.0, 0.2)
-	clear_bus_effects("Master")
+	remove_bus_effect_by_type("Master", AudioEffectLowPassFilter.new())
 	
 func apply_load_effect():
 	fade_out_bus("SFX", 0, 1)
 	fade_out_bus("Music", 0.75, 1)
 	add_lowpass_filter("Master", 1000, 1)
 
-# Remove pause effect - back to 100% of chosen volume
 func remove_load_effect():
 	fade_in_bus("SFX", 1.0, 1)
 	fade_in_bus("Music", 1.0, 1)
-	add_lowpass_filter("Master", 20000.0, 1)
-	remove_bus_effect_by_type("Master",AudioEffectLowPassFilter.new())
 	
+	# Tween filter to transparent, THEN remove it
+	add_lowpass_filter("Master", 20000.0, 1)  # Fade filter away
+	
+	var timer = GameAutoload.create_timer(1.1)
+	await timer.timeout
 
-# Slow-motion effect
+	remove_bus_effect_by_type("Master", AudioEffectLowPassFilter.new())
+
 func apply_slowmo_effect():
 	add_lowpass_filter("Master", 800.0)
 	set_bus_volume_percent("Master", 0.6)
@@ -549,34 +557,27 @@ func remove_slowmo_effect():
 	
 # ========== UTILITY FUNCTIONS ==========
 
-# Get list of all buses
 func get_all_buses() -> Array[String]:
 	var buses: Array[String] = []
 	for i in range(AudioServer.bus_count):
 		buses.append(AudioServer.get_bus_name(i))
 	return buses
 
-# Check if bus exists
 func bus_exists(bus_name: String) -> bool:
 	return AudioServer.get_bus_index(bus_name) != -1
 
-# Reset all audio to chosen volumes (what player selected)
 func reset_all_audio():
-	# Clear all effects
 	clear_all_bus_effects()
 	
-	# Reset all buses to 100% of chosen volumes
-	for bus_name in chosen_bus_volumes:
+	for bus_name in get_all_buses():
 		set_bus_volume_percent(bus_name, 1.0)
 	
-	# Unmute everything
 	set_mute_all_busses(false)
 
-# Print current audio state (debug)
 func print_audio_state():
 	print("=== Audio State ===")
 	for bus_name in get_all_buses():
-		var chosen = chosen_bus_volumes.get(bus_name, 1.0)
+		var chosen = get_bus_chosen_volume(bus_name)
 		var actual = get_bus_volume_linear(bus_name)
 		var percentage = (actual / chosen * 100.0) if chosen > 0 else 0.0
 		var muted = is_bus_muted(bus_name)

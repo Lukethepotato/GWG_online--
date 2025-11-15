@@ -66,8 +66,14 @@ enum TYPES_OF_GUNS {CHARGE_RELEASE, SINGLE_SHOT}
 func _ready() -> void:
 	GameAutoload.new_round.connect(on_new_round)
 	GameAutoload.game_started.connect(on_new_round)
-	
+	NetworkAutoload.party_started.connect(on_party_started)
+
+func on_party_started():
+	reset_stats()
+
 func on_new_round(new_map):
+	reset_stats()
+	
+func reset_stats():
 	stats = round_start_stat_getter.get_round_start_stats()
 	one_for_all_stats = round_start_stat_getter.get_one_for_all_stats()
-	
