@@ -40,7 +40,12 @@ func create_timer(duration: float, one_shot: bool = true) -> Timer:
 	add_child(timer)
 	timer.start()
 	
+	if one_shot == false:
+		timer.timeout.connect(destroy_timer(timer))
 	return timer
+	
+func destroy_timer(timer: Timer):
+	timer.queue_free()
 	
 # Millisecond timer version - takes int milliseconds instead of float seconds
 func create_timer_ms(duration_ms: int, one_shot: bool = true) -> Timer:

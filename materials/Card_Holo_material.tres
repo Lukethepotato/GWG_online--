@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://b44bwudubqkg1"]
+
+[ext_resource type="Shader" uid="uid://c2n1dkf3k6trk" path="res://Shaders/Card Shader.gdshader" id="1_b6ofv"]
+[ext_resource type="Texture2D" uid="uid://c1kxbywfx7bwy" path="res://art/hologram-background-iridescent-foil-effect-texture-holography-pattern-pearlescent-gradient-rainbow-surface-design-prints-221006864.jpg" id="3_1k0sv"]
+
+[sub_resource type="Gradient" id="Gradient_bcee4"]
+colors = PackedColorArray(0.156202, 0.130953, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1j6no"]
+gradient = SubResource("Gradient_bcee4")
+
+[resource]
+shader = ExtResource("1_b6ofv")
+shader_parameter/mouse_position = Vector2(0, 0)
+shader_parameter/sprite_position = Vector2(0, 0)
+shader_parameter/fov = 90.0
+shader_parameter/cull_back = true
+shader_parameter/inset = 0.0
+shader_parameter/max_tilt = 1.0
+shader_parameter/max_distance = 500.0
+shader_parameter/foilcolor = Color(0.545337, 0.41632, 1, 1)
+shader_parameter/threshold = 1.0
+shader_parameter/fuzziness = 0.13
+shader_parameter/period = 0.68
+shader_parameter/scroll = 1.0
+shader_parameter/normal_strength = 0.1
+shader_parameter/effect_alpha_mult = 0.333
+shader_parameter/direction = 0.523
+shader_parameter/foil_mask = ExtResource("3_1k0sv")
+shader_parameter/gradient = SubResource("GradientTexture2D_1j6no")
+shader_parameter/normal_map = ExtResource("3_1k0sv")
