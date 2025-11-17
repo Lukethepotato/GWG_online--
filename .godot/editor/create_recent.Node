@@ -1,10 +1,10 @@
+Control
 Marker2D
 VBoxContainer
 Panel
 PanelContainer
 RichTextLabel
 MarginContainer
-Control
 Button
 Sprite2D
 ColorRect
@@ -12,4 +12,3 @@ Node2D
 SubViewport
 SubViewportContainer
 CanvasLayer
-BULLET_PERK

@@ -27,5 +27,11 @@ snap_2d_transforms_to_pixel = true
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(172, 531)

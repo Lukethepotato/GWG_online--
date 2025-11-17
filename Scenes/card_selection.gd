@@ -2,6 +2,7 @@ extends CanvasLayer
 class_name CARD_SELECTION
 
 @export var card_prephab: PackedScene
+
 @export_group("Card Positioning")
 @export var start_pos: Vector2
 @export var x_sep: float
