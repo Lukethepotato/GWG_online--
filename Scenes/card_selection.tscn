@@ -1,6 +1,13 @@
-[gd_scene format=3 uid="uid://dedlrmfs1rfxd"]
+[gd_scene load_steps=3 format=3 uid="uid://dedlrmfs1rfxd"]
+
+[ext_resource type="Script" uid="uid://2tv52tnpeuw2" path="res://Scenes/card_selection.gd" id="1_fitbn"]
+[ext_resource type="PackedScene" uid="uid://dh74sl2xjqsq1" path="res://Scenes/prephabs/Card Prephab.tscn" id="2_mmoc0"]
 
 [node name="Card Selection" type="CanvasLayer"]
+script = ExtResource("1_fitbn")
+card_prephab = ExtResource("2_mmoc0")
+start_pos = Vector2(172, 531)
+x_sep = 20.0
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 anchors_preset = 15
@@ -20,11 +27,5 @@ snap_2d_transforms_to_pixel = true
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_use_anchors_ = true
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(172, 531)

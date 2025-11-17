@@ -4,7 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://c1kxbywfx7bwy" path="res://art/hologram-background-iridescent-foil-effect-texture-holography-pattern-pearlescent-gradient-rainbow-surface-design-prints-221006864.jpg" id="3_1k0sv"]
 
 [sub_resource type="Gradient" id="Gradient_bcee4"]
-colors = PackedColorArray(0.156202, 0.130953, 1, 1, 1, 1, 1, 1)
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.108553, 0.230263, 0.375, 0.493421, 0.661184, 0.805921, 0.907895)
+colors = PackedColorArray(0.0109442, 3.60981e-08, 0.226641, 1, 0, 0.261721, 0.537403, 1, 4.04298e-06, 0.500639, 0.69927, 1, 0, 0.831988, 0.470261, 1, 0.497847, 0.697885, 0, 1, 0.901369, 0.683755, 0, 1, 0.917585, 0.520204, 0, 1, 0.777159, 0, 0.230653, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_1j6no"]
 gradient = SubResource("Gradient_bcee4")
@@ -23,7 +25,7 @@ shader_parameter/threshold = 1.0
 shader_parameter/fuzziness = 0.13
 shader_parameter/period = 0.68
 shader_parameter/scroll = 1.0
-shader_parameter/normal_strength = 0.1
+shader_parameter/normal_strength = 0.36
 shader_parameter/effect_alpha_mult = 0.333
 shader_parameter/direction = 0.523
 shader_parameter/foil_mask = ExtResource("3_1k0sv")

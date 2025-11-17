@@ -6,6 +6,7 @@ var hitstop_man: HITSTOP_MAN
 var player_UI_node: PLAYER_UI
 var game_viewport: SubViewport
 
+
 var _id_counter = 0
 
 #these should be synced across network, meaing there called from rpc functions
@@ -27,9 +28,11 @@ signal game_state_changed(new_state, old_state)
 signal game_ended(final_rankings: Array[int])
 signal rematch_initiated(keep_perks: bool)
 
-
 var dead_players: Array[PLAYER]
 var alive_players: Array[PLAYER]
+
+@export var all_cards: Array[Card]
+@export var all_maps: Array[map_class]
 	
 func create_timer(duration: float, one_shot: bool = true) -> Timer:
 	var timer = Timer.new()

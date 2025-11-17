@@ -21,6 +21,8 @@ signal reloaded
 signal gun_disabled
 
 @export var module_refrence: GUN_MODULE
+@export var gun_perk_container: GUN_PERK_CONTAINER
+@export var bullet_perk_container: BULLET_PERK_CONTAINER
 @export var sprite: AnimatedSprite2D
 
 func _ready() -> void:

@@ -21,13 +21,13 @@ general/3d_panning_strength=1.0
 
 [autoload]
 
-GameAutoload="*res://Autoloads/Game_Autoload.gd"
 NetworkAutoload="*res://Autoloads/Network_Autoload.gd"
 PersonalAutoload="*res://Autoloads/Personal_Autoload.gd"
 GGS="*res://addons/ggs/plugin/singleton/ggs.tscn"
 PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
 MpLogger="*res://Autoloads/mp_logger.gd"
 AudioParent="*res://Autoloads/audio_parent.tscn"
+GameAutoload="*res://Autoloads/game_autoload.tscn"
 
 [display]
 

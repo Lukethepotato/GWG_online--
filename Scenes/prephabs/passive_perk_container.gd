@@ -1,10 +1,8 @@
 extends Node2D
 class_name PASSIVE_PERK_CONTAINER
 
-@rpc("call_local","reliable","any_peer")
-func add_perk(PID: int , _perk: PackedScene):
-	if PID != $"..".stats["PID"]:
-		return
+# done network wide on correct player through CARD_PREPHAB
+func add_perk( _perk: PackedScene):
 		
 	var new_perk: BULLET_PERK = _perk.instantiate()
 	var new_OFA_type = new_perk.OFA_type

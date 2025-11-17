@@ -1129,7 +1129,7 @@ _data = {
 &"run_forward_right": SubResource("Animation_ok50t")
 }
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_node", "phantom_cam_ref") groups=["player_nodes"]]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_node", "phantom_cam_ref", "passive_perk_container") groups=["player_nodes"]]
 z_index = 1
 y_sort_enabled = true
 motion_mode = 1
@@ -1145,6 +1145,7 @@ acceleration = 10000.0
 friction = 10000.0
 dead_player_ghost = ExtResource("2_scv7n")
 phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
+passive_perk_container = NodePath("Passive Perk Container")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]

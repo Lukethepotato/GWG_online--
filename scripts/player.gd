@@ -85,6 +85,7 @@ var last_faced_direction : Vector2
 @export var dead_player_ghost: PackedScene
 @export var team_key_refrence: int = -1
 @export var phantom_cam_ref:PhantomCamera2D
+@export var passive_perk_container: PASSIVE_PERK_CONTAINER
 
 signal animation_changed
 @warning_ignore("unused_signal")

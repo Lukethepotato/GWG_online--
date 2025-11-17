@@ -10,10 +10,8 @@ func ready():
 # not meant to count stacks or any of that here
 # thats for on bullet TEMP container to do
 
-@rpc("call_local","any_peer","reliable")
-func add_perk(PID:int, perk: PackedScene):
-	if PID != $"..".owner_stats["PID"]:
-		return
+# done network wide on correct player through CARD_PREPHAB
+func add_perk( perk: PackedScene):
 	perk_storage.append(perk_storage)
 	
 func transfer_perks(bullet: Node):

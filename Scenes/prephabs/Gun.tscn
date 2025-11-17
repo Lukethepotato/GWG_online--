@@ -135,11 +135,13 @@ animations = [{
 "speed": 12.0
 }]
 
-[node name="Gun" type="Node2D" node_paths=PackedStringArray("module_refrence", "sprite")]
+[node name="Gun" type="Node2D" node_paths=PackedStringArray("module_refrence", "gun_perk_container", "bullet_perk_container", "sprite")]
 z_index = 2
 position = Vector2(0, -13)
 script = ExtResource("1_0jlvh")
 module_refrence = NodePath("Gun Module")
+gun_perk_container = NodePath("Gun Perk Container")
+bullet_perk_container = NodePath("Bullet Perk Container")
 sprite = NodePath("Animated_gun_sprite")
 
 [node name="Fire_point" type="Marker2D" parent="."]

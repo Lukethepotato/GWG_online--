@@ -16,7 +16,6 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 
 
 #not meant to be changed in code
-@export var all_map_resources: Array[map_class] 
 @export var round_win_screen_prephab: PackedScene
 @export var loading_screen_prephab: PackedScene
 @export var lobby_prephab: PackedScene
@@ -191,7 +190,8 @@ func change_game_state(new_game_state: SYNCED_GAME_STATE):
 	_destroy_all_bullets()
 
 func _reset_upcoming_maps():
-	var all_map_indexs = GameAutoload.get_indices(all_map_resources)
+	var all_maps = GameAutoload.all_maps
+	var all_map_indexs = GameAutoload.get_indices(all_maps)
 	upcoming_maps_indices = GameAutoload.shuffle_array(all_map_indexs)
 
 #only spososed to be done on server
@@ -207,7 +207,7 @@ func _initiate_map_change():
 @rpc("call_local","authority")
 func change_map(_new_map: int):
 	MPLogger.print_important("GAME: map change")
-	var new_map: map_class = all_map_resources[_new_map]
+	var new_map: map_class = GameAutoload.all_maps[_new_map]
 	_destroy_all_bullets()
 	#its set to the viewport node in the map script on ready
 	

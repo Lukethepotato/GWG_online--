@@ -4,12 +4,9 @@ class_name GUN_PERK_CONTAINER
 func _ready() -> void:
 	#connect the signals to these functions
 	pass
-	
-@rpc("call_local", "any_peer","reliable")
-func add_perk(PID: int, _perk: PackedScene):
-	if PID != $"..".owner_stats["PID"]:
-		return
-		
+
+# done network wide on correct player through CARD_PREPHAB
+func add_perk( _perk: PackedScene):
 	var new_perk: GUN_PERK = _perk.instantiate()
 	var new_OFA_type = new_perk.OFA_type
 	
