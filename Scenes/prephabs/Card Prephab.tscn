@@ -5,8 +5,10 @@
 [ext_resource type="Script" uid="uid://b2ke866t7tnqm" path="res://scripts/card_button.gd" id="3_pa5pd"]
 [ext_resource type="Texture2D" uid="uid://wh5tvr6v8jm8" path="res://art/images (2).jpg" id="3_v2qnm"]
 
-[node name="Card Prephab" type="Node2D"]
+[node name="Card Prephab" type="Node2D" node_paths=PackedStringArray("card_button", "desc_text")]
 script = ExtResource("1_bi6dl")
+card_button = NodePath("Card Button")
+desc_text = NodePath("Control/PanelContainer/MarginContainer/RichTextLabel")
 
 [node name="Card Button" type="Button" parent="."]
 material = ExtResource("2_v2qnm")
