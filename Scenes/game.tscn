@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://wjnu6y6kmqru"]
+[gd_scene load_steps=19 format=3 uid="uid://wjnu6y6kmqru"]
 
 [ext_resource type="Script" uid="uid://cs2twna8lsibf" path="res://scripts/multiplayer_spawner.gd" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://bjr8s8tgifoh7" path="res://scripts/game.gd" id="1_wrm1d"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://bwloxrqtynucp" path="res://Scenes/lobby.tscn" id="6_ldgsr"]
 [ext_resource type="PackedScene" uid="uid://baf8ehekmj7sv" path="res://Scenes/disconected_scene.tscn" id="7_h4fw4"]
+[ext_resource type="PackedScene" uid="uid://b4hd0gv6ds355" path="res://Scenes/card_selection.tscn" id="8_ewbju"]
 [ext_resource type="PackedScene" uid="uid://dovbrhj2woiay" path="res://Scenes/end_screen.tscn" id="8_ldgsr"]
 [ext_resource type="PackedScene" uid="uid://yxcwui4de3r3" path="res://Scenes/player_ui.tscn" id="9_1phco"]
 [ext_resource type="Script" uid="uid://brue60auw4ckx" path="res://Scenes/spectate_man.gd" id="9_rfjv2"]
@@ -33,6 +34,7 @@ loading_screen_prephab = ExtResource("4_v158k")
 lobby_prephab = ExtResource("6_ldgsr")
 disconected_prephab = ExtResource("7_h4fw4")
 end_screen = ExtResource("8_ldgsr")
+card_selection = ExtResource("8_ewbju")
 round_end_buffer = 2.0
 rounds_to_win_game = 2
 player_UI = ExtResource("9_1phco")

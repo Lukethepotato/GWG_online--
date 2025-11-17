@@ -1,9 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://dh74sl2xjqsq1"]
+[gd_scene load_steps=5 format=3 uid="uid://c4i4osoc1ap6b"]
 
 [ext_resource type="Script" uid="uid://wc0yeux3nhy1" path="res://scripts/card_prephap.gd" id="1_bi6dl"]
-[ext_resource type="Material" uid="uid://4gxni1irv21g" path="res://materials/Card_Normal_mat.tres" id="2_v2qnm"]
-[ext_resource type="Script" uid="uid://b2ke866t7tnqm" path="res://scripts/card_button.gd" id="3_pa5pd"]
-[ext_resource type="Texture2D" uid="uid://wh5tvr6v8jm8" path="res://art/images (2).jpg" id="3_v2qnm"]
+[ext_resource type="Material" uid="uid://byjv7jckp11xj" path="res://materials/Card_Normal_mat.tres" id="2_v2qnm"]
+[ext_resource type="Script" path="res://scripts/card_button.gd" id="3_pa5pd"]
+[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="3_v2qnm"]
 
 [node name="Card Prephab" type="Node2D" node_paths=PackedStringArray("card_button", "desc_text")]
 script = ExtResource("1_bi6dl")
@@ -16,12 +16,11 @@ anchors_preset = -1
 anchor_top = -3.475
 anchor_right = 1.011
 anchor_bottom = 1.464
-offset_right = 284.0
-offset_bottom = 190.0
-pivot_offset = Vector2(140.795, 91.41)
+offset_right = 158.0
+offset_bottom = 158.0
+pivot_offset = Vector2(76.95, 91.41)
 icon = ExtResource("3_v2qnm")
 script = ExtResource("3_pa5pd")
-metadata/_edit_use_anchors_ = true
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
@@ -30,8 +29,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = 7.0
 offset_top = 205.0
-offset_right = 281.0
+offset_right = 288.0
 offset_bottom = 264.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -39,20 +39,23 @@ grow_vertical = 2
 [node name="PanelContainer" type="PanelContainer" parent="Control"]
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.458
-offset_right = -1.0
-offset_bottom = -0.0220032
+anchor_top = -0.847
+anchor_right = 0.488
+anchor_bottom = -0.034
+offset_top = -0.0269966
+offset_right = -0.128006
+offset_bottom = 0.00600004
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Control/PanelContainer/MarginContainer"]
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
 text = "This is a card description"
 fit_content = true

@@ -21,6 +21,7 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var lobby_prephab: PackedScene
 @export var disconected_prephab: PackedScene
 @export var end_screen: PackedScene
+@export var card_selection: PackedScene
 @export var round_end_buffer: float
 
 @export var rounds_to_win_game: int = 5
@@ -169,6 +170,20 @@ func start_new_round():
 	
 	await GameAutoload.loaded
 	GameAutoload.new_round.emit(current_map)
+	
+@rpc("call_local", "authority", "reliable")
+func start_card_selection():
+	var card_selec: CARD_SELECTION = card_selection.instantiate()
+	add_child(card_selec)
+	
+	if multiplayer.is_server():
+		change_game_state.rpc(SYNCED_GAME_STATE.CARD_SELECTION)
+		card_selec.summon_cards.rpc(randi())
+	
+	
+	
+	
+		
 		
 func _server_set_spawn_points(map: map_class):
 	var shuffled_spawn_points: Array[Vector2] = GameAutoload.shuffle_array(map.spawn_points)

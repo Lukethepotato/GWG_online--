@@ -43,8 +43,7 @@ func create_timer(duration: float, one_shot: bool = true) -> Timer:
 	add_child(timer)
 	timer.start()
 	
-	if one_shot == false:
-		timer.timeout.connect(destroy_timer(timer))
+	#if one_shot == false:w
 	return timer
 	
 func destroy_timer(timer: Timer):
@@ -64,7 +63,7 @@ func create_timer_ms(duration_ms: int, one_shot: bool = true) -> Timer:
 
 #meant to only be called and received from server
 func get_random_map_index() -> int:
-	var new_map_int = randf_range(0, game_tree_node.all_map_resources.size() -1)
+	var new_map_int = randf_range(0, all_maps.size() -1)
 	return new_map_int
 	
 func get_player_from_PID(search_PID: int, tree: SceneTree) -> PLAYER:

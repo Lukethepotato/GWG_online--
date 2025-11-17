@@ -78,7 +78,7 @@ func _on_start_game_pressed():
 @rpc("authority","call_local")
 func server_started_game(random_map_index: int):
 	NetworkAutoload.lock_lobby()
-	GameAutoload.game_started.emit(GameAutoload.game_tree_node.all_map_resources[random_map_index])
+	GameAutoload.game_started.emit(GameAutoload.all_maps[random_map_index])
 	GameAutoload.game_tree_node.change_game_state(GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME)
 	
 	if multiplayer.is_server():

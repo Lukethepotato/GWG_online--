@@ -4,29 +4,40 @@ class_name CARD_PREPHAB
 @export var card_button: CARD_BUTTON
 @export var desc_text: RichTextLabel
 
+var card_selection_ref: CARD_SELECTION
 var card_resource: Card 
 var tween_finished: bool = false
+
+var UID: int
 
 func _ready() -> void:
 	card_button.pressed.connect(on_card_selected)
 
-func initialize(_card_resource: Card, target_pos: Vector2):
+func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELECTION, UID_set: int):
 	desc_text.text = _card_resource.general_desc
 	card_button.icon = _card_resource.card_art
 	card_resource = _card_resource
+	card_selection_ref = card_selec
+	UID = UID_set
+	
+	name = "card: " + str(UID)
 	
 	tween_to_pos(target_pos)
 
 func on_card_selected():
 	if tween_finished == false:
 		return
+	
+	
 	# should disable all button stuff if its not your turn to select cards
+	
 	add_card_perks.rpc(multiplayer.get_unique_id())
+	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID)
 	
 	
 @rpc("call_local","reliable","any_peer")
 func add_card_perks(PID: int):
-	var tree = GameAutoload.game_tree_node
+	var tree = GameAutoload.game_tree_node.get_tree()
 	var player: PLAYER = GameAutoload.get_player_from_PID(PID, tree)
 	var gun: GUN = player.gun_refrence 
 	
@@ -42,7 +53,19 @@ func add_card_perks(PID: int):
 		
 	for bullet_perk in card_resource.bullet_perks:
 		bullet_perk_container.add_perk(bullet_perk)
+
+@rpc("call_local", "reliable","any_peer")		
+func card_selected_network_wide(PID:int,selected_UID: int):
+	if UID != selected_UID:
+		return
+	card_selection_ref.player_selected_card.emit(PID)
+	var tween = create_tween()
+	tween.tween_property(self, "position:y", 500, 0.35)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_OUT)
 		
+	await tween_finished
+	queue_free()		
 	
 func tween_to_pos(target_pos: Vector2):
 	position.x = -200

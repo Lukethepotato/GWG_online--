@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Card" load_steps=3 format=3 uid="uid://dmonbegupnabo"]
 
-[ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="1_8him6"]
-[ext_resource type="Texture2D" uid="uid://wh5tvr6v8jm8" path="res://art/images (2).jpg" id="1_hxaa3"]
+[ext_resource type="Script" path="res://Resources/cards/card.gd" id="1_8him6"]
+[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_hxaa3"]
 
 [resource]
 script = ExtResource("1_8him6")
@@ -20,4 +20,3 @@ general_desc = "this card description aint done blud..."
 bullet_perks = Array[PackedScene]([])
 gun_perks = Array[PackedScene]([])
 passive_perks = Array[PackedScene]([])
-metadata/_custom_type_script = "uid://bidylfh46irwd"
