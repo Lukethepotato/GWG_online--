@@ -1,10 +1,10 @@
+RichTextLabel
 AnimationPlayer
 Panel
 Control
 Marker2D
 VBoxContainer
 PanelContainer
-RichTextLabel
 MarginContainer
 Button
 Sprite2D
@@ -12,4 +12,3 @@ ColorRect
 Node2D
 SubViewport
 SubViewportContainer
-CanvasLayer

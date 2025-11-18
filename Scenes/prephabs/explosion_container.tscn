@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dkq3ti8ulhpde" path="res://scripts/zone_draw.gd" id="2_r2232"]
 [ext_resource type="Texture2D" uid="uid://bl4554ofvpd8k" path="res://art/white_circle_scaled_10x (1).png" id="4_8h0d7"]
 [ext_resource type="Texture2D" uid="uid://bxsg4xl1xx7jl" path="res://art/Sprite-0001.png" id="5_32n7g"]
-[ext_resource type="Shader" path="res://Shaders/Explosion.gdshader" id="6_acgmg"]
+[ext_resource type="Shader" uid="uid://b6vwrlpju5xc4" path="res://Shaders/Explosion.gdshader" id="6_acgmg"]
 [ext_resource type="Texture2D" uid="uid://bu14iehu0fmxy" path="res://art/white circle.png" id="6_icb0d"]
 
 [sub_resource type="Curve" id="Curve_ksny7"]

@@ -96,14 +96,14 @@ func on_round_win(round_winner: int):
 		#winning_player.game_stats["ROUNDS_WON"] +=1
 		
 	teams[round_winner]["ROUNDS_WON"] += 1
+	if multiplayer.is_server():
+		update_team_standings.rpc()
 	
 	if teams[round_winner]["ROUNDS_WON"] >= rounds_to_win_game:
 		if multiplayer.is_server():
 			
 			on_game_over.rpc()
 	else:
-		if multiplayer.is_server():
-			update_team_standings.rpc()
 		
 		var buffer = GameAutoload.create_timer(round_end_buffer, true)
 		await buffer.timeout
@@ -217,9 +217,13 @@ func start_card_selection():
 	var card_selec: CARD_SELECTION = card_selection.instantiate()
 	add_child(card_selec)
 	
+	
 	if multiplayer.is_server():
 		change_game_state.rpc(SYNCED_GAME_STATE.CARD_SELECTION)
-		card_selec.summon_cards.rpc(randi())
+		card_selec.selection_initialize.rpc(randf())
+		#I removed this from here and put it in the card selection
+		# so I can make sure the intro plays
+		# card_selec.summon_cards.rpc(randi())
 	
 	
 	

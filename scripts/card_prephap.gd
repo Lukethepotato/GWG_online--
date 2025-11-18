@@ -28,7 +28,8 @@ func on_card_selected():
 	if tween_finished == false:
 		return
 	
-	
+	if card_selection_ref.player_order[0] != multiplayer.get_unique_id():
+		return
 	# should disable all button stuff if its not your turn to select cards
 	
 	add_card_perks.rpc(multiplayer.get_unique_id())

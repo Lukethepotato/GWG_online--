@@ -36,7 +36,6 @@ disconected_prephab = ExtResource("7_h4fw4")
 end_screen = ExtResource("8_ldgsr")
 card_selection = ExtResource("8_ewbju")
 round_end_buffer = 2.0
-rounds_to_win_game = 2
 player_UI = ExtResource("9_1phco")
 
 [node name="hitstop man" type="Node2D" parent="."]

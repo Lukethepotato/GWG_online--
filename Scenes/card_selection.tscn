@@ -30,58 +30,6 @@ shader_parameter/cloud_color_shiftx = 0.0
 shader_parameter/cloud_color_shifty = 0.0
 shader_parameter/background_color = Color(0.0878595, 8.94811e-05, 0.157604, 1)
 
-[sub_resource type="Animation" id="Animation_8sp6f"]
-resource_name = "intro"
-length = 2.6095
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 0,
-"values": []
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 2.2),
-"transitions": PackedFloat32Array(0.116629, 0.116629),
-"update": 0,
-"values": [Vector2(-674.333, 0), Vector2(0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material:shader_parameter/speedy")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(-0.133333, 2.03333),
-"transitions": PackedFloat32Array(0.258817, 0.258817),
-"update": 0,
-"values": [0.1, 0.0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(2.19667),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [SubResource("ShaderMaterial_26osq")]
-}
-
 [sub_resource type="Animation" id="Animation_26osq"]
 length = 0.001
 tracks/0/type = "value"
@@ -173,6 +121,58 @@ tracks/1/keys = {
 "values": [Vector2(0, 0), Vector2(-0.175, -0.175), Vector2(444, -0.175)]
 }
 
+[sub_resource type="Animation" id="Animation_8sp6f"]
+resource_name = "intro"
+length = 2.6095
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.2),
+"transitions": PackedFloat32Array(0.116629, 0.116629),
+"update": 0,
+"values": [Vector2(-674.333, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material:shader_parameter/speedy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-0.133333, 2.03333),
+"transitions": PackedFloat32Array(0.258817, 0.258817),
+"update": 0,
+"values": [0.1, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2.19667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_26osq")]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8i3rm"]
 _data = {
 &"RESET": SubResource("Animation_26osq"),
@@ -180,10 +180,12 @@ _data = {
 &"intro": SubResource("Animation_8sp6f")
 }
 
-[node name="Card Selection" type="CanvasLayer"]
+[node name="Card Selection" type="CanvasLayer" node_paths=PackedStringArray("animation_player", "display_text")]
 layer = 3
 script = ExtResource("1_fitbn")
 card_prephab = ExtResource("2_mmoc0")
+animation_player = NodePath("AnimationPlayer")
+display_text = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel")
 start_pos = Vector2(0, 50)
 x_sep = 170.0
 
@@ -217,9 +219,25 @@ metadata/_edit_use_anchors_ = true
 [node name="Panel" type="Panel" parent="SubViewportContainer/SubViewport/Control"]
 material = SubResource("ShaderMaterial_26osq")
 layout_mode = 0
-offset_right = 643.0
+offset_left = -674.333
+offset_right = -31.333
 offset_bottom = 360.0
 pivot_offset = Vector2(304.04, 171.94)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 273.0
+offset_right = 637.0
+offset_bottom = 338.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "Jesus's turn"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(-21, 568)

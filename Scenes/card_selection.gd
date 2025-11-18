@@ -2,6 +2,8 @@ extends CanvasLayer
 class_name CARD_SELECTION
 
 @export var card_prephab: PackedScene
+@export var animation_player: AnimationPlayer
+@export var display_text: RichTextLabel
 
 @export_group("Card Positioning")
 @export var start_pos: Vector2
@@ -19,14 +21,28 @@ func _ready() -> void:
 	
 	
 	player_selected_card.connect(on_player_selected_card)
+	display_text.hide()
 	#emmited from prephab
+
+@rpc("authority","call_local","reliable")	
+func selection_initialize(seed: int):
+	animation_player.play("intro")
+	await animation_player.animation_finished
+	summon_cards(seed)
 	
-@rpc("authority","call_local","reliable")
+	var text_timer = GameAutoload.create_timer(2,true)
+	await text_timer.timeout
+	
+	display_text.show()
+	set_display_text(player_order[0])
+	
+@rpc("authority","call_local","reliable")	
 func summon_cards(seed: int):
-	var player_amount = get_tree().get_nodes_in_group("player_nodes")
+	MPLogger.print_info("CARD_SELECTION: summon cards")
+	set_player_order()
 	
 	var index: int = 0
-	for player in player_amount:
+	for PID in player_order:
 		# here you would draw a rand card from their remaing deck
 		var card_resource = get_random_card(seed + index)
 		
@@ -38,6 +54,22 @@ func summon_cards(seed: int):
 		card.initialize(card_resource, target_pos, self, (seed + index))
 		
 		index += 1
+	
+func set_player_order():
+	MPLogger.print_info("CARD_SELECTION: set player order")
+	var game_tree: GAME = GameAutoload.game_tree_node
+	
+	#goes from best to worst (first to last)
+	var team_standings: Array[int] = game_tree.team_stats["STANDINGS"].duplicate()
+	#now this will go from worst to best
+	team_standings.reverse()
+	
+	for team in team_standings:
+		for PID in game_tree.teams[team]["TEAM_PLAYERS_PIDS"]:
+			player_order.append(PID)
+		
+	# making it so winner doesnt get to choose
+	player_order.remove_at(player_order.size()-1)
 		
 func get_random_card(seed: int) -> Card:
 	# Set the seed for deterministic randomness
@@ -51,5 +83,39 @@ func get_random_card(seed: int) -> Card:
 	
 	return card_resource
 	
+func set_display_text(PID:int):
+	if PID != multiplayer.get_unique_id():
+		display_text.text = get_player_net_name(PID) + " is choosing"	
+	else:
+		display_text.text = "YOU are choosing"
+	
+func get_player_net_name(PID: int) -> String:
+	var player: PLAYER = GameAutoload.get_player_from_PID(PID,get_tree())
+	
+	var net_name = player.steam_stats["NAME"]
+	return net_name
+	
 func on_player_selected_card(PID: int):
+	player_order.remove_at(0)
 	players_complete += 1
+	
+	if player_order.size() > 0:
+		set_display_text(player_order[0])
+	# the amount of players that need to select a card
+	var players_to_complete: int = get_tree().get_nodes_in_group("player_nodes").size() -1
+	if players_complete == players_to_complete:
+		if multiplayer.is_server():
+			exit_selection.rpc()
+		
+@rpc("authority","call_local","reliable")
+func exit_selection():
+	animation_player.play("exit")
+	if multiplayer.is_server():
+		GameAutoload.game_tree_node.start_new_round.rpc()
+		
+	await animation_player.animation_finished
+	
+	var queue_timer = GameAutoload.create_timer(.2,true)
+	await queue_timer.timeout
+	
+	queue_free()
