@@ -65,7 +65,7 @@ func card_selected_network_wide(PID:int,selected_UID: int):
 		.set_trans(Tween.TRANS_BACK)\
 		.set_ease(Tween.EASE_OUT)
 		
-	await tween_finished
+	await tween.finished
 	queue_free()		
 	
 func tween_to_pos(target_pos: Vector2):

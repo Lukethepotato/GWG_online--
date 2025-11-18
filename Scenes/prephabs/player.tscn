@@ -1225,6 +1225,7 @@ speed_scale = 0.5
 movie_quit_on_finish = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+visible = false
 
 [node name="on player UI" type="Control" parent="."]
 light_mask = 2

@@ -116,17 +116,9 @@ func _ready() -> void:
 		
 	if stats["PID"] == multiplayer.get_unique_id():
 		PersonalAutoload.governed_player = self
-		NetworkAutoload.peer_connected.connect(_on_peer_connected)
-		match NetworkAutoload.active_network_type:
-			
-			NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
-				
-				steam_stats["NAME"] = Steam.getPersonaName()
-				steam_stats["PROFILE"] = Steam.AVATAR_MEDIUM
-			NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.ENET:
-				steam_stats["NAME"] = name # PID
-				steam_stats["PROFILE"] = null
-				
+		NetworkAutoload.peer_connected.connect(_on_peer_connected)				
+		_set_steam_stats()
+		send_steam_stats_on_join.rpc(stats["PID"], steam_stats)		
 		
 		animation_changed.connect(sync_remote_puppet_animation.rpc)
 	
@@ -135,10 +127,16 @@ func _ready() -> void:
 	
 		MPLogger.print_info("PLAYER: player spawned with multiplayer ID: " + name)
 		
+@rpc("call_remote", "any_peer", "reliable")
+func send_steam_stats_on_join(PID: int, _steam_stats: Dictionary):
+	if stats["PID"] == PID:
+		steam_stats = _steam_stats
 	
 func _on_peer_connected(PID):
 	_on_player_join_sync_stats.rpc_id(PID, stats, game_stats, team_key_refrence, steam_stats)
 		
+		
+
 #called when player joined on new players device
 #called from all players already in the game	
 @rpc("call_remote", "any_peer", "reliable")
