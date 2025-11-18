@@ -13,6 +13,9 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : 0, "KEY": 2},
 	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : 0, "KEY": 3},
 ]
+@export var team_stats: Dictionary = {
+	"STANDINGS": [0]
+}
 
 
 #not meant to be changed in code
@@ -99,6 +102,8 @@ func on_round_win(round_winner: int):
 			
 			on_game_over.rpc()
 	else:
+		if multiplayer.is_server():
+			update_team_standings.rpc()
 		
 		var buffer = GameAutoload.create_timer(round_end_buffer, true)
 		await buffer.timeout
@@ -108,6 +113,41 @@ func on_round_win(round_winner: int):
 		add_child(round_win_screen)
 		round_win_screen.initailize(round_winner)
 		GameAutoload.round_end.emit(round_winner)
+
+@rpc("authority","call_local","reliable")
+func update_team_standings():
+	var standings: Array[int] = []
+	
+	# Create array of team indices [0, 1, 2, 3]
+	for i in range(teams.size()):
+		standings.append(i)
+	
+	# Sort indices based on rounds won (deterministic tiebreaker)
+	standings.sort_custom(func(a, b):
+		var team_a = teams[a]
+		var team_b = teams[b]
+		
+		# Primary: Most rounds won
+		if team_a["ROUNDS_WON"] != team_b["ROUNDS_WON"]:
+			return team_a["ROUNDS_WON"] > team_b["ROUNDS_WON"]
+		
+		# Tiebreaker 1: Team with more players (more challenging win)
+		if team_a["TEAM_PLAYERS_PIDS"].size() != team_b["TEAM_PLAYERS_PIDS"].size():
+			return team_a["TEAM_PLAYERS_PIDS"].size() < team_b["TEAM_PLAYERS_PIDS"].size()
+		
+		# Tiebreaker 2: Use KEY (deterministic, same on all clients)
+		return team_a["KEY"] < team_b["KEY"]
+	)
+	
+	# Store in team_stats
+	team_stats["STANDINGS"] = standings
+	
+	# Debug print
+	print("\n=== TEAM STANDINGS ===")
+	for rank in range(standings.size()):
+		var team_idx = standings[rank]
+		var team = teams[team_idx]
+		print("%d. %s - %d rounds won" % [rank + 1, team["TEAM_NAME"], team["ROUNDS_WON"]])
 	
 @rpc("authority","call_local","reliable")
 func on_game_over():
@@ -152,6 +192,7 @@ func initiate_rematch(keep_stats: bool):
 func reset_team_stats_on_rematch():
 	for i in teams:
 		i["ROUNDS_WON"] = 0
+	team_stats["STANDINGS"].clear()
 	
 
 @rpc("call_local", "authority", "reliable")

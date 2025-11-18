@@ -1,7 +1,8 @@
+AnimationPlayer
+Panel
 Control
 Marker2D
 VBoxContainer
-Panel
 PanelContainer
 RichTextLabel
 MarginContainer

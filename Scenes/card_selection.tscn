@@ -1,7 +1,184 @@
-[gd_scene load_steps=3 format=3 uid="uid://b4hd0gv6ds355"]
+[gd_scene load_steps=9 format=3 uid="uid://b4hd0gv6ds355"]
 
 [ext_resource type="Script" uid="uid://2tv52tnpeuw2" path="res://Scenes/card_selection.gd" id="1_fitbn"]
 [ext_resource type="PackedScene" uid="uid://c4i4osoc1ap6b" path="res://Scenes/prephabs/Card Prephab.tscn" id="2_mmoc0"]
+[ext_resource type="Shader" uid="uid://cghnd21hmsd33" path="res://Scenes/star_sky.gdshader" id="3_8sp6f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_26osq"]
+shader = ExtResource("3_8sp6f")
+shader_parameter/density = 150.0
+shader_parameter/layer_parascale = 2
+shader_parameter/speedx = 0.2
+shader_parameter/speedy = 1.2
+shader_parameter/star_horizontal_wave = 0.3
+shader_parameter/star_size = 4.2
+shader_parameter/twinkle_effect = 1.0
+shader_parameter/twinkle_speed = 0.3
+shader_parameter/fbm_strength = 0.12
+shader_parameter/fbm_mix = 0.07
+shader_parameter/fbm_freq = 4.0
+shader_parameter/fbm_amp = 1.5
+shader_parameter/fbm_speed = 5.0
+shader_parameter/warp_scale = 2.0
+shader_parameter/cloud_freq = 40.0
+shader_parameter/cloud_amp = 0.02
+shader_parameter/cloud_speed = 5.0
+shader_parameter/cloud_color_ci1 = 0.75
+shader_parameter/cloud_color_ci2 = 0.76
+shader_parameter/cloud_color_ci3 = 0.9
+shader_parameter/cloud_color_shiftx = 0.0
+shader_parameter/cloud_color_shifty = 0.0
+shader_parameter/background_color = Color(0.0878595, 8.94811e-05, 0.157604, 1)
+
+[sub_resource type="Animation" id="Animation_8sp6f"]
+resource_name = "intro"
+length = 2.6095
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.2),
+"transitions": PackedFloat32Array(0.116629, 0.116629),
+"update": 0,
+"values": [Vector2(-674.333, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material:shader_parameter/speedy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-0.133333, 2.03333),
+"transitions": PackedFloat32Array(0.258817, 0.258817),
+"update": 0,
+"values": [0.1, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2.19667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_26osq")]
+}
+
+[sub_resource type="Animation" id="Animation_26osq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material:shader_parameter/speedy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_26osq")]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8i3rm"]
+resource_name = "exit"
+length = 1.394
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.466667, 0.733333),
+"transitions": PackedFloat32Array(19.6983, 19.6983, 19.6983),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(-0.175, -0.175), Vector2(-0.175, -0.175)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.733333, 1.36667),
+"transitions": PackedFloat32Array(1, 23.4254, 23.4254),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-0.175, -0.175), Vector2(444, -0.175)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8i3rm"]
+_data = {
+&"RESET": SubResource("Animation_26osq"),
+&"exit": SubResource("Animation_8i3rm"),
+&"intro": SubResource("Animation_8sp6f")
+}
 
 [node name="Card Selection" type="CanvasLayer"]
 layer = 3
@@ -30,9 +207,24 @@ render_target_update_mode = 4
 
 [node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SubViewportContainer/SubViewport/Control"]
+material = SubResource("ShaderMaterial_26osq")
+layout_mode = 0
+offset_right = 643.0
+offset_bottom = 360.0
+pivot_offset = Vector2(304.04, 171.94)
 
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(-21, 568)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_8i3rm")
+}

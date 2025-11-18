@@ -7,6 +7,7 @@ class_name CARD_SELECTION
 @export var start_pos: Vector2
 @export var x_sep: float
 
+var player_order: Array[int]
 var players_complete: int = 0
 signal player_selected_card(PID: int)
 
@@ -30,7 +31,7 @@ func summon_cards(seed: int):
 		var card_resource = get_random_card(seed + index)
 		
 		var card: CARD_PREPHAB = card_prephab.instantiate()
-		$SubViewportContainer/SubViewport.add_child(card)
+		$SubViewportContainer/SubViewport/Control.add_child(card)
 		
 		var target_pos_x = start_pos.x + (x_sep * index)
 		var target_pos = Vector2(target_pos_x,  start_pos.y)
