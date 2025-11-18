@@ -1,7 +1,10 @@
-[gd_resource type="Resource" script_class="Card" load_steps=3 format=3 uid="uid://dmonbegupnabo"]
+[gd_resource type="Resource" script_class="Card" load_steps=6 format=3 uid="uid://dmonbegupnabo"]
 
+[ext_resource type="PackedScene" uid="uid://0caugfg6k7oy" path="res://Scenes/perks/passive/passive perk preset.tscn" id="1_5yp5m"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="1_8him6"]
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_hxaa3"]
+[ext_resource type="PackedScene" uid="uid://dr5v41raa2s5n" path="res://Scenes/perks/gun/gun perk preset.tscn" id="3_laqjk"]
+[ext_resource type="PackedScene" uid="uid://chhkr7mkvfmrx" path="res://Scenes/perks/bullet/bullet_perk_preset.tscn" id="4_jl43v"]
 
 [resource]
 script = ExtResource("1_8him6")
@@ -17,6 +20,6 @@ stat_mods = Array[Dictionary]([{
 "Spread": 0.0
 }])
 general_desc = "this card description aint done blud..."
-bullet_perks = Array[PackedScene]([])
-gun_perks = Array[PackedScene]([])
-passive_perks = Array[PackedScene]([])
+bullet_perks = Array[PackedScene]([ExtResource("4_jl43v")])
+gun_perks = Array[PackedScene]([ExtResource("3_laqjk")])
+passive_perks = Array[PackedScene]([ExtResource("1_5yp5m")])

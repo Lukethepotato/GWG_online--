@@ -30,7 +30,7 @@ func selection_initialize(seed: int):
 	await animation_player.animation_finished
 	summon_cards(seed)
 	
-	var text_timer = GameAutoload.create_timer(2,true)
+	var text_timer = GameAutoload.create_timer(.5,true)
 	await text_timer.timeout
 	
 	display_text.show()

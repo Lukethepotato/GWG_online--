@@ -1,38 +1,42 @@
-extends Node
+extends Node2D
 class_name BULLET_PERK_CONTAINER
 
 var perk_storage: Array[PackedScene]
 
-func ready():
-	pass
 	
 # this just adds the perks to storage
 # not meant to count stacks or any of that here
 # thats for on bullet TEMP container to do
 
 # done network wide on correct player through CARD_PREPHAB
+
 func add_perk( perk: PackedScene):
-	perk_storage.append(perk_storage)
+	perk_storage.append(perk)
 	
 func transfer_perks(bullet: Node):
 	for perk_scene in perk_storage:
 		var new_perk: BULLET_PERK = perk_scene.instantiate()
 		
+		#if !(new_perk is BULLET_PERK):
+			#MPLogger.print_error("Wrong perk type put on card")
+			#
 		var new_OFA_type = new_perk.OFA_type
 		
 		# STACK CHECKING
-		for perk_: BULLET_PERK in bullet.get_children():
+		var bullet_TEMP_con = bullet.find_child("Bullet TEMP Perk Container")
+		
+		for perk_: BULLET_PERK in bullet_TEMP_con.get_children():
 			if perk_.perk_name == new_perk.perk_name:
 				perk_.remove_perk()
 				new_perk.stacks += 1
 		
 		# CHECKING FOR PERKS THAT TAKE UP SAME OFA TYPE TO REMOVE
-		for _perk: BULLET_PERK in bullet.get_children():
+		for _perk: BULLET_PERK in bullet_TEMP_con.get_children():
 			if _perk.OFA_type == new_OFA_type && _perk.OFA_type != "":
 				_perk.remove_perk()
 				
 		
-		bullet.find_child("Bullet TEMP Perk Container").add_child(new_perk)
+		bullet_TEMP_con.add_child(new_perk)
 	
 		
 		

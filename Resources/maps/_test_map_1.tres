@@ -7,7 +7,7 @@
 script = ExtResource("1_nrsny")
 map_name = "_test_map_1"
 map_prephab_parts = Array[PackedScene]([ExtResource("1_o52xr")])
-spawn_points = Array[Vector2]([Vector2(118, 133), Vector2(590, 133), Vector2(344, 428), Vector2(146, 367), Vector2(600, 333)])
+spawn_points = Array[Vector2]([Vector2(118, 133), Vector2(590, 133), Vector2(344, 428), Vector2(146, 367), Vector2(600, 333), Vector2(374, 272), Vector2(222, 271), Vector2(541, 268)])
 background_color = Color(0, 0, 0, 1)
 announcer_lines = Array[AudioStreamMP3]([])
 metadata/_custom_type_script = "uid://yf8klyf8y8r7"

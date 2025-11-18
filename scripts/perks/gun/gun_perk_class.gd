@@ -41,7 +41,7 @@ var stacks: int = 1
 	},
 }
 
-@export var OFA_stat_type: String #if not "",
+@export var OFA_type: String #if not "",
 # when added will remove all other perks of this type
 
 

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dtxf63mcxt1tf" path="res://Scenes/prephabs/bullet_break_particles.tscn" id="2_lknym"]
 [ext_resource type="Texture2D" uid="uid://v8rrthb6vkjy" path="res://art/bullets/size#3.png" id="2_pocgc"]
 [ext_resource type="Script" uid="uid://bi40be1vq7hd2" path="res://Scenes/prephabs/object_uid_setter.gd" id="4_h4u7t"]
-[ext_resource type="Script" path="res://Scenes/prephabs/bullet_perk_temp_contan.gd" id="5_514sg"]
+[ext_resource type="Script" uid="uid://ut7ha3bkvxao" path="res://Scenes/prephabs/bullet_perk_temp_contan.gd" id="5_514sg"]
 [ext_resource type="Script" uid="uid://b5y47n875cxt1" path="res://Scenes/prephabs/bullet_spawn_stat_getter.gd" id="6_514sg"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cah7h"]
