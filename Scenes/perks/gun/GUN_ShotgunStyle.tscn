@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://dllgewkwawf8n"]
+
+[ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_rneq4"]
+
+[node name="GUN_ShotgunStyle" type="Node2D"]
+script = ExtResource("1_rneq4")
+perk_name = "GUN_ShotgunStyle"
+round_start_stat_mod = {
+"CHAMBER_SIZE": -4,
+"FIRE_COOLDOWN": 0.5,
+"FIRE_POINT_NUM": 3,
+"RELOAD_TIME": 0.75,
+"SPAWN_BULLET_DAMAGE": 0,
+"SPAWN_BULLET_SPEED": 0.0,
+"SPREAD": 100
+}

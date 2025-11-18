@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwnef2na7yl07"]
+
+[ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_pudxj"]
+
+[node name="GUN_SniperStyle" type="Node2D"]
+script = ExtResource("1_pudxj")
+perk_name = "GUN_SniperStyle"
+round_start_stat_mod = {
+"CHAMBER_SIZE": -5,
+"FIRE_COOLDOWN": 0.2,
+"FIRE_POINT_NUM": 0,
+"RELOAD_TIME": 1.5,
+"SPAWN_BULLET_DAMAGE": 0,
+"SPAWN_BULLET_SPEED": 0.0,
+"SPREAD": -25
+}

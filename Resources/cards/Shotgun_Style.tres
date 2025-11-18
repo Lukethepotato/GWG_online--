@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://dv3pge3cbmapn"]
+
+[ext_resource type="PackedScene" uid="uid://4l4kue2801ng" path="res://Scenes/perks/bullet/BULLET_ShotgunStyle.tscn" id="1_vcwc2"]
+[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="2_pwcth"]
+[ext_resource type="PackedScene" uid="uid://dllgewkwawf8n" path="res://Scenes/perks/gun/GUN_ShotgunStyle.tscn" id="3_767yj"]
+[ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="5_ft1nv"]
+
+[resource]
+script = ExtResource("5_ft1nv")
+card_name = "Shotgun Style"
+card_art = ExtResource("2_pwcth")
+negitive_stats = Array[String](["Damage", "Speed", "Spread"])
+stat_mods = Array[Dictionary]([{
+"Damage": "-2",
+"Delay": "",
+"Fire Points": "+3",
+"Size": "",
+"Speed": "a little less",
+"Spread": "alot more"
+}])
+general_desc = "Makes your gun shoot like a shotgun"
+bullet_perks = Array[PackedScene]([ExtResource("1_vcwc2")])
+gun_perks = Array[PackedScene]([ExtResource("3_767yj")])
+passive_perks = Array[PackedScene]([])

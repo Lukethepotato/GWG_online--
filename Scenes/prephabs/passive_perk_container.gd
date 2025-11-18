@@ -11,6 +11,12 @@ func add_perk( _perk: PackedScene):
 	
 	var new_OFA_type = new_perk.OFA_type
 	
+	for perk_: PASSIVE_PERK in get_children():
+		if perk_.perk_name == new_perk.perk_name:
+			perk_.stacks +=1
+			new_perk.queue_free()
+			return
+	
 
 	for perk: PASSIVE_PERK in get_children():
 		if perk.OFA_type == new_OFA_type:

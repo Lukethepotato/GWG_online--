@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://4l4kue2801ng"]
+
+[ext_resource type="Script" uid="uid://bw5jeuohwvjwf" path="res://scripts/perks/bullet/bullet_perk_class.gd" id="1_iv835"]
+
+[node name="BULLET_ShotgunStyle" type="Node2D"]
+script = ExtResource("1_iv835")
+perk_name = "BULLET_ShotgunStyle"
+spawn_stat_mod = {
+"DAMAGE": -1,
+"MAX_BOUNCES": 0,
+"PUSH_BACK": 0.0,
+"SPEED": -50.0,
+"SPEED_CHANGE": 0.0
+}

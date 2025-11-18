@@ -27,16 +27,17 @@ func transfer_perks(bullet: Node):
 		
 		for perk_: BULLET_PERK in bullet_TEMP_con.get_children():
 			if perk_.perk_name == new_perk.perk_name:
-				perk_.remove_perk()
-				new_perk.stacks += 1
+				perk_.stacks +=1
+				new_perk.queue_free()
+				return
 		
 		# CHECKING FOR PERKS THAT TAKE UP SAME OFA TYPE TO REMOVE_
 		for _perk: BULLET_PERK in bullet_TEMP_con.get_children():
 			if _perk.OFA_type == new_OFA_type && _perk.OFA_type != "":
-				_perk.remove_perk()
+				_perk.queue_free()
 				
-		
-		bullet_TEMP_con.add_child(new_perk)
+		if new_perk != null:
+			bullet_TEMP_con.add_child(new_perk)
 	
 		
 		

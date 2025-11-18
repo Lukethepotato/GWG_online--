@@ -1,25 +1,22 @@
-[gd_resource type="Resource" script_class="Card" load_steps=6 format=3 uid="uid://dmonbegupnabo"]
+[gd_resource type="Resource" script_class="Card" load_steps=3 format=3 uid="uid://dmonbegupnabo"]
 
-[ext_resource type="PackedScene" uid="uid://0caugfg6k7oy" path="res://Scenes/perks/passive/passive perk preset.tscn" id="1_5yp5m"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="1_8him6"]
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_hxaa3"]
-[ext_resource type="PackedScene" uid="uid://dr5v41raa2s5n" path="res://Scenes/perks/gun/gun perk preset.tscn" id="3_laqjk"]
-[ext_resource type="PackedScene" uid="uid://chhkr7mkvfmrx" path="res://Scenes/perks/bullet/bullet_perk_preset.tscn" id="4_jl43v"]
 
 [resource]
 script = ExtResource("1_8him6")
-card_name = "PRESET"
+card_name = "Card_Preset"
 card_art = ExtResource("1_hxaa3")
-stat_labels = Array[String]([])
+negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
-"Damage": 0,
-"Delay": 0.0,
-"Fire Points": 0,
-"Size": 0,
-"Speed": 0.0,
-"Spread": 0.0
+"Damage": "",
+"Delay": "",
+"Fire Points": "",
+"Size": "",
+"Speed": "",
+"Spread": ""
 }])
-general_desc = "this card description aint done blud..."
-bullet_perks = Array[PackedScene]([ExtResource("4_jl43v")])
-gun_perks = Array[PackedScene]([ExtResource("3_laqjk")])
-passive_perks = Array[PackedScene]([ExtResource("1_5yp5m")])
+general_desc = "this is a card preset"
+bullet_perks = Array[PackedScene]([])
+gun_perks = Array[PackedScene]([])
+passive_perks = Array[PackedScene]([])

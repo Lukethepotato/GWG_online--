@@ -18,14 +18,15 @@ class_name Card
 
 # Bullet Damage +5
 
-@export var stat_labels: Array[String]
+@export var negitive_stats: Array[String] # if the stat mod dict key is in this array
+# will put red rich text effect on it else green
 @export var stat_mods: Array[Dictionary] = [{
-	"Damage": 0,
-	"Spread": 0.0,
-	"Speed": 0.0,
-	"Fire Points": 0,
-	"Delay": 0.0,
-	"Size": 0,
+	"Damage" : "",
+	"Spread": "",
+	"Speed": "",
+	"Fire Points": "",
+	"Delay": "",
+	"Size": "",
 }]
 
 @export_multiline var general_desc: String = "this card description aint done blud..."

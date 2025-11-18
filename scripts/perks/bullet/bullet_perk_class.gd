@@ -36,8 +36,11 @@ func get_stat_mod() -> Dictionary:
 func get_OFA_stat_mod()-> Dictionary:
 	return OFA_stat_mod
 	
-func remove_perk():
-	queue_free()
+#func remove_perk():
+	#queue_free()
+	
+#im just quefreeing if I need to I will re add this
+# but it just made things more confusing
 
 
 func on_stats_set():

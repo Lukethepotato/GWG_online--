@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://57drl1tgv3st"]
+
+[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_6p74a"]
+[ext_resource type="PackedScene" uid="uid://ct4g3hpdjnlr3" path="res://Scenes/perks/bullet/BULLET_SmgStyle.tscn" id="1_kvmrb"]
+[ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_xmxof"]
+[ext_resource type="PackedScene" uid="uid://cho1bkgqx5g5o" path="res://Scenes/perks/gun/GUN_SmgStyle.tscn" id="3_h5jj8"]
+
+[resource]
+script = ExtResource("2_xmxof")
+card_name = "SMG Style"
+card_art = ExtResource("1_6p74a")
+negitive_stats = Array[String](["Bullet Damage", "Reload Time"])
+stat_mods = Array[Dictionary]([{
+"Bullet Damage": "-2",
+"Chamber Size": "+2",
+"Fire Cooldown": "-.15 s",
+"Reload Time": "+.5 s"
+}])
+general_desc = "Makes your gun shoot more like an SMG"
+bullet_perks = Array[PackedScene]([ExtResource("1_kvmrb")])
+gun_perks = Array[PackedScene]([ExtResource("3_h5jj8")])
+passive_perks = Array[PackedScene]([])

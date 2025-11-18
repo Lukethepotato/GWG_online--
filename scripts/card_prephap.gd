@@ -21,8 +21,61 @@ func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELE
 	UID = UID_set
 	
 	name = "card: " + str(UID)
+	format_text()
 	
 	tween_to_pos(target_pos)
+	
+func format_text():
+	if not card_resource:
+		return
+	
+	var formatted_text = ""
+	
+	# Add card title as header with styling
+	formatted_text += "[center][font_size=24][outline_size=3][outline_color=black][b]" + card_resource.card_name + "[/b][/outline_color][/outline_size][/font_size][/center]\n\n"
+	
+	# Add stat modifications if they exist
+	var has_stats = false
+	for i in range(card_resource.stat_mods.size()):
+		var stat_dict = card_resource.stat_mods[i]
+		
+		for stat_key in stat_dict.keys():
+			var stat_value = stat_dict[stat_key]
+			
+			# Skip empty values
+			if stat_value == "" or stat_value == null:
+				continue
+			
+			has_stats = true
+			
+			# Determine color based on whether it's a negative stat
+			var color = "green"
+			if stat_key in card_resource.negitive_stats:
+				color = "red"
+			
+			# Format the stat line with prefix if available
+			var prefix = ""
+			if i < card_resource.stat_mods.size() and card_resource.stat_mods.size() > 0:
+				# You can add stat labels here if needed
+				prefix = ""
+			
+			# Add + sign for positive numbers
+			var value_str = str(stat_value)
+			if stat_value is float or stat_value is int:
+				if stat_value > 0 and color == "green":
+					value_str = "+" + str(stat_value)
+			
+			formatted_text += "[color=" + color + "]" + prefix + stat_key + " " + value_str + "[/color]\n"
+	
+	# Add spacing between stats and description
+	if has_stats:
+		formatted_text += "\n"
+	
+	# Add general description
+	formatted_text += card_resource.general_desc
+	
+	desc_text.text = formatted_text
+	
 
 func on_card_selected():
 	if tween_finished == false:

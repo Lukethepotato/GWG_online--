@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cbgqq17275s2b"]
+
+[ext_resource type="Script" uid="uid://bw5jeuohwvjwf" path="res://scripts/perks/bullet/bullet_perk_class.gd" id="1_kf4p2"]
+
+[node name="BULLET_PushBack" type="Node2D"]
+script = ExtResource("1_kf4p2")
+perk_name = "BULLET_PushBack"
+spawn_stat_mod = {
+"DAMAGE": 0,
+"MAX_BOUNCES": 0,
+"PUSH_BACK": 75.0,
+"SPEED": 0.0,
+"SPEED_CHANGE": 0.0
+}
