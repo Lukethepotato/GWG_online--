@@ -1,8 +1,6 @@
-extends Node2D
+extends GenericPerk
 class_name GUN_PERK
 
-var stacks: int = 1
-@export var perk_name: String
 #all these things added to stats on round start
 @export var round_start_stat_mod: Dictionary = {
 	#sets these things on bullet on spawn
@@ -42,15 +40,11 @@ var stacks: int = 1
 	},
 }
 
-@export var OFA_type: String #if not "",
-# when added will remove all other perks of this type
-
 func _ready() -> void:
+	stat_mod = round_start_stat_mod
 	if perk_name == null || perk_name == "":
 		perk_name = name
 
-func get_stat_mod() -> Dictionary:
-	return round_start_stat_mod # maybe multplied by stacks
 	
 func get_OFA_stat_mod()-> Dictionary:
 	return OFA_stat_mod

@@ -4,7 +4,6 @@
 
 [node name="GUN_ShotgunStyle" type="Node2D"]
 script = ExtResource("1_rneq4")
-perk_name = "GUN_ShotgunStyle"
 round_start_stat_mod = {
 "CHAMBER_SIZE": -4,
 "FIRE_COOLDOWN": 0.5,
@@ -12,5 +11,6 @@ round_start_stat_mod = {
 "RELOAD_TIME": 0.75,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": 100
+"SPREAD": 60
 }
+perk_name = "GUN_ShotgunStyle"

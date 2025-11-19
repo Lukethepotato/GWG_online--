@@ -4,13 +4,13 @@
 
 [node name="GUN_SniperStyle" type="Node2D"]
 script = ExtResource("1_pudxj")
-perk_name = "GUN_SniperStyle"
 round_start_stat_mod = {
 "CHAMBER_SIZE": -5,
 "FIRE_COOLDOWN": 0.2,
 "FIRE_POINT_NUM": 0,
-"RELOAD_TIME": 1.5,
+"RELOAD_TIME": 0.0,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
 "SPREAD": -25
 }
+perk_name = "GUN_SniperStyle"

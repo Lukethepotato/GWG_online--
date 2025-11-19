@@ -51,6 +51,16 @@ animations = [{
 "loop": true,
 "name": &"pistol_idle",
 "speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"sniper_fire",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"sniper_idle",
+"speed": 5.0
 }]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_08qxd"]
@@ -152,7 +162,7 @@ z_index = 1
 material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
-animation = &"pistol_idle"
+animation = &"sniper_idle"
 
 [node name="Gun Module" type="Node2D" parent="." node_paths=PackedStringArray("round_start_stat_getter")]
 script = ExtResource("5_lwck1")
@@ -255,4 +265,8 @@ base_OFA_stats = {
 "RELEASE": null,
 "RELOAD": null
 }
+}
+min_overides = {
+"CHAMBER_SIZE": 1,
+"FIRE_POINT_NUM": 1
 }

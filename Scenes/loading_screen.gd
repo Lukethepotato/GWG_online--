@@ -73,5 +73,4 @@ func instantiate_parts():
 	MPLogger.print_info("LOAD_SCREEN: emmit loaded")
 	await $AnimationPlayer.animation_finished
 	MPLogger.print_info("LOAD_SCREEN: quefree")
-	AudioParent.print_audio_state()
 	queue_free()

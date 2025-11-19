@@ -220,7 +220,7 @@ func start_card_selection():
 	
 	if multiplayer.is_server():
 		change_game_state.rpc(SYNCED_GAME_STATE.CARD_SELECTION)
-		card_selec.selection_initialize.rpc(randf())
+		card_selec.selection_initialize.rpc(randi())
 		#I removed this from here and put it in the card selection
 		# so I can make sure the intro plays
 		# card_selec.summon_cards.rpc(randi())

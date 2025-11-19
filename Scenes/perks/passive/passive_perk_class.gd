@@ -1,8 +1,6 @@
-extends Node2D
+extends GenericPerk
 class_name PASSIVE_PERK
 
-var stacks: int = 1
-#all these things added to stats on round start
 @export var round_start_stat_mod: Dictionary = {
 	"HEALTH": 0,
 	"SPEED": 0.0, 
@@ -56,22 +54,22 @@ var stacks: int = 1
 	},
 }
 
-@export var OFA_type: String = "" 
-
-func get_stat_mod() -> Dictionary:
-	return round_start_stat_mod # maybe multplied by stacks
+func _ready() -> void:
+	stat_mod = round_start_stat_mod
+	if perk_name == null || perk_name == "":
+		perk_name = name
 	
 func get_second_hand_stat_mod() -> Dictionary:
-	return sencond_hand_stat_mod
+	var stacked_stat_mod = multiply_dict_values(sencond_hand_stat_mod, stacks)
+	return stacked_stat_mod
 	
 func get_defense_mod() -> Dictionary:
-	return defense_mod
+	var stacked_stat_mod = multiply_dict_values(defense_mod, stacks)
+	return stacked_stat_mod
 	
 func get_OFA_stat_mod()-> Dictionary:
 	return OFA_stat_mod
-	
 
-	
 func _process(delta: float) -> void:
 	pass
 	

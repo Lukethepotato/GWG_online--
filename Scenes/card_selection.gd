@@ -9,6 +9,7 @@ class_name CARD_SELECTION
 @export var start_pos: Vector2
 @export var x_sep: float
 
+@export var cards_pulled_per_player: int = 3
 var player_order: Array[int]
 var players_complete: int = 0
 signal player_selected_card(PID: int)
@@ -43,17 +44,20 @@ func summon_cards(seed: int):
 	
 	var index: int = 0
 	for PID in player_order:
-		# here you would draw a rand card from their remaing deck
-		var card_resource = get_random_card(seed + index)
-		
-		var card: CARD_PREPHAB = card_prephab.instantiate()
-		$SubViewportContainer/SubViewport/Control.add_child(card)
-		
-		var target_pos_x = start_pos.x + (x_sep * index)
-		var target_pos = Vector2(target_pos_x,  start_pos.y)
-		card.initialize(card_resource, target_pos, self, (seed + index))
-		
-		index += 1
+		for i in range(0,cards_pulled_per_player):
+			# here you would draw a rand card from their remaing deck
+			
+			var card_resource = get_random_card(seed + index)
+			
+			var card: CARD_PREPHAB = card_prephab.instantiate()
+			$SubViewportContainer/SubViewport/Control.add_child(card)
+			
+			var card_count = cards_pulled_per_player * player_order.size()
+			var target_pos_x = start_pos.x + (x_sep / card_count) * index
+			var target_pos = Vector2(target_pos_x,  start_pos.y)
+			card.initialize(card_resource, target_pos, self, (seed + index))
+			
+			index += 1
 	
 func set_player_order():
 	MPLogger.print_info("CARD_SELECTION: set player order")
@@ -96,13 +100,20 @@ func get_player_net_name(PID: int) -> String:
 	return net_name
 	
 func on_player_selected_card(PID: int):
+	
+	
 	player_order.remove_at(0)
 	players_complete += 1
 	
 	if player_order.size() > 0:
 		set_display_text(player_order[0])
+		
+	var winning_team_index = GameAutoload.game_tree_node.team_stats["STANDINGS"][0]
+	var wining_team: Dictionary = GameAutoload.game_tree_node.teams[winning_team_index]
+	var wining_team_size: int = wining_team["TEAM_PLAYERS_PIDS"].size()
+	
 	# the amount of players that need to select a card
-	var players_to_complete: int = get_tree().get_nodes_in_group("player_nodes").size() -1
+	var players_to_complete: int = get_tree().get_nodes_in_group("player_nodes").size() - wining_team_size
 	if players_complete == players_to_complete:
 		if multiplayer.is_server():
 			exit_selection.rpc()

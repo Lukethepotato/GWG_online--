@@ -9,6 +9,10 @@ class_name bullet_break_particles
 func _ready() -> void:
 	turn_on_all_particles()
 	
+	var timer = GameAutoload.create_timer(5)
+	await timer.timeout
+	queue_free()
+	
 
 func _continue_bullet_momentum(bullet_speed: float, bullet_direction: float):
 	var spread = momentum_spread / (bullet_speed / speed_damp)

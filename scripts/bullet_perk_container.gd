@@ -13,7 +13,7 @@ var perk_storage: Array[PackedScene]
 func add_perk( perk: PackedScene):
 	perk_storage.append(perk)
 	
-func transfer_perks(bullet: Node):
+func transfer_perks(bullet: Bullet):
 	for perk_scene in perk_storage:
 		var new_perk: BULLET_PERK = perk_scene.instantiate()
 		
@@ -23,17 +23,19 @@ func transfer_perks(bullet: Node):
 		var new_OFA_type = new_perk.OFA_type
 		
 		# STACK CHECKING
-		var bullet_TEMP_con = bullet.find_child("Bullet TEMP Perk Container")
+		var bullet_TEMP_con = bullet.bullet_TEMP_con_ref
 		
 		for perk_: BULLET_PERK in bullet_TEMP_con.get_children():
 			if perk_.perk_name == new_perk.perk_name:
 				perk_.stacks +=1
+				MPLogger.print_info("BULLET_P_CON: found stack queue orginal")
 				new_perk.queue_free()
 				return
 		
 		# CHECKING FOR PERKS THAT TAKE UP SAME OFA TYPE TO REMOVE_
 		for _perk: BULLET_PERK in bullet_TEMP_con.get_children():
 			if _perk.OFA_type == new_OFA_type && _perk.OFA_type != "":
+				MPLogger.print_info("BULLET_P_CON: found perk of same OFA type queing orginal")
 				_perk.queue_free()
 				
 		if new_perk != null:

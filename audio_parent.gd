@@ -25,7 +25,6 @@ func _ready():
 	
 	initialized = true
 	print("AudioBusManager initialized with volumes:")
-	print_audio_state()
 
 # ========== VOLUME CONTROL FUNCTIONS ==========
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2tv52tnpeuw2" path="res://Scenes/card_selection.gd" id="1_fitbn"]
 [ext_resource type="PackedScene" uid="uid://c4i4osoc1ap6b" path="res://Scenes/prephabs/Card Prephab.tscn" id="2_mmoc0"]
-[ext_resource type="Shader" path="res://Scenes/star_sky.gdshader" id="3_8sp6f"]
+[ext_resource type="Shader" uid="uid://cghnd21hmsd33" path="res://Scenes/star_sky.gdshader" id="3_8sp6f"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_26osq"]
 shader = ExtResource("3_8sp6f")
@@ -186,8 +186,8 @@ script = ExtResource("1_fitbn")
 card_prephab = ExtResource("2_mmoc0")
 animation_player = NodePath("AnimationPlayer")
 display_text = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel")
-start_pos = Vector2(0, 50)
-x_sep = 170.0
+start_pos = Vector2(0, 20)
+x_sep = 500.0
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 anchors_preset = 15
@@ -239,7 +239,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2(-21, 568)
+position = Vector2(-32, 325)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

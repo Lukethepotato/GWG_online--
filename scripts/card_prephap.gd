@@ -3,6 +3,7 @@ class_name CARD_PREPHAB
 
 @export var card_button: CARD_BUTTON
 @export var desc_text: RichTextLabel
+@export var control_ref: Control
 
 var card_selection_ref: CARD_SELECTION
 var card_resource: Card 
@@ -12,6 +13,8 @@ var UID: int
 
 func _ready() -> void:
 	card_button.pressed.connect(on_card_selected)
+	card_button.mouse_entered.connect(on_card_hover)
+	card_button.mouse_exited.connect(on_hover_card_exit)
 
 func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELECTION, UID_set: int):
 	desc_text.text = _card_resource.general_desc
@@ -23,6 +26,8 @@ func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELE
 	name = "card: " + str(UID)
 	format_text()
 	
+	display_desc(UID, false)
+	
 	tween_to_pos(target_pos)
 	
 func format_text():
@@ -32,7 +37,7 @@ func format_text():
 	var formatted_text = ""
 	
 	# Add card title as header with styling
-	formatted_text += "[center][font_size=24][outline_size=3][outline_color=black][b]" + card_resource.card_name + "[/b][/outline_color][/outline_size][/font_size][/center]\n\n"
+	formatted_text += "[center][font_size=16][outline_size=3][outline_color=black][b]" + card_resource.card_name + "[/b][/outline_color][/outline_size][/font_size][/center]\n\n"
 	
 	# Add stat modifications if they exist
 	var has_stats = false
@@ -77,6 +82,27 @@ func format_text():
 	desc_text.text = formatted_text
 	
 
+func on_card_hover():
+	if card_selection_ref.player_order.size()<= 0:
+		return
+	if card_selection_ref.player_order[0] != multiplayer.get_unique_id():
+		return
+		
+	display_desc.rpc(UID,true)
+	
+func on_hover_card_exit():
+	if card_selection_ref.player_order.size()<= 0:
+		return
+	if card_selection_ref.player_order[0] != multiplayer.get_unique_id():
+		return
+	
+	display_desc.rpc(UID,false)
+
+@rpc("any_peer","call_local")
+func display_desc(_UID: int,display: bool):
+	if UID == _UID:
+		control_ref.visible = display
+
 func on_card_selected():
 	if tween_finished == false:
 		return
@@ -84,7 +110,7 @@ func on_card_selected():
 	if card_selection_ref.player_order[0] != multiplayer.get_unique_id():
 		return
 	# should disable all button stuff if its not your turn to select cards
-	
+	display_desc.rpc(UID,false)
 	add_card_perks.rpc(multiplayer.get_unique_id())
 	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID)
 	

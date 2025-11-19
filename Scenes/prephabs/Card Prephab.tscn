@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://wc0yeux3nhy1" path="res://scripts/card_prephap.gd" id="1_bi6dl"]
 [ext_resource type="Material" uid="uid://byjv7jckp11xj" path="res://materials/Card_Normal_mat.tres" id="2_v2qnm"]
-[ext_resource type="Script" path="res://scripts/card_button.gd" id="3_pa5pd"]
+[ext_resource type="Script" uid="uid://b2ke866t7tnqm" path="res://scripts/card_button.gd" id="3_pa5pd"]
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="3_v2qnm"]
 
-[node name="Card Prephab" type="Node2D" node_paths=PackedStringArray("card_button", "desc_text")]
+[node name="Card Prephab" type="Node2D" node_paths=PackedStringArray("card_button", "desc_text", "control_ref")]
 script = ExtResource("1_bi6dl")
 card_button = NodePath("Card Button")
 desc_text = NodePath("Control/PanelContainer/MarginContainer/RichTextLabel")
+control_ref = NodePath("Control")
 
 [node name="Card Button" type="Button" parent="."]
 material = ExtResource("2_v2qnm")

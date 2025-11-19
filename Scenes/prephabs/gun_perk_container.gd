@@ -12,13 +12,13 @@ func add_perk( _perk: PackedScene):
 
 	for perk_: GUN_PERK in get_children():
 		if perk_.perk_name == new_perk.perk_name:
-				perk_.stacks += 1
-				new_perk.queue_free()
-				return
+			perk_.stacks += 1
+			new_perk.queue_free()
+			return
 				
 
 	for perk: GUN_PERK in get_children():
-		if perk.OFA_type == new_OFA_type:
+		if perk.OFA_type == new_OFA_type && perk.OFA_type != "":
 			perk.queue_free()
 			
 	if new_perk != null:

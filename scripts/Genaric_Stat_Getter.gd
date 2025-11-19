@@ -11,6 +11,8 @@ class_name GenericStatGetter
 @export var base_OFA_stats: Dictionary = {}
 
 @export_group("Settings")
+@export var base_min:int = 0
+@export var min_overides: Dictionary = {}
 
 # Get additive stats - finds keys anywhere in nested structure
 func get_start_stats(base_dict: Dictionary = {}, stat_get_func: String = "") -> Dictionary:
@@ -58,10 +60,22 @@ func find_and_add_stat(dict: Dictionary, search_key: String, value) -> bool:
 	if search_key in dict:
 		# Only add if both are numbers
 		if typeof(dict[search_key]) in [TYPE_INT, TYPE_FLOAT] and typeof(value) in [TYPE_INT, TYPE_FLOAT]:
-			dict[search_key] += value
-		else:
-			# Non-numeric, just overwrite
-			dict[search_key] = value
+			
+			# making sure doesnt go below min for some stats
+			var min_overide = min_overides.get(search_key)
+			if min_overide == null:
+				min_overide = base_min
+			
+			if (dict[search_key] + value) < min_overide:
+				dict[search_key] = min_overide
+			else:
+				dict[search_key] += value
+		#else:
+			## Non-numeric, just overwrite # I commented out since this should be done in OFA
+			#dict[search_key] = value
+			
+		
+			
 		return true
 	
 	# Search in nested dictionaries

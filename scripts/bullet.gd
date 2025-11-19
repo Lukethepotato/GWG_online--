@@ -23,6 +23,7 @@ var touched_player: bool = false
 @export var OFA_stats: Dictionary = {}
 
 @export var spawn_stat_getter: BULLET_SPAWN_STAT_GETTER
+@export var bullet_TEMP_con_ref: BULLET_TEMP_PERK_CONTAINER
 
 var last_collision_normal: Vector2 = Vector2.ZERO
 @onready var raycast: RayCast2D = $RayCast2D
@@ -39,6 +40,10 @@ func _ready() -> void:
 	
 
 func initailize_bullet(PID: int, speed_set: float, damage_set: int):
+	var timer = GameAutoload.create_timer(.001)
+	await timer.timeout
+	
+	# necarry delay for bullet perks to transfer
 	stats = spawn_stat_getter.get_spawn_base_stats()
 	OFA_stats = spawn_stat_getter.get_one_for_all_stats()
 	$"object UID setter".set_object_UID(GameAutoload.generate_unique_id())
@@ -49,6 +54,8 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
 	#might wanna do time stamp thing (roll back netcode)
 	
+	
+	name = name + str(stats["UID"])
 	bullet_initailized.emit()
 
 

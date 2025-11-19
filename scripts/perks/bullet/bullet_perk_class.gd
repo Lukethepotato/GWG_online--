@@ -1,8 +1,5 @@
-extends Node2D
+extends GenericPerk
 class_name BULLET_PERK
-
-@export var perk_name: String = "" # neccary to change for stack checking
-var stacks: int = 1
 
 @export var spawn_stat_mod: Dictionary = {
 	"SPEED": 0.0,
@@ -25,13 +22,11 @@ var stacks: int = 1
 	}
 }
 
-@export var OFA_type: String = "" #if not "", when added will remove all other perks 
-#of this type
+func _ready() -> void:
+	stat_mod = spawn_stat_mod
+	if perk_name == null || perk_name == "":
+		perk_name = name
 
-# types: "MOVMENT", "STATUS EFFECT", esc
-
-func get_stat_mod() -> Dictionary:
-	return spawn_stat_mod # maybe multplied by stacks
 	
 func get_OFA_stat_mod()-> Dictionary:
 	return OFA_stat_mod
