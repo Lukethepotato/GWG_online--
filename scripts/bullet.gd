@@ -43,7 +43,7 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	var timer = GameAutoload.create_timer(.001)
 	await timer.timeout
 	
-	# necarry delay for bullet perks to transfer
+	# necisarry delay for bullet perks to transfer
 	stats = spawn_stat_getter.get_spawn_base_stats()
 	OFA_stats = spawn_stat_getter.get_one_for_all_stats()
 	$"object UID setter".set_object_UID(GameAutoload.generate_unique_id())
