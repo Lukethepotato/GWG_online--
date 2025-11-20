@@ -9,14 +9,16 @@
 script = ExtResource("2_xmxof")
 card_name = "SMG Style"
 card_art = ExtResource("1_6p74a")
-negitive_stats = Array[String](["Bullet Damage", "Reload Time"])
+negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
-"Bullet Damage": "-2",
-"Chamber Size": "+2",
-"Fire Cooldown": "-.15 s",
-"Reload Time": "+.5 s"
+"Damage": "",
+"Delay": "",
+"Fire Points": "",
+"Size": "",
+"Speed": "",
+"Spread": ""
 }])
-general_desc = "Makes your gun shoot more like an SMG"
+general_desc = "Turns your gun into SMG"
 bullet_perks = Array[PackedScene]([ExtResource("1_kvmrb")])
 gun_perks = Array[PackedScene]([ExtResource("3_h5jj8")])
 passive_perks = Array[PackedScene]([])

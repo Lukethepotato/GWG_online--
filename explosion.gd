@@ -23,10 +23,14 @@ var stats : Dictionary = {
 	"OWNER_PID": -1, # new to this script
 	}
 
-func initilize(owner_PID :int, _explo_delay: float = -1):
+func initilize(owner_PID :int, _explo_stats: Dictionary = {},  _explo_delay: float = -1):
 	# Wait for the node to be fully ready
 	var owner_player: PLAYER = GameAutoload.get_player_from_PID(owner_PID)
-	var explo_stats:Dictionary = owner_player.second_hand_stats["EXPLOSION"]
+	
+	var explo_stats:Dictionary = _explo_stats
+	
+	if _explo_stats.is_empty():
+		explo_stats = owner_player.second_hand_stats["EXPLOSION"]
 	
 	if not is_node_ready():
 		await ready

@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqmuhtuj2edgl"]
+
+[ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_iape6"]
+
+[node name="GUN_QuickReload" type="Node2D"]
+script = ExtResource("1_iape6")
+round_start_stat_mod = {
+"CHAMBER_SIZE": 0,
+"FIRE_COOLDOWN": 0.0,
+"FIRE_POINT_NUM": 0,
+"RELOAD_TIME": -1.0,
+"SPAWN_BULLET_DAMAGE": 0,
+"SPAWN_BULLET_SPEED": 0.0,
+"SPREAD": 0
+}
+perk_name = "GUN_QuickReload"

@@ -35,3 +35,4 @@ OFA_stat_mod = {
 "USE?": true
 }
 perk_name = "GUN_SniperStyle"
+OFA_type = "GUN_TYPE"

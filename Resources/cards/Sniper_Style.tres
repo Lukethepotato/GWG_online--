@@ -9,15 +9,17 @@
 script = ExtResource("2_k5br7")
 card_name = "Sniper Style"
 card_art = ExtResource("1_tvltn")
-negitive_stats = Array[String](["Chamber Size", "Reload Time"])
+negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
-"Bullet Damage": "+2",
-"Bullet Speed": "+alot",
-"Chamber Size": "-5",
-"Gun Spread": "-a bit",
-"Reload Time": "+2 s"
+"Damage": "",
+"Delay": "",
+"Fire Points": "",
+"Size": "",
+"Speed": "",
+"Spread": ""
 }])
-general_desc = "Makes your gun shoot like a Sniper."
+general_desc = "Turns your gun into a Sniper
+"
 bullet_perks = Array[PackedScene]([ExtResource("1_wg8uu")])
 gun_perks = Array[PackedScene]([ExtResource("3_jtoua")])
 passive_perks = Array[PackedScene]([])

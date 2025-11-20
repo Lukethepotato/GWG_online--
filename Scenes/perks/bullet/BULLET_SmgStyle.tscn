@@ -12,3 +12,4 @@ spawn_stat_mod = {
 "SPEED_CHANGE": 0.0
 }
 perk_name = "BULLET_SmgStyle"
+OFA_type = "GUN_TYPE"

@@ -18,10 +18,13 @@ func on_break():
 	var explo:EXPLOSION_CONTAINER = explo_prephab.instantiate()
 	
 	var player_owner: PLAYER = GameAutoload.get_player_from_PID(owner_PID)
-	var explo_stats: Dictionary = player_owner.second_hand_stats["EXPLOSION"]
+	var explo_stats: Dictionary = player_owner.second_hand_stats["EXPLOSION"].duplicate()
 	
+	explo_stats["SIZE"] *= stacks
+	explo_stats["DAMAGE"] *= stacks
+	explo_stats["PUSH_BACK"] *= stacks
 	# if just got the stats here in case i wanna do sum wit it later
 	
-	explo.initilize(owner_PID)
+	explo.initilize(owner_PID, explo_stats)
 	GameAutoload.game_viewport.add_child(explo)
 	explo.global_position = parent_ref.global_position

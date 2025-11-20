@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://d1wfjpgk1rxph"]
+[gd_scene load_steps=12 format=3 uid="uid://d1wfjpgk1rxph"]
 
 [ext_resource type="Script" uid="uid://ll5u81cya2xr" path="res://Autoloads/Game_Autoload.gd" id="1_qda48"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_gnkst"]
@@ -10,8 +10,9 @@
 [ext_resource type="Resource" uid="uid://bwg1tymy2da1u" path="res://Resources/cards/Bullet_Push_back.tres" id="6_4kxdo"]
 [ext_resource type="Resource" uid="uid://dgv8cptggtf67" path="res://Resources/cards/Sniper_Style.tres" id="7_rtir3"]
 [ext_resource type="Resource" uid="uid://d0ypyr4j1g6hj" path="res://Resources/cards/Bullet_Break_Explosion.tres" id="8_4kxdo"]
+[ext_resource type="Resource" uid="uid://c6l2klbrs5lae" path="res://Resources/cards/Quicker_Reload.tres" id="9_bsdmu"]
 
 [node name="Game_Autoload" type="Node2D"]
 script = ExtResource("1_qda48")
-all_cards = Array[ExtResource("2_gnkst")]([ExtResource("3_gnkst"), ExtResource("4_ah8xy"), ExtResource("5_rtir3"), ExtResource("6_4kxdo"), ExtResource("7_rtir3"), ExtResource("8_4kxdo")])
+all_cards = Array[ExtResource("2_gnkst")]([ExtResource("3_gnkst"), ExtResource("4_ah8xy"), ExtResource("5_rtir3"), ExtResource("6_4kxdo"), ExtResource("7_rtir3"), ExtResource("8_4kxdo"), ExtResource("9_bsdmu")])
 all_maps = Array[ExtResource("4_thdwg")]([ExtResource("5_m1u3e")])

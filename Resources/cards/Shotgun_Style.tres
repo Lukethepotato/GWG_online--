@@ -9,16 +9,16 @@
 script = ExtResource("5_ft1nv")
 card_name = "Shotgun Style"
 card_art = ExtResource("2_pwcth")
-negitive_stats = Array[String](["Damage", "Speed", "Spread"])
+negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
-"Damage": "-2",
+"Damage": "",
 "Delay": "",
-"Fire Points": "+3",
+"Fire Points": "",
 "Size": "",
-"Speed": "a little less",
-"Spread": "alot more"
+"Speed": "",
+"Spread": ""
 }])
-general_desc = "Makes your gun shoot like a shotgun"
+general_desc = "Turns your gun into a Shotgun"
 bullet_perks = Array[PackedScene]([ExtResource("1_vcwc2")])
 gun_perks = Array[PackedScene]([ExtResource("3_767yj")])
 passive_perks = Array[PackedScene]([])
