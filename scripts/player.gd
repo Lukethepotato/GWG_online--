@@ -247,6 +247,10 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			return
 			
 		#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
+	
+		if bullet.stats.get("UID") == null: # making sure UID set and sent from shooter computer
+			await bullet.object_UID_set_ref.object_UID_set
+			
 		_on_shot.rpc(stats["PID"], bullet.stats, bullet.global_position)
 		_im_shot_request.rpc_id(bullet.stats["OWNER_PID"], stats, bullet.stats, bullet.global_position)
 		bullet._destroy_bullet("PLAYER")

@@ -66,7 +66,8 @@ func get_random_map_index() -> int:
 	var new_map_int = randf_range(0, all_maps.size() -1)
 	return new_map_int
 	
-func get_player_from_PID(search_PID: int, tree: SceneTree) -> PLAYER:
+func get_player_from_PID(search_PID: int) -> PLAYER:
+	var tree = GameAutoload.game_tree_node.get_tree()
 	for i in tree.get_nodes_in_group("player_nodes"):
 		var player: PLAYER = i
 		if i.stats["PID"] == search_PID:

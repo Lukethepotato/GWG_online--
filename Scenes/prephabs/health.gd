@@ -114,7 +114,7 @@ func _on_death(victim_PID: int, persecutor_PID: int, damage: int):
 		GameAutoload.player_died.emit(PID)
 		
 		if multiplayer.get_unique_id() == persecutor_PID:
-			var player = GameAutoload.get_player_from_PID(victim_PID, get_tree())
+			var player = GameAutoload.get_player_from_PID(victim_PID)
 			AudioParent.SFX_man.create_2d_audio_at_location(player.global_position, SoundEffect.SOUND_EFFECT_TYPE.KILL)
 			
 		if GameAutoload.alive_players.size() == 2:
@@ -129,10 +129,10 @@ func _count_stats(reciver_PID: int, type: String, damage: int):
 		
 	match type:
 		"DAMAGE":
-			GameAutoload.get_player_from_PID(reciver_PID, get_tree()).game_stats["DAMAGE_DONE"] += damage
+			GameAutoload.get_player_from_PID(reciver_PID).game_stats["DAMAGE_DONE"] += damage
 	
 		"KILL":
-			GameAutoload.get_player_from_PID(reciver_PID, get_tree()).game_stats["KILLS"] += 1
+			GameAutoload.get_player_from_PID(reciver_PID).game_stats["KILLS"] += 1
 			
 		"HEAL":
 			pass

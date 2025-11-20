@@ -23,7 +23,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_lknym"]
 radius = 5.0
 
-[node name="Bullet" type="Area2D" node_paths=PackedStringArray("spawn_stat_getter", "bullet_TEMP_con_ref") groups=["BULLET", "has_UID"]]
+[node name="Bullet" type="Area2D" node_paths=PackedStringArray("spawn_stat_getter", "bullet_TEMP_con_ref", "object_UID_set_ref") groups=["BULLET", "has_UID"]]
 light_mask = 3
 visibility_layer = 3
 z_index = 4
@@ -31,6 +31,7 @@ script = ExtResource("1_4m3oa")
 bullet_break_effect = ExtResource("2_lknym")
 spawn_stat_getter = NodePath("spawn stat getter")
 bullet_TEMP_con_ref = NodePath("Bullet TEMP Perk Container")
+object_UID_set_ref = NodePath("object UID setter")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 light_mask = 2

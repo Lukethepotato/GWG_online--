@@ -13,4 +13,25 @@ round_start_stat_mod = {
 "SPAWN_BULLET_SPEED": 0.0,
 "SPREAD": 60
 }
+OFA_stat_mod = {
+"ANIMATION_SET": {
+"AUTOMATIC": "",
+"CHARGE": "",
+"FIRE": "shotgun_fire",
+"IDLE": "shotgun_idle",
+"RELEASE": "",
+"RELOAD": "",
+"USE?": true
+},
+"GUN_TYPE": 1,
+"SFX_SET": {
+"AUTOMATIC": 1,
+"CHARGE": 2,
+"FIRE": 0,
+"RELEASE": 3,
+"RELOAD": 4,
+"USE?": false
+},
+"USE?": true
+}
 perk_name = "GUN_ShotgunStyle"

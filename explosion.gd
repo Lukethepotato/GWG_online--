@@ -23,8 +23,11 @@ var stats : Dictionary = {
 	"OWNER_PID": -1, # new to this script
 	}
 
-func initilize(_explo_delay: float, explo_stats: Dictionary, owner_PID :int):
+func initilize(owner_PID :int, _explo_delay: float = -1):
 	# Wait for the node to be fully ready
+	var owner_player: PLAYER = GameAutoload.get_player_from_PID(owner_PID)
+	var explo_stats:Dictionary = owner_player.second_hand_stats["EXPLOSION"]
+	
 	if not is_node_ready():
 		await ready
 	
@@ -92,7 +95,7 @@ func enable_explosion():
 		explo_dupe.global_position = global_position
 		
 		# Call deferred to ensure the node is fully in the tree
-		explo_dupe.initilize(-1, stats, stats["OWNER_PID"])
+		explo_dupe.initilize(stats["OWNER_PID"])
 		
 	var coll_hold_timer = GameAutoload.create_timer(coll_hold, true)
 	await coll_hold_timer.timeout

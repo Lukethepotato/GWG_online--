@@ -1,0 +1,27 @@
+extends BULLET_PERK
+class_name BULLET_BREAK_EXPLO_PERK
+
+@export var explo_prephab: PackedScene
+
+func on_stats_set():
+	#MPLogger.print_info("BULL_BREAK_EXPLO_PERK: stats set recieved")
+	parent_ref.bullet_break.connect(on_break)
+
+func on_process():
+	pass
+	
+func on_bounce():
+	pass
+	
+func on_break():
+	MpLogger.print_info("BULL_BREAK_EXPLO_PERK: bullet break now explode")
+	var explo:EXPLOSION_CONTAINER = explo_prephab.instantiate()
+	
+	var player_owner: PLAYER = GameAutoload.get_player_from_PID(owner_PID)
+	var explo_stats: Dictionary = player_owner.second_hand_stats["EXPLOSION"]
+	
+	# if just got the stats here in case i wanna do sum wit it later
+	
+	explo.initilize(owner_PID)
+	GameAutoload.game_viewport.add_child(explo)
+	explo.global_position = parent_ref.global_position

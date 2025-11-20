@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dtf8v6ghxy8va"]
+
+[ext_resource type="Script" uid="uid://ct2uatb16h0m5" path="res://scripts/perks/bullet/BULLET_bullet_break_explosion_perk.gd" id="1_yndf4"]
+[ext_resource type="PackedScene" uid="uid://5a8y24u61tp3" path="res://Scenes/prephabs/explosion_container.tscn" id="2_f1udv"]
+
+[node name="BULLET_BulletBreakExplosion" type="Node2D"]
+script = ExtResource("1_yndf4")
+explo_prephab = ExtResource("2_f1udv")
+perk_name = "BULLET_BulletBreakExplosion"

@@ -94,7 +94,7 @@ func set_display_text(PID:int):
 		display_text.text = "YOU are choosing"
 	
 func get_player_net_name(PID: int) -> String:
-	var player: PLAYER = GameAutoload.get_player_from_PID(PID,get_tree())
+	var player: PLAYER = GameAutoload.get_player_from_PID(PID)
 	
 	var net_name = player.steam_stats["NAME"]
 	return net_name

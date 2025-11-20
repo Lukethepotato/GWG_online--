@@ -22,11 +22,12 @@ func fire(shooter_PID : int, spreed_seed: int):
 			
 			# make sure when ever you make a new fire module it transfers the perks
 			# and make sure its done BEFORE the bullet is initilized
+			
+			GameAutoload.game_viewport.add_child(bullet, true)
 			bullet_perk_container.transfer_perks(bullet)
 			bullet.initailize_bullet(shooter_PID, spawn_bullet_speed, spawn_bullet_damage)
 			bullet.set_multiplayer_authority(shooter_PID)
 			
-			GameAutoload.game_viewport.add_child(bullet, true)
 			bullet.global_position = global_position
 			
 			var spread_offset = get_random_spread(spreed_seed + i)

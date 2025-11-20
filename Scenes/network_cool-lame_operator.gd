@@ -12,7 +12,7 @@ func _ready() -> void:
 
 
 func on_player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position: Vector2):
-	var player = GameAutoload.get_player_from_PID(PID, GameAutoload.game_tree_node.get_tree())
+	var player = GameAutoload.get_player_from_PID(PID)
 	if player.stats["DEAD"] == true:
 		return
 		#if they die will do die cool effects not both
@@ -40,7 +40,7 @@ func on_player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position
 	MPLogger.print_info("NET_COOL/LAME: on player shot effects")
 	
 func on_explosion(owner_PID: int, damage: int, size: float, pos: Vector2):	
-	var player = GameAutoload.get_player_from_PID(owner_PID, GameAutoload.game_tree_node.get_tree())
+	var player = GameAutoload.get_player_from_PID(owner_PID)
 	
 	var cool_input = damage * (size)
 	var cool_level: String = GameAutoload.get_cool_level(cool_input)

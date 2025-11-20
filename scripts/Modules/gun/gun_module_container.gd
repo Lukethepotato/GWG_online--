@@ -77,4 +77,8 @@ func on_new_round(new_map):
 func reset_stats():
 	stats = round_start_stat_getter.get_round_start_stats()
 	$"..".bullets_loaded = stats["CHAMBER_SIZE"]
+	
 	one_for_all_stats = round_start_stat_getter.get_one_for_all_stats()
+	var gun_idle_anim: String = one_for_all_stats["ANIMATION_SET"]["IDLE"]
+	$"../Animated_gun_sprite".play(gun_idle_anim)
+	

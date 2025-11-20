@@ -24,10 +24,12 @@ var touched_player: bool = false
 
 @export var spawn_stat_getter: BULLET_SPAWN_STAT_GETTER
 @export var bullet_TEMP_con_ref: BULLET_TEMP_PERK_CONTAINER
+@export var object_UID_set_ref: OBJECT_UID_SETTER
 
 var last_collision_normal: Vector2 = Vector2.ZERO
 @onready var raycast: RayCast2D = $RayCast2D
-signal bullet_initailized	
+signal perks_transfered
+signal bullet_initailized
 signal bullet_bounced
 signal bullet_break
 
@@ -38,25 +40,30 @@ func _ready() -> void:
 	raycast.collide_with_bodies = true
 	raycast.exclude_parent = true
 	
+	
+	
 
 func initailize_bullet(PID: int, speed_set: float, damage_set: int):
-	var timer = GameAutoload.create_timer(.001)
-	await timer.timeout
-	
 	# necisarry delay for bullet perks to transfer
 	stats = spawn_stat_getter.get_spawn_base_stats()
 	OFA_stats = spawn_stat_getter.get_one_for_all_stats()
-	$"object UID setter".set_object_UID(GameAutoload.generate_unique_id())
+	
 	
 	stats["OWNER_PID"] = PID
 	stats["SPEED"] += speed_set
 	stats["DAMAGE"] += damage_set 
 	stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
 	#might wanna do time stamp thing (roll back netcode)
+	if multiplayer.get_unique_id() == PID:
+		object_UID_set_ref.set_object_UID.rpc(GameAutoload.generate_unique_id())
 	
-	
+	if multiplayer.get_unique_id() != PID:
+		await object_UID_set_ref.object_UID_set
+	#MpLogger.print_info("BULLET: bullet inilized")
 	name = name + str(stats["UID"])
-	bullet_initailized.emit()
+	
+	
+	bullet_TEMP_con_ref._on_stats_set()
 
 
 func _physics_process(delta: float) -> void:
@@ -92,6 +99,8 @@ func _physics_process(delta: float) -> void:
 
 func _destroy_bullet(sender: String):
 	bullet_break.emit()
+	await get_tree().process_frame
+	
 	var break_particles: bullet_break_particles = bullet_break_effect.instantiate()
 	break_particles.global_position = global_position
 	match sender:

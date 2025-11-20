@@ -10,6 +10,13 @@ class_name GenericPerk
 var stacks: int = 1
 var stat_mod: Dictionary
 
+var parent_ref: Node
+var owner_PID: int
+
+func initilize_perk(owner_PID_set: int, parent_set: Node,):
+	owner_PID = owner_PID_set
+	parent_ref = parent_set
+
 func multiply_dict_values(dict: Dictionary, multiplier: int) -> Dictionary:
 	var result = {}
 	for key in dict:

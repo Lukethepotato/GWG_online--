@@ -2,7 +2,7 @@ extends Node2D
 class_name BULLET_PERK_CONTAINER
 
 var perk_storage: Array[PackedScene]
-
+signal perks_transferd
 	
 # this just adds the perks to storage
 # not meant to count stacks or any of that here
@@ -39,7 +39,7 @@ func transfer_perks(bullet: Bullet):
 				_perk.queue_free()
 				
 		if new_perk != null:
+			new_perk.initilize_perk($"..".owner_stats["PID"],bullet)
 			bullet_TEMP_con.add_child(new_perk)
-	
-		
+	#perks_transferd.emit()
 		

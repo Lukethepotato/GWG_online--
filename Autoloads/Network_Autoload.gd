@@ -338,6 +338,14 @@ func get_ping(peer_id: int) -> int:
 # Get all ping times
 func get_all_pings() -> Dictionary:
 	return ping_times.duplicate()
+	
+func get_highest_ping() -> int:
+	var all_pings: Dictionary = get_all_pings()
+	var bsf: int = 0
+	for PID in all_pings:
+		if all_pings[PID] > bsf:
+			bsf = all_pings[PID]
+	return bsf
 
 # Continuously measure ping to all connected peers
 #started in game script

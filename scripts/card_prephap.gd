@@ -117,8 +117,7 @@ func on_card_selected():
 	
 @rpc("call_local","reliable","any_peer")
 func add_card_perks(PID: int):
-	var tree = GameAutoload.game_tree_node.get_tree()
-	var player: PLAYER = GameAutoload.get_player_from_PID(PID, tree)
+	var player: PLAYER = GameAutoload.get_player_from_PID(PID)
 	var gun: GUN = player.gun_refrence 
 	
 	var passive_perk_container: PASSIVE_PERK_CONTAINER = player.passive_perk_container

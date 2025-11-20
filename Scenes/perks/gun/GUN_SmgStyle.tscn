@@ -4,7 +4,6 @@
 
 [node name="GUN_SmgStyle" type="Node2D"]
 script = ExtResource("1_4k3da")
-perk_name = "GUN_SmgStyle"
 round_start_stat_mod = {
 "CHAMBER_SIZE": 2,
 "FIRE_COOLDOWN": -0.15,
@@ -14,3 +13,25 @@ round_start_stat_mod = {
 "SPAWN_BULLET_SPEED": 0.0,
 "SPREAD": 35
 }
+OFA_stat_mod = {
+"ANIMATION_SET": {
+"AUTOMATIC": "",
+"CHARGE": "",
+"FIRE": "SMG_fire",
+"IDLE": "SMG_idle",
+"RELEASE": "",
+"RELOAD": "",
+"USE?": true
+},
+"GUN_TYPE": 1,
+"SFX_SET": {
+"AUTOMATIC": 1,
+"CHARGE": 2,
+"FIRE": 0,
+"RELEASE": 3,
+"RELOAD": 4,
+"USE?": false
+},
+"USE?": true
+}
+perk_name = "GUN_SmgStyle"
