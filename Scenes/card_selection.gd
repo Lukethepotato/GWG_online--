@@ -10,9 +10,10 @@ class_name CARD_SELECTION
 @export var x_sep: float
 
 @export var cards_pulled_per_player: int = 3
-var player_order: Array[int]
+var player_order: Array
 var players_complete: int = 0
 signal player_selected_card(PID: int)
+signal player_order_set
 
 func _ready() -> void:
 	#var game_tree = GameAutoload.game_tree_node
@@ -40,7 +41,17 @@ func selection_initialize(seed: int):
 @rpc("authority","call_local","reliable")	
 func summon_cards(seed: int):
 	MPLogger.print_info("CARD_SELECTION: summon cards")
-	set_player_order()
+	if multiplayer.is_server():
+		MPLogger.print_info("CARD_SELECTION: server sent player order set func")
+		var round_index = GameAutoload.game_tree_node.round_stats.size() -1
+		var round_stats = GameAutoload.game_tree_node.round_stats[round_index].duplicate()
+		set_player_order.rpc(round_stats)
+	else:
+		if player_order.is_empty():
+			MPLogger.print_info("CARD_SELECTION: waiting for player order to be set")
+			await player_order_set
+			MPLogger.print_info("CARD_SELECTION: player order set")
+	
 	
 	var index: int = 0
 	for PID in player_order:
@@ -59,22 +70,52 @@ func summon_cards(seed: int):
 			
 			index += 1
 	
-func set_player_order():
-	MPLogger.print_info("CARD_SELECTION: set player order")
-	var game_tree: GAME = GameAutoload.game_tree_node
+#func set_player_order():
+	#MPLogger.print_info("CARD_SELECTION: set player order")
+	#var game_tree: GAME = GameAutoload.game_tree_node
+	#
+	##goes from best to worst (first to last)
+	#var team_standings: Array[int] = game_tree.team_stats["STANDINGS"].duplicate()
+	##now this will go from worst to best
+	#team_standings.reverse()
+	#
+	#for team in team_standings:
+		#for PID in game_tree.teams[team]["TEAM_PLAYERS_PIDS"]:
+			#player_order.append(PID)
+		#
+	## making it so winner doesnt get to choose
+	#player_order.remove_at(player_order.size()-1)
 	
-	#goes from best to worst (first to last)
-	var team_standings: Array[int] = game_tree.team_stats["STANDINGS"].duplicate()
-	#now this will go from worst to best
-	team_standings.reverse()
+@rpc("authority","call_local","reliable")
+func set_player_order(round_stats: Dictionary):	
+	MPLogger.print_info("CARD_SELECTION: started setting player order")
+	#make sure the input is a duplicate dictionary
+	var player_death_order = round_stats["PLAYER_DEATH_ORDER"]
 	
-	for team in team_standings:
-		for PID in game_tree.teams[team]["TEAM_PLAYERS_PIDS"]:
-			player_order.append(PID)
+	
+	for PID: int in player_death_order:
+		var PID_index: int = player_death_order.find(PID)
+		var player: PLAYER = GameAutoload.get_player_from_PID(PID)
+		var team_index: int = player.team_key_refrence
+		var team: Dictionary = GameAutoload.game_tree_node.teams[team_index]
 		
-	# making it so winner doesnt get to choose
-	player_order.remove_at(player_order.size()-1)
-		
+		for teamate_PID: int in team["TEAM_PLAYERS_PIDS"]:
+			if teamate_PID == PID:
+				continue
+				
+			if player_death_order.has(teamate_PID):
+				player_death_order.erase(teamate_PID)
+				player_death_order.insert(PID_index +1,teamate_PID)
+			else:
+				player_death_order.erase(PID)
+				
+	player_order = player_death_order
+	
+	MPLogger.print_info("CARD_SELECTION: order has been sent now emmit signal")
+	var timer = GameAutoload.create_timer(.01, true)
+	await timer.timeout
+	player_order_set.emit()
+	
 func get_random_card(seed: int) -> Card:
 	# Set the seed for deterministic randomness
 	seed(seed)

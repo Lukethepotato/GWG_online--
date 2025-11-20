@@ -17,6 +17,16 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 	"STANDINGS": [0]
 }
 
+@export var round_stats: Array[Dictionary] = []
+
+var round_stats_dict: Dictionary = {
+	# first died to last died (winner)
+	"PLAYER_DEATH_ORDER" : [],
+	# first to last
+	"TEAM_STANDINGS": [],
+	"WINNING_TEAM": 0,
+}
+
 
 #not meant to be changed in code
 @export var round_win_screen_prephab: PackedScene
@@ -148,7 +158,8 @@ func update_team_standings():
 		var team_idx = standings[rank]
 		var team = teams[team_idx]
 		print("%d. %s - %d rounds won" % [rank + 1, team["TEAM_NAME"], team["ROUNDS_WON"]])
-	
+		
+		
 @rpc("authority","call_local","reliable")
 func on_game_over():
 	var buffer = GameAutoload.create_timer(round_end_buffer, true)
@@ -176,6 +187,7 @@ func on_game_started(new_map: map_class):
 		_initiate_map_change()
 		_server_set_spawn_points(new_map)
 	var player_ui = player_UI.instantiate()
+	round_stats.append(round_stats_dict.duplicate())
 	add_child(player_ui)
 	
 		
@@ -201,6 +213,7 @@ func start_new_round():
 		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
 	GameAutoload.alive_players.clear()
 	GameAutoload.dead_players.clear()
+	round_stats.append(round_stats_dict.duplicate())
 
 	#players all apened to alive players on "new_round" func
 	
@@ -318,12 +331,12 @@ func on_disconection(type: String, peer_id: int):
 				
 				SYNCED_GAME_STATE.LOBBY:
 					if multiplayer.is_server():
-						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id, get_tree())
+						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id)
 						disconected_player.remove_player.rpc(peer_id)
 				SYNCED_GAME_STATE.END_SCREEN:
 					
 					if multiplayer.is_server():
-						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id, get_tree())
+						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id)
 						disconected_player.remove_player.rpc(peer_id)
 						
 					#just gotta make sure all data and results put on stuff second game ends

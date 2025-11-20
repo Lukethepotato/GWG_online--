@@ -113,6 +113,9 @@ func _on_death(victim_PID: int, persecutor_PID: int, damage: int):
 	if object_is_player:
 		GameAutoload.player_died.emit(PID)
 		
+		var round_index = GameAutoload.game_tree_node.round_stats.size() -1
+		GameAutoload.game_tree_node.round_stats[round_index]["PLAYER_DEATH_ORDER"].append(victim_PID)
+		
 		if multiplayer.get_unique_id() == persecutor_PID:
 			var player = GameAutoload.get_player_from_PID(victim_PID)
 			AudioParent.SFX_man.create_2d_audio_at_location(player.global_position, SoundEffect.SOUND_EFFECT_TYPE.KILL)
