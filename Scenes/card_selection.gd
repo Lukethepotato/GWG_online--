@@ -89,29 +89,53 @@ func summon_cards(seed: int):
 @rpc("authority","call_local","reliable")
 func set_player_order(round_stats: Dictionary):	
 	MPLogger.print_info("CARD_SELECTION: started setting player order")
-	#make sure the input is a duplicate dictionary
-	var player_death_order = round_stats["PLAYER_DEATH_ORDER"]
 	
+	var player_death_order = round_stats["PLAYER_DEATH_ORDER"].duplicate()
+	var game_tree = GameAutoload.game_tree_node
 	
-	for PID: int in player_death_order:
-		var PID_index: int = player_death_order.find(PID)
+	# Get the winning team
+	var winning_team_index = game_tree.team_stats["STANDINGS"][0]
+	var winning_team: Dictionary = game_tree.teams[winning_team_index]
+	var winning_team_pids = winning_team["TEAM_PLAYERS_PIDS"]
+	
+	# Build the final order with teammates grouped together
+	var final_order: Array = []
+	var processed_pids: Array = []
+	
+	for PID in player_death_order:
+		# Skip if already processed
+		if processed_pids.has(PID):
+			continue
+			
 		var player: PLAYER = GameAutoload.get_player_from_PID(PID)
 		var team_index: int = player.team_key_refrence
-		var team: Dictionary = GameAutoload.game_tree_node.teams[team_index]
+		var team: Dictionary = game_tree.teams[team_index]
+		var team_pids = team["TEAM_PLAYERS_PIDS"]
 		
-		for teamate_PID: int in team["TEAM_PLAYERS_PIDS"]:
+		# Skip if this player is on the winning team
+		if team_index == winning_team_index:
+			processed_pids.append(PID)
+			continue
+		
+		# Add this player
+		final_order.append(PID)
+		processed_pids.append(PID)
+		
+		# Add all teammates who died after this player, in death order
+		for teamate_PID in team_pids:
 			if teamate_PID == PID:
 				continue
-				
+			if processed_pids.has(teamate_PID):
+				continue
 			if player_death_order.has(teamate_PID):
-				player_death_order.erase(teamate_PID)
-				player_death_order.insert(PID_index +1,teamate_PID)
-			else:
-				player_death_order.erase(PID)
-				
-	player_order = player_death_order
+				final_order.append(teamate_PID)
+				processed_pids.append(teamate_PID)
 	
+	player_order = final_order
+	
+	MPLogger.print_info("CARD_SELECTION: order has been set to: " + str(player_order))
 	MPLogger.print_info("CARD_SELECTION: order has been sent now emmit signal")
+	
 	var timer = GameAutoload.create_timer(.01, true)
 	await timer.timeout
 	player_order_set.emit()

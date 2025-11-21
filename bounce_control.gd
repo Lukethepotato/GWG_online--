@@ -20,17 +20,21 @@ class_name BOUNCE_CONTROLL
 @export var area_2d: Area2D
 
 var active_tween: Tween
-var target_node: Node2D
-var position_addition: Vector2 = Vector2.ZERO
+var target_node: CharacterBody2D  # Make sure parent is CharacterBody2D
+var bounce_velocity: Vector2 = Vector2.ZERO
 
 func _ready():
 	area_2d.area_entered.connect(on_area_entered)
 	target_node = get_parent()
+	
+	if not target_node is CharacterBody2D:
+		push_error("BOUNCE_CONTROL: Parent must be CharacterBody2D!")
 
-func _process(_delta):
-	# Apply position addition
-	if position_addition.length() > 0.01:
-		target_node.global_position += position_addition
+func _physics_process(delta: float) -> void:
+	# Add bounce velocity to the target's velocity
+	if bounce_velocity.length() > 0.01:
+		target_node.velocity += bounce_velocity
+		# The parent's move_and_slide() will handle collision detection
 
 # Main bounce function
 func bounce(power: float, direction: float, duration: float = 0.5):
@@ -44,7 +48,7 @@ func bounce(power: float, direction: float, duration: float = 0.5):
 	
 	# Calculate direction vector
 	var direction_vector = Vector2.RIGHT.rotated(direction)
-	var target_offset = direction_vector * power
+	var target_impulse = direction_vector * power
 	
 	# Create tween
 	active_tween = create_tween()
@@ -57,9 +61,9 @@ func bounce(power: float, direction: float, duration: float = 0.5):
 	
 	MPLogger.print_info("BOUNCE_CONTROL: bounced yeah")
 	
-	# Tween position_addition from target to zero
-	position_addition = target_offset
-	active_tween.tween_property(self, "position_addition", Vector2.ZERO, duration)
+	# Tween bounce_velocity from impulse to zero
+	bounce_velocity = target_impulse
+	active_tween.tween_property(self, "bounce_velocity", Vector2.ZERO, duration)
 
 func apply_squash_stretch(direction_vector: Vector2, duration: float):
 	var squash_tween = create_tween()

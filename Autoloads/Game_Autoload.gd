@@ -146,7 +146,7 @@ func generate_unique_id() -> int:
 	
 	var timestamp = Time.get_ticks_msec()
 	# Combine timestamp with counter
-	return (timestamp * 10000) + _id_counter
+	return (timestamp * 10000 - randi() % 20) + _id_counter
 	
 func get_cool_level(input: float) -> String:
 	var cool_level_return: String
