@@ -24,8 +24,11 @@ func fire(shooter_PID : int, spreed_seed: int):
 			# and make sure its done BEFORE the bullet is initilized
 			
 			GameAutoload.game_viewport.add_child(bullet, true)
+
 			bullet_perk_container.transfer_perks(bullet)
+			
 			bullet.initailize_bullet(shooter_PID, spawn_bullet_speed, spawn_bullet_damage)
+			bullet.object_UID_set_ref.set_object_UID(spreed_seed + i)
 			bullet.set_multiplayer_authority(shooter_PID)
 			
 			bullet.global_position = global_position

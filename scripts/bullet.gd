@@ -44,7 +44,6 @@ func _ready() -> void:
 	
 
 func initailize_bullet(PID: int, speed_set: float, damage_set: int):
-	# necisarry delay for bullet perks to transfer
 	stats = spawn_stat_getter.get_spawn_base_stats()
 	OFA_stats = spawn_stat_getter.get_one_for_all_stats()
 	
@@ -53,17 +52,15 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	stats["SPEED"] += speed_set
 	stats["DAMAGE"] += damage_set 
 	stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
-	#might wanna do time stamp thing (roll back netcode)
-	if multiplayer.get_unique_id() == PID:
-		object_UID_set_ref.set_object_UID.rpc(GameAutoload.generate_unique_id())
 	
-	if multiplayer.get_unique_id() != PID:
-		await object_UID_set_ref.object_UID_set
-	#MpLogger.print_info("BULLET: bullet inilized")
-	name = name + str(stats["UID"])
+	# UID set on fire
 	
 	
 	bullet_TEMP_con_ref._on_stats_set()
+	
+	await get_tree().process_frame
+	
+	name = name + str(stats["UID"])
 
 
 func _physics_process(delta: float) -> void:

@@ -26,7 +26,7 @@ func _you_shot_player(shot_PID: int, damage: int, speed: float, pos: Vector2):
 	var shake_amount: float = (damage/bullet_damage_damper) * (speed/bullet_speed_damper)
 	shake_amount = shake_amount / shot_player_damper
 		
-	MPLogger.print_info("LOCAL_COOL_OPERATOR: shake baby")
+	#MPLogger.print_info("LOCAL_COOL_OPERATOR: shake baby")
 	camera.shake(pos, shake_amount)
 	
 func _you_healed(heal: int, old_health: int, new_health: int):

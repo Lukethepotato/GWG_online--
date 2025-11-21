@@ -15,4 +15,5 @@
 [node name="Game_Autoload" type="Node2D"]
 script = ExtResource("1_qda48")
 all_cards = Array[ExtResource("2_gnkst")]([ExtResource("3_gnkst"), ExtResource("4_ah8xy"), ExtResource("5_rtir3"), ExtResource("6_4kxdo"), ExtResource("7_rtir3"), ExtResource("8_4kxdo"), ExtResource("9_bsdmu")])
+debug_cards_overide = Array[ExtResource("2_gnkst")]([ExtResource("3_gnkst")])
 all_maps = Array[ExtResource("4_thdwg")]([ExtResource("5_m1u3e")])

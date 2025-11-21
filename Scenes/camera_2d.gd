@@ -55,7 +55,7 @@ func add_trauma(amount: float):
 	trauma = clamp(trauma + amount, 0.0, 1.0)
 
 func calculate_falloff(distance: float) -> float:
-	MPLogger.print_info("Calculated falloff of shake origin at, Distance = " + str(distance))
+	#MPLogger.print_info("Calculated falloff of shake origin at, Distance = " + str(distance))
 	if distance >= max_shake_distance:
 		return 0.0
 	

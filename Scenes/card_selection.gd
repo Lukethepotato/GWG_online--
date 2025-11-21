@@ -144,8 +144,13 @@ func get_random_card(seed: int) -> Card:
 	# Set the seed for deterministic randomness
 	seed(seed)
 	
-	var random_index = randf_range(0, GameAutoload.all_cards.size())
-	var card_resource = GameAutoload.all_cards[random_index]
+	var card_deck = GameAutoload.all_cards
+	
+	if GameAutoload.debug_cards_overide.is_empty() == false:
+		card_deck =  GameAutoload.debug_cards_overide
+	
+	var random_index = randf_range(0, card_deck.size())
+	var card_resource = card_deck[random_index]
 	# here you would draw a rand card from their remaing deck 
 	
 	randomize()

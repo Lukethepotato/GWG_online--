@@ -28,14 +28,14 @@ func transfer_perks(bullet: Bullet):
 		for perk_: BULLET_PERK in bullet_TEMP_con.get_children():
 			if perk_.perk_name == new_perk.perk_name:
 				perk_.stacks +=1
-				MPLogger.print_info("BULLET_P_CON: found stack queue orginal")
+				#MPLogger.print_info("BULLET_P_CON: found stack queue orginal")
 				new_perk.queue_free()
 				return
 		
 		# CHECKING FOR PERKS THAT TAKE UP SAME OFA TYPE TO REMOVE_
 		for _perk: BULLET_PERK in bullet_TEMP_con.get_children():
 			if _perk.OFA_type == new_OFA_type && _perk.OFA_type != "":
-				MPLogger.print_info("BULLET_P_CON: found perk of same OFA type queing orginal")
+				#MPLogger.print_info("BULLET_P_CON: found perk of same OFA type queing orginal")
 				_perk.queue_free()
 				
 		if new_perk != null:

@@ -231,6 +231,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		if stats["PID"] != multiplayer.get_unique_id():
 			
 			if bullet.stats["OWNER_PID"] == multiplayer.get_unique_id():
+				#MPLogger.print_info("PLAYER: shot player localy with bullet UID:" + str(bullet.stats["UID"]))
 				PersonalAutoload.you_shot_player.emit(stats["PID"], bullet.stats["DAMAGE"], bullet.stats["SPEED"], bullet.global_position)
 				#var bullet_damage = bullet.stats["DAMAGE"]
 				#var ping = NetworkAutoload.get_ping(stats["PID"])
@@ -248,12 +249,32 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			
 		#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
 	
+		var bullet_stats: Dictionary = bullet.stats
+		var bullet_pos: Vector2 = bullet.global_position
+		
+	
 		if bullet.stats.get("UID") == null: # making sure UID set and sent from shooter computer
+			MpLogger.print_info("PLAYER: shot by bullet waiting for UID")
 			await bullet.object_UID_set_ref.object_UID_set
-			
-		_on_shot.rpc(stats["PID"], bullet.stats, bullet.global_position)
-		_im_shot_request.rpc_id(bullet.stats["OWNER_PID"], stats, bullet.stats, bullet.global_position)
+		
+		MpLogger.print_info("PLAYER: sending damaged across net")
+		_on_shot.rpc(stats["PID"], bullet_stats, bullet_pos)
+		_im_shot_request.rpc_id(bullet_stats["OWNER_PID"], stats, bullet_stats, bullet_pos)
 		bullet._destroy_bullet("PLAYER")
+		
+		# with connection
+		
+			#var damage_network_send = func(): 
+			#MpLogger.print_info("PLAYER: sending damaged across net")
+			#_on_shot.rpc(stats["PID"], bullet_stats, bullet_pos)
+			#_im_shot_request.rpc_id(bullet_stats["OWNER_PID"], stats, bullet_stats, bullet_pos)
+			#bullet._destroy_bullet("PLAYER")
+	#
+		#if bullet.stats.get("UID") == null: # making sure UID set and sent from shooter computer
+			#MpLogger.print_info("PLAYER: shot by bullet waiting for UID")
+			#bullet.object_UID_set_ref.object_UID_set.connect(damage_network_send.call())
+		#else:
+			#damage_network_send.call()
 		
 	if area.is_in_group("EXPLOSION"):
 		MPLogger.print_info("PLAYER: collided with explo")

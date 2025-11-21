@@ -18,6 +18,10 @@ var ping_requests: Dictionary = {}  # Tracks outgoing ping requests: {peer_id: t
 var ping_timer: Timer
 
 
+var rpc_queue: Array = []
+var is_processing: bool = false
+var queue_delay: float = 0.05  # Delay between RPC calls
+
 signal party_initiated #emmits if you press join or press host 
 signal party_started #emmits if you connect to a lobby or host one
 signal peer_connected(peer_id: int)
@@ -360,6 +364,72 @@ func _on_ping_timer_timeout():
 			measure_ping(peer_id)
 	else:
 		ping_timer.stop()
+
+func queue_rpc(target: Node, method: String, args: Array = []):
+	rpc_queue.append({
+		"target": target,
+		"method": method,
+		"args": args
+	})
 	
-			
-		
+	if not is_processing:
+		process_queue()
+
+# Queue an RPC to specific peer
+func queue_rpc_id(peer_id: int, target: Node, method: String, args: Array = []):
+	rpc_queue.append({
+		"peer_id": peer_id,
+		"target": target,
+		"method": method,
+		"args": args
+	})
+	
+	if not is_processing:
+		process_queue()
+
+func process_queue():
+	if rpc_queue.is_empty():
+		is_processing = false
+		return
+	
+	is_processing = true
+	var rpc_data = rpc_queue.pop_front()
+	
+	# Check if target still exists
+	if not is_instance_valid(rpc_data.target):
+		process_queue()  # Skip to next
+		return
+	
+	# Call the RPC
+	if "peer_id" in rpc_data:
+		# RPC to specific peer
+		rpc_data.target.rpc_id(rpc_data.peer_id, rpc_data.method, rpc_data.args)
+	else:
+		# RPC to all peers
+		rpc_data.target.rpc(rpc_data.method, rpc_data.args)
+	
+	# Wait before processing next
+	await get_tree().create_timer(queue_delay).timeout
+	process_queue()
+
+# Optional: Clear queue
+func clear_queue():
+	rpc_queue.clear()
+	is_processing = false
+
+# Optional: Get queue size
+func get_queue_size() -> int:
+	return rpc_queue.size()
+	
+# === USAGE EXAMPLE ===
+
+#func on_card_selected():
+	#if tween_finished == false:
+		#return
+	#
+	#if card_selection_ref.player_order[0] != multiplayer.get_unique_id():
+		#return
+	#
+	## Queue the RPCs instead of calling directly
+	#NetworkAutoload.queue_rpc(self, "add_card_perks", [multiplayer.get_unique_id()])
+	#NetworkAutoload.queue_rpc(self, "card_selected_network_wide", [multiplayer.get_unique_id(), UID])

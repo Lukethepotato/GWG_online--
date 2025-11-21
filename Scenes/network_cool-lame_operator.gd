@@ -23,7 +23,7 @@ func on_player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position
 	match cool_level:
 		"COOL_1":
 			hitstop_man.start_slowmo(.05, .001)
-			MPLogger.print_info("NET_COOL/LAME: cool level one happened")
+			#MPLogger.print_info("NET_COOL/LAME: cool level one happened")
 			
 		"COOL_2":
 			pass
@@ -37,7 +37,7 @@ func on_player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position
 		"COOL_5":
 			pass
 			
-	MPLogger.print_info("NET_COOL/LAME: on player shot effects")
+	#MPLogger.print_info("NET_COOL/LAME: on player shot effects")
 	
 func on_explosion(owner_PID: int, damage: int, size: float, pos: Vector2):	
 	var player = GameAutoload.get_player_from_PID(owner_PID)
