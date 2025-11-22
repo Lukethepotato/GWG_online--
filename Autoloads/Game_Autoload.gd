@@ -32,8 +32,14 @@ var dead_players: Array[PLAYER]
 var alive_players: Array[PLAYER]
 
 @export var all_cards: Array[Card]
+
 @export var debug_cards_overide: Array[Card]
 @export var all_maps: Array[map_class]
+
+# map playlist's based on player count
+@export var maps_1_3 : Array[map_class]
+@export var maps_4_6 : Array[map_class]
+@export var maps_7_8 : Array[map_class]
 	
 func create_timer(duration: float, one_shot: bool = true) -> Timer:
 	var timer = Timer.new()

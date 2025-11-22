@@ -1167,9 +1167,9 @@ heal_blink_color = Color(0, 0.74559, 0.228649, 1)
 [node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
 script = ExtResource("6_scv7n")
 squash_and_stretch = true
-explosion_base_power = 12.0
-explosion_base_dist = 500.0
-bullet_base_power = 50.0
+explosion_base_power = 200.0
+explosion_base_dist = 120.0
+bullet_base_power = 250.0
 area_2d = NodePath("../Area2D")
 
 [node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]

@@ -263,6 +263,20 @@ func change_game_state(new_game_state: SYNCED_GAME_STATE):
 	_destroy_all_bullets()
 
 func _reset_upcoming_maps():
+	var player_count: int =get_tree().get_nodes_in_group("player_nodes").size()
+	var map_playlist #= GameAutoload.all_maps
+	if player_count <= 3:
+		map_playlist = GameAutoload.maps_1_3
+		# 
+		
+	elif player_count <= 6:
+		map_playlist = GameAutoload.maps_4_6
+		
+	else:
+		map_playlist = GameAutoload.maps_7_8
+		
+		
+	
 	var all_maps = GameAutoload.all_maps
 	var all_map_indexs = GameAutoload.get_indices(all_maps)
 	upcoming_maps_indices = GameAutoload.shuffle_array(all_map_indexs)

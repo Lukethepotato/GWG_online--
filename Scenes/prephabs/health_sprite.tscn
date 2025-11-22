@@ -133,12 +133,12 @@ animations = [{
 }],
 "loop": false,
 "name": &"health_loss",
-"speed": 10.0
+"speed": 17.0
 }]
 
 [node name="health_sprite" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_jgk4d")
-animation = &"health_gain"
+animation = &"health_loss"
 frame = 7
 frame_progress = 1.0
 offset = Vector2(1.24, -0.705)
