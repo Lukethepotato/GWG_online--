@@ -2,7 +2,7 @@ extends Resource
 class_name map_class
 
 @export var map_name: String
-@export var map_prephab_parts: Array[PackedScene]
+@export var map_prephap: PackedScene
 @export var spawn_points: Array[Vector2]
 
 @export var background_color: Color

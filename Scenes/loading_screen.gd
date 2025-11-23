@@ -2,7 +2,7 @@ extends CanvasLayer
 class_name LOAD_SCREEN
 @export var time_in_between_instantiates: float = .5
 @export var nothing_timer: float =1
-var to_instantiate: Array[PackedScene]
+var to_instantiate: PackedScene
 var last_parts_loaded: Array
 
 func _enter_tree() -> void:
@@ -18,14 +18,14 @@ func _ready() -> void:
 	
 	# Now it won't be destroyed when scenes change
 
-func initailize_part_load(what_to_instantiate: Array[PackedScene]):
+func initailize_part_load(what_to_instantiate: PackedScene, type: String = ""):
 	MPLogger.print_info("LOAD_SCREEN: started part load")
 	
 	to_instantiate = what_to_instantiate
 	await GameAutoload.game_tree_node.get_tree().process_frame
 	show()
 	$AnimationPlayer.play("start")
-	instantiate_parts()
+	instantiate_part(type)
 	
 		
 func initalize_scene_load(scene_load_file_path: String):
@@ -50,7 +50,7 @@ func change_scene(scene_load_file_path: String):
 	MPLogger.print_info("LOAD_SCREEN: quefree")
 	queue_free()
 
-func instantiate_parts():
+func instantiate_part(type: String):
 	var before_timer = GameAutoload.create_timer(nothing_timer,true)
 	await before_timer.timeout
 	#those where for if theres nothing to intantiate\
@@ -58,15 +58,20 @@ func instantiate_parts():
 		i.queue_free()
 	last_parts_loaded.clear()
 	
+	var part
 	if to_instantiate != null:
-		for i in range(to_instantiate.size()):
-			var part = to_instantiate[i].instantiate()
-			GameAutoload.game_viewport.add_child(part)
-			var cooldown_timer = GameAutoload.create_timer(time_in_between_instantiates,true)
+		part = to_instantiate.instantiate()
+		GameAutoload.game_viewport.add_child(part)
+		var cooldown_timer = GameAutoload.create_timer(time_in_between_instantiates,true)
 				
-			last_parts_loaded.append(part)
-			await cooldown_timer.timeout
-			
+		last_parts_loaded.append(part)
+		await cooldown_timer.timeout
+		
+	match type:
+		"":
+			pass
+		"MAP":
+			GameAutoload.game_tree_node.active_map_node = part
 	
 	$AnimationPlayer.play("end")
 	GameAutoload.loaded.emit("PARTS")

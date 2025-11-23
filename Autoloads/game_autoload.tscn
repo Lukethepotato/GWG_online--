@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://d1wfjpgk1rxph"]
+[gd_scene load_steps=14 format=3 uid="uid://d1wfjpgk1rxph"]
 
 [ext_resource type="Script" uid="uid://ll5u81cya2xr" path="res://Autoloads/Game_Autoload.gd" id="1_qda48"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_gnkst"]
@@ -11,9 +11,11 @@
 [ext_resource type="Resource" uid="uid://dgv8cptggtf67" path="res://Resources/cards/Sniper_Style.tres" id="7_rtir3"]
 [ext_resource type="Resource" uid="uid://d0ypyr4j1g6hj" path="res://Resources/cards/Bullet_Break_Explosion.tres" id="8_4kxdo"]
 [ext_resource type="Resource" uid="uid://c6l2klbrs5lae" path="res://Resources/cards/Quicker_Reload.tres" id="9_bsdmu"]
+[ext_resource type="Resource" uid="uid://dgmxbu0gr82jw" path="res://Resources/cards/Remote_Bullets.tres" id="10_qa14p"]
+[ext_resource type="Resource" uid="uid://b8hcxeut157wv" path="res://Resources/maps/SewageStation_1.tres" id="12_snf24"]
 
 [node name="Game_Autoload" type="Node2D"]
 script = ExtResource("1_qda48")
-all_cards = Array[ExtResource("2_gnkst")]([ExtResource("3_gnkst"), ExtResource("4_ah8xy"), ExtResource("5_rtir3"), ExtResource("6_4kxdo"), ExtResource("7_rtir3"), ExtResource("8_4kxdo"), ExtResource("9_bsdmu")])
-debug_cards_overide = Array[ExtResource("2_gnkst")]([ExtResource("6_4kxdo"), ExtResource("8_4kxdo")])
-all_maps = Array[ExtResource("4_thdwg")]([ExtResource("5_m1u3e")])
+all_cards = Array[ExtResource("2_gnkst")]([ExtResource("3_gnkst"), ExtResource("4_ah8xy"), ExtResource("5_rtir3"), ExtResource("6_4kxdo"), ExtResource("7_rtir3"), ExtResource("8_4kxdo"), ExtResource("9_bsdmu"), ExtResource("10_qa14p")])
+debug_cards_overide = Array[ExtResource("2_gnkst")]([ExtResource("10_qa14p")])
+all_maps = Array[ExtResource("4_thdwg")]([ExtResource("5_m1u3e"), ExtResource("12_snf24")])

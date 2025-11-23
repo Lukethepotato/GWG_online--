@@ -10,7 +10,7 @@ card_name = "Quicker Reload"
 card_art = ExtResource("1_r1ivh")
 negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
-"Reload Time": "-1s"
+"Reload Time": "-1.5s"
 }])
 general_desc = "Reload time decreased"
 bullet_perks = Array[PackedScene]([])

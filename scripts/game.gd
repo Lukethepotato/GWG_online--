@@ -264,17 +264,17 @@ func change_game_state(new_game_state: SYNCED_GAME_STATE):
 
 func _reset_upcoming_maps():
 	var player_count: int =get_tree().get_nodes_in_group("player_nodes").size()
-	var map_playlist #= GameAutoload.all_maps
-	if player_count <= 3:
-		map_playlist = GameAutoload.maps_1_3
-		# 
-		
-	elif player_count <= 6:
-		map_playlist = GameAutoload.maps_4_6
-		
-	else:
-		map_playlist = GameAutoload.maps_7_8
-		
+	var map_playlist = GameAutoload.all_maps
+	#if player_count <= 3:
+		#map_playlist = GameAutoload.maps_1_3
+		## 
+		#
+	#elif player_count <= 6:
+		#map_playlist = GameAutoload.maps_4_6
+		#
+	#else:
+		#map_playlist = GameAutoload.maps_7_8
+		#
 		
 	
 	var all_maps = GameAutoload.all_maps
@@ -290,6 +290,8 @@ func _initiate_map_change():
 		_reset_upcoming_maps()
 		
 	change_map.rpc(upcoming_maps_indices[0])
+	upcoming_maps_indices.remove_at(0)
+	
 
 @rpc("call_local","authority")
 func change_map(_new_map: int):
@@ -303,8 +305,10 @@ func change_map(_new_map: int):
 	
 	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
 	add_child(load_screen)
-	load_screen.initailize_part_load(new_map.map_prephab_parts)
-		
+	load_screen.initailize_part_load(new_map.map_prephap, "MAP")
+	
+	if active_map_node != null:
+		active_map_node.call_deferred("queue_free")
 		
 	await GameAutoload.loaded
 	
