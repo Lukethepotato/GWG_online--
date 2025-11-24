@@ -68,7 +68,8 @@ func summon_cards(seed: int):
 			card.initialize(card_resource, target_pos, self, (seed + index))
 			
 			index += 1
-	
+
+#@rpc("call_local","authority","reliable")
 #func set_player_order():
 	#MPLogger.print_info("CARD_SELECTION: set player order")
 	#var game_tree: GAME = GameAutoload.game_tree_node
@@ -84,7 +85,8 @@ func summon_cards(seed: int):
 		#
 	## making it so winner doesnt get to choose
 	#player_order.remove_at(player_order.size()-1)
-	
+
+@rpc("call_local","authority","reliable")
 func set_player_order(round_stats: Dictionary):	
 	MPLogger.print_info("CARD_SELECTION: started setting player order")
 	
