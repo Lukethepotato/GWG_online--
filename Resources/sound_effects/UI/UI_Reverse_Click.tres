@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_4b0wt")
 limit = 5
-type = 17
+type = 19
 sound_effect = ExtResource("2_5lxnc")
 audio_bus = 2
 volume = 1.0

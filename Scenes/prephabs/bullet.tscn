@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://c2eda308bgiwh"]
+[gd_scene load_steps=22 format=3 uid="uid://c2eda308bgiwh"]
 
 [ext_resource type="Script" uid="uid://b0foomjoqsvts" path="res://scripts/bullet.gd" id="1_4m3oa"]
 [ext_resource type="PackedScene" uid="uid://dtxf63mcxt1tf" path="res://Scenes/prephabs/bullet_break_particles.tscn" id="2_lknym"]
@@ -184,10 +184,6 @@ tracks/10/keys = {
 "values": [true]
 }
 
-[sub_resource type="Gradient" id="Gradient_xyx1q"]
-offsets = PackedFloat32Array(0.345345, 1)
-colors = PackedColorArray(0.72, 0, 0, 1, 1, 1, 1, 1)
-
 [sub_resource type="Gradient" id="Gradient_wagk2"]
 offsets = PackedFloat32Array(0.345345, 1)
 colors = PackedColorArray(0, 0.247059, 0.917647, 1, 1, 1, 1, 1)
@@ -297,10 +293,10 @@ tracks/8/path = NodePath("Damage Boost FX/CPUParticles2D:color_ramp")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.233333),
-"transitions": PackedFloat32Array(10.1965, 3.4822),
+"times": PackedFloat32Array(0.233333),
+"transitions": PackedFloat32Array(3.4822),
 "update": 1,
-"values": [SubResource("Gradient_xyx1q"), SubResource("Gradient_wagk2")]
+"values": [SubResource("Gradient_wagk2")]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -423,10 +419,10 @@ tracks/8/path = NodePath("Damage Boost FX/CPUParticles2D:color_ramp")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.233333),
-"transitions": PackedFloat32Array(10.1965, 3.4822),
+"times": PackedFloat32Array(0.233333),
+"transitions": PackedFloat32Array(3.4822),
 "update": 1,
-"values": [SubResource("Gradient_xyx1q"), SubResource("Gradient_t0ec8")]
+"values": [SubResource("Gradient_t0ec8")]
 }
 tracks/9/type = "value"
 tracks/9/imported = false

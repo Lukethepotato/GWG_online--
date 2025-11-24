@@ -476,6 +476,7 @@ size_flags_vertical = 0
 text = "Host
 "
 script = ExtResource("5_nqnrp")
+click_sfx = 18
 
 [node name="Refresh_lobbys" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice"]
 layout_mode = 2
@@ -536,12 +537,14 @@ layout_mode = 2
 text = "Host
 "
 script = ExtResource("5_nqnrp")
+click_sfx = 18
 
 [node name="local_Client" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
 layout_mode = 2
 text = "Client
 "
 script = ExtResource("5_nqnrp")
+click_sfx = 18
 
 [node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
 layout_mode = 2

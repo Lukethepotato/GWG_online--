@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://ca8pbi5x8vxy3"]
+
+[ext_resource type="Script" uid="uid://cdvd64s1an6c1" path="res://scripts/perks/bullet/bullet_bounce_damage_increase.gd" id="1_h1bwl"]
+
+[node name="BULLET_BounceDamageIncrease" type="Node2D"]
+script = ExtResource("1_h1bwl")
+perk_name = "BULLET_BounceDamageIncrease"
