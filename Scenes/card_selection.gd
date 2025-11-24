@@ -38,7 +38,6 @@ func selection_initialize(seed: int):
 	display_text.show()
 	set_display_text(player_order[0])
 	
-@rpc("authority","call_local","reliable")	
 func summon_cards(seed: int):
 	MPLogger.print_info("CARD_SELECTION: summon cards")
 	if multiplayer.is_server():
@@ -86,15 +85,21 @@ func summon_cards(seed: int):
 	## making it so winner doesnt get to choose
 	#player_order.remove_at(player_order.size()-1)
 	
-@rpc("authority","call_local","reliable")
 func set_player_order(round_stats: Dictionary):	
 	MPLogger.print_info("CARD_SELECTION: started setting player order")
 	
 	var player_death_order = round_stats["PLAYER_DEATH_ORDER"].duplicate()
 	var game_tree = GameAutoload.game_tree_node
 	
+	# Safety check
+	if player_death_order.is_empty():
+		MPLogger.print_error("CARD_SELECTION: player_death_order is empty!")
+		player_order = []
+		player_order_set.emit()
+		return
+	
 	# Get the winning team
-	var winning_team_index = game_tree.team_stats["STANDINGS"][0]
+	var winning_team_index = round_stats["WINNING_TEAM"]
 	var winning_team: Dictionary = game_tree.teams[winning_team_index]
 	var winning_team_pids = winning_team["TEAM_PLAYERS_PIDS"]
 	
@@ -108,6 +113,10 @@ func set_player_order(round_stats: Dictionary):
 			continue
 			
 		var player: PLAYER = GameAutoload.get_player_from_PID(PID)
+		if player == null:
+			MPLogger.print_error("CARD_SELECTION: Could not find player for PID: " + str(PID))
+			continue
+			
 		var team_index: int = player.team_key_refrence
 		var team: Dictionary = game_tree.teams[team_index]
 		var team_pids = team["TEAM_PLAYERS_PIDS"]
@@ -130,6 +139,10 @@ func set_player_order(round_stats: Dictionary):
 			if player_death_order.has(teamate_PID):
 				final_order.append(teamate_PID)
 				processed_pids.append(teamate_PID)
+	
+	# Safety check before setting
+	if final_order.is_empty():
+		MPLogger.print_error("CARD_SELECTION: final_order is empty! All players may be on winning team.")
 	
 	player_order = final_order
 	

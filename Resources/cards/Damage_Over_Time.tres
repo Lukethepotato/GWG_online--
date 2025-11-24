@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://croicwykt5f05"]
+
+[ext_resource type="PackedScene" uid="uid://c3lg4xvtv4myr" path="res://Scenes/perks/bullet/BULLET_DamageOverTime.tscn" id="1_2cv1t"]
+[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_iih1c"]
+[ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_2cv1t"]
+
+[resource]
+script = ExtResource("2_2cv1t")
+card_name = "Damage Over Time"
+card_art = ExtResource("1_iih1c")
+negitive_stats = Array[String](["Starting Damage"])
+stat_mods = Array[Dictionary]([{
+"Damage Over Time": "+1 per s",
+"Starting Damage": "-1"
+}])
+general_desc = "Bullets increase in damage as they travel."
+bullet_perks = Array[PackedScene]([ExtResource("1_2cv1t")])
+gun_perks = Array[PackedScene]([])
+passive_perks = Array[PackedScene]([])

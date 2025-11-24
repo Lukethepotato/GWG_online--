@@ -109,7 +109,6 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "start game"
 script = ExtResource("2_jigxi")
-click_sfx = 15
 
 [node name="Label" type="Label" parent="SubViewportContainer/SubViewport/only_server"]
 layout_mode = 0

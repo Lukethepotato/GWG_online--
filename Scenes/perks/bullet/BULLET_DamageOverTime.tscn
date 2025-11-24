@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://c3lg4xvtv4myr"]
+
+[ext_resource type="Script" uid="uid://dffwqmblbath8" path="res://scripts/perks/bullet/bullet_damage_over_time.gd" id="1_uifnp"]
+
+[node name="BULLET_DamageOverTime" type="Node2D"]
+script = ExtResource("1_uifnp")
+damage_inc_per_sec = 1.0
+spawn_stat_mod = {
+"DAMAGE": -1,
+"MAX_BOUNCES": 0,
+"PUSH_BACK": 0.0,
+"SPEED": 0.0,
+"SPEED_CHANGE": 0.0
+}
+perk_name = "BULLET_DamageOverTime"

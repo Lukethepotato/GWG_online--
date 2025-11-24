@@ -19,15 +19,6 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 
 @export var round_stats: Array[Dictionary] = []
 
-var round_stats_dict: Dictionary = {
-	# first died to last died (winner)
-	"PLAYER_DEATH_ORDER" : [],
-	# first to last
-	"TEAM_STANDINGS": [],
-	"WINNING_TEAM": 0,
-}
-
-
 #not meant to be changed in code
 @export var round_win_screen_prephab: PackedScene
 @export var loading_screen_prephab: PackedScene
@@ -187,9 +178,19 @@ func on_game_started(new_map: map_class):
 		_initiate_map_change()
 		_server_set_spawn_points(new_map)
 	var player_ui = player_UI.instantiate()
-	round_stats.append(round_stats_dict.duplicate())
+	reset_round_stats()
 	add_child(player_ui)
+
+func reset_round_stats():
+	var round_stats_dict: Dictionary = {
+	# first died to last died (winner)
+	"PLAYER_DEATH_ORDER" : [],
+	# first to last
+	"TEAM_STANDINGS": [],
+	"WINNING_TEAM": 0,
+	}
 	
+	round_stats.append(round_stats_dict.duplicate())
 		
 @rpc("authority", "call_local", "reliable")
 func initiate_rematch(keep_stats: bool):
@@ -213,7 +214,7 @@ func start_new_round():
 		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
 	GameAutoload.alive_players.clear()
 	GameAutoload.dead_players.clear()
-	round_stats.append(round_stats_dict.duplicate())
+	reset_round_stats()
 
 	#players all apened to alive players on "new_round" func
 	
@@ -233,7 +234,7 @@ func start_card_selection():
 	
 	if multiplayer.is_server():
 		change_game_state.rpc(SYNCED_GAME_STATE.CARD_SELECTION)
-		card_selec.selection_initialize.rpc(randi())
+		card_selec.selection_initialize.rpc(randi() % 100)
 		#I removed this from here and put it in the card selection
 		# so I can make sure the intro plays
 		# card_selec.summon_cards.rpc(randi())
