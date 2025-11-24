@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_dkjxt")
 limit = 5
-type = 12
+type = 15
 sound_effect = ExtResource("2_dpaqc")
 audio_bus = 3
 volume = 1.0

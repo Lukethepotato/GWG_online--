@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=6 format=3 uid="uid://36u823nvvccc"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_3xlc3"]
+[ext_resource type="AudioStream" uid="uid://b0is2e1c7dwua" path="res://Sound/sound_effects/bullet_damage_boosts/GWG_flame_on.mp3" id="2_ivgl6"]
+[ext_resource type="AudioStream" uid="uid://berpyqyuv78w8" path="res://Sound/sound_effects/bullet_damage_boosts/GWG_Flame_On_2.mp3" id="3_ruirs"]
+[ext_resource type="AudioStream" uid="uid://dux5vwsk7f13n" path="res://Sound/sound_effects/bullet_damage_boosts/GWG_Flame_On_3.mp3" id="4_parea"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3xlc3"]
+playback_mode = 1
+random_volume_offset_db = 0.05
+streams_count = 3
+stream_0/stream = ExtResource("2_ivgl6")
+stream_1/stream = ExtResource("3_ruirs")
+stream_1/weight = 2.0
+stream_2/stream = ExtResource("4_parea")
+
+[resource]
+script = ExtResource("1_3xlc3")
+limit = 10
+type = 5
+sound_effect = SubResource("AudioStreamRandomizer_3xlc3")
+audio_bus = 6
+volume = 1.0
+pitch_scale = 1.0
+pitch_randomness = 0.05
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

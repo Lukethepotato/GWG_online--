@@ -32,6 +32,7 @@ signal perks_transfered
 signal bullet_initailized
 signal bullet_bounced
 signal bullet_break
+signal stats_set
 
 func _ready() -> void:
 	# Configure the RayCast2D
@@ -57,6 +58,7 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	
 	
 	bullet_TEMP_con_ref._on_stats_set()
+	stats_set.emit()
 	
 	await get_tree().process_frame
 	

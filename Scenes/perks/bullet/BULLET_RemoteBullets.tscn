@@ -1,7 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://bei672e2ii5hl"]
+[gd_scene load_steps=2 format=3 uid="uid://s2bsseefd0ad"]
 
-[ext_resource type="Script" path="res://scripts/perks/bullet/bullet_remote_bullets.gd" id="1_8jy1d"]
+[ext_resource type="Script" uid="uid://c8ddfyciyn617" path="res://scripts/perks/bullet/BULLET_remote_bullets.gd" id="1_8jy1d"]
 
 [node name="BULLET_RemoteBullets" type="Node2D"]
 script = ExtResource("1_8jy1d")
-perk_name = "BULLET_RemoteBullets"

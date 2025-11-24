@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://cba8enscbxhaw"]
+[gd_scene load_steps=25 format=3 uid="uid://cba8enscbxhaw"]
 
 [ext_resource type="Script" uid="uid://bnimlv6r26ur6" path="res://audio_parent.gd" id="1_nufvj"]
 [ext_resource type="PackedScene" uid="uid://vkrvu71tgl1a" path="res://Scenes/audio_manager.tscn" id="2_4yhf0"]
@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://dvl1glhqtpu1m" path="res://Resources/sound_effects/UI/UI_Reverse_Click.tres" id="11_r0gpy"]
 [ext_resource type="Resource" uid="uid://4cultc1bkb0e" path="res://Resources/sound_effects/UI/UI_scroll.tres" id="12_fauqe"]
 [ext_resource type="Resource" uid="uid://0fjfc1sjixqg" path="res://Resources/sound_effects/1_explosion.tres" id="13_4pvf1"]
+[ext_resource type="Resource" uid="uid://36u823nvvccc" path="res://Resources/sound_effects/Damage_Boost.tres" id="14_enh4n"]
 [ext_resource type="Script" uid="uid://styiird53ra3" path="res://runtime_audio_man.gd" id="15_mu5r2"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_15dwl"]
@@ -96,7 +97,7 @@ SFX_man = NodePath("SFX Man")
 music_man = NodePath("Music Man")
 
 [node name="SFX Man" parent="." instance=ExtResource("2_4yhf0")]
-sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResource("5_mu5r2"), ExtResource("6_bfrub"), ExtResource("7_gmidb"), ExtResource("8_why78"), ExtResource("9_4pvf1"), ExtResource("10_enh4n"), ExtResource("11_r0gpy"), ExtResource("12_fauqe"), ExtResource("13_4pvf1")])
+sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResource("5_mu5r2"), ExtResource("6_bfrub"), ExtResource("7_gmidb"), ExtResource("8_why78"), ExtResource("9_4pvf1"), ExtResource("12_fauqe"), ExtResource("14_enh4n"), ExtResource("10_enh4n"), ExtResource("11_r0gpy"), ExtResource("13_4pvf1")])
 
 [node name="Music Man" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamInteractive_6jeyj")

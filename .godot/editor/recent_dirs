@@ -1,12 +1,13 @@
-res://art/tile_sets_and_data
+res://Resources/sound_effects
+res://Shaders
+res://scripts
 res://scripts/perks/bullet
 res://Scenes/perks/bullet
+res://art/tile_sets_and_data
 res://Resources/maps
-res://Shaders
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_7
 res://Autoloads
 res://materials
-res://scripts
 res://Resources/cards
 res://Scenes
 res://
@@ -15,7 +16,6 @@ res://art/gun/fire
 res://Scenes/prephabs
 res://art
 res://Scenes/perks/gun
-res://Resources/sound_effects
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_4
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/Export_1
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/godotsteam-g441-s162-gs416-mp-templates

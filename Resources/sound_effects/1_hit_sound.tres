@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_twsr8")
 limit = 10
-type = 5
+type = 8
 sound_effect = ExtResource("2_tujad")
 audio_bus = 6
 volume = 0.0

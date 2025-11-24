@@ -16,8 +16,8 @@ func _ready() -> void:
 		print(sound_effect.audio_count)
 		sound_effect_dict[sound_effect.type] = sound_effect
 
-## Creates a sound effect at a specific location if the limit has not been reached. Pass [param location] for the global position of the audio effect, and [param type] for the SoundEffect to be queued.
-func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
+## Creates a sound effect at a specific location if the limit has not been reached. Pass [param location] for the global position of the audio effect, [param type] for the SoundEffect to be queued, and optional [param pitch_offset] to add to the final pitch.
+func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SOUND_EFFECT_TYPE, pitch_offset: float = 0.0) -> void:
 	if sound_effect_dict.has(type):
 		var sound_effect: SoundEffect = sound_effect_dict[type]
 		if sound_effect.has_open_limit():
@@ -40,6 +40,9 @@ func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SOUND_EFFE
 				# AudioStreamRandomizer handles its own randomization
 				new_2D_audio.pitch_scale = sound_effect.pitch_scale
 			
+			# Add the pitch offset after randomization
+			new_2D_audio.pitch_scale += pitch_offset
+			
 			new_2D_audio.finished.connect(sound_effect.on_audio_finished)
 			new_2D_audio.finished.connect(new_2D_audio.queue_free)
 			new_2D_audio.play()
@@ -50,8 +53,8 @@ func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SOUND_EFFE
 	else:
 		push_error("Audio Manager failed to find setting for type ", type)
 
-## Creates a sound effect if the limit has not been reached. Pass [param type] for the SoundEffect to be queued.
-func create_audio(type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
+## Creates a sound effect if the limit has not been reached. Pass [param type] for the SoundEffect to be queued, and optional [param pitch_offset] to add to the final pitch.
+func create_audio(type: SoundEffect.SOUND_EFFECT_TYPE, pitch_offset: float = 0.0) -> void:
 	if sound_effect_dict.has(type):
 		var sound_effect: SoundEffect = sound_effect_dict[type]
 		if sound_effect.has_open_limit():
@@ -72,6 +75,9 @@ func create_audio(type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
 			else:
 				# AudioStreamRandomizer handles its own randomization
 				new_audio.pitch_scale = sound_effect.pitch_scale
+			
+			# Add the pitch offset after randomization
+			new_audio.pitch_scale += pitch_offset
 			
 			new_audio.finished.connect(sound_effect.on_audio_finished)
 			new_audio.finished.connect(new_audio.queue_free)
