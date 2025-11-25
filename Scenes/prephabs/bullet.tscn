@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b14s4q87b6u80" path="res://art/bullets/3_Size#3.png" id="5_ka52b"]
 [ext_resource type="Script" uid="uid://b5y47n875cxt1" path="res://Scenes/prephabs/bullet_spawn_stat_getter.gd" id="6_514sg"]
 [ext_resource type="Texture2D" uid="uid://bl4554ofvpd8k" path="res://art/white_circle_scaled_10x (1).png" id="7_514sg"]
-[ext_resource type="Script" path="res://scripts/Damage_Boost_FX.gd" id="7_gsq24"]
+[ext_resource type="Script" uid="uid://duv8o45i222tq" path="res://scripts/Damage_Boost_FX.gd" id="7_gsq24"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cah7h"]
 animations = [{
@@ -154,7 +154,7 @@ tracks/8/path = NodePath("Damage Boost FX/CPUParticles2D:color_ramp")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 0.233333),
+"times": PackedFloat32Array(0.0333333, 0.233333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [SubResource("Gradient_pandf"), SubResource("Gradient_pandf")]
@@ -293,10 +293,10 @@ tracks/8/path = NodePath("Damage Boost FX/CPUParticles2D:color_ramp")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.233333),
-"transitions": PackedFloat32Array(3.4822),
+"times": PackedFloat32Array(0, 0.233333),
+"transitions": PackedFloat32Array(1, 3.4822),
 "update": 1,
-"values": [SubResource("Gradient_wagk2")]
+"values": [SubResource("Gradient_pandf"), SubResource("Gradient_wagk2")]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -419,10 +419,10 @@ tracks/8/path = NodePath("Damage Boost FX/CPUParticles2D:color_ramp")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.233333),
-"transitions": PackedFloat32Array(3.4822),
+"times": PackedFloat32Array(0, 0.233333),
+"transitions": PackedFloat32Array(3.4822, 3.4822),
 "update": 1,
-"values": [SubResource("Gradient_t0ec8")]
+"values": [SubResource("Gradient_wagk2"), SubResource("Gradient_t0ec8")]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -431,10 +431,10 @@ tracks/9/path = NodePath("AnimatedSprite2D:animation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.233333),
+"times": PackedFloat32Array(-0.0333333, 0.233333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [&"1_idle", &"3_idle"]
+"values": [&"2_idle", &"3_idle"]
 }
 
 [sub_resource type="Animation" id="Animation_pandf"]

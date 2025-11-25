@@ -4,4 +4,5 @@
 
 [node name="BULLET_BounceDamageIncrease" type="Node2D"]
 script = ExtResource("1_h1bwl")
+picth_offset = 20.0
 perk_name = "BULLET_BounceDamageIncrease"

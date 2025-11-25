@@ -43,7 +43,7 @@ func _ready():
 		GameAutoload.game_viewport.add_child(canvas_layer)
 		# Add self to the canvas layer so we draw in the viewport
 		get_parent().remove_child(self)
-		canvas_layer.add_child(self)
+		canvas_layer.add_child(self) 
 	else:
 		push_error("GameAutoload.game_viewport not found!")
 	
@@ -240,7 +240,8 @@ func clear_all_zones(remove_duration: float = -1.0):
 	MPLogger.print_info("hodgydyfw")
 	for i in range(active_zones.size() - 1, -1, -1):
 		remove_zone_by_index(i, remove_duration)
-
+	canvas_layer.queue_free()
+	
 # Remove zones at a specific position
 func remove_zones_at_position(pos: Vector2, radius: float = 10.0, remove_duration: float = -1.0):
 	var local_pos = _convert_position(pos)
