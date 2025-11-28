@@ -1,14 +1,14 @@
+Sprite2D
+AnimatedSprite2D
+Parallax2D
 AnimationPlayer
 Node2D
 CPUParticles2D
 GPUParticles2D
 ColorRect
-Sprite2D
 Marker2D
 RichTextLabel
 Panel
 Control
 VBoxContainer
 PanelContainer
-MarginContainer
-Button
