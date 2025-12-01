@@ -1,8 +1,9 @@
-[gd_scene load_steps=113 format=4 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=122 format=4 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
 [ext_resource type="PackedScene" uid="uid://d11hf2j71pdi2" path="res://Scenes/prephabs/dead_player_ghost.tscn" id="2_scv7n"]
+[ext_resource type="Script" uid="uid://caste4yye5fn2" path="res://Scenes/prephabs/fall_control.gd" id="3_5ty8p"]
 [ext_resource type="Script" uid="uid://dq60rysukmdyv" path="res://scripts/camera_target.gd" id="3_bh5jt"]
 [ext_resource type="Texture2D" uid="uid://cd5m2f5udnp8k" path="res://art/Goblin/roll/Goblin_Bacward_Roll-Sheet.png" id="3_fbdvk"]
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
@@ -17,6 +18,7 @@
 [ext_resource type="Script" uid="uid://mmleuftguf6a" path="res://bounce_control.gd" id="6_scv7n"]
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
+[ext_resource type="Texture2D" uid="uid://tnl6mkrcaswg" path="res://art/Goblin/GoGoblin_Falling_Sheet.png" id="12_8ip73"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="16_iwa1n"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_0kyhe"]
 [ext_resource type="Script" uid="uid://ci4odl5u0ku3x" path="res://Scenes/prephabs/ground_collider.gd" id="18_qqp0i"]
@@ -53,6 +55,26 @@ properties/5/replication_mode = 1
 properties/6/path = NodePath("on player UI/name:text")
 properties/6/spawn = true
 properties/6/replication_mode = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2r5jx"]
+atlas = ExtResource("12_8ip73")
+region = Rect2(0, 0, 41, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yeod4"]
+atlas = ExtResource("12_8ip73")
+region = Rect2(41, 0, 41, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwrqv"]
+atlas = ExtResource("12_8ip73")
+region = Rect2(82, 0, 41, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gb7nc"]
+atlas = ExtResource("12_8ip73")
+region = Rect2(123, 0, 41, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnuu3"]
+atlas = ExtResource("12_8ip73")
+region = Rect2(164, 0, 41, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uvnks"]
 atlas = ExtResource("3_fbdvk")
@@ -338,6 +360,26 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_2r5jx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yeod4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwrqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gb7nc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pnuu3")
+}],
+"loop": false,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("1_0fe5s")
 }],
 "loop": true,
@@ -600,6 +642,10 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jjmr6"]
+radius = 3.0
+height = 14.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ty8p"]
 radius = 3.0
 height = 14.0
 
@@ -1111,10 +1157,40 @@ tracks/1/keys = {
 "values": [0, 1, 2, 3, 4, 5]
 }
 
+[sub_resource type="Animation" id="Animation_5ty8p"]
+resource_name = "fall"
+length = 149.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [&"fall"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 4, 3]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ufgu4"]
 _data = {
 &"RESET": SubResource("Animation_hxkcl"),
 &"default": SubResource("Animation_4p618"),
+&"fall": SubResource("Animation_5ty8p"),
 &"idle": SubResource("Animation_cdmlv"),
 &"roll_back": SubResource("Animation_0k41p"),
 &"roll_forward": SubResource("Animation_2r5jx"),
@@ -1149,6 +1225,17 @@ phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
 passive_perk_container = NodePath("Passive Perk Container")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
+[node name="Fall Control" type="Node2D" parent="." node_paths=PackedStringArray("ground_detect_ref", "health_ref", "sprite")]
+script = ExtResource("3_5ty8p")
+ground_detect_ref = NodePath("../DETECT_GroundColl")
+is_player = true
+health_ref = NodePath("../Health")
+sprite = NodePath("../AnimationPlayer")
+fall_delay = 0.1
+fall_duration = 1.5
+fall_y_offset = 500.0
+fall_trans_type = 3
+
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
 position = Vector2(-5, -1)
 script = ExtResource("19_jjmr6")
@@ -1170,7 +1257,7 @@ squash_and_stretch = true
 explosion_base_power = 200.0
 explosion_base_dist = 120.0
 bullet_base_power = 250.0
-area_2d = NodePath("../Area2D")
+area_2d = NodePath("../Body Coll")
 
 [node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("3_bh5jt")
@@ -1195,26 +1282,33 @@ replication_config = SubResource("SceneReplicationConfig_6lwbj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 visibility_layer = 1023
-z_index = 1
 y_sort_enabled = true
 material = ExtResource("3_unmj5")
 sprite_frames = SubResource("SpriteFrames_6lwbj")
 animation = &"idle"
 offset = Vector2(0, -15.99)
 
-[node name="ground_collider" type="CollisionShape2D" parent="." groups=["bullet_ignore"]]
+[node name="RIGID_GroundColl" type="CollisionShape2D" parent="." groups=["bullet_ignore"]]
 physics_interpolation_mode = 2
 z_index = 1
-position = Vector2(0, -3)
+position = Vector2(0, -2)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_jjmr6")
 script = ExtResource("18_qqp0i")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="DETECT_GroundColl" type="Area2D" parent="."]
+position = Vector2(0, -2)
+rotation = 1.5708
+priority = 1
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="DETECT_GroundColl"]
+shape = SubResource("CapsuleShape2D_5ty8p")
+
+[node name="Body Coll" type="Area2D" parent="."]
 z_index = 1
 position = Vector2(0, -14)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body Coll"]
 position = Vector2(-0.5, 0)
 shape = SubResource("CapsuleShape2D_0kyhe")
 
@@ -1306,5 +1400,6 @@ min_overides = {
 "SPEED": 1.0
 }
 
-[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="Body Coll" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="Body Coll" to="Fall Control" method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Body Coll" to="." method="_on_area_2d_body_entered"]

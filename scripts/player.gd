@@ -6,7 +6,8 @@ class_name PLAYER
 enum AnimationState {
 	IDLE,
 	RUNNING,
-	ROLLING
+	ROLLING,
+	FALLING
 }
 @export var current_state: AnimationState = AnimationState.IDLE
 var last_state: AnimationState = AnimationState.IDLE
@@ -91,6 +92,7 @@ signal animation_changed
 @warning_ignore("unused_signal")
 signal died #for when 
 
+var input_enabled = true# should only be changed in enable player
 
 func _ready() -> void:
 	
@@ -316,7 +318,7 @@ func _get_shot_request(health_should_be: int,  bullet_stats, bullet_pos):
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
 	if stats["PID"] == victim_PID:
 		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: "+ name + " was shot", true)
-		health_node.change_health(victim_PID,  bullet_stats["OWNER_PID"],  bullet_stats["DAMAGE"], false, bullet_stats["UID"], "BULLET")
+		health_node.change_health(victim_PID,  bullet_stats["OWNER_PID"],  bullet_stats["DAMAGE"], "BULLET", false, bullet_stats["UID"])
 		
 		#might need to change the speed varible to their speed in motion at that time
 		#cuz the speed of the bullet may change over time due to perks
@@ -333,7 +335,7 @@ func _on_exploded(victim_pid: int, explosion_stats, player_pos):
 	MPLogger.print_info("PENIS")
 	var owner_pid = explosion_stats["OWNER_PID"]
 	var damage = explosion_stats["DAMAGE"]
-	health_node.change_health(victim_pid, owner_pid, damage, false, -1, "EXPLOSION")
+	health_node.change_health(victim_pid, owner_pid, damage, "EXPLOSION", false)
 
 
 @warning_ignore("unused_parameter")
@@ -343,6 +345,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	
 
 func _detect_inputs():
+	if input_enabled == false:
+		return
 	
 	if Input.is_action_just_pressed("roll"):
 		start_roll(stats["PID"])
@@ -472,7 +476,8 @@ func update_animation_state(delta):
 			
 			# IMPROVED: Friction for smooth stopping
 			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
-		
+		AnimationState.FALLING:
+			pass
 	
 
 #this called on puppets as well
@@ -491,10 +496,6 @@ func update_animation_parameters():
 		$AnimationPlayer.play(anim_name)
 		current_animation = anim_name
 	
-
-# Public function to revert to normal animations
-func remove_powerup():
-	set_animation_set("BASIC")
 
 	# Function to switch animation sets (normal, powered up, etc.)
 @warning_ignore("shadowed_variable_base_class")
@@ -537,27 +538,24 @@ func on_player_really_died(died_PID: int):
 		GameAutoload.dead_players.append(self)
 		stats["DEAD"] = true
 		GameAutoload.player_really_died.emit(stats["PID"])
-		_enable_player(false, true)
-
+		_enable_player(false, false, false)
+		
 #sets values of player to what you input
-func _enable_player(enable: bool, _change_visible: bool):
-	match enable:
-		true:
-			if _change_visible:
-				visible = true
-			set_process_input(true)
-			set_process_unhandled_input(true)
-			process_mode = Node.PROCESS_MODE_INHERIT
-		false:
-			if _change_visible:
-				visible = false
-			set_process_input(false)
-			set_process_unhandled_input(false)
-			process_mode = Node.PROCESS_MODE_DISABLED
-			
+func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bool = true, enable_gun: bool = true):
+	input_enabled = enable_input
+	visible = _set_visible
+	if set_process_mode:
+		process_mode = Node.PROCESS_MODE_INHERIT
+	
+	else:
+		process_mode = Node.PROCESS_MODE_DISABLED
+	
+	if enable_gun == false:
+		gun_refrence.disable_gun(false)
+	else:
+		gun_refrence.enable_gun()
 		#can_move = enable
 		#can_roll = enable
-		#gun_refrence.can_fire = enable
 		#visible = enable
 
 
@@ -594,7 +592,7 @@ func on_round_end(winning_team: int):
 		pass
 		#gun_refrence.module_refrence.bullet_speed += 1
 		#gun_refrence.module_refrence.bullet_damage += 1
-	_enable_player(false, false)
+	_enable_player(false, false, false)
 
 #emmited from rpc so happens on clients at same time
 @warning_ignore("unused_parameter")

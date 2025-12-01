@@ -1,20 +1,19 @@
-[gd_scene load_steps=14 format=3 uid="uid://d1wfjpgk1rxph"]
+[gd_scene load_steps=13 format=3 uid="uid://d1wfjpgk1rxph"]
 
 [ext_resource type="Script" uid="uid://ll5u81cya2xr" path="res://Autoloads/Game_Autoload.gd" id="1_qda48"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_gnkst"]
 [ext_resource type="Resource" uid="uid://dv3pge3cbmapn" path="res://Resources/cards/Shotgun_Style.tres" id="3_gnkst"]
 [ext_resource type="Resource" uid="uid://57drl1tgv3st" path="res://Resources/cards/SMG_Style.tres" id="4_ah8xy"]
 [ext_resource type="Script" uid="uid://yf8klyf8y8r7" path="res://Resources/maps/map_resource.gd" id="4_thdwg"]
-[ext_resource type="Resource" uid="uid://d35uyitumrcbw" path="res://Resources/maps/_test_map_1.tres" id="5_m1u3e"]
 [ext_resource type="Resource" uid="uid://b27wf62l7tpcr" path="res://Resources/cards/Bouncy_Bullets.tres" id="5_rtir3"]
 [ext_resource type="Resource" uid="uid://bwg1tymy2da1u" path="res://Resources/cards/Bullet_Push_back.tres" id="6_4kxdo"]
 [ext_resource type="Resource" uid="uid://dgv8cptggtf67" path="res://Resources/cards/Sniper_Style.tres" id="7_rtir3"]
 [ext_resource type="Resource" uid="uid://d0ypyr4j1g6hj" path="res://Resources/cards/Bullet_Break_Explosion.tres" id="8_4kxdo"]
 [ext_resource type="Resource" uid="uid://c6l2klbrs5lae" path="res://Resources/cards/Quicker_Reload.tres" id="9_bsdmu"]
 [ext_resource type="Resource" uid="uid://cbnwysf21j2w0" path="res://Resources/cards/Remote_Bullets.tres" id="12_kkdq5"]
-[ext_resource type="Resource" uid="uid://b8hcxeut157wv" path="res://Resources/maps/SewageStation_1.tres" id="12_snf24"]
+[ext_resource type="Resource" uid="uid://bdbwqy5cd1fo2" path="res://Resources/maps/CastleRoof_1.tres" id="14_r5nnx"]
 
 [node name="Game_Autoload" type="Node2D"]
 script = ExtResource("1_qda48")
 all_cards = Array[ExtResource("2_gnkst")]([ExtResource("3_gnkst"), ExtResource("4_ah8xy"), ExtResource("5_rtir3"), ExtResource("6_4kxdo"), ExtResource("7_rtir3"), ExtResource("8_4kxdo"), ExtResource("9_bsdmu"), ExtResource("12_kkdq5")])
-all_maps = Array[ExtResource("4_thdwg")]([ExtResource("5_m1u3e"), ExtResource("12_snf24")])
+all_maps = Array[ExtResource("4_thdwg")]([ExtResource("14_r5nnx")])

@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b14s4q87b6u80" path="res://art/bullets/3_Size#3.png" id="5_ka52b"]
 [ext_resource type="Script" uid="uid://b5y47n875cxt1" path="res://Scenes/prephabs/bullet_spawn_stat_getter.gd" id="6_514sg"]
 [ext_resource type="Texture2D" uid="uid://bl4554ofvpd8k" path="res://art/white_circle_scaled_10x (1).png" id="7_514sg"]
-[ext_resource type="Script" path="res://scripts/Damage_Boost_FX.gd" id="7_gsq24"]
+[ext_resource type="Script" uid="uid://duv8o45i222tq" path="res://scripts/Damage_Boost_FX.gd" id="7_gsq24"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cah7h"]
 animations = [{

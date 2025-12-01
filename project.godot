@@ -116,3 +116,26 @@ ambient_bus=&"RaytracedAmbient"
 
 textures/canvas_textures/default_texture_filter=0
 2d/snap/snap_2d_transforms_to_pixel=true
+
+[shader_globals]
+
+WORLD_HORIZON_COLOUR={
+"type": "color",
+"value": Color(0.517328, 0.949196, 0.948608, 1)
+}
+WORLD_LIGHT={
+"type": "color",
+"value": Color(1, 1, 1, 1)
+}
+WORLD_SKY_COLOUR={
+"type": "color",
+"value": Color(0, 0.576466, 0.943321, 1)
+}
+WORLD_CLOUD_ENERGY={
+"type": "float",
+"value": 1.0
+}
+WORLD_CLOUD_VIBRANCY={
+"type": "float",
+"value": 0.5
+}

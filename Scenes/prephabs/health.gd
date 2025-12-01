@@ -33,7 +33,7 @@ func _ready() -> void:
 	GameAutoload.round_end_initiated.connect(on_round_end_initiated)
 	GameAutoload.game_state_changed.connect(on_game_state_change)
 	
-func change_health(victim_PID: int, persecutor_PID: int, damage: float, heal: bool, object_UID: int, source: String = ""):
+func change_health(victim_PID: int, persecutor_PID: int, damage: float, source: String = "", heal: bool = false, object_UID: int = -1):
 	#MPLogger.print_info("HEALTH: on player "+ str(PID) +" determined as victim (" + str(victim_PID) + ") with damage: " + str(damage))
 	if PID == victim_PID:
 		
@@ -41,7 +41,7 @@ func change_health(victim_PID: int, persecutor_PID: int, damage: float, heal: bo
 			
 			if (parent.stats["HEALTH"] - damage) <= 0: 
 				_on_death(victim_PID,persecutor_PID,damage)
-				
+			
 			_count_stats(persecutor_PID, "DAMAGE", damage)
 			var defended_dam = defense_acounting(damage, source)
 			if defended_dam > 0:
@@ -130,7 +130,12 @@ func _count_stats(reciver_PID: int, type: String, damage: int):
 	if !count_for_stats:
 		return
 		
+	if reciver_PID == -1 || GameAutoload.get_player_from_PID(reciver_PID) == null:
+		return
+		
 	match type:
+		"FALL":
+			pass
 		"DAMAGE":
 			GameAutoload.get_player_from_PID(reciver_PID).game_stats["DAMAGE_DONE"] += damage
 	
