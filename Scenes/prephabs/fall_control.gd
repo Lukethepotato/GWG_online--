@@ -24,11 +24,21 @@ var parent_ref: Node
 
 var falling = false
 var in_fall_zone = false
+var locked_position: Vector2
+var position_locked: bool = false
 
 func _ready() -> void:
 	parent_ref = $".."
 	ground_detect_ref.area_entered.connect(_on_area_entered)
 	ground_detect_ref.area_exited.connect(_on_area_exited)
+
+func _physics_process(delta: float) -> void:
+	if !falling:
+		position_locked = false
+	
+	if position_locked :
+		print(" setting pos to lock pos")
+		parent_ref.global_position = locked_position
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("fall_collider"):
@@ -70,20 +80,29 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _on_area_exited(area: Area2D) -> void:
 	if area.is_in_group("fall_collider"):
-		in_fall_zone = false	
-		
-		print("exited fall zone")
-		# make player when falling stay in fall zone
-		#if falling:
+		# Lock position when trying to exit while falling
+		if falling:
+			locked_position = parent_ref.global_position
+			position_locked = true
+			
+			# Stop any bounce velocity
 			#if bounce_ref != null:
-				#bounce_ref.bounce_velocity = Vector2(0,0)
+				#bounce_ref.bounce_velocity = Vector2(0, 0)
 				#if bounce_ref.active_tween and bounce_ref.active_tween.is_running():
-					#bounce_ref.active_tween.kill()	
+					#bounce_ref.active_tween.kill()
+			
+			print("locked position while falling")
+		else:
+			in_fall_zone = false
+			print("exited fall zone")
 					
 					
 @rpc("call_local","reliable","any_peer")
 func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_trans_type, display_delay: float, persecutor_PID: int = -1):
 	falling = true
+	#locked_position = parent_ref.global_position
+	#position_locked = true
+	
 	if player:
 		var player_ref: PLAYER = parent_ref
 
@@ -102,6 +121,7 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 	tween.set_parallel(true)
 	tween.tween_property(parent_ref, "scale", shrink_scale, fall_duration).set_ease(fall_ease_type).set_trans(fall_trans_type)
 	tween.tween_property(parent_ref, "position:y", parent_ref.position.y + fall_y_offset, fall_duration).set_ease(fall_ease_type).set_trans(fall_trans_type)
+	# Only animate the visual y offset, don't actually move the position
 	
 	var display_timer = GameAutoload.create_timer(display_delay)
 	await display_timer.timeout
@@ -109,6 +129,8 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 	# Wait for tween to complete
 	await tween.finished
 	
+	# Unlock position
+	position_locked = false
 	
 	# Set parent global pos to nearest respawn point
 	var respawn_pos = find_closest_fall_respawn()
@@ -138,6 +160,7 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 	sprite.play("idle")
 	health_ref.change_health(victim_PID, persecutor_PID, fall_damage, source)
 	falling = false
+	in_fall_zone = false
 	
 func find_closest_fall_respawn() -> Vector2:
 	var all_fall_respawns = get_tree().get_nodes_in_group("fall_respawn")

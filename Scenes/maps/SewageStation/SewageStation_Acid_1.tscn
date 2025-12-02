@@ -362,6 +362,21 @@ position = Vector2(1011, 553)
 [node name="Marker2D7" type="Marker2D" parent="fall respawn" groups=["fall_respawn"]]
 position = Vector2(739, 853)
 
+[node name="Marker2D8" type="Marker2D" parent="fall respawn" groups=["fall_respawn"]]
+position = Vector2(739, 853)
+
+[node name="Marker2D9" type="Marker2D" parent="fall respawn" groups=["fall_respawn"]]
+position = Vector2(596, 910)
+
+[node name="Marker2D10" type="Marker2D" parent="fall respawn" groups=["fall_respawn"]]
+position = Vector2(887, 916)
+
+[node name="Marker2D11" type="Marker2D" parent="fall respawn" groups=["fall_respawn"]]
+position = Vector2(933, 792)
+
+[node name="Marker2D12" type="Marker2D" parent="fall respawn" groups=["fall_respawn"]]
+position = Vector2(551, 789)
+
 [node name="fall coll" type="Node2D" parent="."]
 
 [node name="FALL_COLL_SCRIPT" type="Area2D" parent="fall coll" groups=["fall_collider"]]
@@ -575,3 +590,6 @@ visible = false
 z_index = 5
 position = Vector2(337, 591)
 texture = ExtResource("5_2202m")
+
+[node name="Marker2D2" type="Marker2D" parent="."]
+position = Vector2(1043, 560)

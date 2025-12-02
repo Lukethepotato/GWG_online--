@@ -11,10 +11,10 @@
 [ext_resource type="Resource" uid="uid://d0ypyr4j1g6hj" path="res://Resources/cards/Bullet_Break_Explosion.tres" id="8_4kxdo"]
 [ext_resource type="Resource" uid="uid://c6l2klbrs5lae" path="res://Resources/cards/Quicker_Reload.tres" id="9_bsdmu"]
 [ext_resource type="Resource" uid="uid://cbnwysf21j2w0" path="res://Resources/cards/Remote_Bullets.tres" id="12_kkdq5"]
-[ext_resource type="Resource" uid="uid://cf6aav7pcghn0" path="res://Resources/maps/SewageStation_Acid_1.tres" id="12_snf24"]
+[ext_resource type="Resource" uid="uid://bdbwqy5cd1fo2" path="res://Resources/maps/CastleRoof_1.tres" id="15_by7oe"]
 
 [node name="Game_Autoload" type="Node2D"]
 script = ExtResource("1_qda48")
 all_cards = Array[ExtResource("2_gnkst")]([ExtResource("3_gnkst"), ExtResource("4_ah8xy"), ExtResource("5_rtir3"), ExtResource("6_4kxdo"), ExtResource("7_rtir3"), ExtResource("8_4kxdo"), ExtResource("9_bsdmu"), ExtResource("12_kkdq5")])
 debug_cards_overide = Array[ExtResource("2_gnkst")]([ExtResource("6_4kxdo"), ExtResource("8_4kxdo")])
-all_maps = Array[ExtResource("4_thdwg")]([ExtResource("12_snf24")])
+all_maps = Array[ExtResource("4_thdwg")]([ExtResource("15_by7oe")])

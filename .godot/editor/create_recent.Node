@@ -1,13 +1,13 @@
+TileMapLayer
+Sprite2D
 Marker2D
 Node2D
 CollisionPolygon2D
 FALL_COLL_SCRIPT
 ColorRect
-TileMapLayer
 CollisionShape2D
 Area2D
 StaticBody2D
-Sprite2D
 Panel
 Camera2D
 AnimatedSprite2D
