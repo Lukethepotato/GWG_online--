@@ -18,6 +18,7 @@ signal player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position:
 signal explosion(owner_PID: int, damage: int, size: float, pos: Vector2)
 signal player_damaged(PID:int, damage: int)
 signal player_healed(PID:int, heal:int) 
+signal player_fell(PID: int, persecutor_PID: int, position: Vector2)
 signal round_end_initiated
 signal round_end(winner_team: int) #emmited after win screen instantiated
 signal new_round(new_map: map_class)

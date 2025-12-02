@@ -1,16 +1,14 @@
-[gd_scene load_steps=69 format=4 uid="uid://cjymni80lqp4c"]
+[gd_scene load_steps=50 format=4 uid="uid://cjymni80lqp4c"]
 
 [ext_resource type="Texture2D" uid="uid://bx6n0yckl0f8f" path="res://art/tile_sets_and_data/Castle_Roof/floor.png" id="1_26d8d"]
+[ext_resource type="Script" uid="uid://v0u206hnuka8" path="res://scripts/fall_coll_script.gd" id="1_o2177"]
 [ext_resource type="Texture2D" uid="uid://c88q77ew0vi5w" path="res://art/backgroundwwd.png" id="1_ugws3"]
 [ext_resource type="Texture2D" uid="uid://cqf2g3027e03c" path="res://art/tile_sets_and_data/Castle_Roof/walls.png" id="2_n68ga"]
 [ext_resource type="Texture2D" uid="uid://iwfluhdbsdnt" path="res://art/tile_sets_and_data/Castle_Roof/Ceiling.png" id="3_o2177"]
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="4_6tk6b"]
 [ext_resource type="Texture2D" uid="uid://cewpid2bcjqxu" path="res://art/backgrounds/castle_roof/CastleBackground_Sky2.png" id="5_bi5bl"]
-[ext_resource type="Texture2D" uid="uid://b07awvo51b5rb" path="res://materials/Map Detail.tres" id="6_anigm"]
-[ext_resource type="Texture2D" uid="uid://7n83glglnubu" path="res://materials/Height Map.tres" id="7_ugws3"]
-[ext_resource type="Texture2D" uid="uid://dopolp35yuffc" path="res://materials/Normal Map.tres" id="8_anigm"]
 [ext_resource type="Texture2D" uid="uid://d2dw3xxsex8hy" path="res://art/backgrounds/castle_roof/CastleBackground-Shee_Groundt.png" id="8_ugws3"]
-[ext_resource type="Script" uid="uid://64t7mr7eysuf" path="res://scripts/back_cloud_script.gd" id="10_ugws3"]
+[ext_resource type="Script" path="res://scripts/back_cloud_script.gd" id="10_ugws3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
 resource_local_to_scene = true
@@ -50,11 +48,15 @@ size = Vector2(127, 57)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o2177"]
 resource_local_to_scene = true
-size = Vector2(45.625, 59.125)
+size = Vector2(45.625, 64.0625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j3kk5"]
+resource_local_to_scene = true
+size = Vector2(45.625, 64.0625)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_anigm"]
 resource_local_to_scene = true
-size = Vector2(142, 42)
+size = Vector2(142, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ugws3"]
 resource_local_to_scene = true
@@ -62,11 +64,11 @@ size = Vector2(14.625, 111)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nxglu"]
 resource_local_to_scene = true
-size = Vector2(174.313, 103)
+size = Vector2(174.313, 108)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w5088"]
 resource_local_to_scene = true
-size = Vector2(303, 292.5)
+size = Vector2(303, 298.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6e2yn"]
 resource_local_to_scene = true
@@ -2910,68 +2912,37 @@ void fragment() {
     COLOR.b += zd * -saturation_scale;
 }"
 
-[sub_resource type="Curve" id="Curve_anigm"]
-_data = [Vector2(0, 1), 0.0, 0.787071, 0, 0, Vector2(0.508584, 0.92118), 0.0, 0.0, 0, 0, Vector2(0.712446, 0.889652), 0.0, 0.0, 0, 0, Vector2(0.957082, 0.947454), 0.0, 0.0, 0, 0]
-point_count = 4
-
-[sub_resource type="CurveTexture" id="CurveTexture_nxglu"]
-curve = SubResource("Curve_anigm")
-
-[sub_resource type="Curve" id="Curve_nxglu"]
-_data = [Vector2(0.0536481, 0.884398), 0.0, 0.0, 0, 0, Vector2(0.236025, 1), 0.0, 0.0, 0, 0, Vector2(0.444206, 0.816182), 0.0, 0.0, 0, 0, Vector2(0.954936, 0.622152), 0.0, 0.0, 0, 0]
-point_count = 4
-
-[sub_resource type="CurveTexture" id="CurveTexture_l4725"]
-curve = SubResource("Curve_nxglu")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bi5bl"]
 shader = SubResource("Shader_anigm")
-shader_parameter/wind_offset = 11.495
+shader_parameter/wind_offset = 0.0
 shader_parameter/sun_position = Vector3(-1, 5, 1)
-shader_parameter/noise_2D_factor_slope = 0.119
+shader_parameter/noise_2D_factor_slope = 0.25
 shader_parameter/noise_2D_factor_detail = 0.6
 shader_parameter/wind_sheer_1D = 0.5
 shader_parameter/wind_sheer_2D = 0.5
 shader_parameter/draw_cloud_base = false
 shader_parameter/wind_sheer_texture_detail = 0.0
 shader_parameter/wind_sheer_texture_normal = 0.0
-shader_parameter/cloud_sky_influence = 1.0
+shader_parameter/cloud_sky_influence = 0.0
 shader_parameter/height_shade_factor = 0.5
-shader_parameter/occlusion_strength = 0.591
-shader_parameter/steps = 100
-shader_parameter/weather_coverage = SubResource("CurveTexture_nxglu")
-shader_parameter/weather_stability = SubResource("CurveTexture_l4725")
-shader_parameter/map_height = ExtResource("7_ugws3")
-shader_parameter/map_detail = ExtResource("6_anigm")
-shader_parameter/map_normals = ExtResource("8_anigm")
-
-[sub_resource type="Curve" id="Curve_l4725"]
-_data = [Vector2(0.00214592, 0.915926), 0.0, 0.787071, 0, 0, Vector2(0.0869565, 0.966292), 0.0, 0.0, 0, 0, Vector2(0.192547, 0.876405), 0.0, 0.0, 0, 0, Vector2(0.304348, 0.977528), 0.0, 0.0, 0, 0, Vector2(0.397516, 0.910112), 0.0, 0.0, 0, 0, Vector2(0.508584, 0.92118), 0.0, 0.0, 0, 0, Vector2(0.614907, 0.94382), 0.0, 0.0, 0, 0, Vector2(0.712446, 0.889652), 0.0, 0.0, 0, 0, Vector2(0.801242, 0.898876), 0.0, 0.0, 0, 0, Vector2(0.875776, 0.977528), 0.0, 0.0, 0, 0, Vector2(0.957082, 0.947454), 0.0, 0.0, 0, 0]
-point_count = 11
-
-[sub_resource type="CurveTexture" id="CurveTexture_ugws3"]
-curve = SubResource("Curve_l4725")
+shader_parameter/occlusion_strength = 0.2
+shader_parameter/steps = 200
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nxglu"]
 shader = SubResource("Shader_anigm")
-shader_parameter/wind_offset = 11.495
+shader_parameter/wind_offset = 0.0
 shader_parameter/sun_position = Vector3(-1, 5, 1)
-shader_parameter/noise_2D_factor_slope = 0.319
+shader_parameter/noise_2D_factor_slope = 0.25
 shader_parameter/noise_2D_factor_detail = 0.6
-shader_parameter/wind_sheer_1D = 1.0
-shader_parameter/wind_sheer_2D = 0.015
+shader_parameter/wind_sheer_1D = 0.5
+shader_parameter/wind_sheer_2D = 0.5
 shader_parameter/draw_cloud_base = false
 shader_parameter/wind_sheer_texture_detail = 0.0
 shader_parameter/wind_sheer_texture_normal = 0.0
-shader_parameter/cloud_sky_influence = 0.368
-shader_parameter/height_shade_factor = 0.14
-shader_parameter/occlusion_strength = 1.0
+shader_parameter/cloud_sky_influence = 0.0
+shader_parameter/height_shade_factor = 0.5
+shader_parameter/occlusion_strength = 0.2
 shader_parameter/steps = 200
-shader_parameter/weather_coverage = SubResource("CurveTexture_ugws3")
-shader_parameter/weather_stability = SubResource("CurveTexture_l4725")
-shader_parameter/map_height = ExtResource("7_ugws3")
-shader_parameter/map_detail = ExtResource("6_anigm")
-shader_parameter/map_normals = ExtResource("8_anigm")
 
 [sub_resource type="Shader" id="Shader_nxglu"]
 code = "shader_type canvas_item;
@@ -3306,83 +3277,37 @@ void fragment() {
     COLOR.b += zd * -saturation_scale;
 }"
 
-[sub_resource type="Curve" id="Curve_w5088"]
-_data = [Vector2(0.00621118, 0.955056), 0.0, -0.535997, 0, 0, Vector2(0.142857, 0.842697), 0.0, 0.0, 0, 0, Vector2(0.329193, 0.955056), 0.0, 0.0, 0, 0, Vector2(0.478261, 0.820225), 0.0, 0.0, 0, 0, Vector2(0.590062, 0.876405), 0.0, 0.0, 0, 0, Vector2(0.712446, 0.889652), 0.0, 0.0, 0, 0, Vector2(0.832298, 0.752809), 0.0, 0.0, 0, 0, Vector2(0.957082, 0.947454), 0.0, 0.0, 0, 0]
-point_count = 8
-
-[sub_resource type="CurveTexture" id="CurveTexture_6e2yn"]
-curve = SubResource("Curve_w5088")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lv62w"]
 shader = SubResource("Shader_nxglu")
-shader_parameter/wind_offset = 15.62
-shader_parameter/sun_position = Vector3(-1, 6.78, 1)
-shader_parameter/noise_2D_factor_slope = 0.319
-shader_parameter/noise_2D_factor_detail = 1.0
-shader_parameter/wind_sheer_1D = 1.0
-shader_parameter/wind_sheer_2D = 0.015
-shader_parameter/draw_cloud_base = true
-shader_parameter/wind_sheer_texture_detail = 0.316
+shader_parameter/wind_offset = 0.0
+shader_parameter/sun_position = Vector3(-1, 5, 1)
+shader_parameter/noise_2D_factor_slope = 0.25
+shader_parameter/noise_2D_factor_detail = 0.6
+shader_parameter/wind_sheer_1D = 0.5
+shader_parameter/wind_sheer_2D = 0.5
+shader_parameter/draw_cloud_base = false
+shader_parameter/wind_sheer_texture_detail = 0.0
 shader_parameter/wind_sheer_texture_normal = 0.0
 shader_parameter/cloud_sky_influence = 0.0
-shader_parameter/height_shade_factor = 0.0
-shader_parameter/occlusion_strength = 0.221
+shader_parameter/height_shade_factor = 0.5
+shader_parameter/occlusion_strength = 0.2
 shader_parameter/steps = 200
-shader_parameter/weather_coverage = SubResource("CurveTexture_6e2yn")
-shader_parameter/weather_stability = SubResource("CurveTexture_l4725")
-shader_parameter/map_height = ExtResource("7_ugws3")
-shader_parameter/map_detail = ExtResource("6_anigm")
-shader_parameter/map_normals = ExtResource("8_anigm")
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_l4725"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w5088"]
-noise = SubResource("FastNoiseLite_l4725")
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_6e2yn"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lv62w"]
-noise = SubResource("FastNoiseLite_6e2yn")
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_taeqb"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j3kk5"]
-noise = SubResource("FastNoiseLite_taeqb")
-
-[sub_resource type="Curve" id="Curve_yhgrh"]
-_data = [Vector2(0.00621118, 0.955056), 0.0, -0.535997, 0, 0, Vector2(0.142857, 0.842697), 0.0, 0.0, 0, 0, Vector2(0.329193, 0.955056), 0.0, 0.0, 0, 0, Vector2(0.478261, 0.820225), 0.0, 0.0, 0, 0, Vector2(0.590062, 0.876405), 0.0, 0.0, 0, 0, Vector2(0.712446, 0.889652), 0.0, 0.0, 0, 0, Vector2(0.832298, 0.752809), 0.0, 0.0, 0, 0, Vector2(0.957082, 0.947454), 0.0, 0.0, 0, 0]
-point_count = 8
-
-[sub_resource type="CurveTexture" id="CurveTexture_xfqq4"]
-curve = SubResource("Curve_yhgrh")
-
-[sub_resource type="Curve" id="Curve_2411r"]
-_data = [Vector2(0.0536481, 0.884398), 0.0, 0.0, 0, 0, Vector2(0.236025, 1), 0.0, 0.0, 0, 0, Vector2(0.444206, 0.816182), 0.0, 0.0, 0, 0, Vector2(0.954936, 0.622152), 0.0, 0.0, 0, 0]
-point_count = 4
-
-[sub_resource type="CurveTexture" id="CurveTexture_ww2d4"]
-curve = SubResource("Curve_2411r")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qbs4y"]
 shader = SubResource("Shader_nxglu")
-shader_parameter/wind_offset = 16.875
-shader_parameter/sun_position = Vector3(-1, 6.78, 1)
-shader_parameter/noise_2D_factor_slope = 0.319
-shader_parameter/noise_2D_factor_detail = 1.0
-shader_parameter/wind_sheer_1D = 1.0
-shader_parameter/wind_sheer_2D = 0.015
-shader_parameter/draw_cloud_base = true
-shader_parameter/wind_sheer_texture_detail = 0.316
+shader_parameter/wind_offset = 0.0
+shader_parameter/sun_position = Vector3(-1, 5, 1)
+shader_parameter/noise_2D_factor_slope = 0.25
+shader_parameter/noise_2D_factor_detail = 0.6
+shader_parameter/wind_sheer_1D = 0.5
+shader_parameter/wind_sheer_2D = 0.5
+shader_parameter/draw_cloud_base = false
+shader_parameter/wind_sheer_texture_detail = 0.0
 shader_parameter/wind_sheer_texture_normal = 0.0
 shader_parameter/cloud_sky_influence = 0.0
-shader_parameter/height_shade_factor = 0.0
-shader_parameter/occlusion_strength = 0.221
+shader_parameter/height_shade_factor = 0.5
+shader_parameter/occlusion_strength = 0.2
 shader_parameter/steps = 200
-shader_parameter/weather_coverage = SubResource("CurveTexture_xfqq4")
-shader_parameter/weather_stability = SubResource("CurveTexture_ww2d4")
-shader_parameter/map_height = SubResource("NoiseTexture2D_lv62w")
-shader_parameter/map_detail = SubResource("NoiseTexture2D_w5088")
-shader_parameter/map_normals = SubResource("NoiseTexture2D_j3kk5")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lv62w"]
 atlas = ExtResource("8_ugws3")
@@ -3472,12 +3397,16 @@ position = Vector2(1478, 1099)
 [node name="fall Colliders" type="Node2D" parent="."]
 
 [node name="Area2D" type="Area2D" parent="fall Colliders" groups=["fall_collider"]]
+script = ExtResource("1_o2177")
+fall_duration = 1.5
+fall_y_offset = 500.0
+fall_trans_type = 3
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="fall Colliders/Area2D" groups=["fall_collider"]]
 z_index = 1
 position = Vector2(1040, 1384)
 rotation = -2.83709
-polygon = PackedVector2Array(-538.709, 353.791, -287.509, 275.893, -272.354, 240.731, -274.289, 224.568, -256.953, 209.686, -228.824, 192.46, -169.622, 170.709, -104.586, 140.836, -79.537, 137.156, -15.5376, 130.67, 15.4264, 132.469, 40.4209, 131.951, 74.0016, 128.735, 118.24, 112.736, 150.839, 93.0565, 181.231, 73.0228, 225.633, 47.5379, 252.454, 32.8193, 278.075, 14.2849, 337.387, -13.7894, 391.247, -19.1859, 438.81, -7.92834, 474.053, 20.8281, 484.928, 32.0852, 750.739, -49.3564, 1037.09, 878.473, -214.195, 1269.63, -512.706, 349.812, -662.1, 191.311, -258.054, 1483.62, 1296.25, 999.332, 789.856, -428.528, -7.05835, -159.208, -577.93, 42.2163)
+polygon = PackedVector2Array(-538.709, 353.791, -287.509, 275.893, -280.34, 245.338, -273.689, 226.476, -261.669, 208.023, -231.631, 190.197, -173.983, 166.839, -107.693, 137.62, -80.1367, 135.248, -15.4832, 127.508, 15.7806, 130.261, 39.8213, 130.043, 73.1021, 125.873, 116.086, 109.22, 148.032, 90.7942, 176.815, 72.3142, 207.507, 53.2346, 249.646, 30.5572, 275.268, 12.0226, 337.087, -14.7433, 390.647, -21.0936, 438.864, -11.09, 473.508, 15.7585, 484.928, 32.0852, 899.562, -96.1278, 1176.02, 836.908, -214.195, 1269.63, -269.801, 1376.2, -330.775, 1445.68, -258.054, 1483.62, 1296.25, 999.332, 875.334, -506.754, -7.05835, -159.208, -577.93, 42.2163)
 
 [node name="Colliders" type="Node2D" parent="."]
 
@@ -3614,15 +3543,15 @@ position = Vector2(786, -333)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colliders/StaticBody2D17"]
 z_index = 4
-position = Vector2(-290.813, 939.5)
-shape = SubResource("RectangleShape2D_o2177")
+position = Vector2(-290.813, 941.969)
+shape = SubResource("RectangleShape2D_j3kk5")
 
 [node name="StaticBody2D28" type="StaticBody2D" parent="Colliders"]
 position = Vector2(1426, -588)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colliders/StaticBody2D28"]
 z_index = 4
-position = Vector2(-290.813, 939.5)
+position = Vector2(-290.813, 941.969)
 shape = SubResource("RectangleShape2D_o2177")
 
 [node name="StaticBody2D29" type="StaticBody2D" parent="Colliders"]
@@ -3710,7 +3639,7 @@ position = Vector2(1218, -473)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colliders/StaticBody2D21"]
 z_index = 4
-position = Vector2(-243.313, 947)
+position = Vector2(-243.313, 948)
 shape = SubResource("RectangleShape2D_anigm")
 
 [node name="StaticBody2D24" type="StaticBody2D" parent="Colliders"]
@@ -3742,7 +3671,7 @@ position = Vector2(1601, -190)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colliders/StaticBody2D25"]
 z_index = 4
-position = Vector2(-626.156, 900.5)
+position = Vector2(-626.156, 903)
 shape = SubResource("RectangleShape2D_nxglu")
 
 [node name="StaticBody2D34" type="StaticBody2D" parent="Colliders"]
@@ -3750,7 +3679,7 @@ position = Vector2(1601, -190)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colliders/StaticBody2D34"]
 z_index = 4
-position = Vector2(-946.5, 1129.25)
+position = Vector2(-946.5, 1130.5)
 shape = SubResource("RectangleShape2D_w5088")
 
 [node name="StaticBody2D35" type="StaticBody2D" parent="Colliders"]
@@ -3758,7 +3687,7 @@ position = Vector2(2242, -190)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colliders/StaticBody2D35"]
 z_index = 4
-position = Vector2(-946.5, 1129.25)
+position = Vector2(-946.5, 1130.88)
 shape = SubResource("RectangleShape2D_w5088")
 
 [node name="StaticBody2D36" type="StaticBody2D" parent="Colliders"]

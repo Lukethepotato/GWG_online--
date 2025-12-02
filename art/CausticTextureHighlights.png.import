@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cspl2bh73obo4"
-path="res://.godot/imported/SewageStation_Extras.png-27c638116e0750240623a154aa0e8fe7.ctex"
+uid="uid://bqltyqmyovikd"
+path="res://.godot/imported/CausticTextureHighlights.png-99bd587c49a1ce5dcefdf6c92268e25f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/tile_sets_and_data/SewageStation_Extras.png"
-dest_files=["res://.godot/imported/SewageStation_Extras.png-27c638116e0750240623a154aa0e8fe7.ctex"]
+source_file="res://art/CausticTextureHighlights.png"
+dest_files=["res://.godot/imported/CausticTextureHighlights.png-99bd587c49a1ce5dcefdf6c92268e25f.ctex"]
 
 [params]
 

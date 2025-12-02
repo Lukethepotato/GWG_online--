@@ -470,6 +470,7 @@ func update_animation_state(delta):
 			last_faced_direction = input_vector
 		
 		AnimationState.IDLE:
+		
 			z_index = base_z_index
 			if input_vector.length() > 0:
 				current_state = AnimationState.RUNNING
@@ -487,12 +488,15 @@ func update_animation_parameters():
 	if current_state == AnimationState.ROLLING:
 		return
 		
+	if current_state == AnimationState.FALLING:
+		return
+		
 	# Determine which direction to use
 	var direction_key = GameAutoload.get_direction_key(input_vector)
 	var animation_sets = OFA_stats["ANIMATION_SETS"]
 	var anim_name = animation_sets[current_animation_set].get(direction_key)
-	
 	if anim_name != null and anim_name != current_animation:
+		
 		$AnimationPlayer.play(anim_name)
 		current_animation = anim_name
 	
@@ -541,7 +545,7 @@ func on_player_really_died(died_PID: int):
 		_enable_player(false, false, false)
 		
 #sets values of player to what you input
-func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bool = true, enable_gun: bool = true):
+func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bool = true, enable_gun: bool = true, enable_coll: bool = true):
 	input_enabled = enable_input
 	visible = _set_visible
 	if set_process_mode:
@@ -557,8 +561,10 @@ func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bo
 		#can_move = enable
 		#can_roll = enable
 		#visible = enable
-
-
+		
+	$RIGID_GroundColl.set_disabled(!enable_coll)
+	#$DETECT_GroundColl.set_monitoring(enable_coll) need this on to stop player when falling
+	$"Body Coll".set_monitoring(enable_coll)
 #called on all players on all devices at same time
 func on_new_round(new_map: map_class):
 	
@@ -592,7 +598,7 @@ func on_round_end(winning_team: int):
 		pass
 		#gun_refrence.module_refrence.bullet_speed += 1
 		#gun_refrence.module_refrence.bullet_damage += 1
-	_enable_player(false, false, false)
+	_enable_player(false, false, false, false, false)
 
 #emmited from rpc so happens on clients at same time
 @warning_ignore("unused_parameter")

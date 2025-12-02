@@ -23,6 +23,9 @@ var active_tween: Tween
 var target_node: CharacterBody2D  # Make sure parent is CharacterBody2D
 var bounce_velocity: Vector2 = Vector2.ZERO
 
+var in_bounce = false
+var bounce_owner: int = -1 # the pid of the player that made you bounce
+
 func _ready():
 	area_2d.area_entered.connect(on_area_entered)
 	target_node = get_parent()
@@ -34,6 +37,9 @@ func _physics_process(delta: float) -> void:
 	# Add bounce velocity to the target's velocity
 	if bounce_velocity.length() > 0.01:
 		target_node.velocity += bounce_velocity
+		
+	if in_bounce == false:
+		bounce_owner = -1
 		# The parent's move_and_slide() will handle collision detection
 
 # Main bounce function
@@ -42,6 +48,7 @@ func bounce(power: float, direction: float, duration: float = 0.5):
 		push_error("No target node set for bounce")
 		return
 	
+	in_bounce = true
 	# Cancel existing bounce
 	if active_tween and active_tween.is_running():
 		active_tween.kill()
@@ -64,6 +71,8 @@ func bounce(power: float, direction: float, duration: float = 0.5):
 	# Tween bounce_velocity from impulse to zero
 	bounce_velocity = target_impulse
 	active_tween.tween_property(self, "bounce_velocity", Vector2.ZERO, duration)
+	await active_tween.finished
+	in_bounce = false
 
 func apply_squash_stretch(direction_vector: Vector2, duration: float):
 	var squash_tween = create_tween()
@@ -93,9 +102,11 @@ func on_area_entered(area: Area2D):
 		return
 	
 	if area.is_in_group("EXPLOSION"):
-		var container = area.get_parent()
+		var container: EXPLOSION_CONTAINER = area.get_parent()
 		var push_back = container.stats["PUSH_BACK"]
+		var owner = container.stats["OWNER_PID"]
 		
+		bounce_owner = owner
 		var max_dist = explosion_base_dist
 		var max_power = explosion_base_power * push_back
 		
@@ -103,7 +114,10 @@ func on_area_entered(area: Area2D):
 		
 	if area.is_in_group("BULLET"):
 		if target_node.active_roll_state != target_node.ROLL_STATE.SAFE_ROLL:
-			var push_back = area.stats["PUSH_BACK"]
+			var bullet = area
+			var owner = bullet.stats["OWNER_PID"]
+			var push_back = bullet.stats["PUSH_BACK"]
 			var power = bullet_base_power * push_back
 			
+			bounce_owner = owner
 			bounce(power, area.rotation, 0.3)
