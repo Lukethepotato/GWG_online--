@@ -7,7 +7,6 @@
 script = ExtResource("2_03p3q")
 map_name = "SewageStation_1"
 map_prephap = ExtResource("1_h7i0y")
-spawn_points = Array[Vector2]([Vector2(247, 452), Vector2(545, 452), Vector2(939, 464), Vector2(739, 244), Vector2(1032, 450), Vector2(1240, 442), Vector2(1042, 682), Vector2(455, 676), Vector2(459, 218)])
 background_color = Color(0, 0, 0, 1)
 announcer_lines = Array[AudioStreamMP3]([])
 metadata/_custom_type_script = "uid://yf8klyf8y8r7"

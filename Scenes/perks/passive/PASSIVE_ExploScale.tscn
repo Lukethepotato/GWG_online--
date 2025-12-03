@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgd3qdeutjq6h"]
+
+[ext_resource type="Script" uid="uid://d306vf3itmnhs" path="res://Scenes/perks/passive/passive_perk_class.gd" id="1_phkwb"]
+
+[node name="PASSIVE_ExploScale" type="Node2D"]
+script = ExtResource("1_phkwb")
+sencond_hand_stat_mod = {
+"ELECTRICITY": null,
+"EXPLOSION": {
+"DAMAGE": 0,
+"DELAY": 0.0,
+"DUPLICATIONS": 0,
+"PUSH_BACK": 0.0,
+"SIZE": 0.5
+},
+"FIRE": null,
+"HEALING": {
+"MULT": 0
+},
+"WATER": null
+}
+perk_name = "PASSIVE_ExploScale"

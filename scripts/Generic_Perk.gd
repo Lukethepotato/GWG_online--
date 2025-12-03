@@ -4,6 +4,7 @@ class_name GenericPerk
 
 @export var perk_name: String = "" # neccary to change for stack checking
 @export var OFA_type: String = "" #if not "", when added will remove all other perks 
+@export var stackable: bool = true
 #of this type
 # types: "MOVMENT", "STATUS EFFECT", esc
 
@@ -27,5 +28,9 @@ func multiply_dict_values(dict: Dictionary, multiplier: int) -> Dictionary:
 	return result
 	
 func get_stat_mod() -> Dictionary:
-	var stacked_stat_mod = multiply_dict_values(stat_mod, stacks)
+	var stacked_stat_mod
+	if stackable:
+		stacked_stat_mod = multiply_dict_values(stat_mod, stacks)
+	else:
+		stacked_stat_mod = stat_mod	
 	return stacked_stat_mod

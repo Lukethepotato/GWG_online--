@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="map_class" load_steps=3 format=3 uid="uid://chrj3gnj6ti"]
 
-[ext_resource type="PackedScene" uid="uid://cfejj4hcxygbg" path="res://Scenes/maps/stadiums/Stadium_BouncyBullets.tscn" id="1_30dfq"]
+[ext_resource type="PackedScene" uid="uid://cfejj4hcxygbg" path="res://Scenes/maps/stadiums/Stadium_TheThinDome.tscn" id="1_30dfq"]
 [ext_resource type="Script" uid="uid://yf8klyf8y8r7" path="res://Resources/maps/map_resource.gd" id="2_50bh7"]
 
 [resource]
 script = ExtResource("2_50bh7")
-map_name = "Stadium_BouncyBullets"
+map_name = "Stadium_TheThinDome"
 map_prephap = ExtResource("1_30dfq")
 spawn_points = Array[Vector2]([Vector2(502, 429), Vector2(592, 428), Vector2(672, 426), Vector2(749, 425), Vector2(855, 425), Vector2(916, 426), Vector2(966, 424), Vector2(706, 426)])
 background_color = Color(0, 0, 0, 1)

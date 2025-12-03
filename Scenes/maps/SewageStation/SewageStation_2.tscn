@@ -69,184 +69,217 @@ shader_parameter/Main_Saturation = 2.0
 shader_parameter/Vignette = 2.0
 shader_parameter/Color_Filter = Color(0.935833, 1, 0.65, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_626u8"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c5bto"]
 resource_local_to_scene = true
 shader = ExtResource("4_qiqa2")
 shader_parameter/Main_Color_Temp = 3935.5
 shader_parameter/Main_Green_Tint = -39.2
 shader_parameter/Main_Brightness = 2.0
 shader_parameter/Main_Contrast = 1.1
-shader_parameter/Main_Saturation = 2.0
+shader_parameter/Main_Saturation = 1.2
 shader_parameter/Vignette = 2.0
-shader_parameter/Color_Filter = Color(0.571586, 0.611002, 0.397932, 1)
+shader_parameter/Color_Filter = Color(0.716186, 0.568131, 0.382587, 1)
 
-[sub_resource type="Gradient" id="Gradient_626u8"]
-offsets = PackedFloat32Array(0, 0.964758, 1)
-colors = PackedColorArray(0, 0, 0, 1, 1, 0.59968, 0.520567, 1, 0.968651, 0.69395, 0, 1)
+[sub_resource type="Gradient" id="Gradient_t8bco"]
+offsets = PackedFloat32Array(0.146154, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.805166, 0.673986, 7.70092e-07, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_626u8"]
-gradient = SubResource("Gradient_626u8")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2202m"]
+gradient = SubResource("Gradient_t8bco")
 
-[sub_resource type="Environment" id="Environment_fn80t"]
+[sub_resource type="Environment" id="Environment_e3tjd"]
 background_mode = 3
 glow_enabled = true
 glow_normalized = true
 glow_strength = 1.27
 glow_bloom = 0.47
 glow_blend_mode = 1
-glow_map = SubResource("GradientTexture2D_626u8")
+glow_map = SubResource("GradientTexture2D_2202m")
+adjustment_enabled = true
+adjustment_brightness = 1.35
+adjustment_contrast = 1.15
+adjustment_saturation = 1.1
 
 [node name="SewageStation1" type="Node2D"]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="spawn points" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(253, 496)
+
+[node name="Marker2D2" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(737, 543)
+
+[node name="Marker2D3" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(267, 700)
+
+[node name="Marker2D4" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(467, 387)
+
+[node name="Marker2D5" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(735, 225)
+
+[node name="Marker2D6" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(1020, 370)
+
+[node name="Marker2D7" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(1217, 593)
+
+[node name="Marker2D8" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(739, 912)
+
+[node name="coll" type="Node2D" parent="."]
+visible = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(384, -29)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D"]
 position = Vector2(344, 165)
 shape = SubResource("RectangleShape2D_626u8")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+[node name="StaticBody2D2" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(286, 851)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D2"]
 position = Vector2(469.5, 165)
 shape = SubResource("RectangleShape2D_c5bto")
 
-[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+[node name="StaticBody2D3" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(1384, 817)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D3"]
 position = Vector2(-68, -268.5)
 shape = SubResource("RectangleShape2D_e3tjd")
 
-[node name="StaticBody2D4" type="StaticBody2D" parent="."]
+[node name="StaticBody2D4" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(240, 817)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D4"]
 position = Vector2(-68, -268.5)
 shape = SubResource("RectangleShape2D_e3tjd")
 
-[node name="StaticBody2D5" type="StaticBody2D" parent="."]
+[node name="StaticBody2D5" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(240, 817)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D5"]
 position = Vector2(58, -609)
 shape = SubResource("RectangleShape2D_qiqa2")
 
-[node name="StaticBody2D6" type="StaticBody2D" parent="."]
+[node name="StaticBody2D6" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(1208, 817)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D6"]
 position = Vector2(-18.5, -608)
 shape = SubResource("RectangleShape2D_iv5ap")
 
-[node name="StaticBody2D7" type="StaticBody2D" parent="."]
+[node name="StaticBody2D7" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(633, 1164)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D7"]
 position = Vector2(-58, -699)
 shape = SubResource("RectangleShape2D_l1inx")
 
-[node name="StaticBody2D8" type="StaticBody2D" parent="."]
+[node name="StaticBody2D8" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(971, 1164)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D8"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D8"]
 position = Vector2(-58, -699)
 shape = SubResource("RectangleShape2D_l1inx")
 
-[node name="StaticBody2D9" type="StaticBody2D" parent="."]
+[node name="StaticBody2D9" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(1209, 1198)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D9"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D9"]
 position = Vector2(-65.5, -748.5)
 shape = SubResource("RectangleShape2D_jsdse")
 
-[node name="StaticBody2D10" type="StaticBody2D" parent="."]
+[node name="StaticBody2D10" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(409, 1212)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D10"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D10"]
 position = Vector2(-65.5, -748.5)
 shape = SubResource("RectangleShape2D_jsdse")
 
-[node name="StaticBody2D11" type="StaticBody2D" parent="."]
+[node name="StaticBody2D11" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(409, 1514)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D11"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D11"]
 position = Vector2(-65.5, -754.5)
 shape = SubResource("RectangleShape2D_mclpr")
 
-[node name="StaticBody2D12" type="StaticBody2D" parent="."]
+[node name="StaticBody2D12" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(409, 1514)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D12"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D12"]
 position = Vector2(-1.5, -706.5)
 shape = SubResource("RectangleShape2D_cm7rn")
 
-[node name="StaticBody2D13" type="StaticBody2D" parent="."]
+[node name="StaticBody2D13" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(1081, 1514)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D13"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D13"]
 position = Vector2(-1.5, -706.5)
 shape = SubResource("RectangleShape2D_cm7rn")
 
-[node name="StaticBody2D14" type="StaticBody2D" parent="."]
+[node name="StaticBody2D14" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(1081, 1514)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D14"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D14"]
 position = Vector2(62.5, -754)
 shape = SubResource("RectangleShape2D_jfcbc")
 
-[node name="StaticBody2D15" type="StaticBody2D" parent="."]
+[node name="StaticBody2D15" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(473, 986)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D15"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D15"]
 position = Vector2(110.5, -699)
 shape = SubResource("RectangleShape2D_6uci3")
 
-[node name="StaticBody2D16" type="StaticBody2D" parent="."]
+[node name="StaticBody2D16" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(793, 986)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D16"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D16"]
 position = Vector2(110.5, -699)
 shape = SubResource("RectangleShape2D_6uci3")
 
-[node name="StaticBody2D17" type="StaticBody2D" parent="."]
+[node name="StaticBody2D17" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(505, 1387)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D17"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D17"]
 position = Vector2(70, -709)
 shape = SubResource("RectangleShape2D_nkjrx")
 
-[node name="StaticBody2D18" type="StaticBody2D" parent="."]
+[node name="StaticBody2D18" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(842, 1387)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D18"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D18"]
 position = Vector2(70, -709)
 shape = SubResource("RectangleShape2D_nkjrx")
 
-[node name="StaticBody2D19" type="StaticBody2D" parent="."]
+[node name="StaticBody2D19" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(665, 1468)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D19"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D19"]
 position = Vector2(78.5, -701.5)
 shape = SubResource("RectangleShape2D_sueg4")
 
@@ -283,14 +316,14 @@ offset_bottom = 1022.0
 [node name="Color Grading2" type="ColorRect" parent="."]
 z_index = 3
 z_as_relative = false
-material = SubResource("ShaderMaterial_626u8")
+material = SubResource("ShaderMaterial_c5bto")
 offset_left = -94.0
 offset_top = -69.0
 offset_right = 1752.0
 offset_bottom = 1305.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_fn80t")
+environment = SubResource("Environment_e3tjd")
 
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(541, 268)

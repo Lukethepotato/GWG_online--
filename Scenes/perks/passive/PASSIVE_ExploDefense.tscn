@@ -1,0 +1,35 @@
+[gd_scene load_steps=2 format=3 uid="uid://bkd0t7s2cj4o2"]
+
+[ext_resource type="Script" uid="uid://d306vf3itmnhs" path="res://Scenes/perks/passive/passive_perk_class.gd" id="1_60cut"]
+
+[node name="PASSIVE_ExploScale" type="Node2D"]
+script = ExtResource("1_60cut")
+round_start_stat_mod = {
+"HEALTH": -1,
+"LIVES": 0,
+"ROLL_COOLDOWN": 0.0,
+"ROLL_SPEED_MULT": 0.0,
+"SPEED": 0.0
+}
+sencond_hand_stat_mod = {
+"ELECTRICITY": null,
+"EXPLOSION": {
+"DAMAGE": 0,
+"DELAY": 0.0,
+"DUPLICATIONS": 0,
+"PUSH_BACK": 0.0,
+"SIZE": 0.0
+},
+"FIRE": null,
+"HEALING": {
+"MULT": 0
+},
+"WATER": null
+}
+defense_mod = {
+"ELECTRICITY": 0,
+"EXPLOSION": 2,
+"FIRE": 0,
+"WATER": 0
+}
+perk_name = "PASSIVE_ExploScale"

@@ -3,7 +3,6 @@ class_name map_class
 
 @export var map_name: String
 @export var map_prephap: PackedScene
-@export var spawn_points: Array[Vector2]
 
 @export var background_color: Color
 @export var announcer_lines: Array[AudioStreamMP3]

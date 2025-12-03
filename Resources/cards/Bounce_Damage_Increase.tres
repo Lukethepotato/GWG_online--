@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_bnvbn"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("2_bnvbn")
 card_name = "Bounce Damage Increase"
 card_art = ExtResource("1_y55tu")

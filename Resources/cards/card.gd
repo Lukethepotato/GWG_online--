@@ -29,6 +29,8 @@ class_name Card
 	"Size": "",
 }]
 
+#@export var stackable: bool
+
 @export_multiline var general_desc: String = "this card description aint done blud..."
 
 @export_group("Adds Perks")

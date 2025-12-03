@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_hxaa3"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_8him6")
 card_name = "Card_Preset"
 card_art = ExtResource("1_hxaa3")

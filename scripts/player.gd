@@ -545,7 +545,7 @@ func on_player_really_died(died_PID: int):
 		_enable_player(false, false, false)
 		
 #sets values of player to what you input
-func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bool = true, enable_gun: bool = true, enable_coll: bool = true):
+func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bool = true, enable_gun: bool = true, enable_coll: bool = true, enable_ground_detect: bool = true):
 	input_enabled = enable_input
 	visible = _set_visible
 	if set_process_mode:
@@ -563,7 +563,7 @@ func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bo
 		#visible = enable
 		
 	$RIGID_GroundColl.set_disabled(!enable_coll)
-	#$DETECT_GroundColl.set_monitoring(enable_coll) need this on to stop player when falling
+	$DETECT_GroundColl.set_monitoring(enable_ground_detect)
 	$"Body Coll".set_monitoring(enable_coll)
 #called on all players on all devices at same time
 func on_new_round(new_map: map_class):
@@ -598,7 +598,7 @@ func on_round_end(winning_team: int):
 		pass
 		#gun_refrence.module_refrence.bullet_speed += 1
 		#gun_refrence.module_refrence.bullet_damage += 1
-	_enable_player(false, false, false, false, false)
+	_enable_player(false, true, false, false, false, false)
 
 #emmited from rpc so happens on clients at same time
 @warning_ignore("unused_parameter")

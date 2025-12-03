@@ -1,7 +1,7 @@
-ColorRect
-Parallax2D
 Node2D
 Marker2D
+ColorRect
+Parallax2D
 CollisionPolygon2D
 Polygon2D
 FALL_COLL_SCRIPT

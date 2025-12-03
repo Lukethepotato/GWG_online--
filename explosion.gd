@@ -99,7 +99,7 @@ func enable_explosion():
 		explo_dupe.global_position = global_position
 		
 		# Call deferred to ensure the node is fully in the tree
-		explo_dupe.initilize(stats["OWNER_PID"])
+		explo_dupe.initilize(stats["OWNER_PID"], stats)
 		
 	var coll_hold_timer = GameAutoload.create_timer(coll_hold, true)
 	await coll_hold_timer.timeout

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dqmuhtuj2edgl" path="res://Scenes/perks/gun/GUN_QuicReload.tscn" id="2_v65o6"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("2_2o2c7")
 card_name = "Quicker Reload"
 card_art = ExtResource("1_r1ivh")

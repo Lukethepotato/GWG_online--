@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_2cv1t"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("2_2cv1t")
 card_name = "Damage Over Time"
 card_art = ExtResource("1_iih1c")

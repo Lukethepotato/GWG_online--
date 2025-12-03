@@ -316,17 +316,16 @@ shader_parameter/Main_Color_Temp = 3935.5
 shader_parameter/Main_Green_Tint = -39.2
 shader_parameter/Main_Brightness = 2.0
 shader_parameter/Main_Contrast = 1.1
-shader_parameter/Main_Saturation = 2.0
+shader_parameter/Main_Saturation = 1.2
 shader_parameter/Vignette = 2.0
-shader_parameter/Color_Filter = Color(0.571586, 0.611002, 0.397932, 1)
+shader_parameter/Color_Filter = Color(0.716186, 0.568131, 0.382587, 1)
 
-[sub_resource type="Gradient" id="Gradient_626u8"]
-offsets = PackedFloat32Array(0, 0.717472, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.381349, 0.808525, 0, 1, 0.899789, 0.885346, 1.54018e-06, 1)
+[sub_resource type="Gradient" id="Gradient_t8bco"]
+offsets = PackedFloat32Array(0.146154, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.805166, 0.673986, 7.70092e-07, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_626u8"]
-gradient = SubResource("Gradient_626u8")
-fill_to = Vector2(0.864957, 0)
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2202m"]
+gradient = SubResource("Gradient_t8bco")
 
 [sub_resource type="Environment" id="Environment_fn80t"]
 background_mode = 3
@@ -335,9 +334,39 @@ glow_normalized = true
 glow_strength = 1.27
 glow_bloom = 0.47
 glow_blend_mode = 1
-glow_map = SubResource("GradientTexture2D_626u8")
+glow_map = SubResource("GradientTexture2D_2202m")
+adjustment_enabled = true
+adjustment_brightness = 1.35
+adjustment_contrast = 1.15
+adjustment_saturation = 1.1
 
 [node name="SewageStation1" type="Node2D"]
+
+[node name="spawn points" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(253, 496)
+
+[node name="Marker2D2" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(737, 543)
+
+[node name="Marker2D3" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(267, 700)
+
+[node name="Marker2D4" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(467, 387)
+
+[node name="Marker2D5" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(735, 225)
+
+[node name="Marker2D6" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(1020, 370)
+
+[node name="Marker2D7" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(1217, 593)
+
+[node name="Marker2D8" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(739, 912)
 
 [node name="fall respawn" type="Node2D" parent="."]
 
@@ -378,6 +407,7 @@ position = Vector2(933, 792)
 position = Vector2(551, 789)
 
 [node name="fall coll" type="Node2D" parent="."]
+visible = false
 
 [node name="FALL_COLL_SCRIPT" type="Area2D" parent="fall coll" groups=["fall_collider"]]
 script = ExtResource("1_t8bco")
@@ -398,6 +428,7 @@ rotation = -3.14159
 polygon = PackedVector2Array(12, 36, 98, 35, 99, -12, 362, -11, 364, 36, 450, 36, 450, -63, 404.532, -63, 402, -256, 346, -256, 345.276, -63, 114.44, -63, 112, -255, 58, -256, 58, -63, 11, -63)
 
 [node name="colls" type="Node2D" parent="."]
+visible = false
 
 [node name="StaticBody2D" type="StaticBody2D" parent="colls"]
 z_index = 4

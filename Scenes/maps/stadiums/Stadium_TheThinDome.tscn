@@ -1,0 +1,195 @@
+[gd_scene load_steps=16 format=4 uid="uid://cfejj4hcxygbg"]
+
+[ext_resource type="Shader" uid="uid://b1m2wfh23sc3v" path="res://Shaders/TriangleBackground.gdshader" id="1_a66m1"]
+[ext_resource type="Shader" uid="uid://b2eh8gvucsg44" path="res://Shaders/stars_shader.gdshader" id="2_ryf08"]
+[ext_resource type="TileSet" uid="uid://c1ruoeo5xe32v" path="res://art/tile_sets_and_data/SewageStation/SewageStation_floor1.tres" id="3_sd8p4"]
+[ext_resource type="TileSet" uid="uid://x7vylutxdbn3" path="res://art/tile_sets_and_data/SewageStation/SewageStation_walls1.tres" id="4_ma7j6"]
+[ext_resource type="TileSet" uid="uid://bni140ie5nm0r" path="res://art/tile_sets_and_data/SewageStation/SewageStation_Ceiling1.tres" id="5_g58nu"]
+[ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="6_bpy1l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uordt"]
+shader = ExtResource("1_a66m1")
+shader_parameter/color_hielo = Color(0.326042, 0.000816634, 0.491612, 1)
+shader_parameter/color_fuego = Color(0.696275, 0.296805, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jpvh4"]
+shader = ExtResource("2_ryf08")
+shader_parameter/opacity = 0.198
+shader_parameter/base_color = Color(0.195232, 5.08261e-05, 0.701967, 1)
+shader_parameter/color_intensity = 2.0
+shader_parameter/brightness = 1.802
+shader_parameter/line_thickness = 0.014
+shader_parameter/line_smoothness = 0.01
+shader_parameter/line_distance_fade = 0.5
+shader_parameter/animation_speed = 1.276
+shader_parameter/point_movement_speed = 0.05
+shader_parameter/point_movement_amount = 0.164
+shader_parameter/color_cycle_speed = 2.0
+shader_parameter/sparkle_intensity = 0.009
+shader_parameter/sparkle_size = 1.5
+shader_parameter/sparkle_flicker_speed = 12.23
+shader_parameter/layer_count = 4
+shader_parameter/layer_speed = 0.05
+shader_parameter/layer_size_min = 0.1
+shader_parameter/layer_size_max = 15.0
+shader_parameter/layer_size_multiplier = 1.5
+shader_parameter/glow_strength = 0.5
+shader_parameter/glow_power = 5.0
+shader_parameter/glow_intensity = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_626u8"]
+resource_local_to_scene = true
+shader = ExtResource("6_bpy1l")
+shader_parameter/Main_Color_Temp = 5639.5
+shader_parameter/Main_Green_Tint = -100.0
+shader_parameter/Main_Brightness = 2.0
+shader_parameter/Main_Contrast = 1.2
+shader_parameter/Main_Saturation = 1.0
+shader_parameter/Vignette = 2.0
+shader_parameter/Color_Filter = Color(0.650689, 0.561068, 0.556188, 1)
+
+[sub_resource type="Gradient" id="Gradient_a66m1"]
+colors = PackedColorArray(0.298272, 0.450224, 1, 1, 0.125484, 0, 0.71536, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6h1h8"]
+gradient = SubResource("Gradient_a66m1")
+
+[sub_resource type="Environment" id="Environment_fn80t"]
+background_mode = 3
+ambient_light_source = 1
+reflected_light_source = 1
+ssr_fade_in = 156.537
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.49
+glow_strength = 1.2
+glow_bloom = 1.0
+glow_blend_mode = 1
+glow_map_strength = 1.0
+glow_map = SubResource("GradientTexture2D_6h1h8")
+adjustment_enabled = true
+adjustment_brightness = 0.79
+adjustment_contrast = 1.1
+adjustment_saturation = 1.93
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1cyp7"]
+resource_local_to_scene = true
+size = Vector2(791, 146)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fn80t"]
+resource_local_to_scene = true
+size = Vector2(179, 641)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tyxok"]
+resource_local_to_scene = true
+size = Vector2(179, 641)
+
+[node name="Stadium_BouncyBullets" type="Node2D"]
+
+[node name="spawn points" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(487, 411)
+
+[node name="Marker2D2" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(549, 410)
+
+[node name="Marker2D3" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(625, 413)
+
+[node name="Marker2D4" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(691, 410)
+
+[node name="Marker2D5" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(761, 417)
+
+[node name="Marker2D6" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(827, 418)
+
+[node name="Marker2D7" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(889, 415)
+
+[node name="Marker2D8" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(955, 415)
+
+[node name="Background" type="Node2D" parent="."]
+position = Vector2(520, 451)
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+material = SubResource("ShaderMaterial_uordt")
+offset_left = -683.0
+offset_top = -516.0
+offset_right = 1122.0
+offset_bottom = 708.0
+
+[node name="ColorRect2" type="ColorRect" parent="Background"]
+material = SubResource("ShaderMaterial_jpvh4")
+offset_left = -682.0
+offset_top = -558.0
+offset_right = 1203.0
+offset_bottom = 736.0
+color = Color(1, 1, 1, 0.819608)
+
+[node name="Tileset" type="Node2D" parent="."]
+position = Vector2(520, 451)
+
+[node name="Sewage_floor" type="TileMapLayer" parent="Tileset"]
+tile_map_data = PackedByteArray("AAD8//3/AAAEAAEAAAD8//7/AAAEAAIAAAD8////AAAEAAMAAAD9//3/AAAFAAEAAAD9//7/AAAFAAIAAAD9////AAAFAAMAAAD+//3/AAAGAAEAAAD+//7/AAAGAAIAAAD+////AAAGAAMAAAD///3/AAAHAAEAAAD///7/AAAHAAIAAAD/////AAAHAAMAAAAAAP3/AAAIAAEAAAAAAP7/AAAIAAIAAAAAAP//AAAIAAMAAAABAP3/AAAJAAEAAAABAP7/AAAJAAIAAAABAP//AAAJAAMAAAACAP3/AAAKAAEAAAACAP7/AAAKAAIAAAACAP//AAAKAAMAAAADAP3/AAALAAEAAAADAP7/AAALAAIAAAADAP//AAALAAMAAAAEAP3/AAAEAAEAAAAEAP7/AAAEAAIAAAAEAP//AAAEAAMAAAAFAP3/AAAFAAEAAAAFAP7/AAAFAAIAAAAFAP//AAAFAAMAAAAGAP3/AAAGAAEAAAAGAP7/AAAGAAIAAAAGAP//AAAGAAMAAAAHAP3/AAAHAAEAAAAHAP7/AAAHAAIAAAAHAP//AAAHAAMAAAAIAP3/AAAIAAEAAAAIAP7/AAAIAAIAAAAIAP//AAAIAAMAAAAJAP3/AAAJAAEAAAAJAP7/AAAJAAIAAAAJAP//AAAJAAMAAAAKAP3/AAAKAAEAAAAKAP7/AAAKAAIAAAAKAP//AAAKAAMAAAALAP3/AAALAAEAAAALAP7/AAALAAIAAAALAP//AAALAAMAAAAMAP3/AAAEAAEAAAAMAP7/AAAEAAIAAAAMAP//AAAEAAMAAAANAP3/AAAFAAEAAAANAP7/AAAFAAIAAAANAP//AAAFAAMAAAAOAP3/AAAGAAEAAAAOAP7/AAAGAAIAAAAOAP//AAAGAAMAAAAPAP3/AAAHAAEAAAAPAP7/AAAHAAIAAAAPAP//AAAHAAMAAAAQAP3/AAAIAAEAAAAQAP7/AAAIAAIAAAAQAP//AAAIAAMAAAARAP3/AAAJAAEAAAARAP7/AAAJAAIAAAARAP//AAAJAAMAAAASAP3/AAAKAAEAAAASAP7/AAAKAAIAAAASAP//AAAKAAMAAAATAP3/AAALAAEAAAATAP7/AAALAAIAAAATAP//AAALAAMAAAAUAP3/AAAEAAEAAAAUAP7/AAAEAAIAAAAUAP//AAAEAAMAAAAVAP3/AAAFAAEAAAAVAP7/AAAFAAIAAAAVAP//AAAFAAMAAAAWAP3/AAAGAAEAAAAWAP7/AAAGAAIAAAAWAP//AAAGAAMAAAAXAP3/AAAHAAEAAAAXAP7/AAAHAAIAAAAXAP//AAAHAAMAAAAYAP3/AAAIAAEAAAAYAP7/AAAIAAIAAAAYAP//AAAIAAMAAAAZAP3/AAAJAAEAAAAZAP7/AAAJAAIAAAAZAP//AAAJAAMAAAAaAP3/AAAKAAEAAAAaAP7/AAAKAAIAAAAaAP//AAAKAAMAAAAbAP3/AAALAAEAAAAbAP7/AAALAAIAAAAbAP//AAALAAMAAAAcAP3/AAAEAAEAAAAcAP7/AAAEAAIAAAAcAP//AAAEAAMAAAAdAP3/AAAFAAEAAAAdAP7/AAAFAAIAAAAdAP//AAAFAAMAAAA=")
+tile_set = ExtResource("3_sd8p4")
+
+[node name="Sewage_walls" type="TileMapLayer" parent="Tileset"]
+rotation = 0.000858011
+tile_map_data = PackedByteArray("AAADAPz/AAANABgAAAADAPv/AAAPABcAAAADAPr/AAAPABYAAAACAPz/AAANABgAAAACAPv/AAAMABcAAAACAPr/AAAPABYAAAABAPz/AAANABgAAAABAPv/AAAPABcAAAABAPr/AAAQABYAAAAAAPz/AAAMABgAAAAAAPv/AAAPABcAAAAAAPr/AAAPABYAAAD///z/AAAMABgAAAD///v/AAARABcAAAD///r/AAAOABYAAAD+//z/AAAOABgAAAD+//v/AAANABcAAAD+//r/AAARABYAAAD9//z/AAARABgAAAD9//v/AAAMABcAAAD9//r/AAARABYAAAD8//z/AAAOABgAAAD8//v/AAAQABcAAAD8//r/AAAOABYAAAAdAPz/AAAOABgAAAAdAPv/AAAMABcAAAAdAPr/AAARABYAAAAcAPz/AAANABgAAAAcAPv/AAAQABcAAAAcAPr/AAARABYAAAAbAPz/AAAQABgAAAAbAPv/AAAMABcAAAAbAPr/AAAPABYAAAAaAPz/AAANABgAAAAaAPv/AAAOABcAAAAaAPr/AAARABYAAAAZAPz/AAARABgAAAAZAPv/AAAMABcAAAAZAPr/AAAOABYAAAAYAPz/AAARABgAAAAYAPv/AAAOABcAAAAYAPr/AAANABYAAAAXAPz/AAARABgAAAAXAPv/AAAPABcAAAAXAPr/AAANABYAAAAWAPz/AAANABgAAAAWAPv/AAAOABcAAAAWAPr/AAAMABYAAAAVAPz/AAAPABgAAAAVAPv/AAAOABcAAAAVAPr/AAAOABYAAAAUAPz/AAARABgAAAAUAPv/AAAOABcAAAAUAPr/AAARABYAAAATAPz/AAAQABgAAAATAPv/AAARABcAAAATAPr/AAANABYAAAASAPz/AAAMABgAAAASAPv/AAARABcAAAASAPr/AAAOABYAAAARAPz/AAAQABgAAAARAPv/AAARABcAAAARAPr/AAAMABYAAAAQAPz/AAAOABgAAAAQAPv/AAAOABcAAAAQAPr/AAAOABYAAAAPAPz/AAAQABgAAAAPAPv/AAARABcAAAAPAPr/AAANABYAAAAOAPz/AAARABgAAAAOAPv/AAARABcAAAAOAPr/AAAPABYAAAANAPz/AAAOABgAAAANAPv/AAANABcAAAANAPr/AAAMABYAAAAMAPz/AAAOABgAAAAMAPv/AAAOABcAAAAMAPr/AAAPABYAAAALAPz/AAAQABgAAAALAPv/AAANABcAAAALAPr/AAAMABYAAAAKAPz/AAAPABgAAAAKAPv/AAARABcAAAAKAPr/AAARABYAAAAJAPz/AAANABgAAAAJAPv/AAANABcAAAAJAPr/AAANABYAAAAIAPz/AAANABgAAAAIAPv/AAAOABcAAAAIAPr/AAAQABYAAAAHAPz/AAANABgAAAAHAPv/AAAPABcAAAAHAPr/AAAQABYAAAAGAPz/AAAOABgAAAAGAPv/AAAMABcAAAAGAPr/AAARABYAAAAFAPz/AAARABgAAAAFAPv/AAARABcAAAAFAPr/AAAOABYAAAAEAPz/AAANABgAAAAEAPv/AAAQABcAAAAEAPr/AAAPABYAAAD7//z/AAAGAA0AAAD7//v/AAAGAAwAAAD7//r/AAAGAAsAAAAeAPz/AAAHAA0AAAAeAPv/AAAHAAwAAAAeAPr/AAAHAAsAAAAdAAIAAAARABgAAAAdAAEAAAAOABcAAAAdAAAAAAARABYAAAAcAAIAAAAOABgAAAAcAAEAAAAPABcAAAAcAAAAAAAMABYAAAAbAAIAAAAPABgAAAAbAAEAAAAPABcAAAAbAAAAAAAPABYAAAAaAAIAAAANABgAAAAaAAEAAAANABcAAAAaAAAAAAAPABYAAAAZAAIAAAAMABgAAAAZAAEAAAAMABcAAAAZAAAAAAARABYAAAAYAAIAAAAPABgAAAAYAAEAAAARABcAAAAYAAAAAAARABYAAAAXAAIAAAAPABgAAAAXAAEAAAAQABcAAAAXAAAAAAAPABYAAAAWAAIAAAARABgAAAAWAAEAAAANABcAAAAWAAAAAAAQABYAAAAVAAIAAAANABgAAAAVAAEAAAAMABcAAAAVAAAAAAAMABYAAAAUAAIAAAARABgAAAAUAAEAAAANABcAAAAUAAAAAAAOABYAAAATAAIAAAARABgAAAATAAEAAAAPABcAAAATAAAAAAAMABYAAAASAAIAAAARABgAAAASAAEAAAAPABcAAAASAAAAAAAMABYAAAARAAIAAAAOABgAAAARAAEAAAARABcAAAARAAAAAAARABYAAAAQAAIAAAAQABgAAAAQAAEAAAANABcAAAAQAAAAAAANABYAAAAPAAIAAAAQABgAAAAPAAEAAAAQABcAAAAPAAAAAAARABYAAAAOAAIAAAAMABgAAAAOAAEAAAAMABcAAAAOAAAAAAARABYAAAANAAIAAAAOABgAAAANAAEAAAAQABcAAAANAAAAAAAOABYAAAAMAAIAAAAPABgAAAAMAAEAAAAQABcAAAAMAAAAAAAOABYAAAALAAIAAAAPABgAAAALAAEAAAANABcAAAALAAAAAAAMABYAAAAKAAIAAAAMABgAAAAKAAEAAAAPABcAAAAKAAAAAAAMABYAAAAJAAIAAAAOABgAAAAJAAEAAAAPABcAAAAJAAAAAAAQABYAAAAIAAIAAAAQABgAAAAIAAEAAAAQABcAAAAIAAAAAAAOABYAAAAHAAIAAAAOABgAAAAHAAEAAAAQABcAAAAHAAAAAAARABYAAAAGAAIAAAANABgAAAAGAAEAAAAPABcAAAAGAAAAAAAMABYAAAAFAAIAAAAOABgAAAAFAAEAAAANABcAAAAFAAAAAAAQABYAAAAEAAIAAAAMABgAAAAEAAEAAAAQABcAAAAEAAAAAAAOABYAAAADAAIAAAAQABgAAAADAAEAAAAMABcAAAADAAAAAAAMABYAAAACAAIAAAAOABgAAAACAAEAAAARABcAAAACAAAAAAAQABYAAAABAAIAAAARABgAAAABAAEAAAAQABcAAAABAAAAAAAMABYAAAAAAAIAAAANABgAAAAAAAEAAAAQABcAAAAAAAAAAAAOABYAAAD//wIAAAAQABgAAAD//wEAAAAQABcAAAD//wAAAAAQABYAAAD+/wIAAAARABgAAAD+/wEAAAANABcAAAD+/wAAAAAPABYAAAD9/wIAAAAQABgAAAD9/wEAAAAOABcAAAD9/wAAAAAOABYAAAD8/wIAAAAQABgAAAD8/wEAAAAOABcAAAD8/wAAAAAPABYAAAD7/wIAAAALABgAAAD7/wEAAAAGAAwAAAD7/wAAAAALABYAAAAeAAIAAAASABgAAAAeAAEAAAASABcAAAAeAAAAAAASABYAAAA=")
+tile_set = ExtResource("4_ma7j6")
+
+[node name="Sewage_ceiling" type="TileMapLayer" parent="Tileset"]
+z_index = 3
+tile_map_data = PackedByteArray("AAD7////AAAGAAoAAAD7//7/AAAUAAIAAAD7//3/AAAcAAUAAAD7//z/AAAaAAIAAAD7//v/AAAcAAUAAAD7//r/AAAaAAEAAAAeAPn/AAAaAAAAAAAdAPn/AAAVAAAAAAAcAPn/AAAZAAAAAAAbAPn/AAAVAAAAAAAaAPn/AAAPAAEAAAAZAPn/AAAPAAEAAAAYAPn/AAAZAAAAAAAXAPn/AAAOAAEAAAAWAPn/AAAZAAAAAAAVAPn/AAAZAAAAAAAUAPn/AAAOAAEAAAATAPn/AAAPAAEAAAASAPn/AAAVAAAAAAARAPn/AAAVAAAAAAAQAPn/AAAZAAAAAAAPAPn/AAAZAAAAAAAOAPn/AAAVAAAAAAANAPn/AAAPAAEAAAAMAPn/AAAZAAAAAAALAPn/AAAOAAEAAAAKAPn/AAAOAAEAAAAJAPn/AAAPAAEAAAAIAPn/AAAVAAAAAAAHAPn/AAAOAAEAAAAGAPn/AAAOAAEAAAAFAPn/AAAPAAEAAAAEAPn/AAAZAAAAAAADAPn/AAAVAAAAAAACAPn/AAAPAAEAAAABAPn/AAAVAAAAAAAAAPn/AAAVAAAAAAD///n/AAAOAAEAAAD+//n/AAAPAAEAAAD9//n/AAAPAAEAAAD8//n/AAAVAAAAAAD7//n/AAAUAAAAAAAeAP//AAAaAAsAAAAeAP7/AAAcAAUAAAAeAP3/AAAaAAEAAAAeAPz/AAAcAAUAAAAeAPv/AAAUAAIAAAAeAPr/AAAaAAIAAAAVAP//AAAPAAEAAAAUAP//AAAVAAAAAAATAP//AAAZAAAAAAASAP//AAAPAAEAAAARAP//AAAZAAAAAAAQAP//AAAOAAEAAAAPAP//AAAOAAEAAAAOAP//AAAVAAAAAAANAP//AAAZAAAAAAAMAP//AAAZAAAAAAALAP//AAAVAAAAAAAKAP//AAAZAAAAAAAJAP//AAAOAAEAAAAIAP//AAAZAAAAAAAHAP//AAAPAAEAAAAGAP//AAAZAAAAAAAFAP//AAAOAAEAAAAEAP//AAAZAAAAAAADAP//AAAVAAAAAAACAP//AAAZAAAAAAABAP//AAAOAAEAAAAAAP//AAAVAAAAAAD/////AAAOAAEAAAD+////AAAOAAEAAAD9////AAAVAAAAAAD8////AAAPAAEAAAAdAP//AAAPAAEAAAAcAP//AAAZAAAAAAAbAP//AAAZAAAAAAAaAP//AAAOAAEAAAAZAP//AAAZAAAAAAAYAP//AAAPAAEAAAAXAP//AAAPAAEAAAAWAP//AAAOAAEAAAA=")
+tile_set = ExtResource("5_g58nu")
+
+[node name="Color Grading" type="ColorRect" parent="."]
+z_index = 3
+z_as_relative = false
+material = SubResource("ShaderMaterial_626u8")
+offset_left = -245.0
+offset_top = -111.0
+offset_right = 1791.0
+offset_bottom = 1105.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fn80t")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+visible = false
+position = Vector2(369, 610)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(361.5, -284)
+shape = SubResource("RectangleShape2D_1cyp7")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="."]
+visible = false
+position = Vector2(369, 824)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5"]
+position = Vector2(361.5, -299)
+shape = SubResource("RectangleShape2D_1cyp7")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="."]
+visible = false
+position = Vector2(1071, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+position = Vector2(18.5, 31.5)
+shape = SubResource("RectangleShape2D_fn80t")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+visible = false
+position = Vector2(347, 225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(18.5, 31.5)
+shape = SubResource("RectangleShape2D_tyxok")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(706, 426)

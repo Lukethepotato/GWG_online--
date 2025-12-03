@@ -13,3 +13,4 @@ spawn_stat_mod = {
 }
 perk_name = "BULLET_SmgStyle"
 OFA_type = "GUN_TYPE"
+stackable = false

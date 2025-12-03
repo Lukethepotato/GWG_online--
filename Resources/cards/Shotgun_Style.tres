@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="5_ft1nv"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("5_ft1nv")
 card_name = "Shotgun Style"
 card_art = ExtResource("2_pwcth")

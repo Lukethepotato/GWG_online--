@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://d1wfjpgk1rxph"]
+[gd_scene load_steps=24 format=3 uid="uid://d1wfjpgk1rxph"]
 
 [ext_resource type="Script" uid="uid://ll5u81cya2xr" path="res://Autoloads/Game_Autoload.gd" id="1_qda48"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_gnkst"]
@@ -8,21 +8,24 @@
 [ext_resource type="Resource" uid="uid://b27wf62l7tpcr" path="res://Resources/cards/Bouncy_Bullets.tres" id="5_rtir3"]
 [ext_resource type="Resource" uid="uid://bwg1tymy2da1u" path="res://Resources/cards/Bullet_Push_back.tres" id="6_4kxdo"]
 [ext_resource type="Resource" uid="uid://dgv8cptggtf67" path="res://Resources/cards/Sniper_Style.tres" id="7_rtir3"]
-[ext_resource type="Resource" uid="uid://d0ypyr4j1g6hj" path="res://Resources/cards/Bullet_Break_Explosion.tres" id="8_4kxdo"]
+[ext_resource type="Resource" uid="uid://d0ypyr4j1g6hj" path="res://Resources/cards/explosion/Bullet_Break_Explosion.tres" id="8_4kxdo"]
 [ext_resource type="Resource" uid="uid://c6l2klbrs5lae" path="res://Resources/cards/Quicker_Reload.tres" id="9_bsdmu"]
 [ext_resource type="Resource" uid="uid://7trjxxcb3fyd" path="res://Resources/cards/Stadium Cards/The Thin Dome.tres" id="11_410i8"]
-[ext_resource type="Resource" uid="uid://bkrgtkk0iv56x" path="res://Resources/cards/Bounce_Damage_Increase.tres" id="11_qa14p"]
+[ext_resource type="Resource" uid="uid://c67h6ud06ec85" path="res://Resources/cards/Suto_Shotty.tres" id="12_410i8"]
 [ext_resource type="Resource" uid="uid://cbnwysf21j2w0" path="res://Resources/cards/Remote_Bullets.tres" id="12_kkdq5"]
 [ext_resource type="Resource" uid="uid://co7mylvqntynu" path="res://Resources/maps/CastleInside_1.tres" id="12_snf24"]
+[ext_resource type="Resource" uid="uid://catqdooe0q16k" path="res://Resources/cards/explosion/Explosion_Defense.tres" id="13_7131c"]
 [ext_resource type="Resource" uid="uid://d35uyitumrcbw" path="res://Resources/maps/_test_map_1.tres" id="13_by7oe"]
+[ext_resource type="Resource" uid="uid://dd2pewwe27bix" path="res://Resources/cards/explosion/Explosion_Duplication.tres" id="14_7c34p"]
+[ext_resource type="Resource" uid="uid://d16fchy4tsb14" path="res://Resources/cards/explosion/Explosion_Push.tres" id="15_bt70d"]
 [ext_resource type="Resource" uid="uid://bdbwqy5cd1fo2" path="res://Resources/maps/CastleRoof_1.tres" id="15_by7oe"]
+[ext_resource type="Resource" uid="uid://ul82eips77ej" path="res://Resources/cards/explosion/Explosion_Scale.tres" id="16_7bxeh"]
 [ext_resource type="Resource" uid="uid://b8hcxeut157wv" path="res://Resources/maps/SewageStation_1.tres" id="16_jqair"]
 [ext_resource type="Resource" uid="uid://cf6aav7pcghn0" path="res://Resources/maps/SewageStation_Acid_1.tres" id="17_410i8"]
 [ext_resource type="Resource" uid="uid://chrj3gnj6ti" path="res://Resources/maps/stadiums/Stadium_BouncyBullets.tres" id="18_jqair"]
 
 [node name="Game_Autoload" type="Node2D"]
 script = ExtResource("1_qda48")
-all_cards = Array[ExtResource("2_gnkst")]([ExtResource("3_gnkst"), ExtResource("4_ah8xy"), ExtResource("5_rtir3"), ExtResource("6_4kxdo"), ExtResource("7_rtir3"), ExtResource("8_4kxdo"), ExtResource("9_bsdmu"), ExtResource("12_kkdq5"), ExtResource("11_410i8")])
-debug_cards_overide = Array[ExtResource("2_gnkst")]([ExtResource("11_qa14p"), ExtResource("5_rtir3"), ExtResource("11_410i8")])
+all_cards = Array[ExtResource("2_gnkst")]([ExtResource("3_gnkst"), ExtResource("4_ah8xy"), ExtResource("5_rtir3"), ExtResource("6_4kxdo"), ExtResource("7_rtir3"), ExtResource("8_4kxdo"), ExtResource("9_bsdmu"), ExtResource("12_kkdq5"), ExtResource("11_410i8"), ExtResource("12_410i8"), ExtResource("13_7131c"), ExtResource("14_7c34p"), ExtResource("15_bt70d"), ExtResource("16_7bxeh")])
 all_maps = Array[ExtResource("4_thdwg")]([ExtResource("13_by7oe"), ExtResource("12_snf24"), ExtResource("15_by7oe"), ExtResource("16_jqair"), ExtResource("17_410i8"), ExtResource("18_jqair")])
-playlist_exluded = Array[int]([5, 1, 2, 3, 4])
+playlist_exluded = Array[int]([5])

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bwnef2na7yl07" path="res://Scenes/perks/gun/GUN_SniperStyle.tscn" id="3_jtoua"]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("2_k5br7")
 card_name = "Sniper Style"
 card_art = ExtResource("1_tvltn")

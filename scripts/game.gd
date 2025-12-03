@@ -180,10 +180,13 @@ func on_game_over():
 func on_game_started(new_map: map_class):
 	if multiplayer.is_server():
 		_initiate_map_change()
-		_server_set_spawn_points(new_map)
+		
+		var set_spawn_points= func(): _server_set_spawn_points(new_map)
+		GameAutoload.loaded.connect(set_spawn_points)
 	var player_ui = player_UI.instantiate()
 	reset_round_stats()
 	add_child(player_ui)
+	
 
 func reset_round_stats():
 	var round_stats_dict: Dictionary = {
@@ -249,7 +252,12 @@ func start_card_selection():
 		
 		
 func _server_set_spawn_points(map: map_class):
-	var shuffled_spawn_points: Array[Vector2] = GameAutoload.shuffle_array(map.spawn_points)
+	var spawn_nodes = get_tree().get_nodes_in_group("spawn_point")
+	var spawn_points: Array[Vector2]
+	for node in spawn_nodes:
+		spawn_points.append(node.global_position)
+	var shuffled_spawn_points: Array[Vector2] = GameAutoload.shuffle_array(spawn_points)
+	
 	place_players_at_spawn_points.rpc(shuffled_spawn_points)
 	
 @rpc("authority", "call_local","reliable")
@@ -268,6 +276,7 @@ func change_game_state(new_game_state: SYNCED_GAME_STATE):
 	_destroy_all_bullets()
 
 func _reset_upcoming_maps():
+	MPLogger.print_important("GAME: Map order reset-")
 	var player_count: int =get_tree().get_nodes_in_group("player_nodes").size()
 	#if player_count <= 3:
 		#map_playlist = GameAutoload.maps_1_3
@@ -281,19 +290,19 @@ func _reset_upcoming_maps():
 		#
 		
 	
-	var exluded_all_maps
+	#var exluded_all_maps
+	var exluded_map_indices: Array[int]
 	
 	if GameAutoload.debug_maps.is_empty():
-		exluded_all_maps = GameAutoload.all_maps
 		for i in range(0,GameAutoload.all_maps.size()):
-			if GameAutoload.playlist_exluded.has(i):
-				exluded_all_maps.erase(i)
+			if !GameAutoload.playlist_exluded.has(i):
+				MpLogger.print_info("GAME: map playlist add  "+ GameAutoload.all_maps[i].map_name)
+				exluded_map_indices.append(i)
 				
 	else:
-		exluded_all_maps = GameAutoload.debug_maps
-	
-	var excluded_map_indexs = GameAutoload.get_indices(exluded_all_maps)
-	upcoming_maps_indices = GameAutoload.shuffle_array(excluded_map_indexs)
+		exluded_map_indices = GameAutoload.debug_maps
+
+	upcoming_maps_indices = GameAutoload.shuffle_array(exluded_map_indices)
 
 #only spososed to be done on server
 func _initiate_map_change():

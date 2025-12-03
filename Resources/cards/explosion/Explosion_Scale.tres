@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://ul82eips77ej"]
+
+[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_864h7"]
+[ext_resource type="PackedScene" uid="uid://bgd3qdeutjq6h" path="res://Scenes/perks/passive/PASSIVE_ExploScale.tscn" id="2_2o8fc"]
+[ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_qqw4k"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_qqw4k")
+card_name = "Explosion Scale Up"
+card_art = ExtResource("1_864h7")
+negitive_stats = Array[String]([])
+stat_mods = Array[Dictionary]([{
+&"Explosion Size": "x 1.5"
+}])
+general_desc = "Increase the scale of your explosions"
+bullet_perks = Array[PackedScene]([])
+gun_perks = Array[PackedScene]([])
+passive_perks = Array[PackedScene]([ExtResource("2_2o8fc")])

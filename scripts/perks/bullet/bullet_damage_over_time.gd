@@ -9,7 +9,7 @@ func on_stats_set():
 
 func _process(delta: float) -> void:
 	if parent_ref != null:
-		damage_inc_bank += damage_inc_per_sec * delta
+		damage_inc_bank += damage_inc_per_sec * (delta / stacks)
 		
 		if damage_inc_bank >= 1:
 			parent_ref.stats["DAMAGE"] += 1

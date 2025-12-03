@@ -4,10 +4,18 @@
 
 [node name="Passive Perk Preset" type="Node2D"]
 script = ExtResource("1_o1wet")
-round_start_stat_mod = {
-"HEALTH": 0,
-"LIVES": 0,
-"ROLL_COOLDOWN": 0.0,
-"ROLL_SPEED_MULT": 0.0,
-"SPEED": 100.0
+sencond_hand_stat_mod = {
+"ELECTRICITY": null,
+"EXPLOSION": {
+"DAMAGE": 0,
+"DELAY": 0.0,
+"DUPLICATIONS": 0,
+"PUSH_BACK": 0.0,
+"SIZE": 0.0
+},
+"FIRE": null,
+"HEALING": {
+"MULT": 0
+},
+"WATER": null
 }

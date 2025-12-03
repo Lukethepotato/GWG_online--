@@ -59,6 +59,7 @@ game_tree=""
 has_UID=""
 fall_collider=""
 fall_respawn=""
+spawn_point=""
 
 [input]
 

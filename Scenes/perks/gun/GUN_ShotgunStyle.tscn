@@ -36,3 +36,4 @@ OFA_stat_mod = {
 }
 perk_name = "GUN_ShotgunStyle"
 OFA_type = "GUN_TYPE"
+stackable = false

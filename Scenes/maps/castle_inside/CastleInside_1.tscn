@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dyjqov8ch46ae" path="res://art/tile_sets_and_data/castleInside/floor_tilemap.png" id="1_fehi0"]
 [ext_resource type="Script" uid="uid://v0u206hnuka8" path="res://scripts/fall_coll_script.gd" id="1_s88s6"]
-[ext_resource type="Shader" path="res://Shaders/tile_back_swap.gdshader" id="1_wecuv"]
+[ext_resource type="Shader" uid="uid://dyugtbqpjmkt6" path="res://Shaders/tile_back_swap.gdshader" id="1_wecuv"]
 [ext_resource type="Texture2D" uid="uid://dhwfysre2h3nc" path="res://art/tile_sets_and_data/castleInside/carpet_back.png" id="2_0p3jd"]
 [ext_resource type="Texture2D" uid="uid://dnke235hwfy1m" path="res://art/tile_sets_and_data/castleInside/walls_tilemap.png" id="4_px4pw"]
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="4_thw35"]
@@ -4135,7 +4135,7 @@ max = 100.0
 default_value_enabled = true
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_g3v0u"]
-size = Vector2(1246.25, 462)
+size = Vector2(1204, 442)
 title = "Brightness, Contrast, Saturation"
 attached_nodes = PackedInt32Array(15, 16, 14, 9, 8, 7, 6)
 
@@ -4192,7 +4192,7 @@ linked_parent_graph_frame = 4
 operator = 3
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_ydfeu"]
-size = Vector2(1046.25, 462)
+size = Vector2(1004, 442)
 title = "Vignette"
 attached_nodes = PackedInt32Array(10, 11, 13, 12, 254)
 
@@ -4212,12 +4212,12 @@ default_value_enabled = true
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_mmjis"]
 linked_parent_graph_frame = 151
-size = Vector2(2106.25, 902)
+size = Vector2(2064, 882)
 title = "Main Color Correcton"
 attached_nodes = PackedInt32Array(25, 20, 27, 22, 21, 30, 29, 28, 26, 24, 23, 19, 18)
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_18to7"]
-size = Vector2(706.25, 142)
+size = Vector2(664, 122)
 title = "Color Filter"
 attached_nodes = PackedInt32Array(31, 32)
 
@@ -4500,8 +4500,37 @@ glow_blend_mode = 1
 glow_hdr_luminance_cap = 30.73
 glow_map_strength = 1.0
 glow_map = SubResource("GradientTexture2D_iinca")
+adjustment_enabled = true
+adjustment_brightness = 1.21
+adjustment_contrast = 1.1
 
 [node name="SewageStation1" type="Node2D"]
+
+[node name="spawn points" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(262, 507)
+
+[node name="Marker2D2" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(855, 491)
+
+[node name="Marker2D3" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(267, 700)
+
+[node name="Marker2D4" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(467, 387)
+
+[node name="Marker2D5" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(774, 382)
+
+[node name="Marker2D6" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(609, 356)
+
+[node name="Marker2D7" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(946, 604)
+
+[node name="Marker2D8" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(820, 963)
 
 [node name="fall respawn" type="Node2D" parent="."]
 

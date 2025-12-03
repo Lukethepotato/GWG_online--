@@ -7,7 +7,6 @@
 script = ExtResource("2_iqkvp")
 map_name = "CastleRoof_1"
 map_prephap = ExtResource("1_er5cf")
-spawn_points = Array[Vector2]([Vector2(423, 279), Vector2(1510, 1106), Vector2(422, 1106), Vector2(1516, 300), Vector2(990, 295), Vector2(426, 698), Vector2(1521, 708)])
 background_color = Color(0.495124, 0.822857, 1, 1)
 announcer_lines = Array[AudioStreamMP3]([])
 metadata/_custom_type_script = "uid://yf8klyf8y8r7"
