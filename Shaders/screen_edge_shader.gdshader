@@ -20,4 +20,3 @@ void fragment() {
 
     COLOR = vec4(flash_color.rgb, a * flash_color.a);
 }
-

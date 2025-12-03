@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="map_class" load_steps=3 format=3 uid="uid://co7mylvqntynu"]
+
+[ext_resource type="PackedScene" uid="uid://bulxn4k62l4lr" path="res://Scenes/maps/castle_inside/CastleInside_1.tscn" id="1_m3icg"]
+[ext_resource type="Script" uid="uid://yf8klyf8y8r7" path="res://Resources/maps/map_resource.gd" id="1_nsr63"]
+
+[resource]
+script = ExtResource("1_nsr63")
+map_name = "CastleInside_1"
+map_prephap = ExtResource("1_m3icg")
+spawn_points = Array[Vector2]([Vector2(276, 500), Vector2(278, 694), Vector2(480, 370), Vector2(764, 373), Vector2(936, 583), Vector2(824, 965), Vector2(610, 494), Vector2(616, 843), Vector2(602, 356)])
+background_color = Color(0, 0, 0, 1)
+announcer_lines = Array[AudioStreamMP3]([])
+metadata/_custom_type_script = "uid://yf8klyf8y8r7"

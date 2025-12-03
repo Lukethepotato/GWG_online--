@@ -269,7 +269,6 @@ func change_game_state(new_game_state: SYNCED_GAME_STATE):
 
 func _reset_upcoming_maps():
 	var player_count: int =get_tree().get_nodes_in_group("player_nodes").size()
-	var map_playlist = GameAutoload.all_maps
 	#if player_count <= 3:
 		#map_playlist = GameAutoload.maps_1_3
 		## 
@@ -282,9 +281,19 @@ func _reset_upcoming_maps():
 		#
 		
 	
-	var all_maps = GameAutoload.all_maps
-	var all_map_indexs = GameAutoload.get_indices(all_maps)
-	upcoming_maps_indices = GameAutoload.shuffle_array(all_map_indexs)
+	var exluded_all_maps
+	
+	if GameAutoload.debug_maps.is_empty():
+		exluded_all_maps = GameAutoload.all_maps
+		for i in range(0,GameAutoload.all_maps.size()):
+			if GameAutoload.playlist_exluded.has(i):
+				exluded_all_maps.erase(i)
+				
+	else:
+		exluded_all_maps = GameAutoload.debug_maps
+	
+	var excluded_map_indexs = GameAutoload.get_indices(exluded_all_maps)
+	upcoming_maps_indices = GameAutoload.shuffle_array(excluded_map_indexs)
 
 #only spososed to be done on server
 func _initiate_map_change():

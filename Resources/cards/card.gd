@@ -35,3 +35,6 @@ class_name Card
 @export var bullet_perks: Array[PackedScene]
 @export var gun_perks: Array[PackedScene]
 @export var passive_perks: Array[PackedScene]
+
+@export_group("Stadium Settings")
+@export var stadium: map_class

@@ -111,7 +111,12 @@ func on_card_selected():
 		return
 	# should disable all button stuff if its not your turn to select cards
 	display_desc.rpc(UID,false)
-	add_card_perks.rpc(multiplayer.get_unique_id())
+	
+	if card_resource.stadium == null:
+		add_card_perks.rpc(multiplayer.get_unique_id())
+	else:
+		initiate_stadium.rpc()
+		
 	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID)
 	
 	
@@ -132,6 +137,16 @@ func add_card_perks(PID: int):
 		
 	for bullet_perk in card_resource.bullet_perks:
 		bullet_perk_container.add_perk(bullet_perk)
+
+@rpc("call_local","unreliable", "any_peer")
+func initiate_stadium():
+	var map_resource: map_class= card_resource.stadium
+	var stadium_index = GameAutoload.all_maps.find(map_resource)
+	if stadium_index == null:
+		MpLogger.print_error("CARD_PREPHAB: stadium map resource not found in all maps array")
+		return
+	if multiplayer.is_server():
+		GameAutoload.game_tree_node.upcoming_maps_indices.push_front(stadium_index)
 
 @rpc("call_local", "reliable","any_peer")		
 func card_selected_network_wide(PID:int,selected_UID: int):

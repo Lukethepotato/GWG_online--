@@ -36,6 +36,9 @@ var alive_players: Array[PLAYER]
 
 @export var debug_cards_overide: Array[Card]
 @export var all_maps: Array[map_class]
+@export var playlist_exluded: Array[int]
+
+@export var debug_maps: Array[map_class]
 
 # map playlist's based on player count
 @export var maps_1_3 : Array[map_class]
