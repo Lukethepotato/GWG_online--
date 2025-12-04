@@ -38,6 +38,10 @@ func _physics_process(delta: float) -> void:
 	# Add bounce velocity to the target's velocity
 	if bounce_velocity.length() > 0.01:
 		target_node.velocity += bounce_velocity
+		
+	# i think the problem is when the roll velocity doesnt hard set it
+	# and its just set here it adds to it then adds to it and the veloity just increases
+	# rather being an increased version of the already exisity velocity
 	
 	# try doing this in parent (player) Update Animation Parameters
 	# and adding after everything

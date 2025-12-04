@@ -1220,7 +1220,6 @@ ROLL_DECELERATION_TIME = 0.5
 health_node = NodePath("Health")
 acceleration = 10000.0
 friction = 10000.0
-explo_wait_time = 0.15
 dead_player_ghost = ExtResource("2_scv7n")
 phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
 passive_perk_container = NodePath("Passive Perk Container")

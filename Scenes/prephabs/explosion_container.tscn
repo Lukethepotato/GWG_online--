@@ -92,7 +92,6 @@ z_index = 3
 script = ExtResource("1_acgmg")
 collider = NodePath("Area2D/CollisionShape2D")
 zone_draw = NodePath("zone draw")
-coll_hold = 0.55
 explo_2_thres = 10.0
 explsion_sets = [NodePath("Explo_1"), NodePath("Explo_2")]
 push_back_vel_damp = 5.0
