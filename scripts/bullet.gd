@@ -2,9 +2,11 @@ extends Area2D
 class_name Bullet
 
 @export var bullet_break_effect: PackedScene
+@export var bullet_scene: PackedScene
 var touched_player: bool = false
 @export var max_bounces: int = 0
 @export var bounce_speed_multiplier: float = 0.9
+@export var bounce_dupe_spread: float = 15.0  # Degrees of spread per dupe
 #changing this will technilly do nothing since all these stats
 #set by spawn stat getter and initilize
 @export var stats: Dictionary = {
@@ -16,7 +18,8 @@ var touched_player: bool = false
 	"SPEED_CHANGE": 0,
 	"PUSH_BACK": 0.0,
 	
-	"BOUNCES_LEFT": 0
+	"BOUNCES_LEFT": 0,
+	"BOUNCE_BULLET_DUPES": 0,
 }
 
 #nothing here since its just set from spawn stat getter
@@ -27,6 +30,7 @@ var touched_player: bool = false
 @export var object_UID_set_ref: OBJECT_UID_SETTER
 
 var last_collision_normal: Vector2 = Vector2.ZERO
+
 @onready var raycast: RayCast2D = $RayCast2D
 signal perks_transfered
 signal bullet_initailized
@@ -128,8 +132,44 @@ func _bullet_bounce():
 	stats["SPEED"] *= bounce_speed_multiplier
 	
 	#MPLogger.print_info("BULLET: bullet reflect - normal: " + str(last_collision_normal) + " new direction: " + str(reflected_direction))
+	if stats["BULLET_BOUNCE_DUPES"] > 0:
+		spawn_bounce_dupes(reflected_direction)
+		
 	bullet_bounced.emit()
-
+	
+func spawn_bounce_dupes(base_direction: Vector2):
+	
+	var dupe_count = stats["BULLET_BOUNCE_DUPES"] +1
+	
+	# Calculate spread angles
+	var total_spread = bounce_dupe_spread * dupe_count
+	var start_angle = base_direction.angle() - deg_to_rad(total_spread / 2.0)
+	
+	for i in range(dupe_count):
+		# Calculate angle for this dupe
+		var angle_offset = deg_to_rad(bounce_dupe_spread * i)
+		var dupe_angle = start_angle + angle_offset
+		var dupe_direction = Vector2.RIGHT.rotated(dupe_angle)
+		
+		# Spawn the duplicate bullet
+		var _bullet_scene = load("res://Scenes/prephabs/bullet.tscn")
+		var dupe_bullet = _bullet_scene.instantiate()
+		dupe_bullet.global_position = global_position
+		dupe_bullet.rotation = dupe_angle
+		
+		
+		# Copy stats but reduce bounces and remove duplication
+		dupe_bullet.stats = stats.duplicate()
+		dupe_bullet.stats["BOUNCES_LEFT"] = stats["BOUNCES_LEFT"]
+		#dupe_bullet.stats["BULLET_BOUNCE_DUPES"] = 0  # Dupes don't spawn more dupes
+		#dupe_bullet.stats["SPEED"] = stats["SPEED"]  # Same speed as parent
+		
+		# Add to scene
+		GameAutoload.game_viewport.add_child(dupe_bullet)
+		
+		MPLogger.print_info("BULLET: Spawned bounce dupe " + str(i + 1))
+	
+	queue_free()
 func _on_body_entered(body: Node2D) -> void:
 	# Handle player hits
 	if body is PLAYER:

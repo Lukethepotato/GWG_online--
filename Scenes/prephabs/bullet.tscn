@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b14s4q87b6u80" path="res://art/bullets/3_Size#3.png" id="5_ka52b"]
 [ext_resource type="Script" uid="uid://b5y47n875cxt1" path="res://Scenes/prephabs/bullet_spawn_stat_getter.gd" id="6_514sg"]
 [ext_resource type="Texture2D" uid="uid://bl4554ofvpd8k" path="res://art/white_circle_scaled_10x (1).png" id="7_514sg"]
-[ext_resource type="Script" uid="uid://duv8o45i222tq" path="res://scripts/Damage_Boost_FX.gd" id="7_gsq24"]
+[ext_resource type="Script" path="res://scripts/Damage_Boost_FX.gd" id="7_gsq24"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cah7h"]
 animations = [{
@@ -586,6 +586,17 @@ visibility_layer = 3
 z_index = 4
 script = ExtResource("1_4m3oa")
 bullet_break_effect = ExtResource("2_lknym")
+bullet_scene = null
+stats = {
+"BOUNCES_LEFT": 0,
+"BULLET_BOUNCE_DUPES": 0,
+"DAMAGE": 0,
+"OWNER_PID": 0,
+"PUSH_BACK": 0.0,
+"SPEED": 0,
+"SPEED_CHANGE": 0,
+"UID": 0
+}
 spawn_stat_getter = NodePath("spawn stat getter")
 bullet_TEMP_con_ref = NodePath("Bullet TEMP Perk Container")
 object_UID_set_ref = NodePath("object UID setter")
@@ -622,6 +633,7 @@ script = ExtResource("5_514sg")
 script = ExtResource("6_514sg")
 perk_container = NodePath("../Bullet TEMP Perk Container")
 base_stats = {
+"BULLET_BOUNCE_DUPES": 0,
 "DAMAGE": 3,
 "MAX_BOUNCES": 0,
 "PUSH_BACK": 0.0,

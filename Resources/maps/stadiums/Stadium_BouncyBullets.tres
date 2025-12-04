@@ -7,7 +7,6 @@
 script = ExtResource("2_50bh7")
 map_name = "Stadium_TheThinDome"
 map_prephap = ExtResource("1_30dfq")
-spawn_points = Array[Vector2]([Vector2(502, 429), Vector2(592, 428), Vector2(672, 426), Vector2(749, 425), Vector2(855, 425), Vector2(916, 426), Vector2(966, 424), Vector2(706, 426)])
 background_color = Color(0, 0, 0, 1)
 announcer_lines = Array[AudioStreamMP3]([])
 metadata/_custom_type_script = "uid://yf8klyf8y8r7"

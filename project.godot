@@ -60,6 +60,7 @@ has_UID=""
 fall_collider=""
 fall_respawn=""
 spawn_point=""
+Selector_Spawn_Point=""
 
 [input]
 

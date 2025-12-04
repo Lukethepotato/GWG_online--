@@ -115,7 +115,8 @@ func on_card_selected():
 	if card_resource.stadium == null:
 		add_card_perks.rpc(multiplayer.get_unique_id())
 	else:
-		initiate_stadium.rpc()
+		var team_id = PersonalAutoload.governed_player.team_key_refrence
+		initiate_stadium.rpc(team_id)
 		
 	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID)
 	
@@ -139,7 +140,7 @@ func add_card_perks(PID: int):
 		bullet_perk_container.add_perk(bullet_perk)
 
 @rpc("call_local","unreliable", "any_peer")
-func initiate_stadium():
+func initiate_stadium(selector_team_id: int):
 	var map_resource: map_class= card_resource.stadium
 	var stadium_index = GameAutoload.all_maps.find(map_resource)
 	if stadium_index == null:

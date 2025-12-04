@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bw5jeuohwvjwf" path="res://scripts/perks/bullet/bullet_perk_class.gd" id="1_uqx2s"]
 
 [node name="BULLET_SniperStyle" type="Node2D"]
-position = Vector2(0, 2)
 script = ExtResource("1_uqx2s")
 spawn_stat_mod = {
 "DAMAGE": 3,

@@ -30,10 +30,12 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 
 @export var rounds_to_win_game: int = 5
 
-@export var upcoming_maps_indices: Array[int]
 
 @export var player_UI: PackedScene
 
+
+var upcoming_maps_indices: Array[int]
+var upcoming_stadium_selectors_teams: Array[int]
 var active_map_node = null
 
 
@@ -260,8 +262,9 @@ func _server_set_spawn_points(map: map_class):
 	
 	place_players_at_spawn_points.rpc(shuffled_spawn_points)
 	
+	
 @rpc("authority", "call_local","reliable")
-func place_players_at_spawn_points(points: Array[Vector2]):
+func place_players_at_spawn_points(points: Array[Vector2], selector_team: int, selector_points: Array[Vector2]):
 	for i in get_tree().get_nodes_in_group("player_nodes"):
 		var all_players = get_tree().get_nodes_in_group("player_nodes")
 		var player: PLAYER = i

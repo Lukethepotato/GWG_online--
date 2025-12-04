@@ -52,7 +52,7 @@ size = Vector2(179, 641)
 resource_local_to_scene = true
 size = Vector2(179, 641)
 
-[node name="SewageStation1" type="Node2D"]
+[node name="SewageStation3" type="Node2D"]
 
 [node name="spawn points" type="Node2D" parent="."]
 
