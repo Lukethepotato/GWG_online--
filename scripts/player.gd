@@ -60,6 +60,9 @@ var current_roll_speed: float = 0.0
 	"ROLL_SPEED_MULT": 1,
 	}
 	
+@export var explo_wait_time = .1
+var in_explo: bool = false
+	
 @export var second_hand_stats: Dictionary = {}
 
 @export var defense: Dictionary = {}
@@ -282,13 +285,40 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		MPLogger.print_info("PLAYER: collided with explo")
 		if stats["PID"] != multiplayer.get_unique_id():
 			return
+		in_explo = true
+	
+		var rolled_in_time = false
+	
+	# Start monitoring for rolls
+		var check_interval = 0.05  # Check every 50ms
+		var elapsed = 0.0
+	
+		while elapsed < explo_wait_time:
+			if active_roll_state == ROLL_STATE.SAFE_ROLL:
+				rolled_in_time = true
+				break
 		
-		if active_roll_state == ROLL_STATE.SAFE_ROLL:
+			var timer = GameAutoload.create_timer(check_interval)
+			await timer.timeout
+			elapsed += check_interval
+	
+		if !in_explo:
 			return
+		
+		if rolled_in_time:
+			MPLogger.print_info("Bounce roll exuctute")
+			$"Bounce Control".bounce_away_from_explo(area)
+			return
+		$"Bounce Control".bounce_away_from_explo(area)
+	# Didn't roll in time, take damage
 		var explosion: EXPLOSION_CONTAINER = area.get_node(".").get_parent() as EXPLOSION_CONTAINER
-		_on_exploded.rpc(stats["PID"],explosion.stats, global_position)
+		_on_exploded.rpc(stats["PID"], explosion.stats, global_position)
 		
 		
+#func DETECT_GroundColl_area_exited(area: Area2D) -> void:
+	#if area.is_in_group("EXPLOSION"):
+		#in_explo = false
+				
 		
 
 #called remotly from victim PC to be run only on shooter PC
@@ -451,6 +481,8 @@ func end_roll():
 func update_animation_state(delta):
 	match current_state:
 		AnimationState.ROLLING:
+			if $"Bounce Control".in_bounce:
+				return
 			velocity = (last_faced_direction * current_roll_speed) * stats["ROLL_SPEED_MULT"]
 		
 		AnimationState.RUNNING:	
@@ -479,6 +511,7 @@ func update_animation_state(delta):
 			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 		AnimationState.FALLING:
 			pass
+			
 	
 
 #this called on puppets as well

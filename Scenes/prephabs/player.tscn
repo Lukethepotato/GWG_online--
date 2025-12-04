@@ -1220,6 +1220,7 @@ ROLL_DECELERATION_TIME = 0.5
 health_node = NodePath("Health")
 acceleration = 10000.0
 friction = 10000.0
+explo_wait_time = 0.15
 dead_player_ghost = ExtResource("2_scv7n")
 phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
 passive_perk_container = NodePath("Passive Perk Container")
@@ -1250,12 +1251,15 @@ damage_blink_color = Color(0.978287, 0, 0.24679, 1)
 heal_blink_color = Color(0, 0.74559, 0.228649, 1)
 
 [node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
+process_priority = -1
+process_physics_priority = -1
 script = ExtResource("6_scv7n")
 squash_and_stretch = true
 explosion_base_power = 300.0
 explosion_base_dist = 120.0
 bullet_base_power = 300.0
 area_2d = NodePath("../Body Coll")
+is_player = true
 
 [node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("3_bh5jt")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=74 format=4 uid="uid://cjymni80lqp4c"]
+[gd_scene load_steps=72 format=4 uid="uid://cjymni80lqp4c"]
 
 [ext_resource type="Texture2D" uid="uid://bx6n0yckl0f8f" path="res://art/tile_sets_and_data/Castle_Roof/floor.png" id="1_26d8d"]
 [ext_resource type="Script" uid="uid://v0u206hnuka8" path="res://scripts/fall_coll_script.gd" id="1_o2177"]
@@ -7,11 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://iwfluhdbsdnt" path="res://art/tile_sets_and_data/Castle_Roof/Ceiling.png" id="3_o2177"]
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="4_6tk6b"]
 [ext_resource type="Texture2D" uid="uid://cewpid2bcjqxu" path="res://art/backgrounds/castle_roof/CastleBackground_Sky2.png" id="5_bi5bl"]
+[ext_resource type="Environment" uid="uid://bjefko1win3uc" path="res://World Environments/CastleRoof.tres" id="7_ugws3"]
 [ext_resource type="Texture2D" uid="uid://b07awvo51b5rb" path="res://materials/Map Detail.tres" id="8_anigm"]
 [ext_resource type="Texture2D" uid="uid://d2dw3xxsex8hy" path="res://art/backgrounds/castle_roof/CastleBackground-Shee_Groundt.png" id="8_ugws3"]
 [ext_resource type="Texture2D" uid="uid://7n83glglnubu" path="res://materials/Height Map.tres" id="9_ugws3"]
 [ext_resource type="Texture2D" uid="uid://dopolp35yuffc" path="res://materials/Normal Map.tres" id="10_nxglu"]
-[ext_resource type="Script" path="res://scripts/back_cloud_script.gd" id="10_ugws3"]
+[ext_resource type="Script" uid="uid://64t7mr7eysuf" path="res://scripts/back_cloud_script.gd" id="10_ugws3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
 resource_local_to_scene = true
@@ -2567,24 +2568,6 @@ shader_parameter/Main_Saturation = 1.8
 shader_parameter/Vignette = 2.0
 shader_parameter/Color_Filter = Color(0.571586, 0.611002, 0.397932, 1)
 
-[sub_resource type="Gradient" id="Gradient_n68ga"]
-colors = PackedColorArray(0.9861, 0.99186, 1, 1, 0.378072, 0.686112, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_o2177"]
-gradient = SubResource("Gradient_n68ga")
-
-[sub_resource type="Environment" id="Environment_fn80t"]
-background_mode = 3
-glow_enabled = true
-glow_normalized = true
-glow_strength = 0.98
-glow_bloom = 0.47
-glow_blend_mode = 1
-glow_map = SubResource("GradientTexture2D_o2177")
-adjustment_enabled = true
-adjustment_contrast = 0.84
-adjustment_saturation = 1.66
-
 [sub_resource type="Shader" id="Shader_anigm"]
 code = "shader_type canvas_item;
 
@@ -3842,7 +3825,7 @@ offset_right = 2489.0
 offset_bottom = 1937.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_fn80t")
+environment = ExtResource("7_ugws3")
 
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(1521, 708)

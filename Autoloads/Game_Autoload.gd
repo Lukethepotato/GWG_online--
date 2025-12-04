@@ -150,6 +150,12 @@ func shuffle_array(array: Array) -> Array:
 	
 	return shuffled
 	
+func get_global_positions(nodes: Array) -> Array[Vector2]:
+	var positions: Array[Vector2] = []
+	for node in nodes:
+		positions.append(node.global_position)
+	return positions
+	
 
 func generate_unique_id() -> int:
 	#_id_counter += 1

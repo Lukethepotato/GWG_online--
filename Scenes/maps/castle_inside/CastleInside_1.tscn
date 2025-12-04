@@ -1,12 +1,13 @@
-[gd_scene load_steps=72 format=4 uid="uid://bulxn4k62l4lr"]
+[gd_scene load_steps=70 format=4 uid="uid://bulxn4k62l4lr"]
 
 [ext_resource type="Texture2D" uid="uid://dyjqov8ch46ae" path="res://art/tile_sets_and_data/castleInside/floor_tilemap.png" id="1_fehi0"]
 [ext_resource type="Script" uid="uid://v0u206hnuka8" path="res://scripts/fall_coll_script.gd" id="1_s88s6"]
-[ext_resource type="Shader" path="res://Shaders/tile_back_swap.gdshader" id="1_wecuv"]
+[ext_resource type="Shader" uid="uid://dyugtbqpjmkt6" path="res://Shaders/tile_back_swap.gdshader" id="1_wecuv"]
 [ext_resource type="Texture2D" uid="uid://dhwfysre2h3nc" path="res://art/tile_sets_and_data/castleInside/carpet_back.png" id="2_0p3jd"]
 [ext_resource type="Texture2D" uid="uid://dnke235hwfy1m" path="res://art/tile_sets_and_data/castleInside/walls_tilemap.png" id="4_px4pw"]
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="4_thw35"]
 [ext_resource type="Texture2D" uid="uid://csx3bx04lhdjf" path="res://art/tile_sets_and_data/castleInside/ceiling_tilemap.png" id="5_omrt5"]
+[ext_resource type="Environment" uid="uid://jv2qjihi07s5" path="res://World Environments/CastleInside.tres" id="8_iinca"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
 resource_local_to_scene = true
@@ -4483,27 +4484,6 @@ shader_parameter/Main_Saturation = 1.9
 shader_parameter/Vignette = 2.0
 shader_parameter/Color_Filter = Color(1, 1, 1, 1)
 
-[sub_resource type="Gradient" id="Gradient_s88s6"]
-colors = PackedColorArray(0.555521, 1.35729e-05, 0.401321, 1, 0.794864, 0, 0.315484, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_iinca"]
-gradient = SubResource("Gradient_s88s6")
-
-[sub_resource type="Environment" id="Environment_fn80t"]
-background_mode = 3
-glow_enabled = true
-glow_normalized = true
-glow_intensity = 0.87
-glow_strength = 1.27
-glow_bloom = 0.49
-glow_blend_mode = 1
-glow_hdr_luminance_cap = 30.73
-glow_map_strength = 1.0
-glow_map = SubResource("GradientTexture2D_iinca")
-adjustment_enabled = true
-adjustment_brightness = 1.21
-adjustment_contrast = 1.1
-
 [node name="SewageStation2" type="Node2D"]
 
 [node name="spawn points" type="Node2D" parent="."]
@@ -4696,7 +4676,7 @@ offset_right = 1566.0
 offset_bottom = 1332.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_fn80t")
+environment = ExtResource("8_iinca")
 
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(541, 268)

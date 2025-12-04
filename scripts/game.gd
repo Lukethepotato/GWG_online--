@@ -252,24 +252,46 @@ func start_card_selection():
 	
 	
 		
-		
+# might need to add somthing to make teamates spawn next to eachother
 func _server_set_spawn_points(map: map_class):
-	var spawn_nodes = get_tree().get_nodes_in_group("spawn_point")
-	var spawn_points: Array[Vector2]
-	for node in spawn_nodes:
-		spawn_points.append(node.global_position)
-	var shuffled_spawn_points: Array[Vector2] = GameAutoload.shuffle_array(spawn_points)
+	var gen_spawn_nodes = get_tree().get_nodes_in_group("spawn_point")
+	var gen_spawn_points: Array[Vector2] = GameAutoload.get_global_positions(gen_spawn_nodes)
 	
-	place_players_at_spawn_points.rpc(shuffled_spawn_points)
+	var selector_spawn_nodes= get_tree().get_nodes_in_group("selector_spawn_point")
+	var selector_spawn_points : Array[Vector2] = GameAutoload.get_global_positions(selector_spawn_nodes)
 	
+	var shuffled_gen_spawn_points: Array[Vector2] = GameAutoload.shuffle_array(gen_spawn_points)
+	var shuffled_selector_spawn_points: Array[Vector2] = GameAutoload.shuffle_array(selector_spawn_points)
+	
+	var selector_team = upcoming_stadium_selectors_teams.get(0)
+	if selector_team == null:
+		selector_team = -1
+	place_players_at_spawn_points.rpc(shuffled_gen_spawn_points, selector_team, shuffled_selector_spawn_points)
+	
+	if selector_team != -1:
+		upcoming_stadium_selectors_teams.remove_at(0)
 	
 @rpc("authority", "call_local","reliable")
-func place_players_at_spawn_points(points: Array[Vector2], selector_team: int, selector_points: Array[Vector2]):
+func place_players_at_spawn_points(points: Array[Vector2], selector_team: int = -1, selector_points: Array[Vector2] = []):
+	var gen_point_index: int = 0
+	var selector_point_index: int = 0
 	for i in get_tree().get_nodes_in_group("player_nodes"):
 		var all_players = get_tree().get_nodes_in_group("player_nodes")
 		var player: PLAYER = i
-		var players_spawn_point: Vector2 = points[all_players.find(player)]
+		
+		var players_spawn_point: Vector2
+		
+		if selector_team != null && player.team_key_refrence == selector_team:
+			players_spawn_point= selector_points[selector_point_index]
+			selector_point_index +=1
+			
+		else:
+			players_spawn_point= points[gen_point_index]
+			gen_point_index += 1
+			
 		player.global_position = players_spawn_point
+		
+		
 		
 @rpc("authority","call_local","reliable")
 func change_game_state(new_game_state: SYNCED_GAME_STATE):

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://cfejj4hcxygbg"]
+[gd_scene load_steps=14 format=4 uid="uid://cfejj4hcxygbg"]
 
 [ext_resource type="Shader" uid="uid://b1m2wfh23sc3v" path="res://Shaders/TriangleBackground.gdshader" id="1_a66m1"]
 [ext_resource type="Shader" uid="uid://b2eh8gvucsg44" path="res://Shaders/stars_shader.gdshader" id="2_ryf08"]
@@ -6,6 +6,7 @@
 [ext_resource type="TileSet" uid="uid://x7vylutxdbn3" path="res://art/tile_sets_and_data/SewageStation/SewageStation_walls1.tres" id="4_ma7j6"]
 [ext_resource type="TileSet" uid="uid://bni140ie5nm0r" path="res://art/tile_sets_and_data/SewageStation/SewageStation_Ceiling1.tres" id="5_g58nu"]
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="6_bpy1l"]
+[ext_resource type="Environment" uid="uid://tpev7728wo4w" path="res://World Environments/Stadium_Type1.tres" id="7_ryf08"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uordt"]
 shader = ExtResource("1_a66m1")
@@ -48,30 +49,6 @@ shader_parameter/Main_Saturation = 1.0
 shader_parameter/Vignette = 2.0
 shader_parameter/Color_Filter = Color(0.650689, 0.561068, 0.556188, 1)
 
-[sub_resource type="Gradient" id="Gradient_a66m1"]
-colors = PackedColorArray(0.298272, 0.450224, 1, 1, 0.125484, 0, 0.71536, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_6h1h8"]
-gradient = SubResource("Gradient_a66m1")
-
-[sub_resource type="Environment" id="Environment_fn80t"]
-background_mode = 3
-ambient_light_source = 1
-reflected_light_source = 1
-ssr_fade_in = 156.537
-glow_enabled = true
-glow_normalized = true
-glow_intensity = 0.49
-glow_strength = 1.2
-glow_bloom = 1.0
-glow_blend_mode = 1
-glow_map_strength = 1.0
-glow_map = SubResource("GradientTexture2D_6h1h8")
-adjustment_enabled = true
-adjustment_brightness = 0.79
-adjustment_contrast = 1.1
-adjustment_saturation = 1.93
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tyxok"]
 resource_local_to_scene = true
 size = Vector2(179, 641)
@@ -89,12 +66,12 @@ size = Vector2(791, 146)
 [node name="Selector Spawn Points" type="Node2D" parent="."]
 position = Vector2(658, 403)
 
-[node name="Marker2D" type="Marker2D" parent="Selector Spawn Points" groups=["Selector_Spawn_Point"]]
+[node name="Marker2D" type="Marker2D" parent="Selector Spawn Points" groups=["selector_spawn_point"]]
 
-[node name="Marker2D2" type="Marker2D" parent="Selector Spawn Points" groups=["Selector_Spawn_Point"]]
+[node name="Marker2D2" type="Marker2D" parent="Selector Spawn Points" groups=["selector_spawn_point"]]
 position = Vector2(-16, -22)
 
-[node name="Marker2D3" type="Marker2D" parent="Selector Spawn Points" groups=["Selector_Spawn_Point"]]
+[node name="Marker2D3" type="Marker2D" parent="Selector Spawn Points" groups=["selector_spawn_point"]]
 position = Vector2(18, -22)
 
 [node name="spawn points" type="Node2D" parent="."]
@@ -171,7 +148,7 @@ offset_bottom = 1212.0
 scale = Vector2(1.09534, 1.24549)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_fn80t")
+environment = ExtResource("7_ryf08")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="."]
 visible = false

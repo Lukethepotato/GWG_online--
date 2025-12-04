@@ -1,10 +1,11 @@
-[gd_scene load_steps=24 format=4 uid="uid://djlq8eb7ruuis"]
+[gd_scene load_steps=22 format=4 uid="uid://djlq8eb7ruuis"]
 
 [ext_resource type="TileSet" uid="uid://c1ruoeo5xe32v" path="res://art/tile_sets_and_data/SewageStation/SewageStation_floor1.tres" id="1_tiqbv"]
 [ext_resource type="TileSet" uid="uid://x7vylutxdbn3" path="res://art/tile_sets_and_data/SewageStation/SewageStation_walls1.tres" id="2_c5bto"]
 [ext_resource type="TileSet" uid="uid://bni140ie5nm0r" path="res://art/tile_sets_and_data/SewageStation/SewageStation_Ceiling1.tres" id="3_e3tjd"]
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="4_qiqa2"]
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="5_c5bto"]
+[ext_resource type="Environment" uid="uid://csc5mppo680it" path="res://World Environments/SewageStation.tres" id="5_e3tjd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
 resource_local_to_scene = true
@@ -79,26 +80,6 @@ shader_parameter/Main_Contrast = 1.1
 shader_parameter/Main_Saturation = 1.2
 shader_parameter/Vignette = 2.0
 shader_parameter/Color_Filter = Color(0.716186, 0.568131, 0.382587, 1)
-
-[sub_resource type="Gradient" id="Gradient_t8bco"]
-offsets = PackedFloat32Array(0.146154, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.805166, 0.673986, 7.70092e-07, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2202m"]
-gradient = SubResource("Gradient_t8bco")
-
-[sub_resource type="Environment" id="Environment_e3tjd"]
-background_mode = 3
-glow_enabled = true
-glow_normalized = true
-glow_strength = 1.27
-glow_bloom = 0.47
-glow_blend_mode = 1
-glow_map = SubResource("GradientTexture2D_2202m")
-adjustment_enabled = true
-adjustment_brightness = 1.35
-adjustment_contrast = 1.15
-adjustment_saturation = 1.1
 
 [node name="SewageStation1" type="Node2D"]
 
@@ -323,7 +304,7 @@ offset_right = 1752.0
 offset_bottom = 1305.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_e3tjd")
+environment = ExtResource("5_e3tjd")
 
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(541, 268)

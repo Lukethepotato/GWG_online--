@@ -95,7 +95,9 @@ func play_fire_anim(shooter_pid: int):
 		
 		var idle_anim = module_refrence.one_for_all_stats["ANIMATION_SET"]["IDLE"]
 		sprite.play(idle_anim)
+		RpcAwaiter
 		
+# make an add function
 func reload():
 	if is_reloading:
 		return

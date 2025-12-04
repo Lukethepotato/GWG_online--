@@ -148,6 +148,7 @@ func initiate_stadium(selector_team_id: int):
 		return
 	if multiplayer.is_server():
 		GameAutoload.game_tree_node.upcoming_maps_indices.push_front(stadium_index)
+		GameAutoload.game_tree_node.upcoming_stadium_selectors_teams.push_front(selector_team_id)
 
 @rpc("call_local", "reliable","any_peer")		
 func card_selected_network_wide(PID:int,selected_UID: int):

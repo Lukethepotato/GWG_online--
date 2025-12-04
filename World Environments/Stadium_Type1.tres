@@ -1,0 +1,25 @@
+[gd_resource type="Environment" load_steps=3 format=3 uid="uid://tpev7728wo4w"]
+
+[sub_resource type="Gradient" id="Gradient_a66m1"]
+colors = PackedColorArray(0.298272, 0.450224, 1, 1, 0.125484, 0, 0.71536, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6h1h8"]
+gradient = SubResource("Gradient_a66m1")
+
+[resource]
+background_mode = 3
+ambient_light_source = 1
+reflected_light_source = 1
+ssr_fade_in = 156.537
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.49
+glow_strength = 1.2
+glow_bloom = 1.0
+glow_blend_mode = 1
+glow_map_strength = 1.0
+glow_map = SubResource("GradientTexture2D_6h1h8")
+adjustment_enabled = true
+adjustment_brightness = 0.79
+adjustment_contrast = 1.1
+adjustment_saturation = 1.93

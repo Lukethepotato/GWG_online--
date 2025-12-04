@@ -1,0 +1,21 @@
+[gd_resource type="Environment" load_steps=3 format=3 uid="uid://csc5mppo680it"]
+
+[sub_resource type="Gradient" id="Gradient_t8bco"]
+offsets = PackedFloat32Array(0.146154, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.805166, 0.673986, 7.70092e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2202m"]
+gradient = SubResource("Gradient_t8bco")
+
+[resource]
+background_mode = 3
+glow_enabled = true
+glow_normalized = true
+glow_strength = 1.27
+glow_bloom = 0.47
+glow_blend_mode = 1
+glow_map = SubResource("GradientTexture2D_2202m")
+adjustment_enabled = true
+adjustment_brightness = 1.35
+adjustment_contrast = 1.15
+adjustment_saturation = 1.1

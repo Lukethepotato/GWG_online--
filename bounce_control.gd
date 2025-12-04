@@ -18,6 +18,7 @@ class_name BOUNCE_CONTROLL
 
 @export_group("")
 @export var area_2d: Area2D
+@export var is_player: bool = false
 
 var active_tween: Tween
 var target_node: CharacterBody2D  # Make sure parent is CharacterBody2D
@@ -37,6 +38,9 @@ func _physics_process(delta: float) -> void:
 	# Add bounce velocity to the target's velocity
 	if bounce_velocity.length() > 0.01:
 		target_node.velocity += bounce_velocity
+	
+	# try doing this in parent (player) Update Animation Parameters
+	# and adding after everything
 		
 	if in_bounce == false:
 		bounce_owner = -1
@@ -97,20 +101,26 @@ func bounce_away_from(source_pos: Vector2, max_power: float, duration: float = 0
 	
 	bounce(actual_power, direction_away.angle(), duration)
 
+func bounce_away_from_explo(area: Area2D, power_div: int =1):
+	var container: EXPLOSION_CONTAINER = area.get_parent()
+	var push_back = container.stats["PUSH_BACK"]
+	var owner = container.stats["OWNER_PID"]
+		
+	bounce_owner = owner
+	var max_dist = explosion_base_dist
+	var max_power = (explosion_base_power * push_back) / power_div
+		
+	bounce_away_from(container.global_position, max_power, 0.5, max_dist)
+
 func on_area_entered(area: Area2D):
 	if $"..".stats["PID"] != multiplayer.get_unique_id():
 		return
 	
 	if area.is_in_group("EXPLOSION"):
-		var container: EXPLOSION_CONTAINER = area.get_parent()
-		var push_back = container.stats["PUSH_BACK"]
-		var owner = container.stats["OWNER_PID"]
+		if is_player == false:
+			bounce_away_from_explo(area)
+			# called here for objects cuz player needs time to roll
 		
-		bounce_owner = owner
-		var max_dist = explosion_base_dist
-		var max_power = explosion_base_power * push_back
-		
-		bounce_away_from(container.global_position, max_power, 0.5, max_dist)
 		
 	if area.is_in_group("BULLET"):
 		if target_node.active_roll_state != target_node.ROLL_STATE.SAFE_ROLL:
@@ -121,3 +131,7 @@ func on_area_entered(area: Area2D):
 			
 			bounce_owner = owner
 			bounce(power, area.rotation, 0.3)
+			
+	
+	
+			

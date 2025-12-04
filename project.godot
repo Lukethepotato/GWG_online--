@@ -39,7 +39,7 @@ window/stretch/mode="viewport"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/AutoKey_SpriteFrames/plugin.cfg", "res://addons/fancy_editor_sounds/plugin.cfg", "res://addons/fancy_folder_colors/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/raytraced_audio/plugin.cfg")
+enabled=PackedStringArray("res://addons/AutoKey_SpriteFrames/plugin.cfg", "res://addons/fancy_editor_sounds/plugin.cfg", "res://addons/fancy_folder_colors/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/raytraced_audio/plugin.cfg", "res://addons/rpc-await/plugin.cfg")
 
 [file_customization]
 
@@ -48,6 +48,7 @@ folder_colors={
 "res://Resources/": "red",
 "res://Scenes/": "green",
 "res://Sound/": "yellow",
+"res://World Environments/": "red",
 "res://art/": "orange",
 "res://scripts/": "gray"
 }
@@ -60,7 +61,7 @@ has_UID=""
 fall_collider=""
 fall_respawn=""
 spawn_point=""
-Selector_Spawn_Point=""
+selector_spawn_point=""
 
 [input]
 
