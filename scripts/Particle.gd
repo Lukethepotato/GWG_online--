@@ -194,7 +194,7 @@ func _set_scale(particle_type: String, min_scale: float, max_scale: float):
 				particle.process_material.scale_max = max_scale
 
 # Multiply scale (useful for gradual increases)
-func multiply_scale(particle_type: String, multiplier: float, excluded_cpu: Array[CPUParticles2D] ):
+func multiply_scale(particle_type: String, multiplier: float, excluded_cpu: Array[CPUParticles2D] = [] ):
 	match particle_type:
 		"CPU":
 			for particle in all_CPU_particles:
@@ -217,26 +217,26 @@ func multiply_scale(particle_type: String, multiplier: float, excluded_cpu: Arra
 				particle.process_material.scale_max *= multiplier
 
 # Multiply all points on the scale amount curve
-func multiply_scale_curve(particle_type: String, multiplier: float, excluded_cpu: Array[CPUParticles2D] = []):
+func add_scale_curve(particle_type: String , amount: float, excluded_cpu: Array[CPUParticles2D] = []):
 	match particle_type:
 		"CPU":
 			for particle in all_CPU_particles:
 				if excluded_cpu.has(particle):
 					continue
-				multiply_cpu_scale_curve(particle, multiplier)
+				add_cpu_scale_curve(particle, amount)
 		"GPU":
 			for particle in all_GPU_particles:
-				multiply_gpu_scale_curve(particle, multiplier)
+				add_gpu_scale_curve(particle, amount)
 		"ALL":
 			for particle in all_CPU_particles:
 				if excluded_cpu.has(particle):
 					continue
-				multiply_cpu_scale_curve(particle, multiplier)
+				add_cpu_scale_curve(particle, amount)
 			for particle in all_GPU_particles:
-				multiply_gpu_scale_curve(particle, multiplier)
+				add_gpu_scale_curve(particle, amount)
 
-# Helper function to multiply CPU particle scale curve
-func multiply_cpu_scale_curve(particle: CPUParticles2D, multiplier: float):
+# Helper function to add to CPU particle scale curve
+func add_cpu_scale_curve(particle: CPUParticles2D, amount: float):
 	if particle.scale_amount_curve == null:
 		return
 	
@@ -245,11 +245,11 @@ func multiply_cpu_scale_curve(particle: CPUParticles2D, multiplier: float):
 	
 	for i in range(point_count):
 		var point_position = curve.get_point_position(i)
-		# Multiply the Y value (the scale amount)
-		curve.set_point_value(i, point_position.y * multiplier)
+		# Add to the Y value (the scale amount)
+		curve.set_point_value(i, point_position.y + amount)
 
-# Helper function to multiply GPU particle scale curve
-func multiply_gpu_scale_curve(particle: GPUParticles2D, multiplier: float):
+# Helper function to add to GPU particle scale curve
+func add_gpu_scale_curve(particle: GPUParticles2D, amount: float):
 	if particle.process_material == null:
 		return
 	
@@ -264,9 +264,8 @@ func multiply_gpu_scale_curve(particle: GPUParticles2D, multiplier: float):
 	
 	for i in range(point_count):
 		var point_position = curve.get_point_position(i)
-		# Multiply the Y value (the scale amount)
-		curve.set_point_value(i, point_position.y * multiplier)
-				
+		# Add to the Y value (the scale amount)
+		curve.set_point_value(i, point_position.y + amount)
 				
 func set_scale_and_range(new_scale: Vector2):
 	scale = new_scale

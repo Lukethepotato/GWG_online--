@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3ki0mq6ktaim"]
+
+[ext_resource type="Script" uid="uid://c351kuvocl73w" path="res://scripts/perks/bullet/BULLET_bullet_grow.gd" id="1_835lo"]
+
+[node name="BULLET_BulletGrow" type="Node2D"]
+script = ExtResource("1_835lo")
+size_per_sec = 0.1
+perk_name = "Bullet Grow"

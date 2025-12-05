@@ -5,13 +5,22 @@ class_name bullet_break_particles
 @export var speed_damp : float
 @export var velocity_sep: float
 
-
-func _ready() -> void:
+var bullet_stats: Dictionary
+	
+func initlize(_bullet_stats):
+	bullet_stats = _bullet_stats
+	_set_gen_settings()
 	turn_on_all_particles()
+	
 	
 	var timer = GameAutoload.create_timer(5)
 	await timer.timeout
 	queue_free()
+
+func _set_gen_settings():
+	var bullet_scale = bullet_stats["SIZE"]
+	scale += Vector2(bullet_scale -1, bullet_scale-1) 
+	multiply_scale("ALL", bullet_scale)
 	
 
 func _continue_bullet_momentum(bullet_speed: float, bullet_direction: float):

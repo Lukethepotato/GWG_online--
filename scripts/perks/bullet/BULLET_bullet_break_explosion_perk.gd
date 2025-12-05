@@ -15,6 +15,7 @@ func on_bounce():
 	
 func on_break():
 	MpLogger.print_info("BULL_BREAK_EXPLO_PERK: bullet break now explode")
+	var bullet_stats = parent_ref.stats
 	var explo:EXPLOSION_CONTAINER = explo_prephab.instantiate()
 	
 	var player_owner: PLAYER = GameAutoload.get_player_from_PID(owner_PID)
@@ -23,6 +24,7 @@ func on_break():
 	explo_stats["SIZE"] *= stacks
 	explo_stats["DAMAGE"] *= stacks
 	explo_stats["PUSH_BACK"] *= stacks
+	explo_stats["SIZE"] += (bullet_stats["SIZE"] -1)
 	# if just got the stats here in case i wanna do sum wit it later
 	
 	explo.initilize(owner_PID, explo_stats)

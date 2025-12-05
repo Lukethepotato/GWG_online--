@@ -7,6 +7,8 @@ var touched_player: bool = false
 @export var max_bounces: int = 0
 @export var bounce_speed_multiplier: float = 0.9
 @export var bounce_dupe_spread: float = 15.0  # Degrees of spread per dupe
+@export var max_bullet_size: float = 3
+
 #changing this will technilly do nothing since all these stats
 #set by spawn stat getter and initilize
 @export var stats: Dictionary = {
@@ -33,6 +35,7 @@ var touched_player: bool = false
 @export var damage_boost_fx_ref: DAMAGE_BOOST_FX
 
 var last_collision_normal: Vector2 = Vector2.ZERO
+var last_collision_point: Vector2 = Vector2.ZERO  # Store collision point
 
 @onready var raycast: RayCast2D = $RayCast2D
 signal perks_transfered
@@ -60,7 +63,7 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	stats["SPEED"] += speed_set
 	stats["DAMAGE"] += damage_set 
 	stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
-	
+	update_bullet_scale()
 	# UID set on fire
 	
 	
@@ -88,13 +91,14 @@ func _physics_process(delta: float) -> void:
 				return
 				
 			last_collision_normal = raycast.get_collision_normal()
+			last_collision_point = raycast.get_collision_point()  # Store collision point
 			
 			if stats["BOUNCES_LEFT"] > 0:
 				_bullet_bounce()
 				#queue_redraw() #debuging, shows normals
 			else:
 				#MPLogger.print_info("BULLET_DESTROY")
-				_destroy_bullet("")
+				_destroy_bullet("", last_collision_point)
 				return
 	
 	# Move bullet
@@ -102,23 +106,31 @@ func _physics_process(delta: float) -> void:
 	# never change global position (outside of this)
 	# just change speed and rotation
 	
-	var size_stat = stats["SIZE"]
-	scale = Vector2(size_stat, size_stat)
-	
 	global_position += GameAutoload.rotation_to_direction(rotation) * stats["SPEED"] * delta
-	
-func scale_bullet():
-	var size_stat = stats["SIZE"]
-	scale = Vector2(size_stat, size_stat)
-	
-	
 
-func _destroy_bullet(sender: String):
+# not really calling on update
+# only do when have to
+# ex: on bullet grow over time perk
+func update_bullet_scale():
+	var size_stat = stats["SIZE"]
+	if size_stat < max_bullet_size:
+		scale = Vector2(size_stat, size_stat)
+		
+		damage_boost_fx_ref.add_scale_curve("ALL", (size_stat-1 / 5))
+	else:
+		stats["SIZE"] = max_bullet_size
+func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO):
 	bullet_break.emit()
 	await get_tree().process_frame
 	
 	var break_particles: bullet_break_particles = bullet_break_effect.instantiate()
-	break_particles.global_position = global_position
+	break_particles.initlize(stats)
+	# Use collision position if provided, otherwise use bullet position
+	if collision_pos != Vector2.ZERO:
+		break_particles.global_position = collision_pos
+	else:
+		break_particles.global_position = global_position
+		
 	match sender:
 		"PLAYER":
 			break_particles._continue_bullet_momentum(stats["SPEED"], rotation)
@@ -127,7 +139,7 @@ func _destroy_bullet(sender: String):
 	queue_free()
 
 func _fake_destroy_bullet(sender: String):
-	_destroy_bullet(sender)
+	_destroy_bullet(sender, Vector2.ZERO)
 
 func _bullet_bounce():
 	stats["BOUNCES_LEFT"] -= 1

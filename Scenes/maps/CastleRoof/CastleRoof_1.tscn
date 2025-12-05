@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://d2dw3xxsex8hy" path="res://art/backgrounds/castle_roof/CastleBackground-Shee_Groundt.png" id="8_ugws3"]
 [ext_resource type="Texture2D" uid="uid://7n83glglnubu" path="res://materials/Height Map.tres" id="9_ugws3"]
 [ext_resource type="Texture2D" uid="uid://dopolp35yuffc" path="res://materials/Normal Map.tres" id="10_nxglu"]
-[ext_resource type="Script" path="res://scripts/back_cloud_script.gd" id="10_ugws3"]
+[ext_resource type="Script" uid="uid://64t7mr7eysuf" path="res://scripts/back_cloud_script.gd" id="10_ugws3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
 resource_local_to_scene = true

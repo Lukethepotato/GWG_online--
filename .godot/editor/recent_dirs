@@ -1,3 +1,4 @@
+res://scripts/perks/bullet
 res://scripts
 res://Scenes/maps/stadiums
 res://World Environments
@@ -8,7 +9,6 @@ res://art/tile_sets_and_data/castleInside
 res://art/tile_sets_and_data/SewageStation
 res://art/backgrounds/castle_roof
 res://art/tile_sets_and_data/Castle_Roof
-res://scripts/perks/bullet
 res://Resources/sound_effects
 res://Scenes/perks/bullet
 res://art/tile_sets_and_data
