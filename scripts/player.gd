@@ -117,7 +117,8 @@ func _ready() -> void:
 	GameAutoload.round_end.connect(on_round_end)
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
 	GameAutoload.rematch_initiated.connect(on_rematch_initiated)
-		#return
+	#return
+	
 		
 	if stats["PID"] == multiplayer.get_unique_id():
 		PersonalAutoload.governed_player = self
@@ -314,10 +315,9 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		var explosion: EXPLOSION_CONTAINER = area.get_node(".").get_parent() as EXPLOSION_CONTAINER
 		_on_exploded.rpc(stats["PID"], explosion.stats, global_position)
 		
-		
-#func DETECT_GroundColl_area_exited(area: Area2D) -> void:
-	#if area.is_in_group("EXPLOSION"):
-		#in_explo = false
+func on_area_exited(area: Area2D) -> void:
+	if area.is_in_group("EXPLOSION"):
+		in_explo = false
 				
 		
 
@@ -366,13 +366,6 @@ func _on_exploded(victim_pid: int, explosion_stats, player_pos):
 	var owner_pid = explosion_stats["OWNER_PID"]
 	var damage = explosion_stats["DAMAGE"]
 	health_node.change_health(victim_pid, owner_pid, damage, "EXPLOSION", false)
-
-
-@warning_ignore("unused_parameter")
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
-	
-	
 
 func _detect_inputs():
 	if input_enabled == false:
@@ -478,14 +471,15 @@ func end_roll():
 	#$AnimationTree.set("parameters/run/blend_position", velocity.normalized())
 	#$AnimationTree.set("parameters/roll/blend_position", last_faced_direction.normalized())
 	
+# handle all velocity for player
 func update_animation_state(delta):
+	var velocity_set: Vector2
 	match current_state:
 		AnimationState.ROLLING:
-			if $"Bounce Control".in_bounce:
-				return
-			velocity = (last_faced_direction * current_roll_speed) * stats["ROLL_SPEED_MULT"]
+			velocity_set = (last_faced_direction * current_roll_speed) * stats["ROLL_SPEED_MULT"]
 		
 		AnimationState.RUNNING:	
+			
 			if input_vector.length() == 0:
 				current_state = AnimationState.IDLE
 				
@@ -497,7 +491,7 @@ func update_animation_state(delta):
 			if abs(input_vector.x) > 0.1 and abs(input_vector.y) > 0.1:
 				target_velocity *= strafe_multiplier
 			
-			velocity = velocity.move_toward(target_velocity, acceleration * delta)
+			velocity_set = velocity.move_toward(target_velocity, acceleration * delta)
 			
 			last_faced_direction = input_vector
 		
@@ -508,9 +502,14 @@ func update_animation_state(delta):
 				current_state = AnimationState.RUNNING
 			
 			# IMPROVED: Friction for smooth stopping
-			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+			velocity_set = velocity.move_toward(Vector2.ZERO, friction * delta)
 		AnimationState.FALLING:
 			pass
+			
+	if $"Bounce Control".bounce_velocity.length() > 0.01:
+		velocity_set += $"Bounce Control".bounce_velocity
+	velocity = velocity_set
+			
 			
 	
 

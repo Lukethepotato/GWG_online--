@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://duuif3ttvbiyj"]
+
+[ext_resource type="Texture2D" uid="uid://chharm26l1i0s" path="res://art/stadium card.png" id="1_w08mv"]
+[ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_eerym"]
+[ext_resource type="Resource" uid="uid://s4lm0l51bkkl" path="res://Resources/maps/stadiums/Stadium_TheCliffs.tres" id="3_w08mv"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_eerym")
+card_name = "The Cliffs"
+card_art = ExtResource("1_w08mv")
+negitive_stats = Array[String]([])
+stat_mods = Array[Dictionary]([])
+general_desc = "The next map up is The Cliffs. A small map surounded by cliffs and nothing to stop people from falling off."
+bullet_perks = Array[PackedScene]([])
+gun_perks = Array[PackedScene]([])
+passive_perks = Array[PackedScene]([])
+stadium = ExtResource("3_w08mv")

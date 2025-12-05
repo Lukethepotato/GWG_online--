@@ -271,6 +271,7 @@ func _server_set_spawn_points(map: map_class):
 	if selector_team != -1:
 		upcoming_stadium_selectors_teams.remove_at(0)
 	
+	
 @rpc("authority", "call_local","reliable")
 func place_players_at_spawn_points(points: Array[Vector2], selector_team: int = -1, selector_points: Array[Vector2] = []):
 	var gen_point_index: int = 0

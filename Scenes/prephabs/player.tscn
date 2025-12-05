@@ -1250,11 +1250,9 @@ damage_blink_color = Color(0.978287, 0, 0.24679, 1)
 heal_blink_color = Color(0, 0.74559, 0.228649, 1)
 
 [node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
-process_priority = -1
-process_physics_priority = -1
 script = ExtResource("6_scv7n")
 squash_and_stretch = true
-explosion_base_power = 300.0
+explosion_base_power = 600.0
 explosion_base_dist = 120.0
 bullet_base_power = 300.0
 area_2d = NodePath("../Body Coll")
@@ -1341,16 +1339,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -35.0
-offset_right = 36.0
-offset_bottom = 24.0
+offset_left = -80.0
+offset_top = -21.0
+offset_right = 82.0
+offset_bottom = 28.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/outline_size = 7
 bbcode_enabled = true
 text = "JESUS"
 scroll_active = false
-autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1403,4 +1401,4 @@ min_overides = {
 
 [connection signal="area_entered" from="Body Coll" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_entered" from="Body Coll" to="Fall Control" method="_on_area_2d_area_entered"]
-[connection signal="body_entered" from="Body Coll" to="." method="_on_area_2d_body_entered"]
+[connection signal="area_exited" from="Body Coll" to="." method="on_area_exited"]

@@ -36,8 +36,8 @@ func _ready():
 
 func _physics_process(delta: float) -> void:
 	# Add bounce velocity to the target's velocity
-	if bounce_velocity.length() > 0.01:
-		target_node.velocity += bounce_velocity
+	#if bounce_velocity.length() > 0.01:
+		#target_node.velocity += bounce_velocity
 		
 	# i think the problem is when the roll velocity doesnt hard set it
 	# and its just set here it adds to it then adds to it and the veloity just increases

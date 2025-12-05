@@ -20,6 +20,8 @@ var touched_player: bool = false
 	
 	"BOUNCES_LEFT": 0,
 	"BOUNCE_BULLET_DUPES": 0,
+	
+	"SIZE": 1.0,
 }
 
 #nothing here since its just set from spawn stat getter
@@ -28,6 +30,7 @@ var touched_player: bool = false
 @export var spawn_stat_getter: BULLET_SPAWN_STAT_GETTER
 @export var bullet_TEMP_con_ref: BULLET_TEMP_PERK_CONTAINER
 @export var object_UID_set_ref: OBJECT_UID_SETTER
+@export var damage_boost_fx_ref: DAMAGE_BOOST_FX
 
 var last_collision_normal: Vector2 = Vector2.ZERO
 
@@ -47,7 +50,7 @@ func _ready() -> void:
 	
 	
 	
-
+# charge amount (from gun) would probally be a parameter here
 func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	stats = spawn_stat_getter.get_spawn_base_stats()
 	OFA_stats = spawn_stat_getter.get_one_for_all_stats()
@@ -98,7 +101,17 @@ func _physics_process(delta: float) -> void:
 	stats["SPEED"] += (stats["SPEED_CHANGE"] * delta)
 	# never change global position (outside of this)
 	# just change speed and rotation
+	
+	var size_stat = stats["SIZE"]
+	scale = Vector2(size_stat, size_stat)
+	
 	global_position += GameAutoload.rotation_to_direction(rotation) * stats["SPEED"] * delta
+	
+func scale_bullet():
+	var size_stat = stats["SIZE"]
+	scale = Vector2(size_stat, size_stat)
+	
+	
 
 func _destroy_bullet(sender: String):
 	bullet_break.emit()

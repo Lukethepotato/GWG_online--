@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dyjqov8ch46ae" path="res://art/tile_sets_and_data/castleInside/floor_tilemap.png" id="1_fehi0"]
 [ext_resource type="Script" uid="uid://v0u206hnuka8" path="res://scripts/fall_coll_script.gd" id="1_s88s6"]
-[ext_resource type="Shader" uid="uid://dyugtbqpjmkt6" path="res://Shaders/tile_back_swap.gdshader" id="1_wecuv"]
+[ext_resource type="Shader" path="res://Shaders/tile_back_swap.gdshader" id="1_wecuv"]
 [ext_resource type="Texture2D" uid="uid://dhwfysre2h3nc" path="res://art/tile_sets_and_data/castleInside/carpet_back.png" id="2_0p3jd"]
 [ext_resource type="Texture2D" uid="uid://dnke235hwfy1m" path="res://art/tile_sets_and_data/castleInside/walls_tilemap.png" id="4_px4pw"]
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="4_thw35"]

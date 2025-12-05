@@ -215,6 +215,58 @@ func multiply_scale(particle_type: String, multiplier: float, excluded_cpu: Arra
 			for particle in all_GPU_particles:
 				particle.process_material.scale_min *= multiplier
 				particle.process_material.scale_max *= multiplier
+
+# Multiply all points on the scale amount curve
+func multiply_scale_curve(particle_type: String, multiplier: float, excluded_cpu: Array[CPUParticles2D] = []):
+	match particle_type:
+		"CPU":
+			for particle in all_CPU_particles:
+				if excluded_cpu.has(particle):
+					continue
+				multiply_cpu_scale_curve(particle, multiplier)
+		"GPU":
+			for particle in all_GPU_particles:
+				multiply_gpu_scale_curve(particle, multiplier)
+		"ALL":
+			for particle in all_CPU_particles:
+				if excluded_cpu.has(particle):
+					continue
+				multiply_cpu_scale_curve(particle, multiplier)
+			for particle in all_GPU_particles:
+				multiply_gpu_scale_curve(particle, multiplier)
+
+# Helper function to multiply CPU particle scale curve
+func multiply_cpu_scale_curve(particle: CPUParticles2D, multiplier: float):
+	if particle.scale_amount_curve == null:
+		return
+	
+	var curve = particle.scale_amount_curve
+	var point_count = curve.get_point_count()
+	
+	for i in range(point_count):
+		var point_position = curve.get_point_position(i)
+		# Multiply the Y value (the scale amount)
+		curve.set_point_value(i, point_position.y * multiplier)
+
+# Helper function to multiply GPU particle scale curve
+func multiply_gpu_scale_curve(particle: GPUParticles2D, multiplier: float):
+	if particle.process_material == null:
+		return
+	
+	var material = particle.process_material
+	
+	# GPU particles use scale_curve in ParticleProcessMaterial
+	if material.scale_curve == null:
+		return
+	
+	var curve = material.scale_curve
+	var point_count = curve.get_point_count()
+	
+	for i in range(point_count):
+		var point_position = curve.get_point_position(i)
+		# Multiply the Y value (the scale amount)
+		curve.set_point_value(i, point_position.y * multiplier)
+				
 				
 func set_scale_and_range(new_scale: Vector2):
 	scale = new_scale

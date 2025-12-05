@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://chharm26l1i0s" path="res://art/stadium card.png" id="1_wm7ug"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_tpblu"]
-[ext_resource type="Resource" uid="uid://chrj3gnj6ti" path="res://Resources/maps/stadiums/Stadium_BouncyBullets.tres" id="3_wm7ug"]
+[ext_resource type="Resource" uid="uid://chrj3gnj6ti" path="res://Resources/maps/stadiums/Stadium_TheThinDome.tres" id="3_wm7ug"]
 
 [resource]
 resource_local_to_scene = true
