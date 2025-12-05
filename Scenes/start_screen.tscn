@@ -4,6 +4,11 @@
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="2_5e717"]
 [ext_resource type="Script" uid="uid://cpjfdd5nxkuf5" path="res://Scenes/general_options.gd" id="2_mtlf8"]
 [ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="3_mtlf8"]
+<<<<<<< Updated upstream
+=======
+[ext_resource type="Script" path="res://Scenes/mute.gd" id="3_nqnrp"]
+[ext_resource type="Script" path="res://scripts/button_script.gd" id="5_nqnrp"]
+>>>>>>> Stashed changes
 
 [sub_resource type="Animation" id="Animation_mtlf8"]
 length = 0.001

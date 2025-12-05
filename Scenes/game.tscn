@@ -12,7 +12,14 @@
 [ext_resource type="PackedScene" uid="uid://dovbrhj2woiay" path="res://Scenes/end_screen.tscn" id="8_ldgsr"]
 [ext_resource type="Script" uid="uid://brue60auw4ckx" path="res://Scenes/spectate_man.gd" id="9_rfjv2"]
 [ext_resource type="Script" uid="uid://c7f4follafq63" path="res://Scenes/camera_2d.gd" id="10_o5yvi"]
+<<<<<<< Updated upstream
 [ext_resource type="Script" uid="uid://ddgd52jbwoo70" path="res://Scenes/screen_shake_operator.gd" id="10_rku1e"]
+=======
+[ext_resource type="Script" path="res://Scenes/local_cool_operator.gd" id="12_1phco"]
+[ext_resource type="Script" path="res://Scenes/hitstop_man.gd" id="12_nnt18"]
+[ext_resource type="Script" path="res://Scenes/local_lame_operator.gd" id="13_nb51f"]
+[ext_resource type="Script" path="res://Scenes/network_cool-lame_operator.gd" id="14_ewbju"]
+>>>>>>> Stashed changes
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wrm1d"]
 properties/0/path = NodePath(".:active_game_sate")
@@ -68,12 +75,35 @@ script = ExtResource("1_qxrlw")
 root_path = NodePath("../../../..")
 replication_config = SubResource("SceneReplicationConfig_wrm1d")
 
+<<<<<<< Updated upstream
 [node name="local shake operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("camera")]
 script = ExtResource("10_rku1e")
 camera = NodePath("../Camera2D")
 bullet_speed_damper = 3.0
 bullet_damage_damper = 3.0
 player_shot_damper = 4.0
+=======
+[node name="local cool operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("camera", "hitstop_man")]
+script = ExtResource("12_1phco")
+bullet_speed_damper = 100.0
+bullet_damage_damper = 3.5
+shot_player_damper = 1.5
+made_player_fall_shake = 100.0
+camera = NodePath("../Camera2D")
+hitstop_man = NodePath("../../../../hitstop man")
+
+[node name="network cool-lame operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("hitstop_man", "camera")]
+process_mode = 3
+script = ExtResource("14_ewbju")
+hitstop_man = NodePath("../../../../hitstop man")
+camera = NodePath("../Camera2D")
+explo_shake_levels = Array[float]([0.5, 1.0, 2.0, 5.0, 6.5])
+
+[node name="local lame operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("camera")]
+script = ExtResource("13_nb51f")
+camera = NodePath("../Camera2D")
+bullet_damage_damper = 6.0
+>>>>>>> Stashed changes
 
 [node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
 physics_interpolation_mode = 1

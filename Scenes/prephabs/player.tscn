@@ -2,6 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
+<<<<<<< Updated upstream
+=======
+[ext_resource type="PackedScene" uid="uid://d11hf2j71pdi2" path="res://Scenes/prephabs/dead_player_ghost.tscn" id="2_scv7n"]
+[ext_resource type="Script" path="res://Scenes/prephabs/fall_control.gd" id="3_5ty8p"]
+>>>>>>> Stashed changes
 [ext_resource type="Script" uid="uid://dq60rysukmdyv" path="res://scripts/camera_target.gd" id="3_bh5jt"]
 [ext_resource type="Texture2D" uid="uid://cd5m2f5udnp8k" path="res://art/Goblin/roll/Goblin_Bacward_Roll-Sheet.png" id="3_fbdvk"]
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
@@ -11,15 +16,28 @@
 [ext_resource type="Texture2D" uid="uid://dpj4lpmh8c1dv" path="res://art/Goblin/Run-idle/Goblin_BackLeft_Run-Sheet.png" id="4_ml3jg"]
 [ext_resource type="Texture2D" uid="uid://bt7r38vj26aj1" path="res://art/Goblin/roll/Goblin_Forward_Roll-Sheet.png" id="4_xtrvg"]
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
+<<<<<<< Updated upstream
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="6_jjmr6"]
+=======
+[ext_resource type="Material" uid="uid://can0jwikvgous" path="res://materials/color_mask_mat.tres" id="6_qqp0i"]
+[ext_resource type="Script" path="res://bounce_control.gd" id="6_scv7n"]
+>>>>>>> Stashed changes
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
 [ext_resource type="AudioStream" uid="uid://crkl21gsjdhik" path="res://Sound/sound_effects/metroooo.mp3" id="14_xtrvg"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="16_iwa1n"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_0kyhe"]
+<<<<<<< Updated upstream
 [ext_resource type="Script" uid="uid://dlpli24tvw0n6" path="res://Scenes/prephabs/player_varible_stat_getter.gd" id="19_bh5jt"]
 [ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="19_jjmr6"]
 [ext_resource type="Script" uid="uid://dy4inxmq41aug" path="res://scripts/on_player_ui.gd" id="19_qqp0i"]
+=======
+[ext_resource type="Script" path="res://Scenes/prephabs/ground_collider.gd" id="18_qqp0i"]
+[ext_resource type="Script" uid="uid://dlpli24tvw0n6" path="res://Scenes/prephabs/player_varible_stat_getter.gd" id="19_bh5jt"]
+[ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="19_jjmr6"]
+[ext_resource type="Script" uid="uid://dy4inxmq41aug" path="res://scripts/on_player_ui.gd" id="19_qqp0i"]
+[ext_resource type="Script" path="res://Scenes/prephabs/passive_perk_container.gd" id="24_fuq8d"]
+>>>>>>> Stashed changes
 
 [sub_resource type="Resource" id="Resource_jjmr6"]
 script = ExtResource("17_0kyhe")
@@ -1127,6 +1145,24 @@ sprite = NodePath("../AnimatedSprite2D")
 damage_blink_length = 1.0
 damage_blink_mult = 7
 low_health_blink_gate = 2
+<<<<<<< Updated upstream
+=======
+outline_mat = ExtResource("3_unmj5")
+color_mask_mat = ExtResource("6_qqp0i")
+damage_blink_color = Color(0.978287, 0, 0.24679, 1)
+heal_blink_color = Color(0, 0.74559, 0.228649, 1)
+
+[node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
+process_priority = -1
+process_physics_priority = -1
+script = ExtResource("6_scv7n")
+squash_and_stretch = true
+explosion_base_power = 300.0
+explosion_base_dist = 120.0
+bullet_base_power = 300.0
+is_player = true
+area_2d = NodePath("../Body Coll")
+>>>>>>> Stashed changes
 
 [node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("3_bh5jt")
