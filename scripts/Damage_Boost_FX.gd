@@ -14,6 +14,13 @@ class_name DAMAGE_BOOST_FX
 #@export var bullet_sprite: AnimatedSprite2D done from anim player
 @export var anim_player: AnimationPlayer
 
+@export_group("Animation Settings")
+@export var base_size_min: float
+@export var base_size_max: float
+@export var animation_scale_mult: float = 1:
+	set(value):
+		_apply_animation_scale()
+
 signal damage_changed(new_damage: int)
 var last_damage: int = 0
 var last_thres_met: int = 0
@@ -28,7 +35,17 @@ func _process(delta: float) -> void:
 		on_damage_changed(parent.stats["DAMAGE"])
 		
 		last_damage = parent.stats["DAMAGE"]
-		
+
+
+
+func _apply_animation_scale():
+	if not is_node_ready():
+		return
+	
+	var bullet_size = parent.stats.get("SIZE", 1.0) if parent else 1.0
+	_set_scale("ALL", base_size_min * bullet_size * animation_scale_mult, 
+					 base_size_max * bullet_size * animation_scale_mult)
+					
 func on_damage_changed(new_damage: int):
 	if new_damage < nothing_thres:
 		return

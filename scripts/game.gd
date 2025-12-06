@@ -119,6 +119,11 @@ func on_round_win(round_winner: int):
 		var round_win_screen: round_end_screen = round_win_screen_prephab.instantiate()
 		add_child(round_win_screen)
 		round_win_screen.initailize(round_winner)
+		
+		# this is so the game waits untill the round end screen covers the screen
+		# so that the players cant see the goblins being disabled
+		var timer = GameAutoload.create_timer(.5, true)
+		await timer.timeout
 		GameAutoload.round_end.emit(round_winner)
 
 @rpc("authority","call_local","reliable")

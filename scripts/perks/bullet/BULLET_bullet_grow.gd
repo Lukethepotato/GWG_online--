@@ -4,6 +4,6 @@ extends BULLET_PERK
 
 func _physics_process(delta: float):
 	if parent_ref:
-		parent_ref.stats["SIZE"] += (size_per_sec * .5)
+		parent_ref.stats["SIZE"] += ((size_per_sec * stacks) * delta)
 		var bullet: Bullet = parent_ref
 		bullet.update_bullet_scale()

@@ -1,0 +1,200 @@
+[gd_scene load_steps=14 format=4 uid="uid://uocs6okomi2m"]
+
+[ext_resource type="Script" path="res://scripts/fall_coll_script.gd" id="1_wlro0"]
+[ext_resource type="Shader" uid="uid://b1m2wfh23sc3v" path="res://Shaders/TriangleBackground.gdshader" id="2_r20jv"]
+[ext_resource type="Shader" uid="uid://b2eh8gvucsg44" path="res://Shaders/stars_shader.gdshader" id="3_toj1c"]
+[ext_resource type="TileSet" uid="uid://c1ruoeo5xe32v" path="res://art/tile_sets_and_data/SewageStation/SewageStation_floor1.tres" id="4_yxeim"]
+[ext_resource type="TileSet" uid="uid://x7vylutxdbn3" path="res://art/tile_sets_and_data/SewageStation/SewageStation_walls1.tres" id="5_7usos"]
+[ext_resource type="TileSet" uid="uid://bni140ie5nm0r" path="res://art/tile_sets_and_data/SewageStation/SewageStation_Ceiling1.tres" id="6_fw3u5"]
+[ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="7_dfx45"]
+[ext_resource type="Environment" uid="uid://tpev7728wo4w" path="res://World Environments/Stadium_Type1.tres" id="8_yjocl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xr386"]
+shader = ExtResource("2_r20jv")
+shader_parameter/color_hielo = Color(0.574657, 8.56727e-06, 0.395223, 1)
+shader_parameter/color_fuego = Color(0, 0.207862, 0.387975, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_10h8o"]
+shader = ExtResource("3_toj1c")
+shader_parameter/opacity = 0.135
+shader_parameter/base_color = Color(0, 0.295362, 0.233701, 1)
+shader_parameter/color_intensity = 2.0
+shader_parameter/brightness = 1.802
+shader_parameter/line_thickness = 0.014
+shader_parameter/line_smoothness = 0.01
+shader_parameter/line_distance_fade = 0.5
+shader_parameter/animation_speed = 5.0
+shader_parameter/point_movement_speed = 3.0
+shader_parameter/point_movement_amount = 0.276
+shader_parameter/color_cycle_speed = 2.0
+shader_parameter/sparkle_intensity = 0.0
+shader_parameter/sparkle_size = 2.316
+shader_parameter/sparkle_flicker_speed = 3.493
+shader_parameter/layer_count = 4
+shader_parameter/layer_speed = 0.05
+shader_parameter/layer_size_min = 0.1
+shader_parameter/layer_size_max = 15.0
+shader_parameter/layer_size_multiplier = 1.5
+shader_parameter/glow_strength = 0.5
+shader_parameter/glow_power = 1.0
+shader_parameter/glow_intensity = 0.01
+
+[sub_resource type="Gradient" id="Gradient_5tc2s"]
+offsets = PackedFloat32Array(0.394799, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eiqqm"]
+gradient = SubResource("Gradient_5tc2s")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s3bir"]
+resource_local_to_scene = true
+shader = ExtResource("7_dfx45")
+shader_parameter/Main_Color_Temp = 4149.5
+shader_parameter/Main_Green_Tint = 6.3
+shader_parameter/Main_Brightness = 2.0
+shader_parameter/Main_Contrast = 1.0
+shader_parameter/Main_Saturation = 0.2
+shader_parameter/Vignette = 2.0
+shader_parameter/Color_Filter = Color(0.650689, 0.561068, 0.556188, 1)
+
+[node name="Stadium_AGoblinsDilema" type="Node2D"]
+
+[node name="Fall Coll" type="Node2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="Fall Coll" groups=["fall_collider"]]
+script = ExtResource("1_wlro0")
+fall_duration = 1.5
+fall_y_offset = 500.0
+fall_trans_type = 3
+
+[node name="Polygon2D" type="CollisionPolygon2D" parent="Fall Coll/Area2D"]
+position = Vector2(-1269, 156)
+polygon = PackedVector2Array(-1, 138, 132, 139, 131, 8, 131, -176, 321, -67, 383, 349, -270, 302, -173, -36, -92, -125, -81, -214, 19, -214, 168, 3, -1, 5)
+disabled = true
+
+[node name="fall spawn points" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="fall spawn points" groups=["fall_respawn"]]
+position = Vector2(422, 803)
+
+[node name="Marker2D2" type="Marker2D" parent="fall spawn points" groups=["fall_respawn"]]
+position = Vector2(500, 870)
+
+[node name="Marker2D3" type="Marker2D" parent="fall spawn points" groups=["fall_respawn"]]
+position = Vector2(696, 597)
+
+[node name="Marker2D4" type="Marker2D" parent="fall spawn points" groups=["fall_respawn"]]
+position = Vector2(696, 532)
+
+[node name="Marker2D5" type="Marker2D" parent="fall spawn points" groups=["fall_respawn"]]
+position = Vector2(696, 465)
+
+[node name="Marker2D6" type="Marker2D" parent="fall spawn points" groups=["fall_respawn"]]
+position = Vector2(630, 465)
+
+[node name="Marker2D7" type="Marker2D" parent="fall spawn points" groups=["fall_respawn"]]
+position = Vector2(240, 650)
+
+[node name="Marker2D8" type="Marker2D" parent="fall spawn points" groups=["fall_respawn"]]
+position = Vector2(859, 217)
+
+[node name="Selector Spawn Points" type="Node2D" parent="."]
+position = Vector2(655, 484)
+
+[node name="Marker2D" type="Marker2D" parent="Selector Spawn Points" groups=["selector_spawn_point"]]
+position = Vector2(-71, 33)
+
+[node name="Marker2D2" type="Marker2D" parent="Selector Spawn Points" groups=["selector_spawn_point"]]
+position = Vector2(-27, 82)
+
+[node name="Marker2D3" type="Marker2D" parent="Selector Spawn Points" groups=["selector_spawn_point"]]
+position = Vector2(10, 41)
+
+[node name="spawn points" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(275, 411)
+
+[node name="Marker2D2" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(539, 226)
+
+[node name="Marker2D3" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(1000, 363)
+
+[node name="Marker2D4" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(962, 790)
+
+[node name="Marker2D5" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(690, 583)
+
+[node name="Marker2D6" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(417, 871)
+
+[node name="Marker2D7" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(577, 540)
+
+[node name="Marker2D8" type="Marker2D" parent="spawn points" groups=["spawn_point"]]
+position = Vector2(615, 540)
+
+[node name="Background" type="Node2D" parent="."]
+position = Vector2(520, 451)
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+material = SubResource("ShaderMaterial_xr386")
+offset_left = -817.0
+offset_top = -604.0
+offset_right = 1101.0
+offset_bottom = 697.0
+scale = Vector2(1.1865, 1.1481)
+
+[node name="ColorRect2" type="ColorRect" parent="Background"]
+material = SubResource("ShaderMaterial_10h8o")
+offset_left = -810.0
+offset_top = -643.0
+offset_right = 1183.0
+offset_bottom = 725.0
+scale = Vector2(1.1865, 1.1481)
+color = Color(1, 1, 1, 0.819608)
+
+[node name="Tileset" type="Node2D" parent="."]
+position = Vector2(520, 451)
+
+[node name="Sewage_floor" type="TileMapLayer" parent="Tileset"]
+tile_map_data = PackedByteArray("AAAEAAMAAAAGAAQAAAAEAAQAAAAGAAEAAAAEAAUAAAAGAAIAAAAEAAYAAAAGAAMAAAAEAAcAAAAGAAQAAAAEAAgAAAAGAAEAAAAFAAMAAAAHAAQAAAAFAAQAAAAHAAEAAAAFAAUAAAAHAAIAAAAFAAYAAAAHAAMAAAAFAAcAAAAHAAQAAAAFAAgAAAAHAAEAAAAGAAMAAAAIAAQAAAAGAAQAAAAIAAEAAAAGAAUAAAAIAAIAAAAGAAYAAAAIAAMAAAAGAAcAAAAIAAQAAAAGAAgAAAAIAAEAAAAHAAMAAAAJAAQAAAAHAAQAAAAJAAEAAAAHAAUAAAAJAAIAAAAHAAYAAAAJAAMAAAAHAAcAAAAJAAQAAAAHAAgAAAAJAAEAAAAIAAMAAAAKAAQAAAAIAAQAAAAKAAEAAAAIAAUAAAAKAAIAAAAIAAYAAAAKAAMAAAAIAAcAAAAKAAQAAAAIAAgAAAAKAAEAAAAJAAMAAAALAAQAAAAJAAQAAAALAAEAAAAJAAUAAAALAAIAAAAJAAYAAAALAAMAAAAJAAcAAAALAAQAAAAJAAgAAAALAAEAAADz////AAALAAIAAADz//7/AAAKAAIAAADz//3/AAAHAAMAAADz//z/AAAEAAIAAADz//v/AAAJAAEAAADy////AAAJAAMAAADy//7/AAAFAAIAAADy//3/AAAGAAIAAADy//z/AAAKAAMAAADy//v/AAADAAIAAADx////AAAKAAIAAADx//7/AAAFAAMAAADx//3/AAAJAAMAAADx//z/AAALAAMAAADx//v/AAAGAAEAAADw////AAAKAAEAAADw//7/AAAIAAIAAADw//3/AAAIAAQAAADw//z/AAAGAAEAAADw//v/AAAGAAMAAADv////AAAGAAIAAADv//7/AAALAAMAAADv//3/AAAKAAQAAADv//z/AAAGAAUAAADv//v/AAADAAIAAADu////AAAEAAEAAADu//7/AAAEAAEAAADu//3/AAAEAAEAAADu//z/AAAFAAEAAADu//v/AAAFAAEAAAACAPP/AAAJAAEAAAACAPL/AAALAAEAAAACAPH/AAADAAIAAAACAPD/AAAEAAMAAAABAPP/AAAEAAQAAAABAPL/AAAGAAMAAAABAPH/AAAHAAEAAAABAPD/AAAHAAIAAAAAAPP/AAAHAAEAAAAAAPL/AAAGAAMAAAAAAPH/AAAEAAQAAAAAAPD/AAAKAAQAAAD///P/AAAEAAMAAAD///L/AAAJAAMAAAD///H/AAAJAAEAAAD///D/AAAIAAMAAAD+//P/AAAFAAEAAAD+//L/AAAEAAEAAAD+//H/AAAEAAEAAAD+//D/AAAFAAEAAAADAPP/AAAGAAQAAAADAPL/AAAKAAIAAAADAPH/AAAHAAQAAAADAPD/AAAKAAMAAAAgAPz/AAAGAAMAAAAgAPv/AAAIAAMAAAAgAPr/AAAHAAQAAAAgAPn/AAAFAAQAAAAfAPz/AAALAAMAAAAfAPv/AAAFAAQAAAAfAPr/AAAJAAQAAAAfAPn/AAALAAQAAAAeAPz/AAAGAAMAAAAeAPv/AAAEAAQAAAAeAPr/AAAKAAIAAAAeAPn/AAAJAAEAAAAdAPz/AAAGAAQAAAAdAPv/AAAHAAEAAAAdAPr/AAAGAAUAAAAdAPn/AAAJAAEAAAAcAPz/AAAFAAEAAAAcAPv/AAAFAAEAAAAcAPr/AAAEAAEAAAAcAPn/AAAFAAEAAAAeABYAAAAJAAMAAAAeABUAAAAHAAMAAAAeABQAAAAFAAIAAAAeABMAAAAGAAMAAAAeABIAAAAEAAIAAAAdABYAAAAHAAEAAAAdABUAAAAIAAIAAAAdABQAAAAEAAQAAAAdABMAAAAKAAMAAAAdABIAAAAIAAEAAAAcABYAAAALAAMAAAAcABUAAAAKAAQAAAAcABQAAAAIAAMAAAAcABMAAAALAAQAAAAcABIAAAAGAAMAAAAbABYAAAAHAAIAAAAbABUAAAAGAAMAAAAbABQAAAAKAAIAAAAbABMAAAAFAAMAAAAbABIAAAAJAAMAAAAaABYAAAAIAAEAAAAaABUAAAAIAAMAAAAaABQAAAADAAIAAAAaABMAAAAHAAMAAAAaABIAAAALAAQAAAAZABYAAAAFAAEAAAAZABUAAAAFAAEAAAAZABQAAAAFAAEAAAAZABMAAAAEAAEAAAAZABIAAAAEAAEAAAADAAkAAAAFAAEAAAADAAgAAAAFAAEAAAADAAcAAAAEAAEAAAADAAYAAAAFAAEAAAADAAUAAAAEAAEAAAADAAQAAAAEAAEAAAADAAMAAAAEAAEAAAAKAAkAAAAGAAMAAAAJAAkAAAALAAQAAAAIAAkAAAAEAAQAAAAHAAkAAAAHAAMAAAAGAAkAAAAGAAIAAAAFAAkAAAAKAAMAAAAEAAkAAAAJAAMAAAAKAAgAAAAEAAQAAAAKAAcAAAALAAIAAAAKAAYAAAAFAAQAAAAKAAUAAAALAAEAAAAKAAQAAAALAAIAAAAKAAMAAAAIAAMAAAAKAAIAAAAHAAQAAAAJAAIAAAAKAAEAAAAIAAIAAAALAAIAAAAHAAIAAAAIAAMAAAAGAAIAAAAHAAQAAAAFAAIAAAAKAAQAAAAEAAIAAAAEAAMAAAADAAIAAAAEAAEAAAD9/xwAAAAIAAQAAAD9/xsAAAADAAIAAAD9/xoAAAAGAAQAAAD9/xkAAAAIAAEAAAD9/xgAAAAIAAEAAAD9/xcAAAALAAQAAAD8/xwAAAAKAAQAAAD8/xsAAAAGAAIAAAD8/xoAAAAIAAEAAAD8/xkAAAAGAAEAAAD8/xgAAAAJAAMAAAD8/xcAAAAKAAQAAAD7/xwAAAAHAAQAAAD7/xsAAAAJAAIAAAD7/xoAAAAHAAQAAAD7/xkAAAAHAAIAAAD7/xgAAAAFAAIAAAD7/xcAAAAHAAEAAAD6/xwAAAAKAAQAAAD6/xsAAAAFAAMAAAD6/xoAAAALAAMAAAD6/xkAAAAHAAMAAAD6/xgAAAAGAAMAAAD6/xcAAAAJAAIAAAD5/xwAAAAHAAIAAAD5/xsAAAAHAAMAAAD5/xoAAAAIAAMAAAD5/xkAAAAEAAMAAAD5/xgAAAAIAAIAAAD5/xcAAAALAAIAAAD4/xwAAAAKAAIAAAD4/xsAAAADAAIAAAD4/xoAAAAJAAEAAAD4/xkAAAAGAAUAAAD4/xgAAAAGAAIAAAD4/xcAAAAGAAUAAAD3/xwAAAALAAIAAAD3/xsAAAAHAAQAAAD3/xoAAAAJAAMAAAD3/xkAAAAIAAEAAAD3/xgAAAAJAAQAAAD3/xcAAAAFAAMAAAD2/xwAAAAFAAEAAAD2/xsAAAAEAAEAAAD2/xoAAAAEAAEAAAD2/xkAAAAEAAEAAAD2/xgAAAAFAAEAAAD2/xcAAAAFAAEAAADx/xAAAAAEAAIAAADx/w8AAAAKAAIAAADx/w4AAAAJAAEAAADx/w0AAAADAAIAAADx/wwAAAAEAAQAAADx/wsAAAAEAAMAAADx/woAAAAEAAIAAADw/xAAAAAFAAIAAADw/w8AAAAIAAEAAADw/w4AAAAJAAEAAADw/w0AAAAGAAQAAADw/wwAAAAJAAMAAADw/wsAAAAKAAQAAADw/woAAAAGAAEAAADv/xAAAAALAAIAAADv/w8AAAAGAAIAAADv/w4AAAAEAAQAAADv/w0AAAAKAAIAAADv/wwAAAAGAAUAAADv/wsAAAAIAAIAAADv/woAAAAKAAEAAADu/xAAAAAFAAMAAADu/w8AAAAEAAMAAADu/w4AAAAFAAQAAADu/w0AAAAIAAMAAADu/wwAAAAJAAIAAADu/wsAAAAJAAMAAADu/woAAAAFAAIAAADt/xAAAAALAAMAAADt/w8AAAAJAAQAAADt/w4AAAAIAAQAAADt/w0AAAALAAEAAADt/wwAAAAGAAQAAADt/wsAAAALAAIAAADt/woAAAAJAAEAAADs/xAAAAAHAAQAAADs/w8AAAALAAQAAADs/w4AAAAKAAIAAADs/w0AAAAJAAQAAADs/wwAAAAEAAMAAADs/wsAAAAIAAEAAADs/woAAAAKAAQAAADr/xAAAAAEAAEAAADr/w8AAAAEAAEAAADr/w4AAAAFAAEAAADr/w0AAAAEAAEAAADr/wwAAAAEAAEAAADr/wsAAAAFAAEAAADr/woAAAAFAAEAAAAXAPP/AAAHAAIAAAAXAPL/AAAFAAMAAAAXAPH/AAAJAAEAAAAXAPD/AAAGAAIAAAAXAO//AAAJAAIAAAAWAPP/AAALAAQAAAAWAPL/AAAGAAQAAAAWAPH/AAAGAAMAAAAWAPD/AAAIAAEAAAAWAO//AAAGAAUAAAAVAPP/AAALAAMAAAAVAPL/AAAEAAQAAAAVAPH/AAAGAAUAAAAVAPD/AAAIAAMAAAAVAO//AAALAAEAAAAUAPP/AAAHAAQAAAAUAPL/AAAKAAMAAAAUAPH/AAAHAAEAAAAUAPD/AAAGAAUAAAAUAO//AAAEAAMAAAATAPP/AAAGAAIAAAATAPL/AAAJAAQAAAATAPH/AAAJAAMAAAATAPD/AAAIAAMAAAATAO//AAAJAAQAAAASAPP/AAAFAAEAAAASAPL/AAAEAAEAAAASAPH/AAAFAAEAAAASAPD/AAAEAAEAAAASAO//AAAFAAEAAAA=")
+tile_set = ExtResource("4_yxeim")
+
+[node name="Sewage_walls" type="TileMapLayer" parent="Tileset"]
+rotation = 0.000858011
+tile_set = ExtResource("5_7usos")
+
+[node name="Sewage_ceiling" type="TileMapLayer" parent="Tileset"]
+z_index = 3
+tile_set = ExtResource("6_fw3u5")
+
+[node name="TextureRect" type="TextureRect" parent="Tileset"]
+visible = false
+offset_left = 31.0
+offset_top = 683.0
+offset_right = 610.0
+offset_bottom = 843.0
+rotation = -1.56937
+texture = SubResource("GradientTexture2D_eiqqm")
+
+[node name="Color Grading" type="ColorRect" parent="."]
+z_index = 3
+z_as_relative = false
+material = SubResource("ShaderMaterial_s3bir")
+offset_left = -281.0
+offset_top = -219.0
+offset_right = 1755.0
+offset_bottom = 1185.0
+scale = Vector2(1.09534, 1.24549)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("8_yjocl")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(467, 575)
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(706, 426)

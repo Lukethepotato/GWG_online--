@@ -2,6 +2,7 @@ extends BULLET_PERK
 class_name BULLET_BREAK_EXPLO_PERK
 
 @export var explo_prephab: PackedScene
+@export var bullet_size_limiter: float = 2
 
 func on_stats_set():
 	#MPLogger.print_info("BULL_BREAK_EXPLO_PERK: stats set recieved")
@@ -24,7 +25,12 @@ func on_break():
 	explo_stats["SIZE"] *= stacks
 	explo_stats["DAMAGE"] *= stacks
 	explo_stats["PUSH_BACK"] *= stacks
-	explo_stats["SIZE"] += (bullet_stats["SIZE"] -1)
+	
+	var bullet_size_add = (bullet_stats["SIZE"] -1) / bullet_size_limiter
+	if bullet_size_add < 1:
+		bullet_size_add = 1
+		
+	explo_stats["SIZE"] += (bullet_size_add)
 	# if just got the stats here in case i wanna do sum wit it later
 	
 	explo.initilize(owner_PID, explo_stats)

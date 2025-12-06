@@ -1,8 +1,8 @@
 [gd_scene load_steps=9 format=3 uid="uid://b4hd0gv6ds355"]
 
-[ext_resource type="Script" uid="uid://2tv52tnpeuw2" path="res://Scenes/card_selection.gd" id="1_fitbn"]
+[ext_resource type="Script" path="res://Scenes/card_selection.gd" id="1_fitbn"]
 [ext_resource type="PackedScene" uid="uid://c4i4osoc1ap6b" path="res://Scenes/prephabs/Card Prephab.tscn" id="2_mmoc0"]
-[ext_resource type="Shader" uid="uid://cghnd21hmsd33" path="res://Scenes/star_sky.gdshader" id="3_8sp6f"]
+[ext_resource type="Shader" path="res://Scenes/star_sky.gdshader" id="3_8sp6f"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_26osq"]
 shader = ExtResource("3_8sp6f")

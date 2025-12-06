@@ -116,7 +116,7 @@ func update_bullet_scale():
 	if size_stat < max_bullet_size:
 		scale = Vector2(size_stat, size_stat)
 		
-		damage_boost_fx_ref.add_scale_curve("ALL", (size_stat-1 / 5))
+		#damage_boost_fx_ref.multiply_scale_curve("ALL", size_stat)
 	else:
 		stats["SIZE"] = max_bullet_size
 func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO):
