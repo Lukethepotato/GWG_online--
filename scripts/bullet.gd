@@ -63,6 +63,7 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	stats["SPEED"] += speed_set
 	stats["DAMAGE"] += damage_set 
 	stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
+
 	update_bullet_scale()
 	# UID set on fire
 	

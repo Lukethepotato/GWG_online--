@@ -1363,7 +1363,8 @@ base_stats = {
 "MAX_LIVES": 1,
 "ROLL_COOLDOWN": 0.5,
 "ROLL_SPEED_MULT": 1.0,
-"SPEED": 300.0
+"SPEED": 300.0,
+"VEIW_RANGE": 50.0
 }
 base_OFA_stats = {
 "ANIMATION_SETS": {
