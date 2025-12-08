@@ -28,6 +28,7 @@ PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_came
 MpLogger="*res://Autoloads/mp_logger.gd"
 AudioParent="*res://Autoloads/audio_parent.tscn"
 GameAutoload="*res://Autoloads/game_autoload.tscn"
+CheckpointAutoload="*res://Autoloads/Checkpoint_Autoload.gd"
 
 [display]
 
@@ -62,6 +63,7 @@ fall_collider=""
 fall_respawn=""
 spawn_point=""
 selector_spawn_point=""
+ANTI_fall_collider=""
 
 [input]
 

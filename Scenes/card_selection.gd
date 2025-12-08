@@ -160,12 +160,22 @@ func get_random_card(seed: int) -> Card:
 	seed(seed)
 	
 	var card_deck = GameAutoload.all_cards
+	var discard_pile = GameAutoload.game_tree_node.discard_pile
+	
+	# used all cards reset discard pile
+	if GameAutoload.arrays_equal(card_deck, discard_pile):
+		GameAutoload.game_tree_node.discard_pile.clear()
+		discard_pile = []
+		
+	var remaining_deck = GameAutoload.remove_occurrences(card_deck, discard_pile)
+	
 	
 	if GameAutoload.debug_cards_overide.is_empty() == false:
 		card_deck =  GameAutoload.debug_cards_overide
 	
-	var random_index = randf_range(0, card_deck.size())
-	var card_resource = card_deck[random_index]
+	var random_index = randf_range(0, remaining_deck.size())
+	var card_resource = remaining_deck[random_index]
+	discard_pile.append(card_resource)
 	# here you would draw a rand card from their remaing deck 
 	
 	randomize()

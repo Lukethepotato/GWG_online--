@@ -1,9 +1,9 @@
-[gd_scene load_steps=122 format=4 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=124 format=4 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
 [ext_resource type="PackedScene" uid="uid://d11hf2j71pdi2" path="res://Scenes/prephabs/dead_player_ghost.tscn" id="2_scv7n"]
-[ext_resource type="Script" path="res://Scenes/prephabs/fall_control.gd" id="3_5ty8p"]
+[ext_resource type="Script" uid="uid://caste4yye5fn2" path="res://Scenes/prephabs/fall_control.gd" id="3_5ty8p"]
 [ext_resource type="Script" uid="uid://dq60rysukmdyv" path="res://scripts/camera_target.gd" id="3_bh5jt"]
 [ext_resource type="Texture2D" uid="uid://cd5m2f5udnp8k" path="res://art/Goblin/roll/Goblin_Bacward_Roll-Sheet.png" id="3_fbdvk"]
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
@@ -15,17 +15,17 @@
 [ext_resource type="Texture2D" uid="uid://bt7r38vj26aj1" path="res://art/Goblin/roll/Goblin_Forward_Roll-Sheet.png" id="4_xtrvg"]
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
 [ext_resource type="Material" uid="uid://can0jwikvgous" path="res://materials/color_mask_mat.tres" id="6_qqp0i"]
-[ext_resource type="Script" path="res://bounce_control.gd" id="6_scv7n"]
+[ext_resource type="Script" uid="uid://mmleuftguf6a" path="res://bounce_control.gd" id="6_scv7n"]
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://tnl6mkrcaswg" path="res://art/Goblin/GoGoblin_Falling_Sheet.png" id="12_8ip73"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="16_iwa1n"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_0kyhe"]
-[ext_resource type="Script" path="res://Scenes/prephabs/ground_collider.gd" id="18_qqp0i"]
+[ext_resource type="Script" uid="uid://ci4odl5u0ku3x" path="res://Scenes/prephabs/ground_collider.gd" id="18_qqp0i"]
 [ext_resource type="Script" uid="uid://dlpli24tvw0n6" path="res://Scenes/prephabs/player_varible_stat_getter.gd" id="19_bh5jt"]
 [ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="19_jjmr6"]
 [ext_resource type="Script" uid="uid://dy4inxmq41aug" path="res://scripts/on_player_ui.gd" id="19_qqp0i"]
-[ext_resource type="Script" path="res://Scenes/prephabs/passive_perk_container.gd" id="24_fuq8d"]
+[ext_resource type="Script" uid="uid://cdmo6635vnha8" path="res://Scenes/prephabs/passive_perk_container.gd" id="24_fuq8d"]
 
 [sub_resource type="Resource" id="Resource_jjmr6"]
 script = ExtResource("17_0kyhe")
@@ -55,6 +55,35 @@ properties/5/replication_mode = 1
 properties/6/path = NodePath("on player UI/name:text")
 properties/6/spawn = true
 properties/6/replication_mode = 2
+
+[sub_resource type="Shader" id="Shader_8ip73"]
+code = "shader_type canvas_item;
+uniform vec4 outline_color : source_color = vec4(1.0);
+//Blinking modulates the base color.
+//Set blink_time_scale to 0 if you don't want blinking.
+uniform vec4 blink_color : source_color = vec4(1.0);
+uniform float blink_time_scale : hint_range(0.0, 20.0, 0.1) = 0.0;
+
+void fragment() {
+	vec2 pixel_size = TEXTURE_PIXEL_SIZE;
+	bool within = texture(TEXTURE, UV + pixel_size * vec2(1.0, 0.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(1.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(1.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(0.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(0.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, 0.0)).a > 0.0;
+	bool outline = within && texture(TEXTURE, UV).a == 0.0;
+	COLOR = mix(COLOR, COLOR * blink_color, 0.5 - 0.5 * cos(TIME * blink_time_scale));
+	COLOR = float(!outline) * COLOR + float(outline) * outline_color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ubfwx"]
+shader = SubResource("Shader_8ip73")
+shader_parameter/outline_color = Color(1, 1, 1, 0)
+shader_parameter/blink_color = Color(0.943655, 0, 0.155913, 1)
+shader_parameter/blink_time_scale = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2r5jx"]
 atlas = ExtResource("12_8ip73")
@@ -1261,7 +1290,6 @@ is_player = true
 [node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("3_bh5jt")
 mouse_follow_strength = 10.0
-mouse_follow_max_distance = 50.0
 follow_smoothing = 10.0
 player = NodePath("..")
 
@@ -1282,7 +1310,7 @@ replication_config = SubResource("SceneReplicationConfig_6lwbj")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 visibility_layer = 1023
 y_sort_enabled = true
-material = ExtResource("3_unmj5")
+material = SubResource("ShaderMaterial_ubfwx")
 sprite_frames = SubResource("SpriteFrames_6lwbj")
 animation = &"idle"
 offset = Vector2(0, -15.99)
@@ -1363,7 +1391,8 @@ base_stats = {
 "MAX_LIVES": 1,
 "ROLL_COOLDOWN": 0.5,
 "ROLL_SPEED_MULT": 1.0,
-"SPEED": 300.0
+"SPEED": 300.0,
+"VIEW_RANGE": 50.0
 }
 base_OFA_stats = {
 "ANIMATION_SETS": {

@@ -4,5 +4,5 @@
 
 [node name="BULLET_BulletGrow" type="Node2D"]
 script = ExtResource("1_835lo")
-size_per_sec = 1.25
+size_per_sec = 1.15
 perk_name = "Bullet Grow"

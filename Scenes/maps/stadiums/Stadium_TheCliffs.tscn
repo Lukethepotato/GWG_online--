@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=4 uid="uid://dokaxy21gb0ao"]
 
 [ext_resource type="Shader" uid="uid://b1m2wfh23sc3v" path="res://Shaders/TriangleBackground.gdshader" id="1_5tc2s"]
-[ext_resource type="Script" path="res://scripts/fall_coll_script.gd" id="1_ud62o"]
+[ext_resource type="Script" uid="uid://v0u206hnuka8" path="res://scripts/fall_coll_script.gd" id="1_ud62o"]
 [ext_resource type="Shader" uid="uid://b2eh8gvucsg44" path="res://Shaders/stars_shader.gdshader" id="2_ud62o"]
 [ext_resource type="TileSet" uid="uid://c1ruoeo5xe32v" path="res://art/tile_sets_and_data/SewageStation/SewageStation_floor1.tres" id="3_mikp8"]
 [ext_resource type="TileSet" uid="uid://x7vylutxdbn3" path="res://art/tile_sets_and_data/SewageStation/SewageStation_walls1.tres" id="4_j7kek"]

@@ -21,7 +21,7 @@ OFA_stat_mod = {
 "IDLE": "shotgun_idle",
 "RELEASE": "",
 "RELOAD": "",
-"USE?": true
+"USE?": false
 },
 "GUN_TYPE": 1,
 "SFX_SET": {
@@ -32,7 +32,7 @@ OFA_stat_mod = {
 "RELOAD": 4,
 "USE?": false
 },
-"USE?": true
+"USE?": false
 }
 perk_name = "GUN_ShotgunStyle"
 OFA_type = "GUN_TYPE"

@@ -2,7 +2,6 @@ extends Node2D
 class_name CameraMouseTarget
 
 @export var mouse_follow_strength = 0.3
-@export var mouse_follow_max_distance = 200.0
 @export var follow_smoothing = 5.0
 @export var player: Node2D  # Assign your player
 
@@ -19,8 +18,9 @@ func _process(delta):
 	var to_mouse = mouse_pos - player_pos
 	var distance = to_mouse.length()
 	
-	# Limit the distance
-	var clamped_distance = min(distance * mouse_follow_strength, mouse_follow_max_distance)
+	# Limit the distance\
+	var max_mouse_dist = player.stats["VIEW_RANGE"]
+	var clamped_distance = min(distance * mouse_follow_strength, max_mouse_dist)
 	var direction = to_mouse.normalized()
 	
 	# Calculate target position (between player and mouse)

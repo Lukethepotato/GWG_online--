@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://dgv8cptggtf67"]
+[gd_resource type="Resource" script_class="Card" load_steps=6 format=3 uid="uid://dgv8cptggtf67"]
 
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_tvltn"]
 [ext_resource type="PackedScene" uid="uid://4ts4pvr5wkqx" path="res://Scenes/perks/bullet/BULLET_SniperStyle.tscn" id="1_wg8uu"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_k5br7"]
 [ext_resource type="PackedScene" uid="uid://bwnef2na7yl07" path="res://Scenes/perks/gun/GUN_SniperStyle.tscn" id="3_jtoua"]
+[ext_resource type="PackedScene" uid="uid://b53nn1306w0w0" path="res://Scenes/perks/passive/PASSIVE_SniperStyle.tscn" id="4_jtoua"]
 
 [resource]
 resource_local_to_scene = true
@@ -23,4 +24,4 @@ general_desc = "Turns your gun into a Sniper
 "
 bullet_perks = Array[PackedScene]([ExtResource("1_wg8uu")])
 gun_perks = Array[PackedScene]([ExtResource("3_jtoua")])
-passive_perks = Array[PackedScene]([])
+passive_perks = Array[PackedScene]([ExtResource("4_jtoua")])

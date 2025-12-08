@@ -38,6 +38,12 @@ var upcoming_maps_indices: Array[int]
 var upcoming_stadium_selectors_teams: Array[int]
 var active_map_node = null
 
+# in final release everyone have own discard pile but for now
+# the discard is shared so I keep it here
+
+# but when done it will be kept on the player most likly
+var discard_pile: Array[Card] = []
+
 
 
 
@@ -187,9 +193,6 @@ func on_game_over():
 func on_game_started(new_map: map_class):
 	if multiplayer.is_server():
 		_initiate_map_change()
-		
-		var set_spawn_points= func(): _server_set_spawn_points(new_map)
-		GameAutoload.loaded.connect(set_spawn_points)
 	var player_ui = player_UI.instantiate()
 	reset_round_stats()
 	add_child(player_ui)
@@ -238,8 +241,9 @@ func start_new_round():
 	_initiate_map_change()
 	
 	await GameAutoload.loaded
-	GameAutoload.new_round.emit(current_map)
 	
+	GameAutoload.new_round.emit(current_map)
+			
 @rpc("call_local", "authority", "reliable")
 func start_card_selection():
 	var card_selec: CARD_SELECTION = card_selection.instantiate()
@@ -258,7 +262,7 @@ func start_card_selection():
 	
 		
 # might need to add somthing to make teamates spawn next to eachother
-func _server_set_spawn_points(map: map_class):
+func _server_set_spawn_points():
 	var gen_spawn_nodes = get_tree().get_nodes_in_group("spawn_point")
 	var gen_spawn_points: Array[Vector2] = GameAutoload.get_global_positions(gen_spawn_nodes)
 	
@@ -296,6 +300,8 @@ func place_players_at_spawn_points(points: Array[Vector2], selector_team: int = 
 			gen_point_index += 1
 			
 		player.global_position = players_spawn_point
+	
+	CheckpointAutoload.i_reached("SPAWNS_SET")
 		
 		
 		
@@ -347,8 +353,9 @@ func _initiate_map_change():
 	upcoming_maps_indices.remove_at(0)
 	
 
-@rpc("call_local","authority")
+@rpc("call_local","authority", "reliable")
 func change_map(_new_map: int):
+	
 	MPLogger.print_important("GAME: map change")
 	var new_map: map_class = GameAutoload.all_maps[_new_map]
 	_destroy_all_bullets()
@@ -363,14 +370,17 @@ func change_map(_new_map: int):
 	
 	if active_map_node != null:
 		active_map_node.call_deferred("queue_free")
-		
+	
+	# it only emmits loaded onnce the "SPAWNS_SET" checkpoint is reached by everyone
 	await GameAutoload.loaded
 	
 	RenderingServer.set_default_clear_color(Color(new_map.background_color))
 	
 	
-	if multiplayer.is_server():
-		_server_set_spawn_points(new_map)
+	#if multiplayer.is_server():
+		#_server_set_spawn_points(new_map)
+		
+	# spawn point setting put in load screen
 	
 	current_map = new_map
 	

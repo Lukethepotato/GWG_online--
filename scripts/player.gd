@@ -618,6 +618,7 @@ func reset_stats():
 	stats["LIVES"] = stats["MAX_LIVES"]
 	stats["HEALTH"] = stats["MAX_HEALTH"]
 	stats["DEAD"] = false
+	#$"follow target".mouse_follow_max_distance = stats["VEIW_RANGE"]
 	
 	second_hand_stats = $"round start stat getter".get_second_hand_stats()
 	OFA_stats = $"round start stat getter".get_one_for_all_stats()

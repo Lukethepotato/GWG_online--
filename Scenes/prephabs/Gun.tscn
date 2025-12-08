@@ -283,7 +283,7 @@ z_index = 1
 material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
-animation = &"SMG_idle"
+animation = &"SMG_fire"
 
 [node name="Gun Module" type="Node2D" parent="." node_paths=PackedStringArray("round_start_stat_getter")]
 script = ExtResource("5_lwck1")

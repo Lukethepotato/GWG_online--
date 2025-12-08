@@ -150,6 +150,28 @@ func shuffle_array(array: Array) -> Array:
 	
 	return shuffled
 	
+func remove_occurrences(main_array: Array, items_to_remove: Array) -> Array:
+	var result = main_array.duplicate()
+	
+	for item in items_to_remove:
+		while result.has(item):
+			result.erase(item)
+	
+	return result
+	
+# checks if arrays are equal, returns true even if diffrent order
+func arrays_equal(array1: Array, array2: Array) -> bool:
+	# Different sizes = can't be equal
+	if array1.size() != array2.size():
+		return false
+	
+	# Check if every item in array1 exists in array2 with same count
+	for item in array1:
+		if array1.count(item) != array2.count(item):
+			return false
+	
+	return true
+	
 func get_global_positions(nodes: Array) -> Array[Vector2]:
 	var positions: Array[Vector2] = []
 	for node in nodes:

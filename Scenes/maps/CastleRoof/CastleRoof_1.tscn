@@ -1,7 +1,7 @@
 [gd_scene load_steps=72 format=4 uid="uid://cjymni80lqp4c"]
 
 [ext_resource type="Texture2D" uid="uid://bx6n0yckl0f8f" path="res://art/tile_sets_and_data/Castle_Roof/floor.png" id="1_26d8d"]
-[ext_resource type="Script" path="res://scripts/fall_coll_script.gd" id="1_o2177"]
+[ext_resource type="Script" uid="uid://v0u206hnuka8" path="res://scripts/fall_coll_script.gd" id="1_o2177"]
 [ext_resource type="Texture2D" uid="uid://c88q77ew0vi5w" path="res://art/backgroundwwd.png" id="1_ugws3"]
 [ext_resource type="Texture2D" uid="uid://cqf2g3027e03c" path="res://art/tile_sets_and_data/Castle_Roof/walls.png" id="2_n68ga"]
 [ext_resource type="Texture2D" uid="uid://iwfluhdbsdnt" path="res://art/tile_sets_and_data/Castle_Roof/Ceiling.png" id="3_o2177"]
@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://d2dw3xxsex8hy" path="res://art/backgrounds/castle_roof/CastleBackground-Shee_Groundt.png" id="8_ugws3"]
 [ext_resource type="Texture2D" uid="uid://7n83glglnubu" path="res://materials/Height Map.tres" id="9_ugws3"]
 [ext_resource type="Texture2D" uid="uid://dopolp35yuffc" path="res://materials/Normal Map.tres" id="10_nxglu"]
-[ext_resource type="Script" path="res://scripts/back_cloud_script.gd" id="10_ugws3"]
+[ext_resource type="Script" uid="uid://64t7mr7eysuf" path="res://scripts/back_cloud_script.gd" id="10_ugws3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
 resource_local_to_scene = true

@@ -1,6 +1,6 @@
 extends BULLET_PERK
 
-@export var size_per_sec: float = .5
+@export var size_per_sec: float = .25
 
 func _physics_process(delta: float):
 	if parent_ref:

@@ -42,16 +42,41 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("fall_collider"):
-		in_fall_zone = true
+		initiate_fall(area)
+		
+func _on_area_exited(area: Area2D) -> void:
+	if area.is_in_group("fall_collider"):
+		# Lock position when trying to exit while falling
+		if falling:
+			if area.lock_fall_position:
+				locked_position = parent_ref.global_position
+				position_locked = true
+			
+			# Stop any bounce velocity
+			#if bounce_ref != null:
+				#bounce_ref.bounce_velocity = Vector2(0, 0)
+				#if bounce_ref.active_tween and bounce_ref.active_tween.is_running():
+					#bounce_ref.active_tween.kill()
+			
+			print("locked position while falling")
+		else:
+			in_fall_zone = false
+			print("exited fall zone")
+	
+	if area.is_in_group("ANTI_fall_collider"):
+		initiate_fall(area)
+
+func initiate_fall(area):
+	in_fall_zone = true
 		
 		# if a player hits you with hits pushback bullets you dont get coyote time
-		if bounce_ref != null && bounce_ref.in_bounce == false:
+	if bounce_ref != null && bounce_ref.in_bounce == false:
 			
-			var coyote_timer = GameAutoload.create_timer(coyote_time)
-			await coyote_timer.timeout
+		var coyote_timer = GameAutoload.create_timer(coyote_time)
+		await coyote_timer.timeout
 			
-			if in_fall_zone == false:
-				return
+		if in_fall_zone == false:
+			return
 		
 		var fall_coll: FALL_COLL_SCRIPT = area
 		
@@ -78,23 +103,6 @@ func _on_area_entered(area: Area2D) -> void:
 			if multiplayer.is_server():
 				object_fall.rpc(false, fall_duration, fall_y_offset, fall_trans_type, fall_delay)
 
-func _on_area_exited(area: Area2D) -> void:
-	if area.is_in_group("fall_collider"):
-		# Lock position when trying to exit while falling
-		if falling:
-			locked_position = parent_ref.global_position
-			position_locked = true
-			
-			# Stop any bounce velocity
-			#if bounce_ref != null:
-				#bounce_ref.bounce_velocity = Vector2(0, 0)
-				#if bounce_ref.active_tween and bounce_ref.active_tween.is_running():
-					#bounce_ref.active_tween.kill()
-			
-			print("locked position while falling")
-		else:
-			in_fall_zone = false
-			print("exited fall zone")
 					
 					
 @rpc("call_local","reliable","any_peer")
