@@ -328,10 +328,6 @@ func _im_shot_request(victim_stats: Dictionary,bullet_stats: Dictionary, bullet_
 		#checking that this player on this device was not infact shot by this bullet yet
 		if UIDS_health_effected.find(bullet_stats["UID"]) == -1:
 			PersonalAutoload.you_shot_player.emit(stats["PID"], bullet_stats["DAMAGE"],bullet_stats["SPEED"], bullet_pos)
-			var bullet = GameAutoload.get_object_from_UID(bullet_stats["UID"])
-			
-			if bullet != null:
-				bullet._destroy_bullet("PLAYER")
 	
 	
 @rpc("any_peer","call_remote","reliable")
@@ -355,6 +351,11 @@ func _on_shot(victim_PID: int, bullet_stats, bullet_pos):
 		GameAutoload.player_shot.emit(stats["PID"], bullet_stats["OWNER_PID"],bullet_stats["DAMAGE"], bullet_stats["SPEED"], bullet_pos)
 		if victim_PID == multiplayer.get_unique_id():
 			PersonalAutoload.your_player_shot.emit(bullet_stats["DAMAGE"], bullet_pos)
+		
+	var bullet = GameAutoload.get_object_from_UID(bullet_stats["UID"])
+			
+	if bullet != null:
+		bullet._destroy_bullet("PLAYER")
 		
 @rpc("any_peer","call_local","reliable")
 @warning_ignore("unused_parameter")

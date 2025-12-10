@@ -3,10 +3,10 @@ class_name FIRE_MODULE_SINGLE_SHOT
 
 @export var bullet_perk_container: BULLET_PERK_CONTAINER
 
-@rpc("call_local")
+@rpc("call_local", "unreliable_ordered", "any_peer")
 func fire(shooter_PID : int, spreed_seed: int):
 	
-	if shooter_PID == $"../..".get_multiplayer_authority():
+	if shooter_PID == $"../..".owner_stats["PID"]:
 		
 		var fire_sound_effect = $"..".one_for_all_stats["SFX_SET"]["FIRE"]
 		AudioParent.SFX_man.create_2d_audio_at_location(global_position, fire_sound_effect.type)

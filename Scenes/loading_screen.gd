@@ -72,20 +72,15 @@ func instantiate_part(type: String):
 			pass
 		"MAP":
 			
+			var game: GAME = GameAutoload.game_tree_node
 			if multiplayer.is_server():
 				CheckpointAutoload.create_checkpoint("SPAWNS_SET", -1)
-				var game: GAME = GameAutoload.game_tree_node
 				game._server_set_spawn_points()
 			
 			# its waiting for the server to send the spawn points to everyone here
 			# in the spawn point setting func it calls "i_reached"
-			var success = await CheckpointAutoload.wait_for_all_players("SPAWNS_SET", 10.0)
-	
-			if success:
-				MPLogger.print_important("Everyone loaded!")
-			else:
-				MPLogger.print_important("Someone took too long, proceeding anyway")
-				
+			await game.ARC_spawn_points
+			
 			GameAutoload.game_tree_node.active_map_node = part
 	
 	$AnimationPlayer.play("end")
@@ -94,3 +89,5 @@ func instantiate_part(type: String):
 	await $AnimationPlayer.animation_finished
 	MPLogger.print_info("LOAD_SCREEN: quefree")
 	queue_free()
+	
+	

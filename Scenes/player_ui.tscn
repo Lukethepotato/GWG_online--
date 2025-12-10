@@ -1,11 +1,11 @@
 [gd_scene load_steps=7 format=3 uid="uid://yxcwui4de3r3"]
 
-[ext_resource type="Script" path="res://Scenes/player_ui.gd" id="1_jbpjp"]
-[ext_resource type="Script" path="res://Scenes/prephabs/health_veiw_man.gd" id="1_ohrjl"]
+[ext_resource type="Script" uid="uid://dkh3gis7k40r4" path="res://Scenes/player_ui.gd" id="1_jbpjp"]
+[ext_resource type="Script" uid="uid://dwfhg0j7uqq73" path="res://Scenes/prephabs/health_veiw_man.gd" id="1_ohrjl"]
 [ext_resource type="PackedScene" uid="uid://crjry8efo886v" path="res://Scenes/prephabs/health_sprite.tscn" id="2_dxtgh"]
 [ext_resource type="Material" uid="uid://w1o65anbany3" path="res://materials/Vingnet_shader_mat.tres" id="3_46yqn"]
 [ext_resource type="Material" uid="uid://clie6bexqrbar" path="res://materials/screen_edge_mat.tres" id="3_vi3dy"]
-[ext_resource type="Script" path="res://scripts/health_change_vingnet.gd" id="4_46yqn"]
+[ext_resource type="Script" uid="uid://c13ljhg1l4ie" path="res://scripts/health_change_vingnet.gd" id="4_46yqn"]
 
 [node name="player UI" type="CanvasLayer" node_paths=PackedStringArray("health_change_overlay")]
 layer = 2

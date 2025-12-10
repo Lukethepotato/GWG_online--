@@ -44,6 +44,13 @@ var active_map_node = null
 # but when done it will be kept on the player most likly
 var discard_pile: Array[Card] = []
 
+# ARC: All reached Checkpoint
+# these are signals emmited when all players have reached 
+# certain checkpoints
+
+# all players reachd spawn checkpoint
+signal ARC_spawn_points
+
 
 
 
@@ -58,6 +65,8 @@ func _ready() -> void:
 	NetworkAutoload.party_started.connect(on_party_started)
 	NetworkAutoload.disconection.connect(on_disconection)
 	PersonalAutoload.i_got_disconected.connect(on_you_disconected)
+	
+	CheckpointAutoload.all_players_reached.connect(all_players_reached)
 	
 
 #when computer joins party or just started one
@@ -384,7 +393,11 @@ func change_map(_new_map: int):
 	
 	current_map = new_map
 	
-	
+func all_players_reached(checkpoint_id: String):
+	match checkpoint_id:
+		"SPAWNS_SET":
+			ARC_spawn_points.emit()
+
 func _destroy_all_bullets():
 	var bullets = get_tree().get_nodes_in_group("BULLET")
 	

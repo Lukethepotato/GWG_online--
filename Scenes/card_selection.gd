@@ -159,22 +159,22 @@ func get_random_card(seed: int) -> Card:
 	# Set the seed for deterministic randomness
 	seed(seed)
 	
-	var card_deck = GameAutoload.all_cards
-	var discard_pile = GameAutoload.game_tree_node.discard_pile
+	var card_deck: Array[Card] = GameAutoload.all_cards.duplicate()
+	var discard_pile: Array[Card] = GameAutoload.game_tree_node.discard_pile
 	
 	# used all cards reset discard pile
 	if GameAutoload.arrays_equal(card_deck, discard_pile):
-		GameAutoload.game_tree_node.discard_pile.clear()
-		discard_pile = []
+		discard_pile.clear()
+		# clears the discard_pile in GAME as well since not duplicate
 		
-	var remaining_deck = GameAutoload.remove_occurrences(card_deck, discard_pile)
+	var remaining_deck: Array[Card] = GameAutoload.remove_occurrences(card_deck, discard_pile)
 	
 	
 	if GameAutoload.debug_cards_overide.is_empty() == false:
-		card_deck =  GameAutoload.debug_cards_overide
+		card_deck =  GameAutoload.debug_cards_overide.duplicate()
 	
 	var random_index = randf_range(0, remaining_deck.size())
-	var card_resource = remaining_deck[random_index]
+	var card_resource: Card = remaining_deck[random_index].duplicate()
 	discard_pile.append(card_resource)
 	# here you would draw a rand card from their remaing deck 
 	
