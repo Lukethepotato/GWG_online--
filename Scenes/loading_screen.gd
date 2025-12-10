@@ -62,26 +62,23 @@ func instantiate_part(type: String):
 	if to_instantiate != null:
 		part = to_instantiate.instantiate()
 		GameAutoload.game_viewport.add_child(part)
-		var cooldown_timer = GameAutoload.create_timer(time_in_between_instantiates,true)
 				
 		last_parts_loaded.append(part)
-		await cooldown_timer.timeout
 		
-	match type:
-		"":
-			pass
-		"MAP":
-			
-			var game: GAME = GameAutoload.game_tree_node
-			if multiplayer.is_server():
-				CheckpointAutoload.create_checkpoint("SPAWNS_SET", -1)
-				game._server_set_spawn_points()
-			
-			# its waiting for the server to send the spawn points to everyone here
-			# in the spawn point setting func it calls "i_reached"
-			await game.ARC_spawn_points
-			
-			GameAutoload.game_tree_node.active_map_node = part
+		match type:
+			"":
+				pass
+			"MAP":
+				
+				CheckpointAutoload.i_reached("MAP_SPAWNED")
+				var game: GAME = GameAutoload.game_tree_node
+				if game.active_map_node != null:
+					game.active_map_node.call_deferred("queue_free")
+				game.active_map_node = part
+		
+	var cooldown_timer = GameAutoload.create_timer(time_in_between_instantiates,true)
+	await cooldown_timer.timeout
+		
 	
 	$AnimationPlayer.play("end")
 	GameAutoload.loaded.emit("PARTS")
