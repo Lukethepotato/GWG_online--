@@ -54,7 +54,7 @@ func _ready() -> void:
 	
 	
 # charge amount (from gun) would probally be a parameter here
-func initailize_bullet(PID: int, speed_set: float, damage_set: int):
+func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: float):
 	stats = spawn_stat_getter.get_spawn_base_stats()
 	OFA_stats = spawn_stat_getter.get_one_for_all_stats()
 	
@@ -73,7 +73,72 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int):
 	await get_tree().process_frame
 	
 	name = name + str(stats["UID"])
-
+	
+func roll_back_bullet_sync(time_stamp: float):
+	# Calculate how much time has passed since the bullet was fired
+	var current_time = Time.get_ticks_msec()
+	var time_elapsed_ms = current_time - time_stamp
+	var time_elapsed_sec = time_elapsed_ms / 1000.0
+	
+	# Store starting position for raycast check
+	var start_position = global_position
+	
+	# Calculate where the bullet should be now
+	var direction = GameAutoload.rotation_to_direction(rotation)
+	var distance_traveled = stats["SPEED"] * time_elapsed_sec
+	
+	# Account for speed change over time (if SPEED_CHANGE is active)
+	if stats["SPEED_CHANGE"] != 0:
+		# Use kinematic equation: d = v0*t + 0.5*a*t^2
+		# where a = SPEED_CHANGE
+		var additional_distance = 0.5 * stats["SPEED_CHANGE"] * (time_elapsed_sec * time_elapsed_sec)
+		distance_traveled += additional_distance
+		
+		# Update current speed to match what it should be
+		stats["SPEED"] += stats["SPEED_CHANGE"] * time_elapsed_sec
+	
+	# Calculate target position
+	var target_position = global_position + (direction * distance_traveled)
+	
+	# Perform a raycast along the path to check for missed collisions
+	var space_state = get_world_2d().direct_space_state
+	var query = PhysicsRayQueryParameters2D.create(start_position, target_position)
+	query.exclude = [self]
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
+	
+	var result = space_state.intersect_ray(query)
+	
+	if result:
+		var hit_object = result.collider
+		
+		# Check if we hit a player
+		if hit_object is PLAYER:
+			# Position bullet at collision point and let it handle the hit
+			global_position = result.position
+			MPLogger.print_info("BULLET: Rollback caught missed player collision")
+			# The normal collision detection will handle it next frame
+			return
+		
+		# Check if we hit a wall
+		elif hit_object and not hit_object is GROUND_COLLIDER:
+			# Handle wall collision
+			global_position = result.position
+			last_collision_normal = result.normal
+			last_collision_point = result.position
+			
+			if stats["BOUNCES_LEFT"] > 0:
+				_bullet_bounce()
+			else:
+				_destroy_bullet("", last_collision_point)
+			
+			MPLogger.print_info("BULLET: Rollback caught missed wall collision")
+			return
+	
+	# No collision detected, move to synced position
+	global_position = target_position
+	
+	MPLogger.print_info("BULLET: Rolled back %.1f ms, traveled %.1f units" % [time_elapsed_ms, distance_traveled])
 
 func _physics_process(delta: float) -> void:
 	# Update raycast to point forward based on bullet speed

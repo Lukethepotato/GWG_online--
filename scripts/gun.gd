@@ -67,7 +67,9 @@ func _fire():
 		
 		bullets_loaded -= 1
 		play_fire_anim.rpc(get_multiplayer_authority())
-		$"Gun Module/SINGLE SHOT".fire.rpc(get_multiplayer_authority(), randi())
+		var fire_pos = $Fire_point.global_position
+		var time_stamp = Time.get_ticks_msec() # passed onto bullet and do roll back their
+		$"Gun Module/SINGLE SHOT".fire.rpc(get_multiplayer_authority(), fire_pos, randi() % 1000, time_stamp)
 		#current_gun.fire.rpc($Animated_gun_sprite, $Fire_point)
 		
 		can_fire = false

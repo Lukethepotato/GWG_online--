@@ -94,8 +94,11 @@ var last_faced_direction : Vector2
 signal animation_changed
 @warning_ignore("unused_signal")
 signal died #for when 
+var position_tween: Tween
+
 
 var input_enabled = true# should only be changed in enable player
+
 
 func _ready() -> void:
 	
@@ -209,16 +212,15 @@ func _physics_process(delta: float) -> void:
 	if stats["PID"] != multiplayer.get_unique_id():
 		return
 	move_and_slide()
-	update_animation_state(delta)
+	update_velocity(delta)
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
-	_update_game_state()
 	update_animation_parameters()
 	if stats["PID"] != multiplayer.get_unique_id():
 		return
 	_detect_inputs()
-
+	_update_game_state()
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
@@ -385,7 +387,11 @@ func _detect_inputs():
 		Input.get_axis("left", "right"),
 		Input.get_axis("up", "down")
 	).normalized()
+	
 
+	
+# called localy to determine if the player can roll
+# before sending rpc
 	
 @rpc("any_peer","call_local")
 func start_roll(PID: int):
@@ -473,7 +479,7 @@ func end_roll():
 	#$AnimationTree.set("parameters/roll/blend_position", last_faced_direction.normalized())
 	
 # handle all velocity for player
-func update_animation_state(delta):
+func update_velocity(delta):
 	var velocity_set: Vector2
 	match current_state:
 		AnimationState.ROLLING:
@@ -483,18 +489,21 @@ func update_animation_state(delta):
 			
 			if input_vector.length() == 0:
 				current_state = AnimationState.IDLE
+					
 				
-			
 			# IMPROVED: Smooth acceleration instead of instant speed
 			var target_velocity = input_vector * stats["SPEED"]
-			
+				
 			# Apply strafe penalty for diagonal movement (bullet hell feel)
 			if abs(input_vector.x) > 0.1 and abs(input_vector.y) > 0.1:
 				target_velocity *= strafe_multiplier
-			
+				
 			velocity_set = velocity.move_toward(target_velocity, acceleration * delta)
-			
+				
 			last_faced_direction = input_vector
+				
+			var time_stamp = Time.get_ticks_msec()
+				
 		
 		AnimationState.IDLE:
 		
@@ -510,9 +519,59 @@ func update_animation_state(delta):
 	if $"Bounce Control".bounce_velocity.length() > 0.01:
 		velocity_set += $"Bounce Control".bounce_velocity
 	velocity = velocity_set
+	var time_stamp = Time.get_ticks_msec()
+	remote_position_update.rpc(stats["PID"], global_position, velocity, time_stamp)
 			
 			
+@rpc("call_remote","unreliable","any_peer")
+func remote_position_update(PID: int, position: Vector2, velocity_received: Vector2, time_stamp: float):
+	if stats["PID"] != PID:
+		return
 	
+	# Set velocity directly - this already accounts for everything:
+	# - Rolling speed with multipliers
+	# - Bounce velocity
+	# - Acceleration/friction
+	# - Strafe penalty
+	velocity = velocity_received
+	
+	# Calculate latency and apply rollback
+	var current_time = Time.get_ticks_msec()
+	var time_elapsed_ms = current_time - time_stamp
+	var time_elapsed_sec = time_elapsed_ms / 1000.0
+	
+	# Calculate target position with rollback correction
+	var target_position = position
+	if time_elapsed_ms > 30 and velocity.length() > 0.1:
+		var rollback_distance = velocity * time_elapsed_sec
+		target_position += rollback_distance
+		
+		MPLogger.print_info("PLAYER: Rollback - latency: %d ms, corrected: %.1f units" % 
+			[time_elapsed_ms, rollback_distance.length()])
+	
+	# Calculate distance to target
+	var distance_to_target = global_position.distance_to(target_position)
+	
+	# Only tween if the correction is significant enough to notice
+	if distance_to_target > 5.0:  # Adjust threshold as needed
+		# Kill existing tween
+		if position_tween:
+			position_tween.kill()
+		
+		# Create smooth interpolation to target position
+		# Interpolation time based on distance (faster for small corrections, slower for large)
+		var interpolation_time = clamp(distance_to_target / 500.0, 0.05, 0.2)
+		
+		position_tween = create_tween()
+		position_tween.tween_property(self, "global_position", target_position, interpolation_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	else:
+		# Small correction, just snap
+		global_position = target_position
+	
+	# Update input_vector and last_faced_direction for animation system
+	if velocity.length() > 0.1:
+		input_vector = velocity.normalized()
+		last_faced_direction = velocity.normalized()
 
 #this called on puppets as well
 func update_animation_parameters():

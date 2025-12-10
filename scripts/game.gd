@@ -38,6 +38,10 @@ var upcoming_maps_indices: Array[int]
 var upcoming_stadium_selectors_teams: Array[int]
 var active_map_node = null
 
+# emmited when spawn points set
+# used to wait to end loading screen
+signal spawn_points_set
+
 # in final release everyone have own discard pile but for now
 # the discard is shared so I keep it here
 
@@ -318,8 +322,8 @@ func place_players_at_spawn_points(points: Array[Vector2], selector_team: int = 
 			gen_point_index += 1
 			
 		player.global_position = players_spawn_point
-	
-	CheckpointAutoload.i_reached("SPAWNS_SET")
+		
+	spawn_points_set.emit()
 		
 		
 		
@@ -386,7 +390,12 @@ func change_map(_new_map: int):
 	
 	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
 	add_child(load_screen)
-	load_screen.initailize_part_load(new_map.map_prephap, "MAP")
+	load_screen.initalize_remote_part_load()
+	load_screen.remote_instant_part(new_map.map_prephap)
+	
+	
+	
+	
 	
 	# not perfect but will happen before loading screen ends 
 	if multiplayer.is_server():
@@ -397,10 +406,13 @@ func change_map(_new_map: int):
 		else:
 			MpLogger.print_important("LOAD_SCREEN: player spawn checkpoin")
 		_server_set_spawn_points()
+		
+		var time_stamp = Time.get_ticks_msec()
+		load_screen.remote_load_end.rpc(time_stamp)
 	
+	await GameAutoload.loaded
 	
 	RenderingServer.set_default_clear_color(Color(new_map.background_color))
-	
 	
 	#if multiplayer.is_server():
 		#_server_set_spawn_points(new_map)

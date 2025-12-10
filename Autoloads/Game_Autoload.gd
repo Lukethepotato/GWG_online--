@@ -54,11 +54,9 @@ func create_timer(duration: float, one_shot: bool = true) -> Timer:
 	add_child(timer)
 	timer.start()
 	
-	#if one_shot == false:w
+	if one_shot == false:
+		timer.timeout.connect(timer.queue_free)
 	return timer
-	
-func destroy_timer(timer: Timer):
-	timer.queue_free()
 	
 # Millisecond timer version - takes int milliseconds instead of float seconds
 func create_timer_ms(duration_ms: int, one_shot: bool = true) -> Timer:
@@ -68,8 +66,23 @@ func create_timer_ms(duration_ms: int, one_shot: bool = true) -> Timer:
 	
 	add_child(timer)
 	timer.start()
-	
+	if one_shot:
+		timer.timeout.connect(timer.queue_free)
 	return timer
+	
+# Creates a synced timer that will timeout at the same time across all clients
+# timestamp: The target time in milliseconds (use Time.get_ticks_msec() + delay)
+# Returns: A Timer that will timeout at the synchronized time
+func create_synced_timer(timestamp: float) -> Timer:
+	var current_time = Time.get_ticks_msec()
+	var time_to_wait_ms = int(timestamp - current_time)
+	
+	# Ensure we don't have negative wait times
+	if time_to_wait_ms < 0:
+		time_to_wait_ms = 0
+	
+	MPLogger.print_info("GAME_AUTO: Creating synced timer with %d ms wait" % time_to_wait_ms)
+	return create_timer_ms(time_to_wait_ms)
 
 
 #meant to only be called and received from server

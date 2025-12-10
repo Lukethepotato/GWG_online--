@@ -3,7 +3,11 @@ class_name LOAD_SCREEN
 @export var time_in_between_instantiates: float = .5
 @export var nothing_timer: float =1
 var to_instantiate: PackedScene
-var last_parts_loaded: Array
+static var last_parts_loaded: Node
+
+# the time the synced timer subtracts from
+# (clash royale style) # in MS
+var synced_timer_delay: float = 2000
 
 func _enter_tree() -> void:
 	hide()
@@ -18,14 +22,15 @@ func _ready() -> void:
 	
 	# Now it won't be destroyed when scenes change
 
-func initailize_part_load(what_to_instantiate: PackedScene, type: String = ""):
+
+func initailize_part_load(what_to_instantiate: PackedScene):
 	MPLogger.print_info("LOAD_SCREEN: started part load")
 	
 	to_instantiate = what_to_instantiate
 	await GameAutoload.game_tree_node.get_tree().process_frame
 	show()
 	$AnimationPlayer.play("start")
-	instantiate_part(type)
+	instantiate_part()
 	
 		
 func initalize_scene_load(scene_load_file_path: String):
@@ -35,6 +40,16 @@ func initalize_scene_load(scene_load_file_path: String):
 	$AnimationPlayer.play("start")
 	await $AnimationPlayer.animation_finished
 	change_scene(scene_load_file_path)
+	
+# a part load that needs to be controllel by the creator
+#@rpc("call_local","authority","reliable")
+func initalize_remote_part_load():
+	MPLogger.print_info("LOAD_SCREEN: started remote part load")
+	
+	#to_instantiate = what_to_instan
+	await GameAutoload.game_tree_node.get_tree().process_frame
+	show()
+	$AnimationPlayer.play("start")
 	
 
 func change_scene(scene_load_file_path: String):
@@ -50,35 +65,46 @@ func change_scene(scene_load_file_path: String):
 	MPLogger.print_info("LOAD_SCREEN: quefree")
 	queue_free()
 
-func instantiate_part(type: String):
+func instantiate_part():
 	var before_timer = GameAutoload.create_timer(nothing_timer,true)
 	await before_timer.timeout
 	#those where for if theres nothing to intantiate\
-	for i in last_parts_loaded:
-		i.queue_free()
-	last_parts_loaded.clear()
+	if last_parts_loaded != null:
+		last_parts_loaded.call_deferred("queue_free")
+	
+	var cooldown_timer = GameAutoload.create_timer(time_in_between_instantiates,true)
+	await cooldown_timer.timeout
 	
 	var part
 	if to_instantiate != null:
 		part = to_instantiate.instantiate()
 		GameAutoload.game_viewport.add_child(part)
 				
-		last_parts_loaded.append(part)
-		
-		match type:
-			"":
-				pass
-			"MAP":
-				
-				CheckpointAutoload.i_reached("MAP_SPAWNED")
-				var game: GAME = GameAutoload.game_tree_node
-				if game.active_map_node != null:
-					game.active_map_node.call_deferred("queue_free")
-				game.active_map_node = part
-		
-	var cooldown_timer = GameAutoload.create_timer(time_in_between_instantiates,true)
-	await cooldown_timer.timeout
-		
+		last_parts_loaded = part
+							
+	$AnimationPlayer.play("end")
+	GameAutoload.loaded.emit("PARTS")
+	MPLogger.print_info("LOAD_SCREEN: emmit loaded")
+	await $AnimationPlayer.animation_finished
+	MPLogger.print_info("LOAD_SCREEN: quefree")
+	queue_free()
+	
+#@rpc("call_local","authority","reliable")	
+func remote_instant_part(to_instan: PackedScene):
+	if $AnimationPlayer.is_playing():
+		await $AnimationPlayer.animation_finished
+	if last_parts_loaded != null:
+		last_parts_loaded.call_deferred("queue_free")
+	
+	var part = to_instan.instantiate()
+	GameAutoload.game_viewport.add_child(part)
+	
+	last_parts_loaded = part
+
+@rpc("authority","call_local","reliable")
+func remote_load_end(time_stamp: float = -1):
+	if time_stamp != -1:
+		GameAutoload.create_synced_timer(time_stamp + 2000)
 	
 	$AnimationPlayer.play("end")
 	GameAutoload.loaded.emit("PARTS")
@@ -86,5 +112,9 @@ func instantiate_part(type: String):
 	await $AnimationPlayer.animation_finished
 	MPLogger.print_info("LOAD_SCREEN: quefree")
 	queue_free()
+	
+	
+	
+	
 	
 	

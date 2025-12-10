@@ -23,7 +23,7 @@ var stats : Dictionary = {
 	"OWNER_PID": -1, # new to this script
 	}
 
-func initilize(owner_PID :int, _explo_stats: Dictionary = {},  _explo_delay: float = -1):
+func initilize(owner_PID :int, _explo_stats: Dictionary = {},  _explo_delay: float = -1, time_stamp: float = -1):
 	# Wait for the node to be fully ready
 	var owner_player: PLAYER = GameAutoload.get_player_from_PID(owner_PID)
 	
@@ -47,6 +47,14 @@ func initilize(owner_PID :int, _explo_stats: Dictionary = {},  _explo_delay: flo
 		explo_delay = explo_stats["DELAY"]
 	else:
 		explo_delay = _explo_delay
+		
+	if time_stamp != -1:
+		var current_time = Time.get_ticks_msec()
+		var time_to_recieve = current_time - time_stamp
+		# converting to seconds
+		time_to_recieve = time_to_recieve / 1000 	
+		
+		explo_delay -= time_to_recieve
 		
 	stats = explo_stats.duplicate()
 	stats["OWNER_PID"] = owner_PID  # Fixed: was missing =
