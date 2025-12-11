@@ -42,7 +42,7 @@ func _on_player_died(PID: int):
 		_intiate_change_spectation()
 		
 	elif in_spectate:
-		if PID == currently_spectating.stats["PID"] || currently_spectating == null:
+		if currently_spectating == null || PID == currently_spectating.stats["PID"]:
 			_intiate_change_spectation()
 			
 	

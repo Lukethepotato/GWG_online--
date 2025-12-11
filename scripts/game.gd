@@ -104,6 +104,7 @@ func round_win_check(PID):
 			
 @rpc("call_local","authority", "reliable")
 func on_round_win(round_winner: int):
+	GameAutoload.last_player_died.emit()
 	MPLogger.print_important("GAME: team: " + str(round_winner) + " has won round")
 	
 	var winning_team: Dictionary = teams[round_winner]
@@ -123,7 +124,7 @@ func on_round_win(round_winner: int):
 		
 		var buffer = GameAutoload.create_timer(round_end_buffer, true)
 		await buffer.timeout
-		await GameAutoload.game_tree_node.get_tree().process_framew
+		await GameAutoload.game_tree_node.get_tree().process_frame
 		
 		var round_index = round_stats.size() -1
 		round_stats[round_index]["WINNING_TEAM"] = round_winner

@@ -19,7 +19,7 @@ signal explosion(owner_PID: int, damage: int, size: float, pos: Vector2)
 signal player_damaged(PID:int, damage: int)
 signal player_healed(PID:int, heal:int) 
 signal player_fell(PID: int, persecutor_PID: int, position: Vector2)
-signal round_end_initiated
+signal round_end_initiated # called before buffer on last player died
 signal round_end(winner_team: int) #emmited after win screen instantiated
 signal new_round(new_map: map_class)
 signal load_initiated()

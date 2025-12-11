@@ -8,6 +8,7 @@ extends Node2D
 func _ready() -> void:
 	GameAutoload.player_shot.connect(on_player_shot)
 	GameAutoload.player_really_died.connect(on_player_died)
+	GameAutoload.round_end_initiated.connect(on_last_player_died)
 	GameAutoload.explosion.connect(on_explosion)
 
 
@@ -67,17 +68,11 @@ func on_explosion(owner_PID: int, damage: int, size: float, pos: Vector2):
 
 func on_player_died(PID: int):
 	if GameAutoload.alive_players.size() < 2:
-		on_last_player_died(PID)
 		return
 		#checking that not last kill so we can do last kill effects alone
 	
 	hitstop_man.start_slowmo(.1, .001)
 	
-func on_last_player_died(PID: int):
-	if GameAutoload.alive_players.size() != 1:
-		MpLogger.print_error("NET_COOL: should be only one player left")
-		push_error("ERROR")
-		return
-		
+func on_last_player_died():
 	hitstop_man.critical_impact()
 		

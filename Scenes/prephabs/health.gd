@@ -37,6 +37,13 @@ func change_health(victim_PID: int, persecutor_PID: int, damage: float, source: 
 	#MPLogger.print_info("HEALTH: on player "+ str(PID) +" determined as victim (" + str(victim_PID) + ") with damage: " + str(damage))
 	if PID == victim_PID:
 		
+		var dead_stat = parent.stats.get("DEAD")
+		
+		if dead_stat != null:
+			if dead_stat == true:
+				return
+			
+		
 		if heal == false:
 			
 			if (parent.stats["HEALTH"] - damage) <= 0: 

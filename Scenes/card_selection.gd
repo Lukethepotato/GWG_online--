@@ -48,47 +48,32 @@ func selection_initialize():
 	await animation_player.animation_finished
 	
 	
-
-#@rpc("call_local","authority","reliable")
-#func set_player_order():
-	#MPLogger.print_info("CARD_SELECTION: set player order")
-	#var game_tree: GAME = GameAutoload.game_tree_node
-	#
-	##goes from best to worst (first to last)
-	#var team_standings: Array[int] = game_tree.team_stats["STANDINGS"].duplicate()
-	##now this will go from worst to best
-	#team_standings.reverse()
-	#
-	#for team in team_standings:
-		#for PID in game_tree.teams[team]["TEAM_PLAYERS_PIDS"]:
-			#player_order.append(PID)
-		#
-	## making it so winner doesnt get to choose
-	#player_order.remove_at(player_order.size()-1)
-
 # only done on server and sent to all clients
 func initiate_set_player_order():
 	CheckpointAutoload.create_checkpoint("SELECTION_ORDER_SET", -1)
 	
 	MPLogger.print_info("CARD_SELECTION: started setting player order")
 	var round_index = GameAutoload.game_tree_node.round_stats.size() -1
-	var round_stats = GameAutoload.game_tree_node.round_stats[round_index].duplicate()
+	var round_stats = GameAutoload.game_tree_node.round_stats[round_index].duplicate(true)
 	
 	var winning_team_index = round_stats["WINNING_TEAM"]
 	
 	var player_death_order = round_stats["PLAYER_DEATH_ORDER"].duplicate()
 	var game_tree = GameAutoload.game_tree_node
 	
-	var player_order_set: Array = player_death_order
+	var player_order_set: Array = player_death_order.duplicate()
 	
-	for i in range(0,player_order_set.size()):
+	var i = 0
+	while i < player_order_set.size():
 		var PID = player_order_set[i]
 		var player: PLAYER = GameAutoload.get_player_from_PID(PID)
 		var team_id = player.team_key_refrence
 		
 		if team_id == winning_team_index:
 			player_order_set.remove_at(i)
-			i -= 1
+			continue
+			
+		i += 1
 			
 	receive_player_order.rpc(player_order_set)
 			
