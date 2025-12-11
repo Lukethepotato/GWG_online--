@@ -86,7 +86,7 @@ func round_win_check(PID):
 	if !multiplayer.is_server():
 		return	
 	if active_game_sate != SYNCED_GAME_STATE.GAME:
-		return
+		return 
 	
 	var current_winner_team = -1
 	
@@ -123,7 +123,7 @@ func on_round_win(round_winner: int):
 		
 		var buffer = GameAutoload.create_timer(round_end_buffer, true)
 		await buffer.timeout
-		await GameAutoload.game_tree_node.get_tree().process_frame
+		await GameAutoload.game_tree_node.get_tree().process_framew
 		
 		var round_index = round_stats.size() -1
 		round_stats[round_index]["WINNING_TEAM"] = round_winner
@@ -274,7 +274,7 @@ func start_card_selection():
 			MpLogger.print_important("GAME: card selec checkpoint timedout ):")
 			
 		change_game_state.rpc(SYNCED_GAME_STATE.CARD_SELECTION)
-		card_selec.selection_initialize.rpc(randi() % 100)
+		card_selec.server_selection_initilialize()
 		#I removed this from here and put it in the card selection
 		# so I can make sure the intro plays
 		# card_selec.summon_cards.rpc(randi())

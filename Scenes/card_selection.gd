@@ -26,48 +26,28 @@ func _ready() -> void:
 	display_text.hide()
 	#emmited from prephab
 
+# called after everyone spawn selection screen
+# called only on server
+func server_selection_initilialize():
+	selection_initialize.rpc()
+	initiate_set_player_order()		
+	var success = await CheckpointAutoload.wait_for_all_players("SELECTION_ORDER_SET", 15.0)
+	
+	if success:
+		MpLogger.print_important("CARD_SELECTION: card order set checkpoint reached")
+				
+	else:
+		MpLogger.print_important("CARD_SELECTION: card order set checkpoint timedout ):")
+	
+	summon_cards.rpc(randi() % 1000)
+	
+
 @rpc("authority","call_local","reliable")	
-func selection_initialize(seed: int):
+func selection_initialize():	
 	animation_player.play("intro")
 	await animation_player.animation_finished
-	summon_cards(seed)
-	
-	var text_timer = GameAutoload.create_timer(.5,true)
-	await text_timer.timeout
-	
-	display_text.show()
-	set_display_text(player_order[0])
-	
-func summon_cards(seed: int):
-	MPLogger.print_info("CARD_SELECTION: summon cards")
-	if multiplayer.is_server():
-		MPLogger.print_info("CARD_SELECTION: server sent player order set func")
-		var round_index = GameAutoload.game_tree_node.round_stats.size() -1
-		var round_stats = GameAutoload.game_tree_node.round_stats[round_index].duplicate()
-		set_player_order.rpc(round_stats)
-	else:
-		if player_order.is_empty():
-			MPLogger.print_info("CARD_SELECTION: waiting for player order to be set")
-			await player_order_set
-			MPLogger.print_info("CARD_SELECTION: player order set")
 	
 	
-	var index: int = 0
-	for PID in player_order:
-		for i in range(0,cards_pulled_per_player):
-			# here you would draw a rand card from their remaing deck
-			
-			var card_resource = get_random_card(seed + index)
-			
-			var card: CARD_PREPHAB = card_prephab.instantiate()
-			$SubViewportContainer/SubViewport/Control.add_child(card)
-			
-			var card_count = cards_pulled_per_player * player_order.size()
-			var target_pos_x = start_pos.x + (x_sep / card_count) * index
-			var target_pos = Vector2(target_pos_x,  start_pos.y)
-			card.initialize(card_resource, target_pos, self, (seed + index))
-			
-			index += 1
 
 #@rpc("call_local","authority","reliable")
 #func set_player_order():
@@ -86,74 +66,132 @@ func summon_cards(seed: int):
 	## making it so winner doesnt get to choose
 	#player_order.remove_at(player_order.size()-1)
 
-@rpc("call_local","authority","reliable")
-func set_player_order(round_stats: Dictionary):	
+# only done on server and sent to all clients
+func initiate_set_player_order():
+	CheckpointAutoload.create_checkpoint("SELECTION_ORDER_SET", -1)
+	
 	MPLogger.print_info("CARD_SELECTION: started setting player order")
+	var round_index = GameAutoload.game_tree_node.round_stats.size() -1
+	var round_stats = GameAutoload.game_tree_node.round_stats[round_index].duplicate()
+	
+	var winning_team_index = round_stats["WINNING_TEAM"]
 	
 	var player_death_order = round_stats["PLAYER_DEATH_ORDER"].duplicate()
 	var game_tree = GameAutoload.game_tree_node
 	
-	# Safety check
-	if player_death_order.is_empty():
-		MPLogger.print_error("CARD_SELECTION: player_death_order is empty!")
-		player_order = []
-		player_order_set.emit()
-		return
+	var player_order_set: Array = player_death_order
 	
-	# Get the winning team
-	var winning_team_index = round_stats["WINNING_TEAM"]
-	var winning_team: Dictionary = game_tree.teams[winning_team_index]
-	var winning_team_pids = winning_team["TEAM_PLAYERS_PIDS"]
-	
-	# Build the final order with teammates grouped together
-	var final_order: Array = []
-	var processed_pids: Array = []
-	
-	for PID in player_death_order:
-		# Skip if already processed
-		if processed_pids.has(PID):
-			continue
-			
+	for i in range(0,player_order_set.size()):
+		var PID = player_order_set[i]
 		var player: PLAYER = GameAutoload.get_player_from_PID(PID)
-		if player == null:
-			MPLogger.print_error("CARD_SELECTION: Could not find player for PID: " + str(PID))
-			continue
+		var team_id = player.team_key_refrence
+		
+		if team_id == winning_team_index:
+			player_order_set.remove_at(i)
+			i -= 1
 			
-		var team_index: int = player.team_key_refrence
-		var team: Dictionary = game_tree.teams[team_index]
-		var team_pids = team["TEAM_PLAYERS_PIDS"]
-		
-		# Skip if this player is on the winning team
-		if team_index == winning_team_index:
-			processed_pids.append(PID)
-			continue
-		
-		# Add this player
-		final_order.append(PID)
-		processed_pids.append(PID)
-		
-		# Add all teammates who died after this player, in death order
-		for teamate_PID in team_pids:
-			if teamate_PID == PID:
-				continue
-			if processed_pids.has(teamate_PID):
-				continue
-			if player_death_order.has(teamate_PID):
-				final_order.append(teamate_PID)
-				processed_pids.append(teamate_PID)
+	receive_player_order.rpc(player_order_set)
+			
 	
-	# Safety check before setting
-	if final_order.is_empty():
-		MPLogger.print_error("CARD_SELECTION: final_order is empty! All players may be on winning team.")
 	
-	player_order = final_order
+
+@rpc("authority","call_local","reliable")
+func receive_player_order(player_order_set: Array):
+	CheckpointAutoload.i_reached("SELECTION_ORDER_SET")
+	player_order = player_order_set
 	
-	MPLogger.print_info("CARD_SELECTION: order has been set to: " + str(player_order))
-	MPLogger.print_info("CARD_SELECTION: order has been sent now emmit signal")
+	display_text.show()
+	set_display_text(player_order[0])
 	
-	var timer = GameAutoload.create_timer(.01, true)
-	await timer.timeout
-	player_order_set.emit()
+@rpc("authority","call_local","reliable")
+func summon_cards(seed: int):
+	var index: int = 0
+	for PID in player_order:
+		for i in range(0,cards_pulled_per_player):
+			# here you would draw a rand card from their remaing deck
+			
+			var card_resource = get_random_card(seed + index)
+			
+			var card: CARD_PREPHAB = card_prephab.instantiate()
+			$SubViewportContainer/SubViewport/Control.add_child(card)
+			
+			var card_count = cards_pulled_per_player * player_order.size()
+			var target_pos_x = start_pos.x + (x_sep / card_count) * index
+			var target_pos = Vector2(target_pos_x,  start_pos.y)
+			card.initialize(card_resource, target_pos, self, (seed + index))
+			
+			index += 1
+	
+	
+
+#@rpc("call_local","authority","reliable")
+#func set_player_order(round_stats: Dictionary):	
+	#MPLogger.print_info("CARD_SELECTION: started setting player order")
+	#
+	#var player_death_order = round_stats["PLAYER_DEATH_ORDER"].duplicate()
+	#var game_tree = GameAutoload.game_tree_node
+	#
+	## Safety check
+	#if player_death_order.is_empty():
+		#MPLogger.print_error("CARD_SELECTION: player_death_order is empty!")
+		#player_order = []
+		#player_order_set.emit()
+		#return
+	#
+	## Get the winning team
+	#var winning_team_index = round_stats["WINNING_TEAM"]
+	#var winning_team: Dictionary = game_tree.teams[winning_team_index]
+	#var winning_team_pids = winning_team["TEAM_PLAYERS_PIDS"]
+	#
+	## Build the final order with teammates grouped together
+	#var final_order: Array = []
+	#var processed_pids: Array = []
+	#
+	#for PID in player_death_order:
+		## Skip if already processed
+		#if processed_pids.has(PID):
+			#continue
+			#
+		#var player: PLAYER = GameAutoload.get_player_from_PID(PID)
+		#if player == null:
+			#MPLogger.print_error("CARD_SELECTION: Could not find player for PID: " + str(PID))
+			#continue
+			#
+		#var team_index: int = player.team_key_refrence
+		#var team: Dictionary = game_tree.teams[team_index]
+		#var team_pids = team["TEAM_PLAYERS_PIDS"]
+		#
+		## Skip if this player is on the winning team
+		#if team_index == winning_team_index:
+			#processed_pids.append(PID)
+			#continue
+		#
+		## Add this player
+		#final_order.append(PID)
+		#processed_pids.append(PID)
+		#
+		## Add all teammates who died after this player, in death order
+		#for teamate_PID in team_pids:
+			#if teamate_PID == PID:
+				#continue
+			#if processed_pids.has(teamate_PID):
+				#continue
+			#if player_death_order.has(teamate_PID):
+				#final_order.append(teamate_PID)
+				#processed_pids.append(teamate_PID)
+	#
+	## Safety check before setting
+	#if final_order.is_empty():
+		#MPLogger.print_error("CARD_SELECTION: final_order is empty! All players may be on winning team.")
+	#
+	#player_order = final_order
+	#
+	#MPLogger.print_info("CARD_SELECTION: order has been set to: " + str(player_order))
+	#MPLogger.print_info("CARD_SELECTION: order has been sent now emmit signal")
+	#
+	#var timer = GameAutoload.create_timer(.01, true)
+	#await timer.timeout
+	#player_order_set.emit()
 	
 func get_random_card(seed: int) -> Card:
 	# Set the seed for deterministic randomness
@@ -193,7 +231,6 @@ func get_player_net_name(PID: int) -> String:
 	
 	var net_name = player.steam_stats["NAME"]
 	return net_name
-	
 func on_player_selected_card(PID: int):
 	
 	
@@ -215,6 +252,10 @@ func on_player_selected_card(PID: int):
 		
 @rpc("authority","call_local","reliable")
 func exit_selection():
+	var synced_timer_delay: float = 1000
+	var synced_timer = GameAutoload.create_synced_timer(NetworkAutoload.get_network_time() + synced_timer_delay)
+	await synced_timer.timeout
+	
 	animation_player.play("exit")
 	if multiplayer.is_server():
 		GameAutoload.game_tree_node.start_new_round.rpc()

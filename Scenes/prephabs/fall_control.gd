@@ -75,35 +75,35 @@ func initiate_fall(area):
 		var coyote_timer = GameAutoload.create_timer(coyote_time)
 		await coyote_timer.timeout
 			
-		if in_fall_zone == false:
-			return
-		if area == null:
-			return
+	if in_fall_zone == false:
+		return
+	if area == null:
+		return
 			
-		var fall_coll: FALL_COLL_SCRIPT = area
+	var fall_coll: FALL_COLL_SCRIPT = area
 		
-		var fall_duration: float = fall_coll.fall_duration
-		var fall_y_offset: float = fall_coll.fall_y_offset
-		var fall_trans_type: = fall_coll.fall_trans_type
-		var display_delay: = fall_coll.display_delay
+	var fall_duration: float = fall_coll.fall_duration
+	var fall_y_offset: float = fall_coll.fall_y_offset
+	var fall_trans_type: = fall_coll.fall_trans_type
+	var display_delay: = fall_coll.display_delay
 		
-		if falling: 
-			return
+	if falling: 
+		return
 			
-		if is_player:
-			var player_ref: PLAYER = parent_ref
-			var persecutor_PID = $"../Bounce Control".bounce_owner
+	if is_player:
+		var player_ref: PLAYER = parent_ref
+		var persecutor_PID = $"../Bounce Control".bounce_owner
 			
-			if player_ref.current_state == PLAYER.AnimationState.ROLLING:
-				await $"../AnimationPlayer".animation_finished
-				if in_fall_zone == false:
-					return
-			
-			if multiplayer.get_unique_id() == parent_ref.stats["PID"]:
-				object_fall.rpc(true, fall_duration, fall_y_offset, fall_trans_type, fall_delay, persecutor_PID)
-		else:
-			if multiplayer.is_server():
-				object_fall.rpc(false, fall_duration, fall_y_offset, fall_trans_type, fall_delay)
+		if player_ref.current_state == PLAYER.AnimationState.ROLLING:
+			await $"../AnimationPlayer".animation_finished
+			if in_fall_zone == false:
+				return
+		
+		if multiplayer.get_unique_id() == parent_ref.stats["PID"]:
+			object_fall.rpc(true, fall_duration, fall_y_offset, fall_trans_type, fall_delay, persecutor_PID)
+	else:
+		if multiplayer.is_server():
+			object_fall.rpc(false, fall_duration, fall_y_offset, fall_trans_type, fall_delay)
 
 					
 					
