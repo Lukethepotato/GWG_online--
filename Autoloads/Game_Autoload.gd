@@ -74,7 +74,7 @@ func create_timer_ms(duration_ms: int, one_shot: bool = true) -> Timer:
 # timestamp: The target time in milliseconds (use Time.get_ticks_msec() + delay)
 # Returns: A Timer that will timeout at the synchronized time
 func create_synced_timer(timestamp: float) -> Timer:
-	var current_time = Time.get_ticks_msec()
+	var current_time = NetworkAutoload.get_network_time()
 	var time_to_wait_ms = int(timestamp - current_time)
 	
 	# Ensure we don't have negative wait times

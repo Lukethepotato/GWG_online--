@@ -502,7 +502,7 @@ func update_velocity(delta):
 				
 			last_faced_direction = input_vector
 				
-			var time_stamp = Time.get_ticks_msec()
+			var time_stamp = NetworkAutoload.get_network_time()
 				
 		
 		AnimationState.IDLE:
@@ -519,7 +519,7 @@ func update_velocity(delta):
 	if $"Bounce Control".bounce_velocity.length() > 0.01:
 		velocity_set += $"Bounce Control".bounce_velocity
 	velocity = velocity_set
-	var time_stamp = Time.get_ticks_msec()
+	var time_stamp = NetworkAutoload.get_network_time()
 	remote_position_update.rpc(stats["PID"], global_position, velocity, time_stamp)
 			
 			
@@ -536,7 +536,7 @@ func remote_position_update(PID: int, position: Vector2, velocity_received: Vect
 	velocity = velocity_received
 	
 	# Calculate latency and apply rollback
-	var current_time = Time.get_ticks_msec()
+	var current_time = NetworkAutoload.get_network_time()
 	var time_elapsed_ms = current_time - time_stamp
 	var time_elapsed_sec = time_elapsed_ms / 1000.0
 	

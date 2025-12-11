@@ -69,14 +69,14 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 	
 	bullet_TEMP_con_ref._on_stats_set()
 	stats_set.emit()
-	
+	roll_back_bullet_sync(time_stamp)
 	await get_tree().process_frame
 	
 	name = name + str(stats["UID"])
 	
 func roll_back_bullet_sync(time_stamp: float):
 	# Calculate how much time has passed since the bullet was fired
-	var current_time = Time.get_ticks_msec()
+	var current_time = NetworkAutoload.get_network_time()
 	var time_elapsed_ms = current_time - time_stamp
 	var time_elapsed_sec = time_elapsed_ms / 1000.0
 	
@@ -111,9 +111,9 @@ func roll_back_bullet_sync(time_stamp: float):
 	
 	if result:
 		var hit_object = result.collider
-		
+		var hit_parent = hit_object.get_parent()
 		# Check if we hit a player
-		if hit_object is PLAYER:
+		if hit_parent is PLAYER:
 			# Position bullet at collision point and let it handle the hit
 			global_position = result.position
 			MPLogger.print_info("BULLET: Rollback caught missed player collision")

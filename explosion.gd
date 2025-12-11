@@ -49,7 +49,7 @@ func initilize(owner_PID :int, _explo_stats: Dictionary = {},  _explo_delay: flo
 		explo_delay = _explo_delay
 		
 	if time_stamp != -1:
-		var current_time = Time.get_ticks_msec()
+		var current_time = NetworkAutoload.get_network_time()
 		var time_to_recieve = current_time - time_stamp
 		# converting to seconds
 		time_to_recieve = time_to_recieve / 1000 	

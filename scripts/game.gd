@@ -313,7 +313,7 @@ func place_players_at_spawn_points(points: Array[Vector2], selector_team: int = 
 		
 		var players_spawn_point: Vector2
 		
-		if selector_team != null && player.team_key_refrence == selector_team:
+		if selector_team != -1 && player.team_key_refrence == selector_team:
 			players_spawn_point= selector_points[selector_point_index]
 			selector_point_index +=1
 			
@@ -391,6 +391,10 @@ func change_map(_new_map: int):
 	var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()
 	add_child(load_screen)
 	load_screen.initalize_remote_part_load()
+	
+	var pre_load_cover = GameAutoload.create_timer(1)
+	await pre_load_cover.timeout
+	
 	load_screen.remote_instant_part(new_map.map_prephap)
 	
 	
@@ -407,7 +411,7 @@ func change_map(_new_map: int):
 			MpLogger.print_important("LOAD_SCREEN: player spawn checkpoin")
 		_server_set_spawn_points()
 		
-		var time_stamp = Time.get_ticks_msec()
+		var time_stamp = NetworkAutoload.get_network_time()
 		load_screen.remote_load_end.rpc(time_stamp)
 	
 	await GameAutoload.loaded

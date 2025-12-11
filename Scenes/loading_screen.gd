@@ -91,8 +91,6 @@ func instantiate_part():
 	
 #@rpc("call_local","authority","reliable")	
 func remote_instant_part(to_instan: PackedScene):
-	if $AnimationPlayer.is_playing():
-		await $AnimationPlayer.animation_finished
 	if last_parts_loaded != null:
 		last_parts_loaded.call_deferred("queue_free")
 	

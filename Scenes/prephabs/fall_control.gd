@@ -66,7 +66,7 @@ func _on_area_exited(area: Area2D) -> void:
 	if area.is_in_group("ANTI_fall_collider"):
 		initiate_fall(area)
 
-func initiate_fall(area):
+func initiate_fall(area): 
 	in_fall_zone = true
 		
 		# if a player hits you with hits pushback bullets you dont get coyote time
@@ -77,7 +77,9 @@ func initiate_fall(area):
 			
 		if in_fall_zone == false:
 			return
-		
+		if area == null:
+			return
+			
 		var fall_coll: FALL_COLL_SCRIPT = area
 		
 		var fall_duration: float = fall_coll.fall_duration

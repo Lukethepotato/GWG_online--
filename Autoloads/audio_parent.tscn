@@ -22,7 +22,7 @@
 [ext_resource type="Resource" uid="uid://0fjfc1sjixqg" path="res://Resources/sound_effects/1_explosion.tres" id="13_4pvf1"]
 [ext_resource type="Resource" uid="uid://36u823nvvccc" path="res://Resources/sound_effects/Damage_Boost.tres" id="14_enh4n"]
 [ext_resource type="Script" uid="uid://styiird53ra3" path="res://runtime_audio_man.gd" id="15_mu5r2"]
-[ext_resource type="Resource" uid="uid://c440dakfjsyi5" path="res://Resources/sound_effects/Bullet_Damage_Bounce.tres" id="15_r0gpy"]
+[ext_resource type="Resource" uid="uid://cfw84hd0w77xn" path="res://Resources/sound_effects/Bullet_Damage_Bounce.tres" id="15_r0gpy"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_15dwl"]
 fade_time = 0.0

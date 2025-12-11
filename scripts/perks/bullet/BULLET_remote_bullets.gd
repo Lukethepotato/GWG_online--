@@ -18,7 +18,7 @@ func on_stats_set():
 		original_speed = parent_ref.stats["SPEED"]
 		target_direction = GameAutoload.rotation_to_direction(parent_ref.rotation)
 
-@rpc("any_peer","call_remote")
+@rpc("any_peer","call_remote", "unreliable_ordered")
 func send_mouse_pos(_mouse_pos: Vector2):
 	mouse_pos = _mouse_pos
 	
