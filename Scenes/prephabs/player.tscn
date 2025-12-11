@@ -1,4 +1,4 @@
-[gd_scene load_steps=124 format=4 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=125 format=4 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -1227,6 +1227,9 @@ _data = {
 &"run_forward_right": SubResource("Animation_ok50t")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8ip73"]
+light_mode = 1
+
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_node", "phantom_cam_ref", "passive_perk_container") groups=["player_nodes"]]
 z_index = 1
 y_sort_enabled = true
@@ -1346,6 +1349,7 @@ visible = false
 [node name="on player UI" type="Control" parent="."]
 light_mask = 2
 visibility_layer = 514
+material = SubResource("CanvasItemMaterial_8ip73")
 layout_mode = 3
 anchors_preset = 0
 offset_left = -19.0
