@@ -5,8 +5,17 @@ class_name Card
 @export var card_name: String
 @export var card_art: Texture
 
-@export_group("Card Settings")
-@export var free = false
+@export var card_amps : Dictionary = {
+	"FREE": false,
+	"GRAIL": {"LEVEL": -1},
+}
+
+# stuff like the stackable badge and not stackable badge
+# not quite sure yet if card amps should have badges
+# if they do they would probbaly be added their not here
+
+# also badges would probbally have tool tips
+@export var badges : Array[Texture]
 
 @export_group("Card Description")
 # The way this will work is that it will loop through all the "stat_mods"

@@ -85,6 +85,30 @@ func format_text():
 	
 	desc_text.text = formatted_text
 	
+func apply_amp_effects():
+	for key in card_resource.card_amps:
+		
+		match key:
+			"FREE":
+				var is_free: bool = card_resource.card_amps[key]
+				if is_free == false:
+					continue
+				# intiate smoke particles behind card
+				# add tool tip prob
+				
+			"GRAIL":
+				var grail_level: int = card_resource.card_amps[key]["LEVEL"]
+				if grail_level == -1:
+					continue
+				
+				# loop through grail levels
+				# and loop through grail level dictionary
+				# and apply nessacry things like-
+				# foil
+				# and stacks
+				
+				# make sure only done once though
+				
 
 func on_card_hover():
 	if card_selection_ref.player_order.size()<= 0:
