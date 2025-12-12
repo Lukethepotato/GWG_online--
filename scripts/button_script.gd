@@ -9,6 +9,7 @@ class_name BUTTON_CLASS
 
 var original_scale: Vector2 = Vector2.ONE
 var original_color: Color = Color.WHITE
+var hovering = false
 
 func _ready():
 	# Store original values
@@ -26,6 +27,7 @@ func _on_button_pressed():
 
 # Virtual function - override in child scripts (has default behavior)
 func _on_button_hover():
+	hovering = true
 	AudioParent.SFX_man.create_audio(hover_sfx)
 	# Default hover effect
 	var tween = create_tween()
@@ -36,6 +38,7 @@ func _on_button_hover():
 # Virtual function - override in child scripts (has default behavior)
 func _on_button_exit():
 	# Undo hover effect
+	hovering = false
 	var tween = create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(self, "scale", original_scale, 0.1)

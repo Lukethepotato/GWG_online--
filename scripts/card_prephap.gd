@@ -9,6 +9,9 @@ var card_selection_ref: CARD_SELECTION
 var card_resource: Card 
 var tween_finished: bool = false
 
+# doesnt count free cards like stadiums
+var selected_card= false
+
 var UID: int
 
 func _ready() -> void:
@@ -29,6 +32,7 @@ func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELE
 	display_desc(UID, false)
 	
 	tween_to_pos(target_pos)
+	card_button.card_selection_ref = card_selection_ref
 	
 func format_text():
 	if not card_resource:
@@ -104,8 +108,14 @@ func display_desc(_UID: int,display: bool):
 		control_ref.visible = display
 
 func on_card_selected():
+	if card_selection_ref.player_order[0] == null:
+		return
+		
 	if tween_finished == false:
 		return
+		
+	if selected_card == true:
+		return	
 	
 	if card_selection_ref.player_order[0] != multiplayer.get_unique_id():
 		return
@@ -119,7 +129,7 @@ func on_card_selected():
 		initiate_stadium.rpc(team_id)
 		
 	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID)
-	
+	selected_card = true
 	
 @rpc("call_local","reliable","any_peer")
 func add_card_perks(PID: int):
@@ -139,7 +149,7 @@ func add_card_perks(PID: int):
 	for bullet_perk in card_resource.bullet_perks:
 		bullet_perk_container.add_perk(bullet_perk)
 
-@rpc("call_local","unreliable", "any_peer")
+@rpc("call_local","reliable", "any_peer")
 func initiate_stadium(selector_team_id: int):
 	var map_resource: map_class= card_resource.stadium
 	var stadium_index = GameAutoload.all_maps.find(map_resource)

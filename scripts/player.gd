@@ -687,11 +687,11 @@ func reset_stats():
 #called on all players on all devices at same time
 func on_round_end(winning_team: int):
 	MPLogger.print_info("round ednd")
+	_enable_player(false, true, false, false, false, false)
 	if winning_team != team_key_refrence:
 		pass
 		#gun_refrence.module_refrence.bullet_speed += 1
 		#gun_refrence.module_refrence.bullet_damage += 1
-	_enable_player(false, true, false, false, false, false)
 
 #emmited from rpc so happens on clients at same time
 @warning_ignore("unused_parameter")

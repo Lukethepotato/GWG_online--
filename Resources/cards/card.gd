@@ -5,6 +5,9 @@ class_name Card
 @export var card_name: String
 @export var card_art: Texture
 
+@export_group("Card Settings")
+@export var free = false
+
 @export_group("Card Description")
 # The way this will work is that it will loop through all the "stat_mods"
 # and it will find the stat label in the array at the same index as the 

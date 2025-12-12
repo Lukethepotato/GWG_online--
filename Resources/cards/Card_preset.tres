@@ -8,6 +8,7 @@ resource_local_to_scene = true
 script = ExtResource("1_8him6")
 card_name = "Card_Preset"
 card_art = ExtResource("1_hxaa3")
+free = false
 negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
 "Damage": "",

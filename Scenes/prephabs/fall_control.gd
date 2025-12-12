@@ -43,6 +43,24 @@ func _physics_process(delta: float) -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("fall_collider"):
 		initiate_fall(area)
+	
+	if area.is_in_group("ANTI_fall_collider"):
+		if falling:
+			if area.lock_fall_position:
+				locked_position = parent_ref.global_position
+				position_locked = true
+			
+			# Stop any bounce velocity
+			#if bounce_ref != null:
+				#bounce_ref.bounce_velocity = Vector2(0, 0)
+				#if bounce_ref.active_tween and bounce_ref.active_tween.is_running():
+					#bounce_ref.active_tween.kill()
+			
+			print("locked position while falling")
+		else:
+			in_fall_zone = false
+			print("exited fall zone")
+
 		
 func _on_area_exited(area: Area2D) -> void:
 	if area.is_in_group("fall_collider"):
@@ -67,6 +85,17 @@ func _on_area_exited(area: Area2D) -> void:
 		initiate_fall(area)
 
 func initiate_fall(area): 
+	var game: GAME = GameAutoload.game_tree_node
+	var game_state = game.active_game_sate
+	
+	if game_state != GAME.SYNCED_GAME_STATE.GAME:
+		return
+	
+	var dead_stat = parent_ref.stats.get("DEAD")
+	if dead_stat != null:
+		if dead_stat == true:
+			return
+	
 	in_fall_zone = true
 		
 		# if a player hits you with hits pushback bullets you dont get coyote time
@@ -113,6 +142,10 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 	#locked_position = parent_ref.global_position
 	#position_locked = true
 	
+	# used to find fall respawn point
+	var fall_orgin: Vector2 = parent_ref.global_position
+	
+	
 	if player:
 		var player_ref: PLAYER = parent_ref
 
@@ -143,7 +176,7 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 	position_locked = false
 	
 	# Set parent global pos to nearest respawn point
-	var respawn_pos = find_closest_fall_respawn()
+	var respawn_pos = find_closest_fall_respawn(fall_orgin)
 	parent_ref.global_position = respawn_pos
 	
 	
@@ -172,18 +205,18 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 	falling = false
 	in_fall_zone = false
 	
-func find_closest_fall_respawn() -> Vector2:
+func find_closest_fall_respawn(fall_orgin: Vector2) -> Vector2:
 	var all_fall_respawns = get_tree().get_nodes_in_group("fall_respawn")
 	
 	if all_fall_respawns.is_empty():
 		return parent_ref.global_position # Return current position if no respawns found
 	
 	var bsf: Node2D = all_fall_respawns[0]
-	var bsf_distance: float = parent_ref.global_position.distance_to(bsf.global_position)
+	var bsf_distance: float = fall_orgin.distance_to(bsf.global_position)
 	
 	for i in range(1, all_fall_respawns.size()):
 		var respawn_point = all_fall_respawns[i]
-		var current_distance = parent_ref.global_position.distance_to(respawn_point.global_position)
+		var current_distance = fall_orgin.distance_to(respawn_point.global_position)
 		
 		if current_distance < bsf_distance:
 			bsf = respawn_point

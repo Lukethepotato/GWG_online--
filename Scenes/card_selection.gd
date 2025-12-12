@@ -9,7 +9,7 @@ class_name CARD_SELECTION
 @export var start_pos: Vector2
 @export var x_sep: float
 
-@export var cards_pulled_per_player: int = 3
+@export var based_pulled_per_player: int = 3
 var player_order: Array
 var players_complete: int = 0
 signal player_selected_card(PID: int)
@@ -91,6 +91,7 @@ func receive_player_order(player_order_set: Array):
 @rpc("authority","call_local","reliable")
 func summon_cards(seed: int):
 	var index: int = 0
+	var cards_pulled_per_player = get_cards_pulled_per_player()
 	for PID in player_order:
 		for i in range(0,cards_pulled_per_player):
 			# here you would draw a rand card from their remaing deck
@@ -106,8 +107,16 @@ func summon_cards(seed: int):
 			card.initialize(card_resource, target_pos, self, (seed + index))
 			
 			index += 1
+
+func get_cards_pulled_per_player() -> int:
+	var tree = GameAutoload.game_tree_node.get_tree()
+	var player_amount = tree.get_nodes_in_group("player_nodes").size()
 	
+	var amount: int = ceili(float(based_pulled_per_player) / float(player_amount))
+	if amount < 1:
+		amount = 1
 	
+	return amount
 
 #@rpc("call_local","authority","reliable")
 #func set_player_order(round_stats: Dictionary):	
@@ -216,9 +225,8 @@ func get_player_net_name(PID: int) -> String:
 	
 	var net_name = player.steam_stats["NAME"]
 	return net_name
+	
 func on_player_selected_card(PID: int):
-	
-	
 	player_order.remove_at(0)
 	players_complete += 1
 	

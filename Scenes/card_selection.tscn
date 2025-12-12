@@ -188,6 +188,7 @@ animation_player = NodePath("AnimationPlayer")
 display_text = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel")
 start_pos = Vector2(0, 20)
 x_sep = 500.0
+based_pulled_per_player = 8
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 anchors_preset = 15
