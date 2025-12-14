@@ -178,6 +178,7 @@ func update_team_standings():
 		
 @rpc("authority","call_local","reliable")
 func on_game_over():
+	
 	var buffer = GameAutoload.create_timer(round_end_buffer, true)
 	await buffer.timeout
 	

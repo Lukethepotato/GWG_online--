@@ -30,7 +30,7 @@ func _ready() -> void:
 
 	GameAutoload.game_started.connect(on_new_round)
 	GameAutoload.new_round.connect(on_new_round)
-	GameAutoload.round_end_initiated.connect(on_round_end_initiated)
+	GameAutoload.last_player_died.connect(on_round_end_initiated)
 	GameAutoload.game_state_changed.connect(on_game_state_change)
 	
 func change_health(victim_PID: int, persecutor_PID: int, damage: float, source: String = "", heal: bool = false, object_UID: int = -1):

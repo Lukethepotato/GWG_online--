@@ -2,13 +2,22 @@ extends Node2D
 
 @export var hitstop_man: HITSTOP_MAN
 @export var camera : CAMERA_MAN
+
+@export_group("Explo Settings")
+@export var explo_thres: Array[float]
 @export var explo_shake_levels: Array[float]
+@export var explo_stop_length_levs: Array[float]
+
+@export_group("Player Shot")
+@export var shot_thres: Array[float]
+@export var shot_stop_length_levs: Array[float]
+
 #@export var death_hitstop_length: float
 
 func _ready() -> void:
 	GameAutoload.player_shot.connect(on_player_shot)
 	GameAutoload.player_really_died.connect(on_player_died)
-	GameAutoload.round_end_initiated.connect(on_last_player_died)
+	GameAutoload.last_player_died.connect(on_last_player_died)
 	GameAutoload.explosion.connect(on_explosion)
 
 
@@ -18,24 +27,27 @@ func on_player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position
 		return
 		#if they die will do die cool effects not both
 	
-	var cool_input = damage * (speed / 75)
-	var cool_level: String = GameAutoload.get_cool_level(cool_input)
+	var input = damage * (speed / 75)
+	var level: int = GameAutoload.find_threshold_index(input, shot_thres)
 
-	match cool_level:
-		"COOL_1":
-			hitstop_man.start_slowmo(.05, .001)
-			#MPLogger.print_info("NET_COOL/LAME: cool level one happened")
-			
-		"COOL_2":
+	var hit_stop_length = shot_stop_length_levs[level]
+	hitstop_man.start_slowmo(hit_stop_length, .001)
+
+	MpLogger.print_info("NETWORK_OP: Shot reached level: " + str(level) + ", DAMAGE: " + str(damage) + ", SPEED: "+ str(speed))
+	match level:
+		0:
 			pass
 			
-		"COOL_3":
+		1:
 			pass
 			
-		"COOL_4":
+		2:
 			pass
 			
-		"COOL_5":
+		3:
+			pass
+			
+		4:
 			pass
 			
 	#MPLogger.print_info("NET_COOL/LAME: on player shot effects")
@@ -43,27 +55,33 @@ func on_player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position
 func on_explosion(owner_PID: int, damage: int, size: float, pos: Vector2):	
 	var player = GameAutoload.get_player_from_PID(owner_PID)
 	
-	var cool_input = damage * (size)
-	var cool_level: String = GameAutoload.get_cool_level(cool_input)
-
-	match cool_level:
-		"COOL_1":
-			var shake_amount = explo_shake_levels[0]
-			hitstop_man.start_slowmo(.075, .001)
-			camera.shake(pos, shake_amount)
+	var input = damage * (size)
+	var level: int = GameAutoload.find_threshold_index(input, explo_thres)
+	
+	var shake_amount = explo_shake_levels[level]
+	camera.shake(pos, shake_amount)
+			
+	var hit_stop_length = explo_stop_length_levs[level]
+	hitstop_man.start_slowmo(hit_stop_length, .001)
+	
+	MpLogger.print_info("NETWORK_OP: Explosion reached level: " + str(level) + ", DAMAGE: " + str(damage) + ", SIZE: "+ str(size))
+	
+	match level:
+		0:
+			pass
 			#MPLogger.print_info("NET_COOL/LAME: cool level one happened")
 			
-		"COOL_2":
-			var shake_amount = explo_shake_levels[1]
+		1:
+			pass
 			
-		"COOL_3":
-			var shake_amount = explo_shake_levels[2]
+		2:
+			pass
 			
-		"COOL_4":
-			var shake_amount = explo_shake_levels[3]
+		3:
+			pass
 			
-		"COOL_5":
-			var shake_amount = explo_shake_levels[4]
+		4:
+			pass
 	
 
 func on_player_died(PID: int):
@@ -73,6 +91,7 @@ func on_player_died(PID: int):
 	
 	hitstop_man.start_slowmo(.1, .001)
 	
-func on_last_player_died():
+func on_last_player_died(PID: int):
+	MpLogger.print_info("NETWORK_OP: player died effect apply")
 	hitstop_man.critical_impact()
 		

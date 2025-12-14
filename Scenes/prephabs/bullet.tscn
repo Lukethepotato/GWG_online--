@@ -606,10 +606,8 @@ min_overides = {
 [node name="Damage Boost FX" type="Node2D" parent="." node_paths=PackedStringArray("parent", "anim_player")]
 z_index = -3
 script = ExtResource("7_gsq24")
-nothing_thres = 4
-damage_thres = Array[int]([6, 8, 12])
 pitch_increase = 0.5
-animation_names = Array[String](["DamageBoost_1", "DamageBoost_2", "DamageBoost_3"])
+animation_names = Array[String](["", "DamageBoost_1", "DamageBoost_2", "DamageBoost_3"])
 parent = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 base_size_min = 0.1

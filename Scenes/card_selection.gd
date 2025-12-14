@@ -39,7 +39,7 @@ func server_selection_initilialize():
 	else:
 		MpLogger.print_important("CARD_SELECTION: card order set checkpoint timedout ):")
 	
-	summon_cards.rpc(randi() % 1000)
+	summon_cards.rpc(randi())
 	
 
 @rpc("authority","call_local","reliable")	
@@ -190,8 +190,11 @@ func get_cards_pulled_per_player() -> int:
 func get_random_card(seed: int) -> Card:
 	# Set the seed for deterministic randomness
 	seed(seed)
-	
 	var card_deck: Array[Card] = GameAutoload.all_cards.duplicate()
+	
+	if GameAutoload.debug_cards_overide.is_empty() == false:
+		card_deck = GameAutoload.debug_cards_overide.duplicate()
+		
 	var discard_pile: Array[Card] = GameAutoload.game_tree_node.discard_pile
 	
 	# used all cards reset discard pile
@@ -201,9 +204,6 @@ func get_random_card(seed: int) -> Card:
 		
 	var remaining_deck: Array[Card] = GameAutoload.remove_occurrences(card_deck, discard_pile)
 	
-	
-	if GameAutoload.debug_cards_overide.is_empty() == false:
-		card_deck =  GameAutoload.debug_cards_overide.duplicate()
 	
 	var random_index = randf_range(0, remaining_deck.size())
 	var card_resource: Card = remaining_deck[random_index].duplicate()

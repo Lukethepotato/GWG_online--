@@ -11,6 +11,13 @@ resource_local_to_scene = true
 script = ExtResource("2_k5br7")
 card_name = "Sniper Style"
 card_art = ExtResource("1_tvltn")
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
 negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
 "Damage": "",

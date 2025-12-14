@@ -19,7 +19,7 @@ signal explosion(owner_PID: int, damage: int, size: float, pos: Vector2)
 signal player_damaged(PID:int, damage: int)
 signal player_healed(PID:int, heal:int) 
 signal player_fell(PID: int, persecutor_PID: int, position: Vector2)
-signal round_end_initiated # called before buffer on last player died
+#signal round_end_initiated # called before buffer on last player died
 signal round_end(winner_team: int) #emmited after win screen instantiated
 signal new_round(new_map: map_class)
 signal load_initiated()
@@ -32,6 +32,8 @@ signal rematch_initiated(keep_perks: bool)
 var dead_players: Array[PLAYER]
 var alive_players: Array[PLAYER]
 
+# used to determine the damage levels that damage applys effects
+@export var damage_lev_thres: Array[int] # index 0 is the nothing thres
 @export var all_cards: Array[Card]
 
 @export var debug_cards_overide: Array[Card]
@@ -199,27 +201,36 @@ func generate_unique_id() -> int:
 	var timestamp = Time.get_ticks_msec()
 	# Combine timestamp with counter
 	return (timestamp * 10000 - randi() % 20) + _id_counter
-	
-func get_cool_level(input: float) -> String:
-	var cool_level_return: String
-	
-	if input < 25:
-		cool_level_return = "COOL_1"
 
-	elif input < 50:
-		cool_level_return= "COOL_2"
-		
-	elif input < 75:
-		cool_level_return= "COOL_3"
+func find_threshold_index(input_value: float, thresholds: Array) -> int:
+	# Handle edge cases
+	if thresholds.is_empty():
+		return -1
+	if input_value < thresholds[0]:
+		return 0
+	if input_value >= thresholds[-1]:
+		return thresholds.size() - 1
 	
-	elif input < 125:
-		cool_level_return= "COOL_4"
+	# Binary search for efficiency with large arrays
+	var left = 0
+	var right = thresholds.size() - 1
 	
-	else:
-		cool_level_return= "COOL_5"
-		
-	MpLogger.print_info("GAME_AUTO: cool input = " + str(input)+  " returned cool level = " + cool_level_return)
-	return cool_level_return
+	while left < right:
+		var mid = (left + right) / 2
+		if thresholds[mid] <= input_value:
+			left = mid + 1
+		else:
+			right = mid
+	
+	return left
+	
+#  usage example: 
+ #var damage_thresholds = [10.0, 25.0, 50.0, 100.0, 200.0]
+	#
+	#print(find_threshold_index(5.0, damage_thresholds))    # 0 (less than 10)
+	#print(find_threshold_index(15.0, damage_thresholds))   # 1 (between 10-25)
+	#print(find_threshold_index(75.0, damage_thresholds))   # 3 (between 50-100)
+	#print(find_threshold_index(250.0, damage_thresholds))  # 4 (greater than 200)
 		
 		
 	

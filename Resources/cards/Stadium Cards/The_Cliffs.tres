@@ -9,6 +9,13 @@ resource_local_to_scene = true
 script = ExtResource("2_eerym")
 card_name = "The Cliffs"
 card_art = ExtResource("1_w08mv")
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
 negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([])
 general_desc = "The next map up is The Cliffs. A small map surounded by cliffs and nothing to stop people from falling off."

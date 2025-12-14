@@ -85,12 +85,22 @@ process_mode = 3
 script = ExtResource("14_ewbju")
 hitstop_man = NodePath("../../../../hitstop man")
 camera = NodePath("../Camera2D")
+explo_thres = Array[float]([3.0, 5.0, 0.0, 0.0])
 explo_shake_levels = Array[float]([0.5, 1.0, 2.0, 5.0, 6.5])
+explo_stop_length_levs = Array[float]([0.0, 0.01, 0.05, 0.1, 0.2])
+shot_thres = Array[float]([11.0, 16.0, 21.0, 26.0, 35.0])
+shot_stop_length_levs = Array[float]([0.008, 0.01, 0.05, 0.08, 0.1])
 
 [node name="local lame operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("camera")]
 script = ExtResource("13_nb51f")
 camera = NodePath("../Camera2D")
 bullet_damage_damper = 6.0
+
+[node name="Control" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
 physics_interpolation_mode = 1
