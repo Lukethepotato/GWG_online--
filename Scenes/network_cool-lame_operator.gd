@@ -92,6 +92,6 @@ func on_player_died(PID: int):
 	hitstop_man.start_slowmo(.1, .001)
 	
 func on_last_player_died(PID: int):
-	MpLogger.print_info("NETWORK_OP: player died effect apply")
+	MPLogger.print_important("NETWORK_OP: player died effect apply")
 	hitstop_man.critical_impact()
 		

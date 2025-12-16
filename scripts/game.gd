@@ -256,7 +256,7 @@ func start_new_round():
 @rpc("call_local", "authority", "reliable")
 func start_card_selection():
 	if multiplayer.is_server():
-		CheckpointAutoload.create_checkpoint.rpc("CARD_SELEC_SPAWN", -1)
+		CheckpointAutoload.create_checkpoint("CARD_SELEC_SPAWN", -1)
 	
 	var card_selec: CARD_SELECTION = card_selection.instantiate()
 	add_child(card_selec)
