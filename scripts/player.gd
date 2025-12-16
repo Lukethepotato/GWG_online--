@@ -190,7 +190,6 @@ func on_synced_game_state_change(new_game_state: int, old_game_state: int):
 		GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY:
 			process_mode = Node.PROCESS_MODE_DISABLED
 			
-			
 		GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME:
 			$AnimatedSprite2D.material = $AnimatedSprite2D.material.duplicate()
 			$AnimatedSprite2D.material.set_shader_parameter("outline_color", get_tree().current_scene.teams[team_key_refrence]["TEAM_COLOR"])
@@ -373,6 +372,8 @@ func _on_exploded(victim_pid: int, explosion_stats, player_pos):
 func _detect_inputs():
 	if input_enabled == false:
 		return
+		
+	# make inputs detect diffrently base on state
 	
 	if Input.is_action_just_pressed("roll"):
 		start_roll(stats["PID"])
