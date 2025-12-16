@@ -9,6 +9,13 @@ resource_local_to_scene = true
 script = ExtResource("2_2o2c7")
 card_name = "Quicker Reload"
 card_art = ExtResource("1_r1ivh")
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
 negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
 "Reload Time": "-1.5s"

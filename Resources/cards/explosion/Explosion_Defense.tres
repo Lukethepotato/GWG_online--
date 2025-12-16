@@ -9,6 +9,13 @@ resource_local_to_scene = true
 script = ExtResource("3_25xbg")
 card_name = "Explosion Defense Up"
 card_art = ExtResource("1_uad8u")
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
 negitive_stats = Array[String](["Max Health"])
 stat_mods = Array[Dictionary]([{
 "Explosion Defense": "+2",

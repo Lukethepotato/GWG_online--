@@ -9,6 +9,13 @@ resource_local_to_scene = true
 script = ExtResource("2_0g43h")
 card_name = "Bouncy Bullets"
 card_art = ExtResource("1_xk4sn")
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
 negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
 "Bullet Bounces": "+2"

@@ -16,14 +16,18 @@ signal player_selected_card(PID: int)
 signal player_order_set
 
 func _ready() -> void:
+	player_selected_card.connect(on_player_selected_card)
+	display_text.hide()
+	hide()
+	await get_tree().process_frame
+	show()
+	
 	#var game_tree = GameAutoload.game_tree_node
 	#game_tree.change_game_state(GAME.SYNCED_GAME_STATE.CARD_SELECTION)
 	
 	#this done in Game script 
 	
 	
-	player_selected_card.connect(on_player_selected_card)
-	display_text.hide()
 	#emmited from prephab
 
 # called after everyone spawn selection screen
@@ -90,6 +94,8 @@ func receive_player_order(player_order_set: Array):
 	
 @rpc("authority","call_local","reliable")
 func summon_cards(seed: int):
+	if animation_player.is_playing():
+		await animation_player.animation_finished
 	var index: int = 0
 	var cards_pulled_per_player = get_cards_pulled_per_player()
 	for PID in player_order:

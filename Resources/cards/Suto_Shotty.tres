@@ -9,6 +9,13 @@ resource_local_to_scene = true
 script = ExtResource("4_yg332")
 card_name = "Suto Shotty"
 card_art = ExtResource("2_l2rkl")
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
 negitive_stats = Array[String](["Chamber Size", "Spread"])
 stat_mods = Array[Dictionary]([{
 "Chamber Size": "-2",

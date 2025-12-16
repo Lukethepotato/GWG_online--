@@ -54,7 +54,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(-669.6, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -182,6 +182,7 @@ _data = {
 
 [node name="Card Selection" type="CanvasLayer" node_paths=PackedStringArray("animation_player", "display_text")]
 layer = 3
+visible = false
 script = ExtResource("1_fitbn")
 card_prephab = ExtResource("2_mmoc0")
 animation_player = NodePath("AnimationPlayer")
@@ -206,7 +207,7 @@ transparent_bg = true
 handle_input_locally = false
 snap_2d_transforms_to_pixel = true
 size = Vector2i(640, 360)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
 layout_mode = 3
@@ -220,7 +221,8 @@ metadata/_edit_use_anchors_ = true
 [node name="Panel" type="Panel" parent="SubViewportContainer/SubViewport/Control"]
 material = SubResource("ShaderMaterial_26osq")
 layout_mode = 0
-offset_right = 643.0
+offset_left = -669.6
+offset_right = -26.6
 offset_bottom = 360.0
 pivot_offset = Vector2(304.04, 171.94)
 

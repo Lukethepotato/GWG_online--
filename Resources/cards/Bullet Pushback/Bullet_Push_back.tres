@@ -9,6 +9,13 @@ resource_local_to_scene = true
 script = ExtResource("2_8mku1")
 card_name = "Mr Bullet Push"
 card_art = ExtResource("1_6aruk")
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
 negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
 "Bullet Push Back": "a lot"

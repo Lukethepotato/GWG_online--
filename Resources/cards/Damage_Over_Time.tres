@@ -9,6 +9,13 @@ resource_local_to_scene = true
 script = ExtResource("2_2cv1t")
 card_name = "Damage Over Time"
 card_art = ExtResource("1_iih1c")
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
 negitive_stats = Array[String](["Starting Damage"])
 stat_mods = Array[Dictionary]([{
 "Damage Over Time": "+1 per s",
