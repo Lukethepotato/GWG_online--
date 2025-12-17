@@ -8,6 +8,10 @@ class_name Card
 @export var card_amps : Dictionary = {
 	"FREE": false,
 	"GRAIL": {"LEVEL": -1},
+	
+	#IDEAS:
+	# "RANDOMIZED": false,
+	# "POSITIVITY": false, # removes negitives
 }
 
 # stuff like the stackable badge and not stackable badge

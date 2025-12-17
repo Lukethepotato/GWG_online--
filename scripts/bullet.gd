@@ -200,8 +200,8 @@ func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO):
 		"PLAYER":
 			break_particles._continue_bullet_momentum(stats["SPEED"], rotation)
 			
-	GameAutoload.game_viewport.add_child(break_particles)
-	queue_free()
+	GameAutoload.game_viewport.call_deferred("add_child", break_particles)
+	call_deferred("queue_free")
 
 func _fake_destroy_bullet(sender: String):
 	_destroy_bullet(sender, Vector2.ZERO)

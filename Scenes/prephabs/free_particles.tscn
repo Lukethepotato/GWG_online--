@@ -1,0 +1,121 @@
+[gd_scene load_steps=10 format=3 uid="uid://bw0fa36ji8dqg"]
+
+[ext_resource type="Script" uid="uid://bh57uy851broj" path="res://scripts/Particle.gd" id="1_t1tn4"]
+[ext_resource type="Texture2D" uid="uid://bphe6wccpj3ic" path="res://art/money sprite sheet.png" id="2_f31lj"]
+[ext_resource type="Texture2D" uid="uid://b3w2dbqt3abww" path="res://art/white_circle_human.png" id="3_qrhrf"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cmpvw"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_plkvj"]
+offsets = PackedFloat32Array(0, 0.171123, 0.318182, 0.818182, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Curve" id="Curve_gnssr"]
+_data = [Vector2(0.115, 1), 0.0, 0.0, 0, 0, Vector2(0.63, 0.311838), -2.95739, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Animation" id="Animation_t1tn4"]
+resource_name = "start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("money signs:scale_amount_max")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.533333),
+"transitions": PackedFloat32Array(0.143587, 1),
+"update": 0,
+"values": [0.0, 1.2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("smoke:scale_amount_max")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.51),
+"transitions": PackedFloat32Array(0.143587, 0.143587, 1),
+"update": 0,
+"values": [0.0, 0.1, 0.07]
+}
+
+[sub_resource type="Animation" id="Animation_f31lj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("money signs:scale_amount_max")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("smoke:scale_amount_max")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.07]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qrhrf"]
+_data = {
+&"RESET": SubResource("Animation_f31lj"),
+&"start": SubResource("Animation_t1tn4")
+}
+
+[node name="FREE Particles" type="Node2D"]
+z_index = -1
+script = ExtResource("1_t1tn4")
+
+[node name="money signs" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_cmpvw")
+position = Vector2(61, 78)
+amount = 16
+texture = ExtResource("2_f31lj")
+lifetime = 2.0
+randomness = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -50.52)
+initial_velocity_min = 19.9
+initial_velocity_max = 67.29
+damping_min = 9.005
+damping_max = 18.232
+scale_amount_min = 0.0
+scale_amount_max = 1.2
+color_ramp = SubResource("Gradient_plkvj")
+anim_offset_max = 1.0
+
+[node name="smoke" type="CPUParticles2D" parent="."]
+position = Vector2(66, 88)
+amount = 16
+texture = ExtResource("3_qrhrf")
+direction = Vector2(0, -1)
+spread = 39.25
+gravity = Vector2(0, -50)
+initial_velocity_min = 75.83
+initial_velocity_max = 142.18
+scale_amount_min = 0.0
+scale_amount_max = 0.07
+scale_amount_curve = SubResource("Curve_gnssr")
+color = Color(7.76108e-07, 0.289111, 0.0627531, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_qrhrf")
+}

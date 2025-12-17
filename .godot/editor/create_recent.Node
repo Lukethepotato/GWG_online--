@@ -1,8 +1,10 @@
 Control
+AnimationPlayer
+Marker2D
+CPUParticles2D
+Node2D
 CollisionPolygon2D
 Polygon2D
-Marker2D
-Node2D
 Area2D
 TextureRect
 ColorRect
@@ -10,6 +12,3 @@ Parallax2D
 FALL_COLL_SCRIPT
 Sprite2D
 Panel
-TileMapLayer
-CollisionShape2D
-StaticBody2D

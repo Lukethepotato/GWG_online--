@@ -180,13 +180,15 @@ _data = {
 &"intro": SubResource("Animation_8sp6f")
 }
 
-[node name="Card Selection" type="CanvasLayer" node_paths=PackedStringArray("animation_player", "display_text")]
+[node name="Card Selection" type="CanvasLayer" node_paths=PackedStringArray("animation_player", "display_text", "cards_container", "outside_container")]
 layer = 3
 visible = false
 script = ExtResource("1_fitbn")
 card_prephab = ExtResource("2_mmoc0")
 animation_player = NodePath("AnimationPlayer")
 display_text = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel")
+cards_container = NodePath("SubViewportContainer/SubViewport/cards container")
+outside_container = NodePath("SubViewportContainer/SubViewport/Control")
 start_pos = Vector2(0, 20)
 x_sep = 500.0
 based_pulled_per_player = 8
@@ -240,6 +242,12 @@ text = "Jesus's turn"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="cards container" type="Control" parent="SubViewportContainer/SubViewport"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(-32, 325)

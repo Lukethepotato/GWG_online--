@@ -4,6 +4,7 @@ class_name CARD_PREPHAB
 @export var card_button: CARD_BUTTON
 @export var desc_text: RichTextLabel
 @export var control_ref: Control
+@export var free_particles: PackedScene
 
 var card_selection_ref: CARD_SELECTION
 var card_resource: Card 
@@ -33,6 +34,12 @@ func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELE
 	
 	tween_to_pos(target_pos)
 	card_button.card_selection_ref = card_selection_ref
+	
+	# when done amps added in summon cards
+	# so could wait a bit then call this
+	# to get that baltro feel of the tad late animation
+	
+	apply_amp_effects()
 	
 func format_text():
 	if not card_resource:
@@ -93,7 +100,10 @@ func apply_amp_effects():
 				var is_free: bool = card_resource.card_amps[key]
 				if is_free == false:
 					continue
-				# intiate smoke particles behind card
+				
+				var particles: PARTICLE_CLASS = free_particles.instantiate()
+				add_child(particles)
+				
 				# add tool tip prob
 				
 			"GRAIL":
@@ -151,9 +161,13 @@ func on_card_selected():
 	else:
 		var team_id = PersonalAutoload.governed_player.team_key_refrence
 		initiate_stadium.rpc(team_id)
-		
+	
+	var card_index: int = GameAutoload.all_cards.find(card_resource)	
+	
 	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID)
-	selected_card = true
+	
+	if card_resource.card_amps["FREE"] == false:
+		selected_card = true
 	
 @rpc("call_local","reliable","any_peer")
 func add_card_perks(PID: int):
@@ -185,10 +199,19 @@ func initiate_stadium(selector_team_id: int):
 		GameAutoload.game_tree_node.upcoming_stadium_selectors_teams.push_front(selector_team_id)
 
 @rpc("call_local", "reliable","any_peer")		
-func card_selected_network_wide(PID:int,selected_UID: int):
+func card_selected_network_wide(PID:int, selected_UID: int):
 	if UID != selected_UID:
 		return
-	card_selection_ref.player_selected_card.emit(PID)
+		
+	#var card_selected: Card = GameAutoload.all_cardsp[card_index]
+	
+	reparent(card_selection_ref.outside_container, true)
+	# this is so when the player chooses a free card
+	# i can check if theres cards left in container correctly
+	
+	var card_index = get_card_index()
+	
+	card_selection_ref.player_selected_card.emit(PID, card_index)
 	var tween = create_tween()
 	tween.tween_property(self, "position:y", 500, 0.35)\
 		.set_trans(Tween.TRANS_BACK)\
@@ -196,6 +219,16 @@ func card_selected_network_wide(PID:int,selected_UID: int):
 		
 	await tween.finished
 	queue_free()		
+	
+func get_card_index() -> int:
+	var index: int = 0
+
+	for card: Card in GameAutoload.all_cards:
+		if card.card_name == card_resource.card_name:
+			break
+		index += 1
+		
+	return index
 	
 func tween_to_pos(target_pos: Vector2):
 	position.x = -200

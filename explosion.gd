@@ -83,7 +83,7 @@ func initilize(owner_PID :int, _explo_stats: Dictionary = {},  _explo_delay: flo
 	scale *= stats["SIZE"]
 	
 	if explo_delay > .05:
-		warn_zone = zone_draw.add_from_collision_shape(collider)
+		warn_zone = zone_draw.add_from_collision_shape(collider, explo_delay + coll_hold)
 	else:
 		explo_delay = 0
 		
@@ -111,9 +111,6 @@ func enable_explosion():
 		
 	var coll_hold_timer = GameAutoload.create_timer(coll_hold, true)
 	await coll_hold_timer.timeout
-	
-	if warn_zone != null:
-		zone_draw.clear_all_zones()
 	
 	collider.disabled = true  # Changed: should be true to disable after explosion
 	

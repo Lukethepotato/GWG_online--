@@ -90,11 +90,29 @@ func _on_button_exit(_UID):
 func _process(delta):
 	if card_selection_ref == null: 
 		return 
-	if card_selection_ref.player_order.get(0)!= null:
-		if  card_selection_ref.player_order[0] == multiplayer.get_unique_id() && hovering:
-			mouse_pos = get_global_mouse_position()
-			send_mouse_pos.rpc(mouse_pos)
+		
+	if card_selection_ref.player_order.is_empty():
+		return 
+		
+	if  card_selection_ref.player_order[0] == multiplayer.get_unique_id() && hovering:
+		mouse_pos = get_global_mouse_position()
+		send_mouse_pos.rpc(mouse_pos)
 	manage_card_shader()
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 			
 
 func manage_card_shader():

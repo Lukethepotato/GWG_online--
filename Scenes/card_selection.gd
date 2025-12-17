@@ -4,6 +4,9 @@ class_name CARD_SELECTION
 @export var card_prephab: PackedScene
 @export var animation_player: AnimationPlayer
 @export var display_text: RichTextLabel
+@export var cards_container: Control
+# where the cards are put once their selected
+@export var outside_container: Control
 
 @export_group("Card Positioning")
 @export var start_pos: Vector2
@@ -12,7 +15,7 @@ class_name CARD_SELECTION
 @export var based_pulled_per_player: int = 3
 var player_order: Array
 var players_complete: int = 0
-signal player_selected_card(PID: int)
+signal player_selected_card(PID: int, card_index: int)
 signal player_order_set
 
 func _ready() -> void:
@@ -105,11 +108,15 @@ func summon_cards(seed: int):
 			var card_resource = get_random_card(seed + index)
 			
 			var card: CARD_PREPHAB = card_prephab.instantiate()
-			$SubViewportContainer/SubViewport/Control.add_child(card)
+			cards_container.add_child(card)
 			
 			var card_count = cards_pulled_per_player * player_order.size()
 			var target_pos_x = start_pos.x + (x_sep / card_count) * index
 			var target_pos = Vector2(target_pos_x,  start_pos.y)
+			
+			# maybe roll for card amps and if it hits apply here (using seed and index)
+			# probbally not physically but like it calls the function from here
+			
 			card.initialize(card_resource, target_pos, self, (seed + index))
 			
 			index += 1
@@ -232,7 +239,21 @@ func get_player_net_name(PID: int) -> String:
 	var net_name = player.steam_stats["NAME"]
 	return net_name
 	
-func on_player_selected_card(PID: int):
+func on_player_selected_card(PID: int, card_index: int):
+	var card_chosen: Card = GameAutoload.all_cards[card_index]
+	var card_name: String = card_chosen.card_name
+	
+	MpLogger.print_important("CARD_SELECTION: player: "+ str(PID)+ " selected the card ("+ card_name+ ")")
+	
+	
+	if card_chosen.card_amps["FREE"]:
+		MpLogger.print_important("CARD_SELECTION: player: "+ str(PID)+ " selected a FREE card!")
+		if cards_container.get_child_count() > 0:
+			return
+		# no need to continue player order
+		# since they gonna select again
+		# (just as long as their are cards to pick)
+	
 	player_order.remove_at(0)
 	players_complete += 1
 	

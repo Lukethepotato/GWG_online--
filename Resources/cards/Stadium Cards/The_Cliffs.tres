@@ -10,7 +10,7 @@ script = ExtResource("2_eerym")
 card_name = "The Cliffs"
 card_art = ExtResource("1_w08mv")
 card_amps = {
-"FREE": false,
+"FREE": true,
 "GRAIL": {
 "LEVEL": -1
 }

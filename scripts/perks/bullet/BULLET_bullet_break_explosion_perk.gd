@@ -26,13 +26,13 @@ func on_break():
 	explo_stats["DAMAGE"] *= stacks
 	explo_stats["PUSH_BACK"] *= stacks
 	
-	var bullet_size_add = (bullet_stats["SIZE"] -1) / bullet_size_limiter
-	if bullet_size_add < 1:
-		bullet_size_add = 1
-		
-	explo_stats["SIZE"] += (bullet_size_add)
+	#var bullet_size_add = (bullet_stats["SIZE"] -1) / bullet_size_limiter
+	#if bullet_size_add < 1:
+		#bullet_size_add = 1
+		#
+	#explo_stats["SIZE"] += (bullet_size_add)
 	# if just got the stats here in case i wanna do sum wit it later
 	
 	explo.initilize(owner_PID, explo_stats)
-	GameAutoload.game_viewport.add_child(explo)
+	GameAutoload.game_viewport.call_deferred("add_child", explo)
 	explo.global_position = parent_ref.global_position

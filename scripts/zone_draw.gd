@@ -26,6 +26,9 @@ class DangerZone:
 @export var default_remove_duration: float = 0.2
 @export var default_color: Color = Color(1.0, 0.0, 0.0, 0.5)  # Red semi-transparent
 @export var default_line_width: float = 3.0
+@export var default_warning_time: float = 0.5  # Time before attack when zone turns red
+@export var warning_color: Color = Color.WHITE  # Color during warning phase
+@export var antialiased: bool = false  # Disable for crisp pixel-perfect lines
 
 #amount radius is over by
 @export var hit_box_kindnes: float = 2
@@ -76,17 +79,25 @@ func _draw():
 			"polygon":
 				_draw_polygon_zone(zone)
 
+func _get_adjusted_line_width(base_width: float) -> float:
+	# Compensate for parent scale to keep line width consistent
+	var parent_scale = get_parent().global_scale if get_parent() else Vector2.ONE
+	var avg_scale = (parent_scale.x + parent_scale.y) / 2.0
+	return base_width / avg_scale if avg_scale > 0.0 else base_width
+
 func _draw_circle_zone(zone: DangerZone):
 	var radius = (zone.size.x * zone.current_scale)
-	draw_arc(zone.local_position, radius, 0, TAU, 32, zone.color, zone.line_width, true)
+	var adjusted_width = _get_adjusted_line_width(zone.line_width)
+	draw_arc(zone.local_position, radius, 0, TAU, 32, zone.color, adjusted_width, antialiased)
 
 func _draw_rectangle_zone(zone: DangerZone):
 	var half_size = zone.size * zone.current_scale * 0.5
 	var rect = Rect2(-half_size, zone.size * zone.current_scale)
+	var adjusted_width = _get_adjusted_line_width(zone.line_width)
 	
 	# Apply rotation
 	draw_set_transform(zone.local_position, zone.rotation, Vector2.ONE)
-	draw_rect(rect, zone.color, false, zone.line_width)
+	draw_rect(rect, zone.color, false, adjusted_width)
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 
 func _draw_polygon_zone(zone: DangerZone):
@@ -98,10 +109,12 @@ func _draw_polygon_zone(zone: DangerZone):
 	for point in zone.polygon_points:
 		scaled_points.append(zone.local_position + (point * zone.current_scale))
 	
+	var adjusted_width = _get_adjusted_line_width(zone.line_width)
+	
 	# Draw polygon outline
 	for i in range(scaled_points.size()):
 		var next_i = (i + 1) % scaled_points.size()
-		draw_line(scaled_points[i], scaled_points[next_i], zone.color, zone.line_width, true)
+		draw_line(scaled_points[i], scaled_points[next_i], zone.color, adjusted_width, antialiased)
 
 # Convert position based on mode
 func _convert_position(pos: Vector2) -> Vector2:
@@ -113,13 +126,13 @@ func _convert_position(pos: Vector2) -> Vector2:
 # ========== PUBLIC FUNCTIONS ==========
 
 # Draw a circle danger zone
-func add_circle(pos: Vector2, radius: float, color: Color = default_color, line_width: float = default_line_width, lifetime: float = -1.0, spawn_duration: float = -1.0) -> int:
+func add_circle(pos: Vector2, radius: float, lifetime: float, color: Color = default_color, line_width: float = default_line_width, spawn_duration: float = -1.0) -> int:
 	var zone = DangerZone.new()
 	zone.shape_type = "circle"
 	zone.local_position = _convert_position(pos)
 	zone.size = Vector2(radius, radius)
 	zone.rotation = 0.0
-	zone.color = color
+	zone.color = warning_color if default_warning_time > 0 else color
 	zone.line_width = line_width
 	zone.lifetime = lifetime
 	zone.current_scale = 0.0
@@ -132,16 +145,20 @@ func add_circle(pos: Vector2, radius: float, color: Color = default_color, line_
 	var tween = create_tween()
 	tween.tween_property(zone, "current_scale", 1.0, tween_time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	
+	# Schedule color change if warning time is set
+	if default_warning_time > 0:
+		_schedule_warning_transition(zone_index, color, default_warning_time)
+	
 	return zone_index
 
 # Draw a rectangle danger zone
-func add_rectangle(pos: Vector2, size: Vector2, rotation_deg: float = 0.0, color: Color = default_color, line_width: float = default_line_width, lifetime: float = -1.0, spawn_duration: float = -1.0) -> int:
+func add_rectangle(pos: Vector2, size: Vector2, lifetime: float, rotation_deg: float = 0.0, color: Color = default_color, line_width: float = default_line_width, spawn_duration: float = -1.0) -> int:
 	var zone = DangerZone.new()
 	zone.shape_type = "rectangle"
 	zone.local_position = _convert_position(pos)
 	zone.size = size
 	zone.rotation = deg_to_rad(rotation_deg)
-	zone.color = color
+	zone.color = warning_color if default_warning_time > 0 else color
 	zone.line_width = line_width
 	zone.lifetime = lifetime
 	zone.current_scale = 0.0
@@ -154,14 +171,25 @@ func add_rectangle(pos: Vector2, size: Vector2, rotation_deg: float = 0.0, color
 	var tween = create_tween()
 	tween.tween_property(zone, "current_scale", 1.0, tween_time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	
+	# Schedule color change if warning time is set
+	if default_warning_time > 0:
+		_schedule_warning_transition(zone_index, color, default_warning_time)
+	
 	return zone_index
 
 # Draw a square danger zone (convenience function)
-func add_square(pos: Vector2, size: float, rotation_deg: float = 0.0, color: Color = default_color, line_width: float = default_line_width, lifetime: float = -1.0, spawn_duration: float = -1.0) -> int:
-	return add_rectangle(pos, Vector2(size, size), rotation_deg, color, line_width, lifetime, spawn_duration)
+func add_square(pos: Vector2, size: float, lifetime: float, rotation_deg: float = 0.0, color: Color = default_color, line_width: float = default_line_width, spawn_duration: float = -1.0) -> int:
+	return add_rectangle(pos, Vector2(size, size), lifetime, rotation_deg, color, line_width, spawn_duration)
+
+# Helper function to schedule warning color transition
+func _schedule_warning_transition(zone_index: int, final_color: Color, warning_time: float):
+	await get_tree().create_timer(warning_time).timeout
+	
+	if zone_index >= 0 and zone_index < active_zones.size():
+		set_zone_color(zone_index, final_color, 0.1)  # Quick transition to danger color
 
 # Draw from a CollisionShape2D
-func add_from_collision_shape(collision_shape: CollisionShape2D, color: Color = default_color, line_width: float = default_line_width, lifetime: float = -1.0, spawn_duration: float = -1.0) -> int:
+func add_from_collision_shape(collision_shape: CollisionShape2D, lifetime: float, color: Color = default_color, line_width: float = default_line_width, spawn_duration: float = -1.0) -> int:
 	if not collision_shape or not collision_shape.shape:
 		push_error("Invalid collision shape")
 		return -1
@@ -171,26 +199,26 @@ func add_from_collision_shape(collision_shape: CollisionShape2D, color: Color = 
 	var rotation_deg = rad_to_deg(collision_shape.global_rotation)
 	
 	if shape is CircleShape2D:
-		return add_circle(pos, shape.radius, color, line_width, lifetime, spawn_duration)
+		return add_circle(pos, shape.radius, lifetime, color, line_width, spawn_duration)
 	
 	elif shape is RectangleShape2D:
-		return add_rectangle(pos, shape.size, rotation_deg, color, line_width, lifetime, spawn_duration)
+		return add_rectangle(pos, shape.size, lifetime, rotation_deg, color, line_width, spawn_duration)
 	
 	elif shape is CapsuleShape2D:
 		# Draw as rectangle with rounded ends
 		var size = Vector2(shape.radius * 2, shape.height)
-		return add_rectangle(pos, size, rotation_deg, color, line_width, lifetime, spawn_duration)
+		return add_rectangle(pos, size, lifetime, rotation_deg, color, line_width, spawn_duration)
 	
 	elif shape is ConvexPolygonShape2D or shape is ConcavePolygonShape2D:
 		var points = shape.points if shape is ConvexPolygonShape2D else shape.segments
-		return add_polygon(pos, points, color, line_width, lifetime, spawn_duration)
+		return add_polygon(pos, points, lifetime, color, line_width, spawn_duration)
 	
 	else:
 		push_error("Unsupported collision shape type: " + str(shape.get_class()))
 		return -1
 
 # Draw a custom polygon
-func add_polygon(pos: Vector2, points: PackedVector2Array, color: Color = default_color, line_width: float = default_line_width, lifetime: float = -1.0, spawn_duration: float = -1.0) -> int:
+func add_polygon(pos: Vector2, points: PackedVector2Array, lifetime: float, color: Color = default_color, line_width: float = default_line_width, spawn_duration: float = -1.0) -> int:
 	if points.size() < 3:
 		push_error("Polygon needs at least 3 points")
 		return -1
@@ -200,7 +228,7 @@ func add_polygon(pos: Vector2, points: PackedVector2Array, color: Color = defaul
 	zone.local_position = _convert_position(pos)
 	zone.polygon_points = points
 	zone.rotation = 0.0
-	zone.color = color
+	zone.color = warning_color if default_warning_time > 0 else color
 	zone.line_width = line_width
 	zone.lifetime = lifetime
 	zone.current_scale = 0.0
@@ -212,6 +240,10 @@ func add_polygon(pos: Vector2, points: PackedVector2Array, color: Color = defaul
 	var tween_time = spawn_duration if spawn_duration > 0 else default_spawn_duration
 	var tween = create_tween()
 	tween.tween_property(zone, "current_scale", 1.0, tween_time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	
+	# Schedule color change if warning time is set
+	if default_warning_time > 0:
+		_schedule_warning_transition(zone_index, color, default_warning_time)
 	
 	return zone_index
 

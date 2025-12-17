@@ -60,9 +60,10 @@ func on_explosion(owner_PID: int, damage: int, size: float, pos: Vector2):
 	
 	var shake_amount = explo_shake_levels[level]
 	camera.shake(pos, shake_amount)
-			
+		
 	var hit_stop_length = explo_stop_length_levs[level]
-	hitstop_man.start_slowmo(hit_stop_length, .001)
+	if hit_stop_length > 0:
+		hitstop_man.start_slowmo(hit_stop_length, .001)
 	
 	MpLogger.print_info("NETWORK_OP: Explosion reached level: " + str(level) + ", DAMAGE: " + str(damage) + ", SIZE: "+ str(size))
 	
