@@ -252,7 +252,7 @@ func multiply_cpu_scale_curve(particle: CPUParticles2D, multiplier: float):
 func multiply_gpu_scale_curve(particle: GPUParticles2D, multiplier: float):
 	if particle.process_material == null:
 		return
-	
+
 	var material = particle.process_material
 	
 	# GPU particles use scale_curve in ParticleProcessMaterial

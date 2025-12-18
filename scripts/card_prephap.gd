@@ -6,12 +6,23 @@ class_name CARD_PREPHAB
 @export var control_ref: Control
 @export var free_particles: PackedScene
 
+@export_group("Badge Settings")
+@export var badge_orgin_pos: Vector2
+@export var badge_y_offset: float
+@export var max_badges: int = 4
+@export var all_tool_tip_buttons: Dictionary = {
+	"FREE": null,
+	"GRAIL": null,
+}
+
 var card_selection_ref: CARD_SELECTION
 var card_resource: Card 
 var tween_finished: bool = false
 
 # doesnt count free cards like stadiums
 var selected_card= false
+var last_badge_pos: Vector2
+var active_badge_count: int =0
 
 var UID: int
 
@@ -32,6 +43,7 @@ func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELE
 	
 	display_desc(UID, false)
 	
+	apply_internal_badges()
 	tween_to_pos(target_pos)
 	card_button.card_selection_ref = card_selection_ref
 	
@@ -104,7 +116,10 @@ func apply_amp_effects():
 				var particles: PARTICLE_CLASS = free_particles.instantiate()
 				add_child(particles)
 				
-				# add tool tip prob
+				var badge_prephab = all_tool_tip_buttons["FREE"]
+				apply_specific_badge(badge_prephab)
+				
+				# add absolum tool tip as well here
 				
 			"GRAIL":
 				var grail_level: int = card_resource.card_amps[key]["LEVEL"]
@@ -118,7 +133,40 @@ func apply_amp_effects():
 				# and stacks
 				
 				# make sure only done once though
+	
 				
+				
+func apply_internal_badges():
+	last_badge_pos = badge_orgin_pos
+	
+	for _badge in card_resource.badges:
+		var badge: TOOL_TIP_BUTTON = _badge.instantiate()
+		add_child(badge)
+		
+		var _badge_y_offset = 0
+		if active_badge_count > 0:
+			_badge_y_offset = badge_y_offset
+			
+		var y_pos = last_badge_pos.y + _badge_y_offset
+		badge.position = Vector2(badge_orgin_pos.x, y_pos)
+		last_badge_pos = badge.position
+		
+		active_badge_count += 1
+		
+		if active_badge_count >= max_badges:
+			break
+			
+func apply_specific_badge(_badge: PackedScene):
+	if active_badge_count < max_badges:
+		var badge: TOOL_TIP_BUTTON = _badge.instantiate()
+		add_child(badge)
+		
+		var y_pos = last_badge_pos.y + (badge_y_offset)
+		badge.position = Vector2(badge_orgin_pos.x, y_pos)
+		last_badge_pos = badge.position
+		
+		active_badge_count += 1
+	
 
 func on_card_hover():
 	if card_selection_ref.player_order.size()<= 0:
@@ -142,7 +190,7 @@ func display_desc(_UID: int,display: bool):
 		control_ref.visible = display
 
 func on_card_selected():
-	if card_selection_ref.player_order[0] == null:
+	if card_selection_ref.player_order.is_empty():
 		return
 		
 	if tween_finished == false:
@@ -218,7 +266,7 @@ func card_selected_network_wide(PID:int, selected_UID: int):
 		.set_ease(Tween.EASE_OUT)
 		
 	await tween.finished
-	queue_free()		
+	call_deferred("queue_free")	
 	
 func get_card_index() -> int:
 	var index: int = 0

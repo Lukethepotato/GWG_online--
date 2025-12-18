@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://btiqnfc6ment2"]
+
+[ext_resource type="Script" uid="uid://bolp7cat10u3d" path="res://Scenes/prephabs/tool_tip_buttons/tool_tip_button.gd" id="1_q5sts"]
+[ext_resource type="Resource" uid="uid://dgcq2axe4b3gj" path="res://Resources/tool_tips/FREE_tool_tip.tres" id="2_lcyjc"]
+
+[node name="ToolTipButton" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_q5sts")
+tool_tip_resource = ExtResource("2_lcyjc")
+use_sfx = false

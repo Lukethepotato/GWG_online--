@@ -25,6 +25,7 @@ func _set_gen_settings():
 
 func _continue_bullet_momentum(bullet_speed: float, bullet_direction: float):
 	var spread = momentum_spread / (bullet_speed / speed_damp)
+	
 	set_spread("CPU",spread)
 	set_node_direction( bullet_direction)
 	var mult_speed = bullet_speed / 2

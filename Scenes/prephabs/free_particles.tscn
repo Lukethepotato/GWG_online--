@@ -18,33 +18,6 @@ colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 
 _data = [Vector2(0.115, 1), 0.0, 0.0, 0, 0, Vector2(0.63, 0.311838), -2.95739, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="Animation" id="Animation_t1tn4"]
-resource_name = "start"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("money signs:scale_amount_max")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.533333),
-"transitions": PackedFloat32Array(0.143587, 1),
-"update": 0,
-"values": [0.0, 1.2]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("smoke:scale_amount_max")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.51),
-"transitions": PackedFloat32Array(0.143587, 0.143587, 1),
-"update": 0,
-"values": [0.0, 0.1, 0.07]
-}
-
 [sub_resource type="Animation" id="Animation_f31lj"]
 length = 0.001
 tracks/0/type = "value"
@@ -72,15 +45,43 @@ tracks/1/keys = {
 "values": [0.07]
 }
 
+[sub_resource type="Animation" id="Animation_t1tn4"]
+resource_name = "start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("money signs:scale_amount_max")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.533333),
+"transitions": PackedFloat32Array(0.143587, 1),
+"update": 0,
+"values": [0.0, 1.2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("smoke:scale_amount_max")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.51),
+"transitions": PackedFloat32Array(0.143587, 0.143587, 1),
+"update": 0,
+"values": [0.0, 0.1, 0.07]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qrhrf"]
 _data = {
 &"RESET": SubResource("Animation_f31lj"),
 &"start": SubResource("Animation_t1tn4")
 }
 
-[node name="FREE Particles" type="Node2D"]
+[node name="FREE Particles" type="Node2D" node_paths=PackedStringArray("all_CPU_particles")]
 z_index = -1
 script = ExtResource("1_t1tn4")
+all_CPU_particles = [NodePath("money signs"), NodePath("smoke")]
 
 [node name="money signs" type="CPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_cmpvw")

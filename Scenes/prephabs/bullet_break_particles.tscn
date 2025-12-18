@@ -15,9 +15,9 @@ colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 0.764706)
 z_index = 2
 y_sort_enabled = true
 script = ExtResource("1_l6j1n")
-momentum_spread = 125.0
-speed_damp = 100.0
-velocity_sep = 4.0
+momentum_spread = 95.0
+speed_damp = 115.0
+velocity_sep = 6.0
 all_CPU_particles = [NodePath("smoke"), NodePath("red")]
 
 [node name="smoke" type="CPUParticles2D" parent="."]

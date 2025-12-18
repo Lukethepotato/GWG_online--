@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TOOL_TIP" load_steps=3 format=3 uid="uid://dgcq2axe4b3gj"]
+
+[ext_resource type="Script" uid="uid://dhi7o0rrnc7gk" path="res://Resources/tool_tips/tool_tip.gd" id="1_lrn2l"]
+[ext_resource type="Texture2D" uid="uid://cmkpldpimcklt" path="res://art/FREE_badge.png" id="1_x0yds"]
+
+[resource]
+script = ExtResource("1_lrn2l")
+icon = ExtResource("1_x0yds")
+title = "FREE!!"
+description = "This card is free so feel FREE to select another after pick this one"
+title_effects = 1
+title_color = Color(0, 0.767879, 0.219353, 1)
+metadata/_custom_type_script = "uid://dhi7o0rrnc7gk"

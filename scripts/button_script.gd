@@ -4,6 +4,7 @@ class_name BUTTON_CLASS
 @export var hover_scale: float = 1.1
 @export var hover_color: Color = Color(1.2, 1.2, 1.2)
 
+@export var use_sfx: bool = true
 @export var hover_sfx: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.UI_SCROLL
 @export var click_sfx: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.UI_CLICK
 
@@ -23,12 +24,14 @@ func _ready():
 
 # Virtual function - override in child scripts
 func _on_button_pressed():
-	AudioParent.SFX_man.create_audio(click_sfx)
+	if use_sfx:
+		AudioParent.SFX_man.create_audio(click_sfx)
 
 # Virtual function - override in child scripts (has default behavior)
 func _on_button_hover():
 	hovering = true
-	AudioParent.SFX_man.create_audio(hover_sfx)
+	if use_sfx:
+		AudioParent.SFX_man.create_audio(hover_sfx)
 	# Default hover effect
 	var tween = create_tween()
 	tween.set_parallel(true)
