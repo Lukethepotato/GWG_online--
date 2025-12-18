@@ -45,7 +45,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_sm2jh"]
 resource_name = "round_end_animation"
-length = 4.617
+length = 8.9235
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -53,7 +53,7 @@ tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/diamond_trans
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.933333, 3.41, 4.73333),
+"times": PackedFloat32Array(0, 0.933333, 8.96667, 9.23333),
 "transitions": PackedFloat32Array(0.812253, 0.34151, 0.420449, 0.170755),
 "update": 0,
 "values": [-1.0, 0.76, 0.76, -1.455]
@@ -154,9 +154,9 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -8.33
+offset_top = 106.0
 offset_right = 4.99997
-offset_bottom = 4.66998
+offset_bottom = 119.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
@@ -177,8 +177,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 7.36003
-offset_bottom = 7.36005
+offset_top = 201.835
+offset_bottom = 201.835
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
