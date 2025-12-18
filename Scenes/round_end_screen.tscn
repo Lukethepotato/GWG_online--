@@ -21,7 +21,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel:position")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Team Name:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -30,10 +30,22 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0, 106)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 201.835)]
+}
 
 [sub_resource type="Animation" id="Animation_sm2jh"]
 resource_name = "round_end_animation"
-length = 3.272
+length = 4.617
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -49,14 +61,26 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel:position")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Team Name:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.965718, 4.03333),
-"transitions": PackedFloat32Array(9.18959, 39.3966, 1),
+"times": PackedFloat32Array(0, 0.633333, 1.03333),
+"transitions": PackedFloat32Array(9.18959, 0.329877, 0.329877),
 "update": 0,
-"values": [Vector2(0, 260), Vector2(0, 106), Vector2(100, 250)]
+"values": [Vector2(0, 260), Vector2(0, 260), Vector2(0, -8.33)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.633333, 1.53333),
+"transitions": PackedFloat32Array(4.28709, 0.210224, 0.210224),
+"update": 0,
+"values": [Vector2(0, 201.834), Vector2(0, 201.834), Vector2(0, 7.36)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4lys4"]
@@ -73,11 +97,13 @@ shader_parameter/pixel_size = 0.08
 shader_parameter/height = -1.0
 shader_parameter/disable_pixel = false
 
-[node name="round_end_screen" type="CanvasLayer" node_paths=PackedStringArray("winner_text")]
+[node name="round_end_screen" type="CanvasLayer" node_paths=PackedStringArray("win_team_text", "orgin_player_text", "player_names_parent")]
 layer = 2
 script = ExtResource("1_jocha")
 time_till_queuefree = 1.0
-winner_text = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel")
+win_team_text = NodePath("SubViewportContainer/SubViewport/Control/Team Name")
+orgin_player_text = NodePath("SubViewportContainer/SubViewport/Control2/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/Player Name")
+player_names_parent = NodePath("SubViewportContainer/SubViewport/Control2/MarginContainer/PanelContainer/MarginContainer/HFlowContainer")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -123,18 +149,17 @@ grow_vertical = 2
 texture = ExtResource("3_ie5go")
 metadata/_edit_use_anchors_ = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control"]
+[node name="Team Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control"]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.294
 anchor_right = 1.0
-anchor_bottom = 0.683
-offset_top = 26.62
-offset_bottom = 26.58
+anchor_bottom = 1.0
+offset_top = -8.33
+offset_right = 4.99997
+offset_bottom = 4.66998
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0.126899, 0.0591501, 0.480622, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 20
 theme_override_constants/shadow_offset_y = 10
@@ -146,3 +171,62 @@ text = " [wave amp=50.0 freq=7.0 connected=1]HELLO"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Control2" type="Control" parent="SubViewportContainer/SubViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 7.36003
+offset_bottom = 7.36005
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.63
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 18.2899
+offset_bottom = -7.61005
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control2/MarginContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control2/MarginContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HFlowContainer" type="HFlowContainer" parent="SubViewportContainer/SubViewport/Control2/MarginContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+alignment = 1
+last_wrap_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Player Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control2/MarginContainer/PanelContainer/MarginContainer/HFlowContainer"]
+custom_minimum_size = Vector2(125, 25)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 13
+theme_override_constants/line_separation = 3
+theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/bold_font_size = 22
+bbcode_enabled = true
+text = "crazy dog"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1

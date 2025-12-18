@@ -29,6 +29,9 @@ func _ready() -> void:
 	#parent.stats_set.connect(on_damage_changed(parent.stats["DAMAGE"]))
 	
 func _process(delta: float) -> void:
+	if parent == null:
+		return
+	
 	if last_damage < parent.stats["DAMAGE"]:
 		on_damage_changed(parent.stats["DAMAGE"])
 		

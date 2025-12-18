@@ -6,6 +6,8 @@ class_name CARD_PREPHAB
 @export var control_ref: Control
 @export var free_particles: PackedScene
 
+@export var intial_amp_delay: float = .75
+
 @export_group("Badge Settings")
 @export var badge_orgin_pos: Vector2
 @export var badge_y_offset: float
@@ -15,6 +17,7 @@ class_name CARD_PREPHAB
 	"GRAIL": null,
 }
 
+var all_particles_refs: Array[PARTICLE_CLASS]
 var card_selection_ref: CARD_SELECTION
 var card_resource: Card 
 var tween_finished: bool = false
@@ -47,9 +50,8 @@ func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELE
 	tween_to_pos(target_pos)
 	card_button.card_selection_ref = card_selection_ref
 	
-	# when done amps added in summon cards
-	# so could wait a bit then call this
-	# to get that baltro feel of the tad late animation
+	var inital_amp_timer = GameAutoload.create_timer(intial_amp_delay)
+	await inital_amp_timer.timeout
 	
 	apply_amp_effects()
 	
@@ -115,6 +117,8 @@ func apply_amp_effects():
 				
 				var particles: PARTICLE_CLASS = free_particles.instantiate()
 				add_child(particles)
+				
+				all_particles_refs.append(particles)
 				
 				var badge_prephab = all_tool_tip_buttons["FREE"]
 				apply_specific_badge(badge_prephab)
@@ -264,9 +268,19 @@ func card_selected_network_wide(PID:int, selected_UID: int):
 	tween.tween_property(self, "position:y", 500, 0.35)\
 		.set_trans(Tween.TRANS_BACK)\
 		.set_ease(Tween.EASE_OUT)
-		
+	
+	gracefull_remove_all_particles()
 	await tween.finished
+	
 	call_deferred("queue_free")	
+	
+func gracefull_remove_all_particles():
+	if all_particles_refs.is_empty():
+		return
+		
+	for particle: PARTICLE_CLASS in all_particles_refs:
+		particle.remove_particles_gracefully(3)
+		
 	
 func get_card_index() -> int:
 	var index: int = 0

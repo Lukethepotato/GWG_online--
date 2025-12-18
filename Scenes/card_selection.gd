@@ -8,11 +8,11 @@ class_name CARD_SELECTION
 # where the cards are put once their selected
 @export var outside_container: Control
 
-@export_group("Card Positioning")
+@export_group("Card Settings")
 @export var start_pos: Vector2
 @export var x_sep: float
-
 @export var based_pulled_per_player: int = 3
+
 var player_order: Array
 var players_complete: int = 0
 signal player_selected_card(PID: int, card_index: int)

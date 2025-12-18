@@ -186,6 +186,7 @@ func update_bullet_scale():
 		stats["SIZE"] = max_bullet_size
 func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO):
 	bullet_break.emit()
+	damage_boost_fx_ref.remove_particles_gracefully(3)		
 	await get_tree().process_frame
 	
 	var break_particles: bullet_break_particles = bullet_break_effect.instantiate()
@@ -199,7 +200,7 @@ func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO):
 	match sender:
 		"PLAYER":
 			break_particles._continue_bullet_momentum(stats["SPEED"], rotation)
-			
+	
 	GameAutoload.game_viewport.call_deferred("add_child", break_particles)
 	call_deferred("queue_free")
 

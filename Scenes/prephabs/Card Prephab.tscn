@@ -14,7 +14,7 @@ card_button = NodePath("Card Button")
 desc_text = NodePath("Control/PanelContainer/MarginContainer/RichTextLabel")
 control_ref = NodePath("Control")
 free_particles = ExtResource("2_pa5pd")
-badge_orgin_pos = Vector2(92, 0)
+badge_orgin_pos = Vector2(88, 4)
 badge_y_offset = 17.0
 max_badges = 6
 all_tool_tip_buttons = {
@@ -78,4 +78,4 @@ horizontal_alignment = 1
 text_direction = 1
 
 [node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2(92, 38)
+position = Vector2(104, 26)

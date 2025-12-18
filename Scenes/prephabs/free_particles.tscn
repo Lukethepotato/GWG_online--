@@ -46,7 +46,7 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_t1tn4"]
-resource_name = "start"
+resource_name = "Start"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -75,13 +75,14 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qrhrf"]
 _data = {
 &"RESET": SubResource("Animation_f31lj"),
-&"start": SubResource("Animation_t1tn4")
+&"Start": SubResource("Animation_t1tn4")
 }
 
-[node name="FREE Particles" type="Node2D" node_paths=PackedStringArray("all_CPU_particles")]
+[node name="FREE Particles" type="Node2D" node_paths=PackedStringArray("all_CPU_particles", "animation_player_ref")]
 z_index = -1
 script = ExtResource("1_t1tn4")
 all_CPU_particles = [NodePath("money signs"), NodePath("smoke")]
+animation_player_ref = NodePath("AnimationPlayer")
 
 [node name="money signs" type="CPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_cmpvw")

@@ -4,11 +4,18 @@ class_name PARTICLE_CLASS
 @export var all_CPU_particles: Array[CPUParticles2D]
 @export var all_GPU_particles: Array[GPUParticles2D]
 @export var destroy_when_all_particles_finished = true
+@export var animation_player_ref: AnimationPlayer = null
 
+var gracefully_removing = false
 signal all_particles_finished
 
 func _ready() -> void:
-	pass
+	play_start_anim()
+	
+func play_start_anim():
+	if animation_player_ref != null:
+		if animation_player_ref.has_animation("Start"):
+			animation_player_ref.play("Start")
 
 # Turn on all particles
 func turn_on_all_particles():
@@ -26,6 +33,42 @@ func turn_off_all_particles():
 	for particle in all_GPU_particles:
 		particle.emitting = false
 
+# call on parent before quefreeing it if you want
+# the particles to remain a tad longer
+func remove_particles_gracefully(set_z_index: int = -100):
+	gracefully_removing = true
+	if set_z_index != -100:
+		z_index = set_z_index
+	var old_glob_pos = global_position
+	var old_glob_rot = global_rotation
+	var old_glob_scale = global_scale
+	
+	var new_parent = find_subviewport_parent()
+	if new_parent is SubViewport:
+		reparent(new_parent, true)
+	else:
+		MpLogger.print_error("PARTICLE_CLASS: cant find veiwport parent")
+		
+	global_position = old_glob_pos
+	global_rotation = old_glob_rot
+	global_scale = old_glob_scale
+	
+	turn_off_all_particles()
+	
+	var destroy_timer = GameAutoload.create_timer(10)
+	await destroy_timer.timeout
+	
+	queue_free()
+
+func find_subviewport_parent() -> Node:
+	var current = get_parent()
+	while current:
+		if current is SubViewport:
+			return current
+		current = current.get_parent()
+	# If no SubViewport found, fallback to root
+	return get_tree().root
+
 # Restart all particles (useful for one-shot particles)
 func restart_all_particles():
 	for particle in all_CPU_particles:
@@ -36,6 +79,8 @@ func restart_all_particles():
 
 # Wait for all particles to finish and emit signal
 func await_all_particles_finished():
+	if gracefully_removing:
+		return
 	var max_lifetime: float = 0.0
 	
 	# Check CPU particles for longest lifetime
@@ -51,6 +96,9 @@ func await_all_particles_finished():
 	# Wait for the longest lifetime to finish
 	if max_lifetime > 0:
 		await get_tree().create_timer(max_lifetime).timeout
+
+	if gracefully_removing:
+		return
 	
 	# Emit signal when all particles are done
 	all_particles_finished.emit()

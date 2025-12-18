@@ -616,11 +616,12 @@ base_size_min = 0.1
 base_size_max = 0.5
 animation_scale_mult = null
 all_CPU_particles = [NodePath("CPUParticles2D")]
+destroy_when_all_particles_finished = false
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Damage Boost FX"]
 z_index = -1
 position = Vector2(1, 0)
-amount = 16
+amount = 7
 texture = ExtResource("7_514sg")
 lifetime = 0.5
 explosiveness = 0.33
