@@ -279,7 +279,7 @@ sprite = NodePath("Animated_gun_sprite")
 position = Vector2(21, -1)
 
 [node name="Animated_gun_sprite" type="AnimatedSprite2D" parent="."]
-z_index = 1
+z_index = 2
 material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")

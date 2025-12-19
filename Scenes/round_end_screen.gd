@@ -1,12 +1,14 @@
 extends CanvasLayer
 class_name round_end_screen
 
-@export var time_till_queuefree: float
 @export var win_team_text: RichTextLabel
 
 @export var orgin_player_text: RichTextLabel
 @export var player_names_parent: Node
 
+# this is just the timer untill the server sends out the rpc
+# not when it actually happens (it waits for a checkpoint)
+@export var card_select_timer: float = 4
 # the winning teams dictionary
 var team_dict: Dictionary
 
@@ -26,14 +28,13 @@ func initailize(team_won: int):
 	
 	$AnimationPlayer.play("round_end_animation")
 	
+	await GameAutoload.create_timer(card_select_timer).timeout
 
-	await $AnimationPlayer.animation_finished
 	if multiplayer.is_server():
 		# start_new_round will be called after perk menu
 		game_tree.start_card_selection.rpc()
-	
-	var queue_timer = GameAutoload.create_timer(time_till_queuefree,true)
-	await queue_timer.timeout
+		
+	await $AnimationPlayer.animation_finished
 	queue_free()
 	
 # showing all the players on the winning team

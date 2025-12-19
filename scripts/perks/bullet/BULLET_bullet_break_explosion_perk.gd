@@ -2,7 +2,7 @@ extends BULLET_PERK
 class_name BULLET_BREAK_EXPLO_PERK
 
 @export var explo_prephab: PackedScene
-@export var bullet_size_limiter: float = 2
+#@export var bullet_size_limiter: float = 2
 
 func on_stats_set():
 	#MPLogger.print_info("BULL_BREAK_EXPLO_PERK: stats set recieved")

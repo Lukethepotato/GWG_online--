@@ -54,22 +54,33 @@ func _ready() -> void:
 	
 	
 # charge amount (from gun) would probally be a parameter here
-func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: float):
-	stats = spawn_stat_getter.get_spawn_base_stats()
-	OFA_stats = spawn_stat_getter.get_one_for_all_stats()
+func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: float = -1, stat_overide = {}, OFA_overide = {}):
+	# intial stat setting	
+	if stat_overide.is_empty():
+		stats = spawn_stat_getter.get_spawn_base_stats()
+		OFA_stats = spawn_stat_getter.get_one_for_all_stats()
+		
+		
+		stats["OWNER_PID"] = PID
+		stats["SPEED"] += speed_set
+		stats["DAMAGE"] += damage_set 
+		stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
+	else:
+		stats = stat_overide
+		
+	# intial OFA stat setting	
+	if OFA_overide.is_empty():
+		OFA_stats = spawn_stat_getter.get_one_for_all_stats()
+	else:
+		OFA_stats = OFA_overide
 	
-	
-	stats["OWNER_PID"] = PID
-	stats["SPEED"] += speed_set
-	stats["DAMAGE"] += damage_set 
-	stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
 	update_bullet_scale()
 	# UID set on fire
 	
 	
+	roll_back_bullet_sync(time_stamp)
 	bullet_TEMP_con_ref._on_stats_set()
 	stats_set.emit()
-	roll_back_bullet_sync(time_stamp)
 	await get_tree().process_frame
 	
 	name = name + str(stats["UID"])
@@ -184,6 +195,7 @@ func update_bullet_scale():
 		#damage_boost_fx_ref.multiply_scale_curve("ALL", size_stat)
 	else:
 		stats["SIZE"] = max_bullet_size
+		
 func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO):
 	bullet_break.emit()
 	damage_boost_fx_ref.remove_particles_gracefully(3)		
@@ -243,17 +255,9 @@ func spawn_bounce_dupes(base_direction: Vector2):
 		var dupe_direction = Vector2.RIGHT.rotated(dupe_angle)
 		
 		# Spawn the duplicate bullet
-		var _bullet_scene = load("res://Scenes/prephabs/bullet.tscn")
-		var dupe_bullet = _bullet_scene.instantiate()
+		var dupe_bullet = self.duplicate()
 		dupe_bullet.global_position = global_position
 		dupe_bullet.rotation = dupe_angle
-		
-		
-		# Copy stats but reduce bounces and remove duplication
-		dupe_bullet.stats = stats.duplicate()
-		dupe_bullet.stats["BOUNCES_LEFT"] = stats["BOUNCES_LEFT"]
-		#dupe_bullet.stats["BULLET_BOUNCE_DUPES"] = 0  # Dupes don't spawn more dupes
-		#dupe_bullet.stats["SPEED"] = stats["SPEED"]  # Same speed as parent
 		
 		# Add to scene
 		GameAutoload.game_viewport.add_child(dupe_bullet)

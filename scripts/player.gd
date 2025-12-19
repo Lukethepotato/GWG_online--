@@ -192,7 +192,8 @@ func on_synced_game_state_change(new_game_state: int, old_game_state: int):
 			
 		GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME:
 			$AnimatedSprite2D.material = $AnimatedSprite2D.material.duplicate()
-			$AnimatedSprite2D.material.set_shader_parameter("outline_color", get_tree().current_scene.teams[team_key_refrence]["TEAM_COLOR"])
+			$"Outline sprite".material = $"Outline sprite".material.duplicate()
+			$"Outline sprite".material.set_shader_parameter("outline_color", get_tree().current_scene.teams[team_key_refrence]["TEAM_COLOR"])
 			process_mode = Node.PROCESS_MODE_INHERIT
 			#stats["HEALTH"]
 		GameAutoload.game_tree_node.SYNCED_GAME_STATE.END_SCREEN:
@@ -703,8 +704,8 @@ func on_rematch_initiated(keeep_perks: bool):
 	#start new round is emmited shortly after this so all that inportant stuff happens as well
 
 func _reset_outline_color():
-	
-	$AnimatedSprite2D.material.set_shader_parameter("outline_color", get_tree().current_scene.teams[team_key_refrence]["TEAM_COLOR"])	
+	var game: GAME = GameAutoload.game_tree_node
+	$"Outline sprite".material.set_shader_parameter("outline_color", game.teams[team_key_refrence]["TEAM_COLOR"])	
 		
 
 @rpc("call_local","reliable")
