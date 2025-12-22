@@ -10,6 +10,8 @@ resource_local_to_scene = true
 script = ExtResource("5_ft1nv")
 card_name = "Shotgun Style"
 card_art = ExtResource("2_pwcth")
+card_type = "PASSIVE"
+internal_rarity = 1.0
 card_amps = {
 "FREE": false,
 "GRAIL": {

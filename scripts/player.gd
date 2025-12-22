@@ -373,6 +373,9 @@ func _on_exploded(victim_pid: int, explosion_stats, player_pos):
 func _detect_inputs():
 	if input_enabled == false:
 		return
+	var game_state = GameAutoload.game_tree_node.active_game_sate
+	if game_state != GAME.SYNCED_GAME_STATE.GAME && game_state != GAME.SYNCED_GAME_STATE.PRE_ROUND_END:
+		return
 		
 	# make inputs detect diffrently base on state
 	
@@ -482,6 +485,8 @@ func end_roll():
 	
 # handle all velocity for player
 func update_velocity(delta):
+	var game_state = GameAutoload.game_tree_node.active_game_sate
+		
 	var velocity_set: Vector2
 	match current_state:
 		AnimationState.ROLLING:

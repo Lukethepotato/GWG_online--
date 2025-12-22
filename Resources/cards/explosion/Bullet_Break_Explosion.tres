@@ -9,6 +9,8 @@ resource_local_to_scene = true
 script = ExtResource("3_0i38c")
 card_name = "Explosivo Bullets"
 card_art = ExtResource("2_2gk1u")
+card_type = "PASSIVE"
+internal_rarity = 1.0
 card_amps = {
 "FREE": false,
 "GRAIL": {

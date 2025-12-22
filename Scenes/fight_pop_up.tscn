@@ -90,7 +90,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_05muv")
 }],
-"loop": true,
+"loop": false,
 "name": &"FIGHT",
 "speed": 12.0
 }]

@@ -1,7 +1,7 @@
 extends Node2D
 class_name GAME
 
-enum SYNCED_GAME_STATE { LOBBY, GAME, ROUND_END, CARD_SELECTION, END_SCREEN}
+enum SYNCED_GAME_STATE { LOBBY, GAME, PRE_ROUND_END, ROUND_END, CARD_SELECTION, END_SCREEN}
 enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var active_in_game_state: IN_GAME_STATE = IN_GAME_STATE.DORMENT
 @export var active_game_sate: SYNCED_GAME_STATE = SYNCED_GAME_STATE.LOBBY
@@ -79,11 +79,11 @@ func round_win_check(PID):
 		if player.team_key_refrence != current_winner_team:
 			return
 			
-	change_game_state.rpc(SYNCED_GAME_STATE.ROUND_END)		
 	on_round_win.rpc(current_winner_team)
 	
 @rpc("call_local","authority", "reliable")
 func on_round_win(round_winner: int):
+	change_game_state(SYNCED_GAME_STATE.PRE_ROUND_END)	
 	GameAutoload.last_player_died.emit(round_winner)
 	MPLogger.print_important("GAME: team: " + str(round_winner) + " has won round")
 	
@@ -99,7 +99,7 @@ func on_round_win(round_winner: int):
 		var buffer = GameAutoload.create_timer(round_end_buffer, true)
 		await buffer.timeout
 		await GameAutoload.game_tree_node.get_tree().process_frame
-		
+			
 		var round_index = round_stats.size() -1
 		round_stats[round_index]["WINNING_TEAM"] = round_winner
 		
@@ -110,6 +110,8 @@ func on_round_win(round_winner: int):
 		
 		var timer = GameAutoload.create_timer(.5, true)
 		await timer.timeout
+		
+		change_game_state(SYNCED_GAME_STATE.ROUND_END)	
 		GameAutoload.round_end.emit(round_winner)
 
 @rpc("authority","call_local","reliable")
@@ -190,8 +192,6 @@ func reset_team_stats_on_rematch():
 
 @rpc("call_local", "authority", "reliable")
 func start_new_round(time_stamp: float):
-	if multiplayer.is_server():
-		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
 	GameAutoload.alive_players.clear()
 	GameAutoload.dead_players.clear()
 	reset_round_stats()
@@ -200,9 +200,13 @@ func start_new_round(time_stamp: float):
 	
 	await GameAutoload.loaded
 	
-	var synced_timer = GameAutoload.create_synced_timer(time_stamp + 1000)
+	var synced_timer = GameAutoload.create_synced_timer(time_stamp, 1)
+	
+	await synced_timer.timeout
+	
 	var fight_pop_up = load(fight_pop_up_path).instantiate()
 	add_child(fight_pop_up)
+	change_game_state(SYNCED_GAME_STATE.GAME)
 	
 	GameAutoload.new_round.emit(current_map)
 			

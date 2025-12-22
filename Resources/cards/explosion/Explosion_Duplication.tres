@@ -9,6 +9,8 @@ resource_local_to_scene = true
 script = ExtResource("3_qfoov")
 card_name = "Explosion Duplication"
 card_art = ExtResource("1_88pw4")
+card_type = "PASSIVE"
+internal_rarity = 1.0
 card_amps = {
 "FREE": false,
 "GRAIL": {

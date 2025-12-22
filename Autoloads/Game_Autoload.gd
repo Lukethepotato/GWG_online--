@@ -72,17 +72,19 @@ func create_timer_ms(duration_ms: int, one_shot: bool = true) -> Timer:
 		timer.timeout.connect(timer.queue_free)
 	return timer
 	
-# shit broke fix it
-func create_synced_timer(timestamp: float) -> Timer:
+# input the timestamp of when the rpc was sent from the sender
+# and a length of the timer that will be subtracted from
+func create_synced_timer(timestamp: float, timer_length: float) -> Timer:
 	var current_time = NetworkAutoload.get_network_time()
-	var time_to_wait_ms = int(timestamp - current_time)
+	var packet_receive_time = (current_time - timestamp) /1000
 	
+	var time_to_wait = timer_length - packet_receive_time
 	# Ensure we don't have negative wait times
-	if time_to_wait_ms < 0:
-		time_to_wait_ms = 0
+	if packet_receive_time < .1:
+		time_to_wait = timer_length
 	
-	MPLogger.print_info("GAME_AUTO: Creating synced timer with %d ms wait" % time_to_wait_ms)
-	return create_timer_ms(time_to_wait_ms)
+	MPLogger.print_info("GAME_AUTO: Creating synced timer with %d ms wait" % time_to_wait)
+	return create_timer(time_to_wait)
 
 
 #meant to only be called and received from server

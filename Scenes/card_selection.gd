@@ -305,17 +305,18 @@ func on_player_selected_card(PID: int, card_index: int):
 	var players_to_complete: int = get_tree().get_nodes_in_group("player_nodes").size() - wining_team_size
 	if players_complete == players_to_complete:
 		if multiplayer.is_server():
-			exit_selection.rpc()
+			exit_selection.rpc(NetworkAutoload.get_network_time())
 		
 @rpc("authority","call_local","reliable")
-func exit_selection():
-	var synced_timer_delay: float = 1000
-	var synced_timer = GameAutoload.create_synced_timer(NetworkAutoload.get_network_time() + synced_timer_delay)
+func exit_selection(time_stamp: float):
+	var synced_timer_length: float = 1
+	var synced_timer = GameAutoload.create_synced_timer(time_stamp, synced_timer_length)
 	await synced_timer.timeout
 	
 	animation_player.play("exit")
 	if multiplayer.is_server():
-		GameAutoload.game_tree_node.start_new_round.rpc()
+		var _time_stamp = NetworkAutoload.get_network_time()
+		GameAutoload.game_tree_node.start_new_round.rpc(_time_stamp)
 		
 	await animation_player.animation_finished
 	

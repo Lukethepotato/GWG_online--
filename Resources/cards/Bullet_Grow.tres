@@ -9,6 +9,8 @@ resource_local_to_scene = true
 script = ExtResource("2_7dwkn")
 card_name = "Bullet Grow"
 card_art = ExtResource("1_ykpu0")
+card_type = "PASSIVE"
+internal_rarity = 1.0
 card_amps = {
 "FREE": false,
 "GRAIL": {

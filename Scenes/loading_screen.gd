@@ -6,8 +6,8 @@ var to_instantiate: PackedScene
 static var last_parts_loaded: Node
 
 # the time the synced timer subtracts from
-# (clash royale style) # in MS
-var synced_timer_delay: float = 2000
+# (clash royale style) # in secs
+var synced_timer_length: float = 1.0
 
 func _enter_tree() -> void:
 	hide()
@@ -102,7 +102,7 @@ func remote_instant_part(to_instan: PackedScene):
 @rpc("authority","call_local","reliable")
 func remote_load_end(time_stamp: float = -1):
 	if time_stamp != -1:
-		GameAutoload.create_synced_timer(time_stamp + 2000)
+		GameAutoload.create_synced_timer(time_stamp, 2)
 	
 	$AnimationPlayer.play("end")
 	GameAutoload.loaded.emit("PARTS")

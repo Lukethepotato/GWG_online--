@@ -7,12 +7,18 @@ var currently_spectating: PLAYER = null
 func _ready() -> void:
 	GameAutoload.player_really_died.connect(_on_player_died)
 	PersonalAutoload.non_mouse_input.connect(_on_input)
-	GameAutoload.new_round.connect(_on_new_round)
 	GameAutoload.game_started.connect(_on_new_round)
+	GameAutoload.game_state_changed.connect(on_game_state_changed)
 	
 	#var timer = GameAutoload.create_timer(.5,true)
 	#await timer.timeout
-	
+
+func on_game_state_changed(new_state, old_state):
+	match new_state:
+		GAME.SYNCED_GAME_STATE.CARD_SELECTION:
+			your_phantom_cam = PersonalAutoload.governed_player.phantom_cam_ref
+			turn_spectate_on(false)
+				
 	
 
 func turn_spectate_on(spectate: bool):
@@ -78,7 +84,6 @@ func change_spectation(new_player:PLAYER):
 	set_all_priority_to_0()
 	currently_spectating = new_player
 	new_player.phantom_cam_ref.set_priority(10)
-	
 	
 
 	

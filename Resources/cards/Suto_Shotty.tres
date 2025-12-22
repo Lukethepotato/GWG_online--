@@ -9,6 +9,8 @@ resource_local_to_scene = true
 script = ExtResource("4_yg332")
 card_name = "Suto Shotty"
 card_art = ExtResource("2_l2rkl")
+card_type = "PASSIVE"
+internal_rarity = 1.0
 card_amps = {
 "FREE": false,
 "GRAIL": {
