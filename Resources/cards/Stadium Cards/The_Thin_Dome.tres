@@ -9,6 +9,8 @@ resource_local_to_scene = true
 script = ExtResource("2_tpblu")
 card_name = "The Thin Dome"
 card_art = ExtResource("1_wm7ug")
+card_type = "STADIUM"
+internal_rarity = 0.5
 card_amps = {
 "FREE": true,
 "GRAIL": {

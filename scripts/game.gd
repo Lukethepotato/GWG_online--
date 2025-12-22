@@ -27,6 +27,7 @@ const disconected_path = "res://Scenes/disconected_scene.tscn"
 const end_screen_path = "res://Scenes/end_screen.tscn"
 const card_selection_path = "res://Scenes/card_selection.tscn"
 const player_UI_path = "res://Scenes/player_ui.tscn"
+const fight_pop_up_path = "res://Scenes/fight_pop_up.tscn"
 
 @export var round_end_buffer: float
 @export var rounds_to_win_game: int = 5
@@ -176,7 +177,7 @@ func reset_round_stats():
 @rpc("authority", "call_local", "reliable")
 func initiate_rematch(keep_stats: bool):
 	if multiplayer.is_server():
-		start_new_round.rpc()
+		start_new_round.rpc(NetworkAutoload.get_network_time())
 		await GameAutoload.loaded
 		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
 	
@@ -188,7 +189,7 @@ func reset_team_stats_on_rematch():
 	team_stats["STANDINGS"].clear()
 
 @rpc("call_local", "authority", "reliable")
-func start_new_round():
+func start_new_round(time_stamp: float):
 	if multiplayer.is_server():
 		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
 	GameAutoload.alive_players.clear()
@@ -198,6 +199,10 @@ func start_new_round():
 	_initiate_map_change()
 	
 	await GameAutoload.loaded
+	
+	var synced_timer = GameAutoload.create_synced_timer(time_stamp + 1000)
+	var fight_pop_up = load(fight_pop_up_path).instantiate()
+	add_child(fight_pop_up)
 	
 	GameAutoload.new_round.emit(current_map)
 			

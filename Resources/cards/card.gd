@@ -4,6 +4,13 @@ class_name Card
 @export_group("Card Specific")
 @export var card_name: String
 @export var card_art: Texture
+@export var card_type: String = "PASSIVE"
+# how likly the card is to be pulled 
+# used to make really good cards not show up as much
+# shhhh (dont let the player know)
+
+# (0-1) range (0: 0% chance - 1: 100% chance)
+@export var internal_rarity: float = 1
 
 @export var card_amps : Dictionary = {
 	"FREE": false,

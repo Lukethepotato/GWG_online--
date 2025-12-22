@@ -9,6 +9,8 @@ resource_local_to_scene = true
 script = ExtResource("2_axgly")
 card_name = "Goblins Dilemma"
 card_art = ExtResource("1_lkre0")
+card_type = "STADIUM"
+internal_rarity = 0.5
 card_amps = {
 "FREE": true,
 "GRAIL": {

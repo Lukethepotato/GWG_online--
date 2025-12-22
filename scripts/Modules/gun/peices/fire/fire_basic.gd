@@ -3,7 +3,7 @@ class_name FIRE_MODULE_SINGLE_SHOT
 
 @export var bullet_perk_container: BULLET_PERK_CONTAINER
 
-@rpc("call_local", "unreliable_ordered", "any_peer")
+@rpc("call_local", "reliable", "any_peer")
 func fire(shooter_PID : int, fire_pos: Vector2, spreed_seed: int, time_stamp: float):
 	if shooter_PID == $"../..".owner_stats["PID"]:
 		

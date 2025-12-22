@@ -1,0 +1,127 @@
+[gd_scene load_steps=16 format=3 uid="uid://bpbn3r8hku10a"]
+
+[ext_resource type="Texture2D" uid="uid://d26h033ms6u6w" path="res://art/SuddenDeathAnimation-Sheet.png" id="1_2g48o"]
+[ext_resource type="Script" uid="uid://hx2exah1vfaj" path="res://scripts/fight_pop_up.gd" id="1_bmjr4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmjr4"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(0, 1620, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1iasi"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(480, 1620, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d570u"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(960, 1620, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5exf4"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(1440, 1620, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txvrn"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(1920, 1620, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uofyb"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(2400, 1620, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgtbm"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(2880, 1620, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6mkh"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(0, 1890, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myhaq"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(480, 1890, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3n2h"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(960, 1890, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8h4y8"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(1440, 1890, 480, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05muv"]
+atlas = ExtResource("1_2g48o")
+region = Rect2(1920, 1890, 480, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t1i46"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmjr4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1iasi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d570u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5exf4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txvrn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uofyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgtbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6mkh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myhaq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3n2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8h4y8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05muv")
+}],
+"loop": true,
+"name": &"FIGHT",
+"speed": 12.0
+}]
+
+[node name="FIGHT pop up" type="CanvasLayer" node_paths=PackedStringArray("animated_sprite")]
+visible = false
+script = ExtResource("1_bmjr4")
+animated_sprite = NodePath("SubViewportContainer/SubViewport/Panel")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+render_target_update_mode = 0
+
+[node name="Panel" type="AnimatedSprite2D" parent="SubViewportContainer/SubViewport"]
+position = Vector2(240, 135)
+sprite_frames = SubResource("SpriteFrames_t1i46")
+animation = &"FIGHT"
+frame = 6
+frame_progress = 0.905759
+metadata/_edit_use_anchors_ = true

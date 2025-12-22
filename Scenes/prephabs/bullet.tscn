@@ -573,8 +573,9 @@ collide_with_areas = true
 script = ExtResource("4_h4u7t")
 object_to_set = NodePath("..")
 
-[node name="Bullet TEMP Perk Container" type="Node2D" parent="."]
+[node name="Bullet TEMP Perk Container" type="Node2D" parent="." node_paths=PackedStringArray("bullet_ref")]
 script = ExtResource("5_514sg")
+bullet_ref = NodePath("..")
 
 [node name="spawn stat getter" type="Node2D" parent="." node_paths=PackedStringArray("perk_container")]
 script = ExtResource("6_514sg")

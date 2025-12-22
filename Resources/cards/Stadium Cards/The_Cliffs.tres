@@ -9,6 +9,8 @@ resource_local_to_scene = true
 script = ExtResource("2_eerym")
 card_name = "The Cliffs"
 card_art = ExtResource("1_w08mv")
+card_type = "STADIUM"
+internal_rarity = 0.5
 card_amps = {
 "FREE": true,
 "GRAIL": {

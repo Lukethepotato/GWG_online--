@@ -127,8 +127,10 @@ func _on_death(victim_PID: int, persecutor_PID: int, damage: int):
 			var player = GameAutoload.get_player_from_PID(victim_PID)
 			AudioParent.SFX_man.create_2d_audio_at_location(player.global_position, SoundEffect.SOUND_EFFECT_TYPE.KILL)
 			
-		if GameAutoload.alive_players.size() == 2:
-			GameAutoload.last_player_died.emit()
+		#if GameAutoload.alive_players.size() == 2:
+			#GameAutoload.last_player_died.emit()
+			
+		# done in game script
 	
 	_count_stats(persecutor_PID,"KILL", damage)
 	object_died.emit()

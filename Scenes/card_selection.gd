@@ -211,21 +211,58 @@ func get_random_card(seed: int) -> Card:
 	var discard_pile: Array[Card] = GameAutoload.game_tree_node.discard_pile
 	
 	# used all cards reset discard pile
-	if GameAutoload.arrays_equal(card_deck, discard_pile):
+	if card_deck.size() <= discard_pile.size():
 		discard_pile.clear()
+		MpLogger.print_important("CARD_SELECTION: Discard pile cleared")
 		# clears the discard_pile in GAME as well since not duplicate
-		
-	var remaining_deck: Array[Card] = GameAutoload.remove_occurrences(card_deck, discard_pile)
 	
+	# duplicate cuz we might want to roll 
+	# for card amps and change the cards
+	var remaining_deck: Array[Card] = get_remaining_deck(card_deck, discard_pile).duplicate()
 	
 	var random_index = randf_range(0, remaining_deck.size())
 	var card_resource: Card = remaining_deck[random_index].duplicate()
+	
+	var keep_chance = card_resource.internal_rarity
+	var roll = randf_range(0, 1)
+	
+	
+	if roll > keep_chance:
+		var card_name = card_resource.card_name
+		
+		MpLogger.print_important("CARD_SELECTION: card: ("+ card_name+ ") failed keep roll" )
+		return get_random_card(seed +1)
+		
 	discard_pile.append(card_resource)
 	# here you would draw a rand card from their remaing deck 
 	
 	randomize()
 	
 	return card_resource
+
+func get_remaining_deck(main_array: Array[Card], items_to_remove: Array) -> Array:
+	var result = main_array.duplicate()
+	
+	# Count how many of each card name to remove
+	var remove_counts: Dictionary = {}
+	for card in items_to_remove:
+		if card is Card:
+			var name = card.card_name
+			remove_counts[name] = remove_counts.get(name, 0) + 1
+	
+	# Remove the exact number of each card
+	var i = 0
+	while i < result.size():
+		var card = result[i]
+		if card is Card:
+			var name = card.card_name
+			if remove_counts.has(name) and remove_counts[name] > 0:
+				result.remove_at(i)
+				remove_counts[name] -= 1
+				continue  # Don't increment i since we removed an element
+		i += 1
+	
+	return result
 	
 func set_display_text(PID:int):
 	if PID != multiplayer.get_unique_id():

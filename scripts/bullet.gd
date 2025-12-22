@@ -7,7 +7,13 @@ var touched_player: bool = false
 @export var max_bounces: int = 0
 @export var bounce_speed_multiplier: float = 0.9
 @export var bounce_dupe_spread: float = 15.0  # Degrees of spread per dupe
+@export var bouce_dupe_speed_reduce: float = 0
 @export var max_bullet_size: float = 3
+
+# if your latency is less then this 
+# it wont waste the effort rolling forward
+@export var rollback_cut_off_time: float = .003
+
 
 #changing this will technilly do nothing since all these stats
 #set by spawn stat getter and initilize
@@ -76,21 +82,26 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 	
 	update_bullet_scale()
 	# UID set on fire
-	
-	
-	roll_back_bullet_sync(time_stamp)
+	if time_stamp != -1:
+		roll_back_bullet_sync(time_stamp)
+		
 	bullet_TEMP_con_ref._on_stats_set()
 	stats_set.emit()
-	await get_tree().process_frame
+	await GameAutoload.game_tree_node.get_tree().process_frame
 	
 	name = name + str(stats["UID"])
+	bullet_initailized.emit()
 	
 func roll_back_bullet_sync(time_stamp: float):
 	# Calculate how much time has passed since the bullet was fired
 	var current_time = NetworkAutoload.get_network_time()
 	var time_elapsed_ms = current_time - time_stamp
 	var time_elapsed_sec = time_elapsed_ms / 1000.0
+	MpLogger.print_info("BULLET: bullet sent: "+ str(time_elapsed_sec)+" secs ago")
 	
+	if time_elapsed_sec < rollback_cut_off_time:
+		MpLogger.print_info("BULLET: met rollback cut off time")
+		return
 	# Store starting position for raycast check
 	var start_position = global_position
 	
@@ -125,6 +136,10 @@ func roll_back_bullet_sync(time_stamp: float):
 		var hit_parent = hit_object.get_parent()
 		# Check if we hit a player
 		if hit_parent is PLAYER:
+			var owner_player: PLAYER = GameAutoload.get_player_from_PID(stats["OWNER_PID"])
+			if hit_parent == owner_player:
+				MPLogger.print_info("BULLET: client thinks player shot themselves, they probbally wrong")
+				return
 			# Position bullet at collision point and let it handle the hit
 			global_position = result.position
 			MPLogger.print_info("BULLET: Rollback caught missed player collision")
@@ -142,6 +157,7 @@ func roll_back_bullet_sync(time_stamp: float):
 				_bullet_bounce()
 			else:
 				_destroy_bullet("", last_collision_point)
+				MpLogger.print_info("BULLET predicted destruction")
 			
 			MPLogger.print_info("BULLET: Rollback caught missed wall collision")
 			return
@@ -175,6 +191,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				#MPLogger.print_info("BULLET_DESTROY")
 				_destroy_bullet("", last_collision_point)
+				#MpLogger.print_info("YTOOO")
 				return
 	
 	# Move bullet
@@ -248,6 +265,7 @@ func spawn_bounce_dupes(base_direction: Vector2):
 	var total_spread = bounce_dupe_spread * dupe_count
 	var start_angle = base_direction.angle() - deg_to_rad(total_spread / 2.0)
 	
+	var index = 0
 	for i in range(dupe_count):
 		# Calculate angle for this dupe
 		var angle_offset = deg_to_rad(bounce_dupe_spread * i)
@@ -255,15 +273,23 @@ func spawn_bounce_dupes(base_direction: Vector2):
 		var dupe_direction = Vector2.RIGHT.rotated(dupe_angle)
 		
 		# Spawn the duplicate bullet
-		var dupe_bullet = self.duplicate()
+		var bullet_prephab =load("res://Scenes/prephabs/bullet.tscn")
+		var dupe_bullet: Bullet = bullet_prephab.instantiate()
 		dupe_bullet.global_position = global_position
 		dupe_bullet.rotation = dupe_angle
-		
 		# Add to scene
 		GameAutoload.game_viewport.add_child(dupe_bullet)
 		
+		# Neccary inintalizeing
+		bullet_TEMP_con_ref.transfer_bullet_perks(dupe_bullet)
+		
+		dupe_bullet.initailize_bullet(stats["OWNER_PID"], -bouce_dupe_speed_reduce, 0, -1, stats, OFA_stats)
+		dupe_bullet.object_UID_set_ref.set_object_UID(stats["UID"] + index +1)
+		dupe_bullet.set_multiplayer_authority(stats["OWNER_PID"])
+		
 		MPLogger.print_info("BULLET: Spawned bounce dupe " + str(i + 1))
-	
+		index += 1
+		
 	queue_free()
 func _on_body_entered(body: Node2D) -> void:
 	# Handle player hits
