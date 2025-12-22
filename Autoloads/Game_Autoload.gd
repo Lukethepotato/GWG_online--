@@ -72,9 +72,7 @@ func create_timer_ms(duration_ms: int, one_shot: bool = true) -> Timer:
 		timer.timeout.connect(timer.queue_free)
 	return timer
 	
-# Creates a synced timer that will timeout at the same time across all clients
-# timestamp: The target time in milliseconds (use Time.get_ticks_msec() + delay)
-# Returns: A Timer that will timeout at the synchronized time
+# shit broke fix it
 func create_synced_timer(timestamp: float) -> Timer:
 	var current_time = NetworkAutoload.get_network_time()
 	var time_to_wait_ms = int(timestamp - current_time)
