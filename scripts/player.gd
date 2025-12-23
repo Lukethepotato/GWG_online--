@@ -26,7 +26,6 @@ var OFA_stats: Dictionary = {}
 #roll_stuff
 
 var can_roll = true
-var can_move = true
 
 enum ROLL_STATE {NOT_IN_ROLL, SAFE_ROLL, UNSAFE_ROLL}
 @export var active_roll_state: ROLL_STATE = ROLL_STATE.NOT_IN_ROLL
@@ -96,9 +95,9 @@ signal animation_changed
 signal died #for when 
 var position_tween: Tween
 
-
-var input_enabled = true# should only be changed in enable player
-
+# should only be changed in enable player
+var input_enabled = true
+var movement_dis = false
 
 func _ready() -> void:
 	
@@ -189,6 +188,10 @@ func on_synced_game_state_change(new_game_state: int, old_game_state: int):
 	match new_game_state:
 		GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY:
 			process_mode = Node.PROCESS_MODE_DISABLED
+			
+		GameAutoload.game_tree_node.SYNCED_GAME_STATE.PRE_GAME:
+			_enable_player(false, true, true, true, true, false, true)
+			process_mode = Node.PROCESS_MODE_INHERIT
 			
 		GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME:
 			$AnimatedSprite2D.material = $AnimatedSprite2D.material.duplicate()
@@ -372,9 +375,6 @@ func _on_exploded(victim_pid: int, explosion_stats, player_pos):
 
 func _detect_inputs():
 	if input_enabled == false:
-		return
-	var game_state = GameAutoload.game_tree_node.active_game_sate
-	if game_state != GAME.SYNCED_GAME_STATE.GAME && game_state != GAME.SYNCED_GAME_STATE.PRE_ROUND_END:
 		return
 		
 	# make inputs detect diffrently base on state
@@ -644,9 +644,12 @@ func on_player_really_died(died_PID: int):
 		_enable_player(false, false, false)
 		
 #sets values of player to what you input
-func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bool = true, enable_gun: bool = true, enable_coll: bool = true, enable_ground_detect: bool = true):
+func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bool = true, enable_gun: bool = true, enable_coll: bool = true, enable_ground_detect: bool = true, move_dis = false):
+	input_vector = Vector2(0,0)
+	
 	input_enabled = enable_input
 	visible = _set_visible
+	movement_dis = move_dis
 	if set_process_mode:
 		process_mode = Node.PROCESS_MODE_INHERIT
 	

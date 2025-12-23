@@ -1,7 +1,7 @@
 extends Node2D
 class_name GAME
 
-enum SYNCED_GAME_STATE { LOBBY, GAME, PRE_ROUND_END, ROUND_END, CARD_SELECTION, END_SCREEN}
+enum SYNCED_GAME_STATE { LOBBY, GAME, PRE_ROUND_END, ROUND_END, CARD_SELECTION, PRE_GAME, END_SCREEN}
 enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var active_in_game_state: IN_GAME_STATE = IN_GAME_STATE.DORMENT
 @export var active_game_sate: SYNCED_GAME_STATE = SYNCED_GAME_STATE.LOBBY
@@ -192,6 +192,7 @@ func reset_team_stats_on_rematch():
 
 @rpc("call_local", "authority", "reliable")
 func start_new_round(time_stamp: float):
+	change_game_state(SYNCED_GAME_STATE.PRE_GAME)
 	GameAutoload.alive_players.clear()
 	GameAutoload.dead_players.clear()
 	reset_round_stats()

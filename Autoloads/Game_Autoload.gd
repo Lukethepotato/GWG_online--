@@ -224,6 +224,12 @@ func find_threshold_index(input_value: float, thresholds: Array) -> int:
 	
 	return left
 	
+static func get_enum_name(enum_dict: Dictionary, value: int) -> String:
+	var keys = enum_dict.keys()
+	if value >= 0 and value < keys.size():
+		return keys[value]
+	return "UNKNOWN_ENUM_VALUE(%d)" % value
+	
 #  usage example: 
  #var damage_thresholds = [10.0, 25.0, 50.0, 100.0, 200.0]
 	#

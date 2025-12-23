@@ -102,7 +102,7 @@ func remote_instant_part(to_instan: PackedScene):
 @rpc("authority","call_local","reliable")
 func remote_load_end(time_stamp: float = -1):
 	if time_stamp != -1:
-		GameAutoload.create_synced_timer(time_stamp, 2)
+		GameAutoload.create_synced_timer(time_stamp, 1)
 	
 	$AnimationPlayer.play("end")
 	GameAutoload.loaded.emit("PARTS")

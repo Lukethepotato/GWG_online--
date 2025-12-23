@@ -258,7 +258,9 @@ func _bullet_bounce():
 	bullet_bounced.emit()
 	
 func spawn_bounce_dupes(base_direction: Vector2):
-	
+	if stats.get("UID") == null:
+		return
+		
 	var dupe_count = stats["BULLET_BOUNCE_DUPES"] +1
 	
 	# Calculate spread angles

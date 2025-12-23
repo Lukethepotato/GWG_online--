@@ -5,6 +5,7 @@ class_name GUN
 #@export var active_gun_state: gun_state = gun_state.IDLE
 
 var owner_stats: Dictionary
+var owner_ref: PLAYER
 var bullets_loaded: int
 var can_fire: bool = true
 var is_reloading: bool = false
@@ -30,7 +31,8 @@ func _ready() -> void:
 
 func initailize(stats: Dictionary):
 	owner_stats = stats #this will update because its adress not duplicate
-
+	owner_ref = GameAutoload.get_player_from_PID(owner_stats["PID"])
+	
 func _process(delta: float) -> void:
 	if !is_multiplayer_authority():
 		return
@@ -38,6 +40,9 @@ func _process(delta: float) -> void:
 	_gun_handling()
 	
 func _handling_inputs():
+	if !owner_ref.input_enabled:
+		return
+		
 	match module_refrence.gun_type:
 		module_refrence.TYPES_OF_GUNS.SINGLE_SHOT:
 			if Input.is_action_pressed("fire"):
@@ -52,7 +57,6 @@ func _handling_inputs():
 		
 
 func _gun_handling():
-		
 	var mouse_pos = get_global_mouse_position()
 	look_at(mouse_pos)
 	
