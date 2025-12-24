@@ -230,6 +230,21 @@ static func get_enum_name(enum_dict: Dictionary, value: int) -> String:
 		return keys[value]
 	return "UNKNOWN_ENUM_VALUE(%d)" % value
 	
+func find_closest_player(target_pos: Vector2, alive_only: bool = true) -> PLAYER:
+	var closest_player: PLAYER = null
+	var closest_distance: float = INF
+	
+	var players_to_check = alive_players if alive_only else game_tree_node.get_tree().get_nodes_in_group("player_nodes")
+	
+	for player in players_to_check:
+		var distance = target_pos.distance_to(player.global_position)
+		
+		if distance < closest_distance:
+			closest_distance = distance
+			closest_player = player
+	
+	return closest_player
+	
 #  usage example: 
  #var damage_thresholds = [10.0, 25.0, 50.0, 100.0, 200.0]
 	#

@@ -1275,8 +1275,6 @@ is_player = true
 
 [node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("3_bh5jt")
-mouse_follow_strength = 10.0
-follow_smoothing = 10.0
 player = NodePath("..")
 
 [node name="PhantomCamera2D" type="Node2D" parent="follow target" node_paths=PackedStringArray("follow_target")]
@@ -1391,7 +1389,7 @@ base_stats = {
 "ROLL_COOLDOWN": 0.5,
 "ROLL_SPEED_MULT": 1.0,
 "SPEED": 300.0,
-"VIEW_RANGE": 50.0
+"VIEW_RANGE_LIMIT": 4.0
 }
 base_OFA_stats = {
 "ANIMATION_SETS": {
@@ -1424,7 +1422,8 @@ min_overides = {
 "MAX_HEALTH": 1,
 "ROLL_SPEED_MULT": 0.1,
 "SIZE": 0.5,
-"SPEED": 1.0
+"SPEED": 1.0,
+"VIEW_RANGE_LIMIT": 0.0
 }
 
 [connection signal="area_entered" from="Body Coll" to="." method="_on_area_2d_area_entered"]

@@ -10,7 +10,7 @@ round_start_stat_mod = {
 "ROLL_COOLDOWN": 0.0,
 "ROLL_SPEED_MULT": 0.0,
 "SPEED": 0.0,
-"VIEW_RANGE": 45.0
+"VIEW_RANGE_LIMIT": -1.5
 }
 sencond_hand_stat_mod = {
 "ELECTRICITY": null,

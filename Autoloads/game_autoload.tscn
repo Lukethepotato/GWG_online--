@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://d1wfjpgk1rxph"]
+[gd_scene load_steps=31 format=3 uid="uid://d1wfjpgk1rxph"]
 
 [ext_resource type="Script" uid="uid://ll5u81cya2xr" path="res://Autoloads/Game_Autoload.gd" id="1_qda48"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_gnkst"]
@@ -23,6 +23,7 @@
 [ext_resource type="Resource" uid="uid://b8hcxeut157wv" path="res://Resources/maps/SewageStation_1.tres" id="16_jqair"]
 [ext_resource type="Resource" uid="uid://cf6aav7pcghn0" path="res://Resources/maps/SewageStation_Acid_1.tres" id="17_410i8"]
 [ext_resource type="Resource" uid="uid://dv3pge3cbmapn" path="res://Resources/cards/Shotgun_Style.tres" id="17_qhs6a"]
+[ext_resource type="Resource" uid="uid://cbnwysf21j2w0" path="res://Resources/cards/Remote_Bullets.tres" id="17_w7vtw"]
 [ext_resource type="Resource" uid="uid://chrj3gnj6ti" path="res://Resources/maps/stadiums/Stadium_TheThinDome.tres" id="18_jqair"]
 [ext_resource type="Resource" uid="uid://57drl1tgv3st" path="res://Resources/cards/SMG_Style.tres" id="18_nwdwh"]
 [ext_resource type="Resource" uid="uid://c67h6ud06ec85" path="res://Resources/cards/Suto_Shotty.tres" id="19_fipwp"]
@@ -34,6 +35,6 @@
 position = Vector2(0, 7)
 script = ExtResource("1_qda48")
 damage_lev_thres = Array[int]([4, 5, 7, 10])
-all_cards = Array[ExtResource("2_gnkst")]([ExtResource("5_gocnt"), ExtResource("6_w7vtw"), ExtResource("11_410i8"), ExtResource("7_exn5t"), ExtResource("8_acb4p"), ExtResource("9_7op4w"), ExtResource("10_e1uxv"), ExtResource("11_mnehc"), ExtResource("12_ne4mm"), ExtResource("13_wlhnt"), ExtResource("14_so843"), ExtResource("15_hwnbu"), ExtResource("16_e0by3"), ExtResource("17_qhs6a"), ExtResource("18_nwdwh"), ExtResource("7_rtir3"), ExtResource("19_fipwp"), ExtResource("9_7op4w"), ExtResource("20_x0jfp"), ExtResource("11_mnehc"), ExtResource("11_mnehc")])
+all_cards = Array[ExtResource("2_gnkst")]([ExtResource("9_7op4w"), ExtResource("9_7op4w"), ExtResource("8_acb4p"), ExtResource("10_e1uxv"), ExtResource("20_x0jfp"), ExtResource("11_mnehc"), ExtResource("11_mnehc"), ExtResource("12_ne4mm"), ExtResource("13_wlhnt"), ExtResource("14_so843"), ExtResource("6_w7vtw"), ExtResource("5_gocnt"), ExtResource("11_410i8"), ExtResource("7_exn5t"), ExtResource("15_hwnbu"), ExtResource("16_e0by3"), ExtResource("17_w7vtw"), ExtResource("17_qhs6a"), ExtResource("18_nwdwh"), ExtResource("7_rtir3"), ExtResource("19_fipwp"), null, null])
 all_maps = Array[ExtResource("4_thdwg")]([ExtResource("27_7ocfa"), ExtResource("25_bt70d"), ExtResource("18_jqair"), ExtResource("13_by7oe"), ExtResource("12_snf24"), ExtResource("15_by7oe"), ExtResource("16_jqair"), ExtResource("17_410i8")])
 playlist_exluded = Array[int]([0, 1, 2])

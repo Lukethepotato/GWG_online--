@@ -5,6 +5,8 @@ class_name bullet_break_particles
 @export var speed_damp : float
 @export var velocity_sep: float
 
+@export var particle_scale_damp: float = 2
+
 var bullet_stats: Dictionary
 	
 func initlize(_bullet_stats):
@@ -19,8 +21,12 @@ func initlize(_bullet_stats):
 
 func _set_gen_settings():
 	var bullet_scale = bullet_stats["SIZE"]
-	scale += Vector2(bullet_scale -1, bullet_scale-1) 
-	multiply_scale("ALL", bullet_scale)
+	scale += Vector2(bullet_scale -1, bullet_scale-1)
+	
+	var scale_damp = particle_scale_damp
+	if (bullet_scale / particle_scale_damp) < 1:
+		scale_damp = 1
+	multiply_scale("ALL", bullet_scale / particle_scale_damp)
 	
 
 func _continue_bullet_momentum(bullet_speed: float, bullet_direction: float):
