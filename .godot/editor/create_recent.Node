@@ -1,3 +1,6 @@
+HBoxContainer
+VSplitContainer
+RichTextLabel
 AnimatedSprite2D
 TextureRect
 Panel
@@ -7,9 +10,6 @@ VFlowContainer
 FlowContainer
 MarginContainer
 PanelContainer
-RichTextLabel
 HFlowContainer
 Control
 GridContainer
-BoxContainer
-HBoxContainer
