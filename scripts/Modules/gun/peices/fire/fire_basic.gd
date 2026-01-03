@@ -2,7 +2,6 @@ extends Node2D
 class_name FIRE_MODULE_SINGLE_SHOT
 
 @export var bullet_perk_container: BULLET_PERK_CONTAINER
-@export var player_ref: PLAYER
 @export var gun_parent: GUN
 
 # Minimum angle deflection in degrees when player is moving toward bullet path
@@ -12,11 +11,13 @@ class_name FIRE_MODULE_SINGLE_SHOT
 # Speed threshold - only deflect if player is moving faster than this
 @export var player_speed_threshold: float = 50.0
 
-@export var min_speed_inc: float = 10
 @export var max_speed_inc: float = 70
 
 # Maximum position nudge distance in pixels
 @export var max_nudge_distance: float = 20.0
+
+# Raycast settings
+@export var raycast_distance: float = 1000.0
 
 @rpc("call_local", "reliable", "any_peer")
 func fire(shooter_PID: int, fire_pos: Vector2, spreed_seed: int, time_stamp: float):
@@ -45,16 +46,68 @@ func fire(shooter_PID: int, fire_pos: Vector2, spreed_seed: int, time_stamp: flo
 			var spread_offset = get_random_spread(spreed_seed + i)
 			var base_rotation = $"../..".rotation + spread_offset
 			
+			# Check raycast for player hit
+			var raycast_result = check_raycast_for_player(base_rotation, fire_pos, shooter_PID)
+			
 			# Apply deflection and position nudge to prevent self-collision
 			var deflection_result = calculate_deflection_and_nudge(base_rotation, fire_pos, shooter_PID, bullet.stats["SPEED"])
-			bullet.rotation = deflection_result["rotation"]
-			bullet.global_position = deflection_result["position"]
+			
+			# If raycast hit a player, override position with hit point
+			if raycast_result["hit"]:
+				bullet.global_position = raycast_result["hit_position"]
+				bullet.rotation = base_rotation  # Use base rotation without deflection
+				bullet.stats["SPEED"] = deflection_result["speed"]
+			else:
+				# Use deflection result as normal
+				bullet.rotation = deflection_result["rotation"]
+				bullet.global_position = deflection_result["position"]
+				bullet.stats["SPEED"] = deflection_result["speed"]
+
+func check_raycast_for_player(rotation: float, start_pos: Vector2, shooter_PID: int) -> Dictionary:
+	# Get the direction from rotation
+	var direction = Vector2.RIGHT.rotated(rotation)
+	var end_pos = start_pos + direction * raycast_distance
+	
+	# Set up raycast query
+	var space_state = get_world_2d().direct_space_state
+	var query = PhysicsRayQueryParameters2D.create(start_pos, end_pos)
+	
+	# Configure query to hit players
+	# Adjust collision mask based on your game's layer setup
+	# Example: if players are on layer 1, use collision_mask = 1
+	query.collision_mask = 1  # Adjust this to match your player collision layer
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+	
+	# Perform raycast
+	var result = space_state.intersect_ray(query)
+	
+	if result:
+		# Check if the hit object is a player and not the shooter
+		var hit_object = result.collider
+		
+		# Check if it's a player (adjust this check based on your player node structure)
+		if hit_object is PLAYER or hit_object.get_parent() is PLAYER:
+			var hit_player = hit_object if hit_object is PLAYER else hit_object.get_parent()
+			
+			# Make sure it's not the shooter
+			if hit_player.owner_stats["PID"] != shooter_PID:
+				if shooter_PID == multiplayer.get_unique_id():
+					MpLogger.print_info("RAYCAST HIT: Player detected at distance %.1f" % start_pos.distance_to(result.position))
+				
+				return {
+					"hit": true,
+					"hit_position": result.position,
+					"hit_player": hit_player
+				}
+	
+	return {"hit": false, "hit_position": start_pos, "hit_player": null}
 
 func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, shooter_PID: int, bullet_speed: float) -> Dictionary:
 	# Get the shooter player
 	var shooter: PLAYER = GameAutoload.get_player_from_PID(shooter_PID)
 	if !shooter:
-		return {"rotation": base_rotation, "position": fire_pos}
+		return {"rotation": base_rotation, "position": fire_pos, "speed": bullet_speed}
 	
 	# Get player velocity
 	var player_velocity = shooter.velocity
@@ -62,7 +115,7 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	
 	# Only deflect if player is moving fast enough
 	if player_speed < player_speed_threshold:
-		return {"rotation": base_rotation, "position": fire_pos}
+		return {"rotation": base_rotation, "position": fire_pos, "speed": bullet_speed}
 	
 	# Get bullet direction from base rotation
 	var bullet_direction = Vector2.RIGHT.rotated(base_rotation)
@@ -77,7 +130,7 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	var dot = player_direction.dot(bullet_direction)
 	
 	if dot == clamp(dot, -1, .5):
-		return {"rotation": base_rotation, "position": fire_pos}
+		return {"rotation": base_rotation, "position": fire_pos, "speed": bullet_speed}
 		
 	
 	# Calculate deflection amount based on:
@@ -87,7 +140,7 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	
 	# Map dot product from [-1, 0.5] to [1, 0] for deflection strength
 	# More negative dot = stronger deflection needed
-	var deflection_strength = clamp((0.5 - dot) / 1.5, 0.0, 1.0)
+	var deflection_strength = clamp(dot / 1.5, 0.0, 1.0)
 	
 	# Combine factors: stronger deflection when player is moving fast toward bullet
 	var combined_strength = deflection_strength * speed_ratio
@@ -111,7 +164,7 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	
 	# Calculate position nudge based on how severe the collision risk is
 	# More negative dot = more severe (player running into bullet)
-	var nudge_strength = clamp((0.5 - dot) / 1.5, 0.0, 1.0)  # Same calculation as deflection_strength
+	var nudge_strength = clamp(dot / 1.5, 0.0, 1.0)  # Same calculation as deflection_strength
 	var nudge_distance = nudge_strength * max_nudge_distance
 	
 	# Calculate perpendicular direction to nudge (sideways from bullet path)
@@ -119,8 +172,10 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	var perpendicular_direction = Vector2(-bullet_direction.y, bullet_direction.x) * deflection_sign
 	
 	# Apply the nudge to the fire position
-	var nudged_position = fire_pos + Vector2(nudge_distance,nudge_distance)
+	var nudged_position = fire_pos + (bullet_direction* nudge_distance)
 	
+	var speed_inc = max_speed_inc * dot
+	var new_speed = bullet_speed + speed_inc
 	
 	
 	# Debug info
@@ -130,7 +185,8 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	
 	return {
 		"rotation": final_rotation,
-		"position": nudged_position
+		"position": nudged_position,
+		"speed": new_speed
 	}
 
 func get_random_spread(spread_seed: int) -> float:

@@ -115,6 +115,8 @@ visible = false
 [node name="StaticBody2D" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(384, -29)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D"]
 position = Vector2(344, 165)
@@ -123,6 +125,8 @@ shape = SubResource("RectangleShape2D_626u8")
 [node name="StaticBody2D2" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(286, 851)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D2"]
 position = Vector2(469.5, 165)
@@ -131,6 +135,8 @@ shape = SubResource("RectangleShape2D_c5bto")
 [node name="StaticBody2D3" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(1384, 817)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D3"]
 position = Vector2(-68, -268.5)
@@ -139,6 +145,8 @@ shape = SubResource("RectangleShape2D_e3tjd")
 [node name="StaticBody2D4" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(240, 817)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D4"]
 position = Vector2(-68, -268.5)
@@ -147,6 +155,8 @@ shape = SubResource("RectangleShape2D_e3tjd")
 [node name="StaticBody2D5" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(240, 817)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D5"]
 position = Vector2(58, -609)
@@ -155,6 +165,8 @@ shape = SubResource("RectangleShape2D_qiqa2")
 [node name="StaticBody2D6" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(1208, 817)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D6"]
 position = Vector2(-18.5, -608)
@@ -163,6 +175,8 @@ shape = SubResource("RectangleShape2D_iv5ap")
 [node name="StaticBody2D7" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(633, 1164)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D7"]
 position = Vector2(-58, -699)
@@ -171,6 +185,8 @@ shape = SubResource("RectangleShape2D_l1inx")
 [node name="StaticBody2D8" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(971, 1164)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D8"]
 position = Vector2(-58, -699)
@@ -179,6 +195,8 @@ shape = SubResource("RectangleShape2D_l1inx")
 [node name="StaticBody2D9" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(1209, 1198)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D9"]
 position = Vector2(-65.5, -748.5)
@@ -187,6 +205,8 @@ shape = SubResource("RectangleShape2D_jsdse")
 [node name="StaticBody2D10" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(409, 1212)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D10"]
 position = Vector2(-65.5, -748.5)
@@ -195,6 +215,8 @@ shape = SubResource("RectangleShape2D_jsdse")
 [node name="StaticBody2D11" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(409, 1514)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D11"]
 position = Vector2(-65.5, -754.5)
@@ -203,6 +225,8 @@ shape = SubResource("RectangleShape2D_mclpr")
 [node name="StaticBody2D12" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(409, 1514)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D12"]
 position = Vector2(-1.5, -706.5)
@@ -211,6 +235,8 @@ shape = SubResource("RectangleShape2D_cm7rn")
 [node name="StaticBody2D13" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(1081, 1514)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D13"]
 position = Vector2(-1.5, -706.5)
@@ -219,6 +245,8 @@ shape = SubResource("RectangleShape2D_cm7rn")
 [node name="StaticBody2D14" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(1081, 1514)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D14"]
 position = Vector2(62.5, -754)
@@ -227,6 +255,8 @@ shape = SubResource("RectangleShape2D_jfcbc")
 [node name="StaticBody2D15" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(473, 986)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D15"]
 position = Vector2(110.5, -699)
@@ -235,6 +265,8 @@ shape = SubResource("RectangleShape2D_6uci3")
 [node name="StaticBody2D16" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(793, 986)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D16"]
 position = Vector2(110.5, -699)
@@ -243,6 +275,8 @@ shape = SubResource("RectangleShape2D_6uci3")
 [node name="StaticBody2D17" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(505, 1387)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D17"]
 position = Vector2(70, -709)
@@ -251,6 +285,8 @@ shape = SubResource("RectangleShape2D_nkjrx")
 [node name="StaticBody2D18" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(842, 1387)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D18"]
 position = Vector2(70, -709)
@@ -259,6 +295,8 @@ shape = SubResource("RectangleShape2D_nkjrx")
 [node name="StaticBody2D19" type="StaticBody2D" parent="coll"]
 z_index = 4
 position = Vector2(665, 1468)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="coll/StaticBody2D19"]
 position = Vector2(78.5, -701.5)

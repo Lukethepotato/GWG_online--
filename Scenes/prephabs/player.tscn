@@ -25,7 +25,7 @@
 [ext_resource type="Script" uid="uid://dlpli24tvw0n6" path="res://Scenes/prephabs/player_varible_stat_getter.gd" id="19_bh5jt"]
 [ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="19_jjmr6"]
 [ext_resource type="Script" uid="uid://dy4inxmq41aug" path="res://scripts/on_player_ui.gd" id="19_qqp0i"]
-[ext_resource type="Script" path="res://scripts/animated_sprite_copy.gd" id="23_ubfwx"]
+[ext_resource type="Script" uid="uid://vooe7rl712mv" path="res://scripts/animated_sprite_copy.gd" id="23_ubfwx"]
 [ext_resource type="Script" uid="uid://cdmo6635vnha8" path="res://Scenes/prephabs/passive_perk_container.gd" id="24_fuq8d"]
 
 [sub_resource type="Resource" id="Resource_jjmr6"]
@@ -672,8 +672,8 @@ shader_parameter/blink_color = Color(0.943655, 0, 0.155913, 1)
 shader_parameter/blink_time_scale = 0.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jjmr6"]
-radius = 3.0
-height = 14.0
+radius = 14.0
+height = 28.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ty8p"]
 radius = 3.0
@@ -1219,9 +1219,11 @@ _data = {
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8ip73"]
 light_mode = 1
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_node", "phantom_cam_ref", "passive_perk_container") groups=["player_nodes"]]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_node", "phantom_cam_ref", "passive_perk_container") groups=["bullet_ignore", "player_nodes"]]
 z_index = 1
 y_sort_enabled = true
+collision_layer = 2
+collision_mask = 2
 motion_mode = 1
 slide_on_ceiling = false
 wall_min_slide_angle = 0.0
@@ -1314,8 +1316,7 @@ offset = Vector2(0, -15.99)
 [node name="RIGID_GroundColl" type="CollisionShape2D" parent="." groups=["bullet_ignore"]]
 physics_interpolation_mode = 2
 z_index = 1
-position = Vector2(0, -2)
-rotation = 1.5708
+position = Vector2(0, -14)
 shape = SubResource("CapsuleShape2D_jjmr6")
 script = ExtResource("18_qqp0i")
 
@@ -1364,10 +1365,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -80.0
-offset_top = -21.0
-offset_right = 82.0
-offset_bottom = 28.0
+offset_left = -92.0
+offset_top = -5.0
+offset_right = 70.0
+offset_bottom = 44.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/outline_size = 7

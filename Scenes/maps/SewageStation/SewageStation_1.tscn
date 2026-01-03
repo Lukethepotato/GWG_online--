@@ -63,6 +63,8 @@ position = Vector2(367, 110)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 position = Vector2(384, -29)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(-9, 9)
@@ -100,6 +102,8 @@ environment = ExtResource("5_1cyp7")
 [node name="StaticBody2D2" type="StaticBody2D" parent="."]
 visible = false
 position = Vector2(369, 610)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
 position = Vector2(5.5, 1)
@@ -108,6 +112,8 @@ shape = SubResource("RectangleShape2D_1cyp7")
 [node name="StaticBody2D4" type="StaticBody2D" parent="."]
 visible = false
 position = Vector2(801, 240)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
 position = Vector2(18.5, 31.5)
@@ -116,6 +122,8 @@ shape = SubResource("RectangleShape2D_fn80t")
 [node name="StaticBody2D3" type="StaticBody2D" parent="."]
 visible = false
 position = Vector2(-90, 225)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
 position = Vector2(18.5, 31.5)

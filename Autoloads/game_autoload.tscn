@@ -1,6 +1,6 @@
 [gd_scene load_steps=31 format=3 uid="uid://d1wfjpgk1rxph"]
 
-[ext_resource type="Script" uid="uid://ll5u81cya2xr" path="res://Autoloads/game_autoload.gd" id="1_qda48"]
+[ext_resource type="Script" uid="uid://ll5u81cya2xr" path="res://Autoloads/Game_Autoload.gd" id="1_qda48"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_gnkst"]
 [ext_resource type="Script" uid="uid://yf8klyf8y8r7" path="res://Resources/maps/map_resource.gd" id="4_thdwg"]
 [ext_resource type="Resource" uid="uid://duuif3ttvbiyj" path="res://Resources/cards/Stadium Cards/The_Cliffs.tres" id="5_gocnt"]
@@ -36,5 +36,6 @@ position = Vector2(0, 7)
 script = ExtResource("1_qda48")
 damage_lev_thres = Array[int]([4, 5, 7, 10])
 all_cards = Array[ExtResource("2_gnkst")]([ExtResource("9_7op4w"), ExtResource("9_7op4w"), ExtResource("8_acb4p"), ExtResource("10_e1uxv"), ExtResource("20_x0jfp"), ExtResource("11_mnehc"), ExtResource("11_mnehc"), ExtResource("12_ne4mm"), ExtResource("13_wlhnt"), ExtResource("14_so843"), ExtResource("6_w7vtw"), ExtResource("5_gocnt"), ExtResource("11_410i8"), ExtResource("7_exn5t"), ExtResource("15_hwnbu"), ExtResource("16_e0by3"), ExtResource("17_w7vtw"), ExtResource("17_qhs6a"), ExtResource("18_nwdwh"), ExtResource("7_rtir3"), ExtResource("19_fipwp")])
+debug_cards_overide = Array[ExtResource("2_gnkst")]([ExtResource("9_7op4w"), ExtResource("10_e1uxv")])
 all_maps = Array[ExtResource("4_thdwg")]([ExtResource("27_7ocfa"), ExtResource("25_bt70d"), ExtResource("18_jqair"), ExtResource("13_by7oe"), ExtResource("12_snf24"), ExtResource("15_by7oe"), ExtResource("16_jqair"), ExtResource("17_410i8")])
 playlist_exluded = Array[int]([0, 1, 2])

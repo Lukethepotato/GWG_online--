@@ -15,7 +15,6 @@
 [node name="Game" type="Node2D" groups=["game_tree"]]
 script = ExtResource("1_wrm1d")
 round_end_buffer = 2.0
-rounds_to_win_game = 1
 
 [node name="hitstop man" type="Node2D" parent="."]
 process_mode = 3
@@ -70,7 +69,7 @@ script = ExtResource("14_ewbju")
 hitstop_man = NodePath("../../../../hitstop man")
 camera = NodePath("../Camera2D")
 explo_thres = Array[float]([4.0, 6.0, 10.0, 14.0])
-explo_shake_levels = Array[float]([0.5, 1.0, 2.0, 5.0, 6.5])
+explo_shake_levels = Array[float]([0.1, 0.5, 1.0, 2.0, 5.0])
 explo_stop_length_levs = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0])
 shot_thres = Array[float]([11.0, 16.0, 21.0, 26.0, 35.0])
 shot_stop_length_levs = Array[float]([0.008, 0.01, 0.05, 0.08, 0.1])

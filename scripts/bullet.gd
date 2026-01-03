@@ -82,12 +82,13 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 	
 	update_bullet_scale()
 	# UID set on fire
-	if time_stamp != -1:
-		roll_back_bullet_sync(time_stamp)
 		
 	bullet_TEMP_con_ref._on_stats_set()
 	stats_set.emit()
 	await GameAutoload.game_tree_node.get_tree().process_frame
+	
+	if time_stamp != -1:
+		roll_back_bullet_sync(time_stamp)
 	
 	name = name + str(stats["UID"])
 	bullet_initailized.emit()
@@ -147,7 +148,7 @@ func roll_back_bullet_sync(time_stamp: float):
 			return
 		
 		# Check if we hit a wall
-		elif hit_object and not hit_object is GROUND_COLLIDER:
+		elif hit_object and not hit_object is GROUND_COLLIDER and not hit_object.is_in_group("bullet_ignore"):
 			# Handle wall collision
 			global_position = result.position
 			last_collision_normal = result.normal
@@ -180,6 +181,9 @@ func _physics_process(delta: float) -> void:
 		if collider and not collider is PLAYER:
 			
 			if collider is GROUND_COLLIDER:
+				return
+				
+			if collider.is_in_group("bullet_ignore"):
 				return
 				
 			last_collision_normal = raycast.get_collision_normal()
