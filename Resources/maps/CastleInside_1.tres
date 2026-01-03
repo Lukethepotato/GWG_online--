@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://bulxn4k62l4lr" path="res://Scenes/maps/castle_inside/CastleInside_1.tscn" id="1_m3icg"]
 [ext_resource type="Script" uid="uid://yf8klyf8y8r7" path="res://Resources/maps/map_resource.gd" id="1_nsr63"]
 
-
 [resource]
 script = ExtResource("1_nsr63")
 map_name = "CastleInside_1"

@@ -41,6 +41,7 @@ var discard_pile: Array[Card] = []
 func _ready() -> void:
 	GameAutoload.game_tree_node = self
 	GameAutoload.game_viewport = $CanvasLayer/SubViewportContainer/SubViewport
+	GameAutoload.spectate_man = $spectate_man
 	GameAutoload.game_started.connect(on_game_started)
 	GameAutoload.rematch_initiated.connect(initiate_rematch.rpc)
 	GameAutoload.hitstop_man = $"CanvasLayer/SubViewportContainer/SubViewport/hitstop man"
