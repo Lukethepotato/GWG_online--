@@ -14,7 +14,7 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : 0, "KEY": 3},
 ]
 @export var team_stats: Dictionary = {
-	"STANDINGS": [0]
+	"STANDINGS": [0],
 }
 
 @export var round_stats: Array[Dictionary] = []
@@ -35,8 +35,6 @@ const fight_pop_up_path = "res://Scenes/fight_pop_up.tscn"
 var upcoming_maps_indices: Array[int]
 var upcoming_stadium_selectors_teams: Array[int]
 var active_map_node = null
-
-signal spawn_points_set
 
 var discard_pile: Array[Card] = []
 
@@ -268,7 +266,7 @@ func place_players_at_spawn_points(points: Array[Vector2], selector_team: int = 
 			
 		player.global_position = players_spawn_point
 		
-	spawn_points_set.emit()
+	GameAutoload.spawn_points_set.emit()
 
 @rpc("authority","call_local","reliable")
 func change_game_state(new_game_state: SYNCED_GAME_STATE):
@@ -332,7 +330,8 @@ func change_map(_new_map: int):
 		_server_set_spawn_points()
 		
 		var time_stamp = NetworkAutoload.get_network_time()
-		load_screen.remote_load_end.rpc(time_stamp)
+		var load_buffer = 2
+		load_screen.remote_load_end.rpc(time_stamp, load_buffer)
 	
 	await GameAutoload.loaded
 	

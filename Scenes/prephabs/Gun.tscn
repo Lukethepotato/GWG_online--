@@ -291,9 +291,10 @@ gun_name = "PISTOL"
 bullet_prephab = ExtResource("6_6clxd")
 round_start_stat_getter = NodePath("../Round Start Stat Getter")
 
-[node name="SINGLE SHOT" parent="Gun Module" node_paths=PackedStringArray("bullet_perk_container") instance=ExtResource("7_c0fhj")]
+[node name="SINGLE SHOT" parent="Gun Module" node_paths=PackedStringArray("bullet_perk_container", "gun_parent") instance=ExtResource("7_c0fhj")]
 position = Vector2(21, -2)
 bullet_perk_container = NodePath("../../Bullet Perk Container")
+gun_parent = NodePath("../..")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_08qxd")

@@ -2,6 +2,7 @@ extends CanvasLayer
 class_name LOAD_SCREEN
 @export var time_in_between_instantiates: float = .5
 @export var nothing_timer: float =1
+
 var to_instantiate: PackedScene
 static var last_parts_loaded: Node
 
@@ -100,9 +101,11 @@ func remote_instant_part(to_instan: PackedScene):
 	last_parts_loaded = part
 
 @rpc("authority","call_local","reliable")
-func remote_load_end(time_stamp: float = -1):
+func remote_load_end(time_stamp: float = -1, delay: float = -1):
 	if time_stamp != -1:
-		GameAutoload.create_synced_timer(time_stamp, 1)
+		await GameAutoload.create_synced_timer(time_stamp, 1)
+	if delay != -1:
+		await GameAutoload.create_timer(delay)
 	
 	$AnimationPlayer.play("end")
 	GameAutoload.loaded.emit("PARTS")

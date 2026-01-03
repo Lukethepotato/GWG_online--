@@ -14,6 +14,8 @@ func _ready() -> void:
 	#if !multiplayer.is_server():
 		#.queue_free()
 	anim_player.play("start")
+	await anim_player.animation_finished
+	anim_player.play("loop")
 	
 func initialize(_player_count: int):
 	player_count = _player_count
@@ -42,7 +44,9 @@ func player_readied_up():
 		
 func rematch_initiated():
 	MPLogger.print_important("END_SCREEN: rematch intiated")
-	GameAutoload.rematch_initiated.emit(false)
+	# server needs to decide this
+	var keep_perks: bool = true
+	GameAutoload.rematch_initiated.emit(keep_perks)
 	#received mainly on GAME
 	await GameAutoload.loaded
 	queue_free() # maybe put a loading screen here

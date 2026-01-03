@@ -53,6 +53,7 @@ shader_parameter/Color_Filter = Color(0.650689, 0.561068, 0.556188, 1)
 [node name="Stadium_AGoblinsDilema" type="Node2D"]
 
 [node name="Fall Coll" type="Node2D" parent="."]
+visible = false
 
 [node name="Area2D" type="Area2D" parent="Fall Coll" groups=["ANTI_fall_collider"]]
 script = ExtResource("1_wlro0")

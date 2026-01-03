@@ -119,6 +119,7 @@ func _ready() -> void:
 	GameAutoload.round_end.connect(on_round_end)
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
 	GameAutoload.rematch_initiated.connect(on_rematch_initiated)
+	GameAutoload.spawn_points_set.connect(on_player_placed_at_spawn)
 	#return
 	
 		
@@ -224,6 +225,26 @@ func _process(delta: float) -> void:
 		return
 	_detect_inputs()
 	_update_game_state()
+	
+func _detect_inputs():
+	if input_enabled == false:
+		return
+		
+	# make inputs detect diffrently base on state
+	
+	if Input.is_action_just_pressed("roll"):
+		start_roll(stats["PID"])
+		#print("m,opme")
+		#$AnimationTree.set("parameters/conditions/roll", true)	
+		#active_roll_state = GameAutoload.ROLL_STATE.SAFE_ROLL
+	if Input.is_action_just_pressed("debug but 1"):
+		_on_debug_1_pressed.rpc(stats["PID"])
+		
+	
+	input_vector = Vector2(
+		Input.get_axis("left", "right"),
+		Input.get_axis("up", "down")
+	).normalized()
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
@@ -244,13 +265,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			if bullet.stats["OWNER_PID"] == multiplayer.get_unique_id():
 				#MPLogger.print_info("PLAYER: shot player localy with bullet UID:" + str(bullet.stats["UID"]))
 				PersonalAutoload.you_shot_player.emit(stats["PID"], bullet.stats["DAMAGE"], bullet.stats["SPEED"], bullet.global_position)
-				#var bullet_damage = bullet.stats["DAMAGE"]
-				#var ping = NetworkAutoload.get_ping(stats["PID"])
-				#if ping < 80:
-						#_get_shot_request.rpc_id(stats["PID"],(stats["HEALTH"] - bullet_damage),bullet.stats, bullet.global_position)
-				#MPLogger.print_info("PLAYER: shot request sent")
-				#if you are the shooter and your ping between you and the victim is low enough
-				#you will send a 
+
 			
 			bullet._fake_destroy_bullet("PLAYER")
 			
@@ -333,17 +348,7 @@ func _im_shot_request(victim_stats: Dictionary,bullet_stats: Dictionary, bullet_
 		#checking that this player on this device was not infact shot by this bullet yet
 		if UIDS_health_effected.find(bullet_stats["UID"]) == -1:
 			PersonalAutoload.you_shot_player.emit(stats["PID"], bullet_stats["DAMAGE"],bullet_stats["SPEED"], bullet_pos)
-	
-	
-@rpc("any_peer","call_remote","reliable")
-func _get_shot_request(health_should_be: int,  bullet_stats, bullet_pos):
-	#dectecting if the victim on their computer for sure was not shot on their own computer
-	#(preventing being damaged twice)
-	if stats["PID"] == multiplayer.get_unique_id():
-		if stats["HEALTH"] > health_should_be:
-			_on_shot.rpc(stats["PID"],  bullet_stats, bullet_pos)
-			MPLogger.print_info("PLAYER: shot request received and passed")
-		
+
 	
 @rpc("any_peer","call_local","reliable")
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
@@ -372,26 +377,6 @@ func _on_exploded(victim_pid: int, explosion_stats, player_pos):
 	var owner_pid = explosion_stats["OWNER_PID"]
 	var damage = explosion_stats["DAMAGE"]
 	health_node.change_health(victim_pid, owner_pid, damage, "EXPLOSION", false)
-
-func _detect_inputs():
-	if input_enabled == false:
-		return
-		
-	# make inputs detect diffrently base on state
-	
-	if Input.is_action_just_pressed("roll"):
-		start_roll(stats["PID"])
-		#print("m,opme")
-		#$AnimationTree.set("parameters/conditions/roll", true)	
-		#active_roll_state = GameAutoload.ROLL_STATE.SAFE_ROLL
-	if Input.is_action_just_pressed("debug but 1"):
-		_on_debug_1_pressed.rpc(stats["PID"])
-		
-	
-	input_vector = Vector2(
-		Input.get_axis("left", "right"),
-		Input.get_axis("up", "down")
-	).normalized()
 	
 
 	
@@ -600,11 +585,10 @@ func update_animation_parameters():
 		current_animation = anim_name
 	
 
-	# Function to switch animation sets (normal, powered up, etc.)
+# Function to switch animation sets (normal, powered up, etc.)
 @warning_ignore("shadowed_variable_base_class")
 func set_animation_set(set_name: String):
 	current_animation_set = set_name
-	
 
 
 #this is called on all devices becuase when you take damage its an rpc and this is a 2nd hand extension of that
@@ -667,15 +651,20 @@ func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bo
 	$RIGID_GroundColl.set_disabled(!enable_coll)
 	$DETECT_GroundColl.set_monitoring(enable_ground_detect)
 	$"Body Coll".set_monitoring(enable_coll)
-#called on all players on all devices at same time
+
+# need to reset stats here
+# because follow target only updates 
+# when player alive so need player alive before
+# "on_new_round" called
+func on_player_placed_at_spawn():
+	reset_stats()
+
 func on_new_round(new_map: map_class):
-	
 	UIDS_health_effected.clear()
 	@warning_ignore("unused_variable")
 	var current_map: map_class = new_map
 	GameAutoload.alive_players.append(self)
 	#alive players is cleared in "start_new_round" in GAME
-	reset_stats()
 	
 	active_roll_state = ROLL_STATE.NOT_IN_ROLL
 	current_state = AnimationState.IDLE

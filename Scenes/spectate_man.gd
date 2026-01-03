@@ -18,9 +18,8 @@ var active_tween: Tween = null
 func _ready() -> void:
 	
 	GameAutoload.player_really_died.connect(_on_player_died)
-	GameAutoload.game_started.connect(_on_game_started)
 	GameAutoload.game_state_changed.connect(_on_game_state_changed)
-	GameAutoload.rematch_initiated.connect(_on_rematch_initiated)
+	GameAutoload.spawn_points_set.connect(_on_players_placed_at_spawn)
 
 
 func _process(delta: float) -> void:
@@ -67,16 +66,14 @@ func change_spectation_state(new_state: SPECTATION_STATE) -> void:
 
 # ========== GAME EVENT HANDLERS ==========
 
-func _on_game_started() -> void:
-	change_state(STATE.PLAYER)
-
-func _on_rematch_initiated() -> void:
-	change_state(STATE.PLAYER)
-
 func _on_game_state_changed(new_state, old_state) -> void:
 	match new_state:
 		GAME.SYNCED_GAME_STATE.CARD_SELECTION:
-			change_state(STATE.PLAYER)
+			pass
+			
+func _on_players_placed_at_spawn():
+	change_state(STATE.PLAYER)
+	MpLogger.print_info("SPECTATE_MAN: players placed at spawn so state changed to PLAYER")
 
 func _on_player_died(PID: int) -> void:
 	if PID == multiplayer.get_unique_id():
@@ -91,6 +88,9 @@ func _on_player_died(PID: int) -> void:
 # ========== INPUT HANDLING ==========
 
 func _detect_inputs() -> void:
+	if current_state != STATE.SPECTATE:
+		return
+	
 	if current_spectate_state != SPECTATION_STATE.SPECTATE:
 		return
 		

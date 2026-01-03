@@ -27,6 +27,7 @@ signal loaded(scene_path: String) #called once all intsiated but before "end" an
 #if load scene thene returns scene path else returns "PARTS"
 signal game_state_changed(new_state, old_state)
 signal game_ended(final_rankings: Array[int])
+signal spawn_points_set
 signal rematch_initiated(keep_perks: bool)
 
 var dead_players: Array[PLAYER]
@@ -224,6 +225,15 @@ func find_threshold_index(input_value: float, thresholds: Array) -> int:
 	
 	return left
 	
+#  usage example: 
+ #var damage_thresholds = [10.0, 25.0, 50.0, 100.0, 200.0]
+	#
+	#print(find_threshold_index(5.0, damage_thresholds))    # 0 (less than 10)
+	#print(find_threshold_index(15.0, damage_thresholds))   # 1 (between 10-25)
+	#print(find_threshold_index(75.0, damage_thresholds))   # 3 (between 50-100)
+	#print(find_threshold_index(250.0, damage_thresholds))  # 4 (greater than 200)
+		
+	
 static func get_enum_name(enum_dict: Dictionary, value: int) -> String:
 	var keys = enum_dict.keys()
 	if value >= 0 and value < keys.size():
@@ -245,14 +255,33 @@ func find_closest_player(target_pos: Vector2, alive_only: bool = true) -> PLAYER
 	
 	return closest_player
 	
-#  usage example: 
- #var damage_thresholds = [10.0, 25.0, 50.0, 100.0, 200.0]
-	#
-	#print(find_threshold_index(5.0, damage_thresholds))    # 0 (less than 10)
-	#print(find_threshold_index(15.0, damage_thresholds))   # 1 (between 10-25)
-	#print(find_threshold_index(75.0, damage_thresholds))   # 3 (between 50-100)
-	#print(find_threshold_index(250.0, damage_thresholds))  # 4 (greater than 200)
+	
+	
+# the way the "rich_text_ref" works is its a rich text in the scene, 
+# that way you can just set what ever settings you want for the 
+# text in scene than it just duplicates it and duplicates it here
+func display_teams_player_names(team_dict: Dictionary, rich_text_ref: RichTextLabel, player_names_parent: Node):
+	var player_pids = team_dict["TEAM_PLAYERS_PIDS"]
+
+	var index = 0
+	for PID: int in player_pids:
+		var player: PLAYER = GameAutoload.get_player_from_PID(PID)
 		
+		# Duplicate creates a copy of the node
+		var name_text: RichTextLabel
+		
+		if index == 0:
+			name_text = rich_text_ref
+		else:
+			name_text = rich_text_ref.duplicate()
+			
+		var player_name = player.steam_stats["NAME"]
+		name_text.text = player_name
+		
+		player_names_parent.add_child(name_text)
+		
+		index += 1
+	
 		
 	
 	

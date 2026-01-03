@@ -15,6 +15,7 @@
 [node name="Game" type="Node2D" groups=["game_tree"]]
 script = ExtResource("1_wrm1d")
 round_end_buffer = 2.0
+rounds_to_win_game = 1
 
 [node name="hitstop man" type="Node2D" parent="."]
 process_mode = 3

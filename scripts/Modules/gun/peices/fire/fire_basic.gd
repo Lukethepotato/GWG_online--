@@ -2,9 +2,20 @@ extends Node2D
 class_name FIRE_MODULE_SINGLE_SHOT
 
 @export var bullet_perk_container: BULLET_PERK_CONTAINER
+@export var player_ref: PLAYER
+@export var gun_parent: GUN
+
+# Minimum angle deflection in degrees when player is moving toward bullet path
+@export var min_deflection_angle: float = 15.0
+# Maximum angle deflection in degrees
+@export var max_deflection_angle: float = 45.0
+# Speed threshold - only deflect if player is moving faster than this
+@export var player_speed_threshold: float = 50.0
+# Maximum position nudge distance in pixels
+@export var max_nudge_distance: float = 20.0
 
 @rpc("call_local", "reliable", "any_peer")
-func fire(shooter_PID : int, fire_pos: Vector2, spreed_seed: int, time_stamp: float):
+func fire(shooter_PID: int, fire_pos: Vector2, spreed_seed: int, time_stamp: float):
 	if shooter_PID == $"../..".owner_stats["PID"]:
 		
 		var fire_sound_effect = $"..".one_for_all_stats["SFX_SET"]["FIRE"]
@@ -13,39 +24,111 @@ func fire(shooter_PID : int, fire_pos: Vector2, spreed_seed: int, time_stamp: fl
 		var spawn_bullet_speed: float = $"..".stats["SPAWN_BULLET_SPEED"]
 		var spawn_bullet_damage: int = $"..".stats["SPAWN_BULLET_DAMAGE"]
 		
-		# if this was like the charge fire module here it would change these values
-		# acording to how much you charged
-		
 		for i in range(0, $"..".stats["FIRE_POINT_NUM"]):
-			var bullet:Bullet = $"..".bullet_prephab.instantiate()
-			
-			# make sure when ever you make a new fire module it transfers the perks
-			# and make sure its done BEFORE the bullet is initilized
+			var bullet: Bullet = $"..".bullet_prephab.instantiate()
 			
 			GameAutoload.game_viewport.add_child(bullet, true)
-
 			bullet_perk_container.transfer_perks(bullet)
 			
 			bullet.global_position = fire_pos
 			
-			var spread_offset = get_random_spread(spreed_seed + i)
-			bullet.rotation = $"../..".rotation + spread_offset
-			
-			# time stamp passed onto bullet and roll back done their
+			# Initialize bullet first to get its stats
 			bullet.initailize_bullet(shooter_PID, spawn_bullet_speed, spawn_bullet_damage, time_stamp)
 			bullet.object_UID_set_ref.set_object_UID(spreed_seed + i)
 			bullet.set_multiplayer_authority(shooter_PID)
 		
+			# Calculate base rotation with spread
+			var spread_offset = get_random_spread(spreed_seed + i)
+			var base_rotation = $"../..".rotation + spread_offset
+			
+			# Apply deflection and position nudge to prevent self-collision
+			var deflection_result = calculate_deflection_and_nudge(base_rotation, fire_pos, shooter_PID, bullet.stats["SPEED"])
+			bullet.rotation = deflection_result["rotation"]
+			bullet.global_position = deflection_result["position"]
 
-# In your GUN_MODULE script - add this helper function
+func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, shooter_PID: int, bullet_speed: float) -> Dictionary:
+	# Get the shooter player
+	var shooter: PLAYER = GameAutoload.get_player_from_PID(shooter_PID)
+	if !shooter:
+		return {"rotation": base_rotation, "position": fire_pos}
+	
+	# Get player velocity
+	var player_velocity = shooter.velocity
+	var player_speed = player_velocity.length()
+	
+	# Only deflect if player is moving fast enough
+	if player_speed < player_speed_threshold:
+		return {"rotation": base_rotation, "position": fire_pos}
+	
+	# Get bullet direction from base rotation
+	var bullet_direction = Vector2.RIGHT.rotated(base_rotation)
+	
+	# Normalize player velocity to get direction
+	var player_direction = player_velocity.normalized()
+	
+	# Calculate dot product (-1 to 1)
+	# -1: player moving directly toward bullet path (worst case)
+	#  0: player moving perpendicular to bullet
+	#  1: player moving away from bullet path
+	var dot = player_direction.dot(bullet_direction)
+	
+	# Calculate deflection amount based on:
+	# 1. How much player is moving toward bullet (dot product)
+	# 2. Player speed relative to bullet speed (uses actual bullet speed after modifiers)
+	var speed_ratio = clamp(player_speed / bullet_speed, 0.0, 1.0)
+	
+	# Map dot product from [-1, 0.5] to [1, 0] for deflection strength
+	# More negative dot = stronger deflection needed
+	var deflection_strength = clamp((0.5 - dot) / 1.5, 0.0, 1.0)
+	
+	# Combine factors: stronger deflection when player is moving fast toward bullet
+	var combined_strength = deflection_strength * speed_ratio
+	
+	# Calculate final deflection angle
+	var deflection_degrees = lerp(min_deflection_angle, max_deflection_angle, combined_strength)
+	var deflection_radians = deg_to_rad(deflection_degrees)
+	
+	# Determine deflection direction using cross product
+	# Cross product tells us which side the player velocity is on
+	var cross = player_direction.cross(bullet_direction)
+	
+	# If cross > 0: player is to the left, deflect right (add angle)
+	# If cross < 0: player is to the right, deflect left (subtract angle)
+	var deflection_sign = sign(cross)
+	if deflection_sign == 0:
+		# Player moving exactly along bullet path, deflect upward by default
+		deflection_sign = 1.0
+	
+	var final_rotation = base_rotation + (deflection_radians * deflection_sign)
+	
+	# Calculate position nudge based on how severe the collision risk is
+	# More negative dot = more severe (player running into bullet)
+	var nudge_strength = clamp((0.5 - dot) / 1.5, 0.0, 1.0)  # Same calculation as deflection_strength
+	var nudge_distance = nudge_strength * max_nudge_distance
+	
+	# Calculate perpendicular direction to nudge (sideways from bullet path)
+	# Use the same cross product to determine which side to nudge
+	var perpendicular_direction = Vector2(-bullet_direction.y, bullet_direction.x) * deflection_sign
+	
+	# Apply the nudge to the fire position
+	var nudged_position = fire_pos + (perpendicular_direction * nudge_distance)
+	
+	# Debug info
+	if shooter_PID == multiplayer.get_unique_id():
+		MpLogger.print_info("BULLET_DEFLECTION: dot=%.2f, speed_ratio=%.2f, deflection=%.1f°, nudge=%.1fpx" % 
+			[dot, speed_ratio, rad_to_deg(deflection_radians * deflection_sign), nudge_distance])
+	
+	return {
+		"rotation": final_rotation,
+		"position": nudged_position
+	}
+
 func get_random_spread(spread_seed: int) -> float:
-	# Set the seed for deterministic randomness
 	seed(spread_seed)
 	
 	var spread_radians = deg_to_rad($"..".stats["SPREAD"])
 	var random_spread = randf_range(-spread_radians / 2.0, spread_radians / 2.0)
 	
-	# Reset to random seed after to not affect other random calls
 	randomize()
 	
 	return random_spread

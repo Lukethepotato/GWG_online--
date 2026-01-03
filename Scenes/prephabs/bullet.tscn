@@ -532,17 +532,6 @@ z_index = 4
 material = SubResource("CanvasItemMaterial_t0ec8")
 script = ExtResource("1_4m3oa")
 bullet_break_effect = ExtResource("2_lknym")
-max_bullet_size = 8.0
-stats = {
-"BOUNCES_LEFT": 0,
-"BULLET_BOUNCE_DUPES": 0,
-"DAMAGE": 0,
-"OWNER_PID": 0,
-"PUSH_BACK": 0.0,
-"SPEED": 0,
-"SPEED_CHANGE": 0,
-"UID": 0
-}
 spawn_stat_getter = NodePath("spawn stat getter")
 bullet_TEMP_con_ref = NodePath("Bullet TEMP Perk Container")
 object_UID_set_ref = NodePath("object UID setter")
