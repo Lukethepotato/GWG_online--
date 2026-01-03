@@ -11,6 +11,10 @@ class_name FIRE_MODULE_SINGLE_SHOT
 @export var max_deflection_angle: float = 45.0
 # Speed threshold - only deflect if player is moving faster than this
 @export var player_speed_threshold: float = 50.0
+
+@export var min_speed_inc: float = 10
+@export var max_speed_inc: float = 70
+
 # Maximum position nudge distance in pixels
 @export var max_nudge_distance: float = 20.0
 
@@ -72,6 +76,10 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	#  1: player moving away from bullet path
 	var dot = player_direction.dot(bullet_direction)
 	
+	if dot == clamp(dot, -1, .5):
+		return {"rotation": base_rotation, "position": fire_pos}
+		
+	
 	# Calculate deflection amount based on:
 	# 1. How much player is moving toward bullet (dot product)
 	# 2. Player speed relative to bullet speed (uses actual bullet speed after modifiers)
@@ -111,7 +119,9 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	var perpendicular_direction = Vector2(-bullet_direction.y, bullet_direction.x) * deflection_sign
 	
 	# Apply the nudge to the fire position
-	var nudged_position = fire_pos + (perpendicular_direction * nudge_distance)
+	var nudged_position = fire_pos + Vector2(nudge_distance,nudge_distance)
+	
+	
 	
 	# Debug info
 	if shooter_PID == multiplayer.get_unique_id():
