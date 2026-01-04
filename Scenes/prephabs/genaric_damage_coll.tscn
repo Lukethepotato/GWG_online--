@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwqd4v06cjhnk"]
+
+[ext_resource type="Script" uid="uid://tw4fth4qvmfh" path="res://scripts/genaric_damage_coll.gd" id="1_17jpx"]
+
+[node name="Genaric Damage Coll" type="Area2D"]
+script = ExtResource("1_17jpx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]

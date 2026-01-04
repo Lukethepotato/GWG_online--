@@ -10,6 +10,8 @@ class_name EXPLOSION_CONTAINER
 @export_group("Particle Damps")
 @export var push_back_vel_damp: float
 
+@export_group("")
+@export var collision_key = "EXPLOSION"
 
 var warn_zone
 var explo_delay: float

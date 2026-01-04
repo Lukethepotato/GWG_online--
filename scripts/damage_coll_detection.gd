@@ -1,0 +1,181 @@
+extends Node2D
+
+@export_group("Node Refs")
+@export var area_2d: Area2D
+@export var parent_ref: Node
+@export var bounce_con_ref: BOUNCE_CONTROLL
+@export var health_node: Health
+
+@export_group("Settings")
+@export var explo_wait_time = .25 # how much grace time you get to roll after the explosion to bounce roll
+@export var explo_push_div = 1.5
+
+@export_group("")
+@export var object_is_player = false
+
+var in_explo = false
+func _ready() -> void:
+	area_2d.area_entered.connect(_on_area_entered)
+	area_2d.area_exited.connect(_on_area_exited)
+
+func _on_area_entered(area: Area2D):
+	
+	if parent_ref.get("stats") != null:
+		if parent_ref.stats["DEAD"]:
+			return
+			
+	var coll_node = area			
+	if !coll_node.get("stats"):
+		if area.get_node(".").get_parent().get("stats") != null:
+			coll_node = area.get_node(".").get_parent()
+		else:
+			return
+	
+	if !coll_node.get("collision_key"):
+		return
+	
+	if object_is_player:
+		if parent_ref.active_roll_state ==  PLAYER.ROLL_STATE.SAFE_ROLL:
+			return
+			
+	var col_pos = area.position
+	var col_stats = coll_node.stats
+	var collision_key = coll_node.collision_key
+	
+	var object_pid = parent_ref.stats["PID"]
+	
+	match collision_key:
+		"BULLET":
+			var bullet: Bullet = area.get_node(".") as Bullet
+			
+			var bullet_stats = col_stats
+			var bullet_pos = col_pos
+			
+			if object_is_player == false:
+				if multiplayer.is_server():
+					var bullet_uid = bullet_stats["UID"]
+					execute_genaric_collision_effects.rpc( object_pid, bullet_pos, bullet_stats, "BULLET", false)
+				
+			elif object_is_player: 
+				var player_stats = parent_ref.stats
+				if player_stats["PID"] != multiplayer.get_unique_id():
+					
+					if bullet.stats["OWNER_PID"] == multiplayer.get_unique_id():
+						#MPLogger.print_info("PLAYER: shot player localy with bullet UID:" + str(bullet.stats["UID"]))
+						PersonalAutoload.you_shot_player.emit(player_stats["PID"], bullet.stats["DAMAGE"], bullet.stats["SPEED"], bullet.global_position)
+
+					
+					bullet._fake_destroy_bullet("PLAYER")
+					
+					#in here we do all the soley visual stuff on other players computers
+					#that way when you shoot somone you feel the impact imeidotly (even if it has not hit them yet)
+					return
+					
+				#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
+				
+			
+				if bullet.stats.get("UID") == null: # making sure UID set and sent from shooter computer
+					MpLogger.print_info("PLAYER: shot by bullet waiting for UID")
+					await bullet.object_UID_set_ref.object_UID_set
+				
+				MpLogger.print_info("PLAYER: sending damaged across net")
+				parent_ref._on_shot.rpc(player_stats["PID"], bullet_stats, bullet_pos)
+				parent_ref._im_shot_request.rpc_id(bullet_stats["OWNER_PID"],  player_stats, bullet_stats, bullet_pos)
+				bullet._destroy_bullet("PLAYER")
+				
+				return
+				
+		"EXPLOSION":
+			MPLogger.print_info("PLAYER: collided with explo")
+			if object_is_player == false:
+				pass
+			elif object_is_player:
+				var player_stats = parent_ref.stats
+				if player_stats["PID"] != multiplayer.get_unique_id():
+					return
+				in_explo = true
+			
+				var rolled_in_time = false
+			
+			# Start monitoring for rolls
+				var check_interval = 0.05  # Check every 50ms
+				var elapsed = 0.0
+			
+				while elapsed < explo_wait_time:
+					if parent_ref.active_roll_state == PLAYER.ROLL_STATE.SAFE_ROLL:
+						rolled_in_time = true
+						break
+				
+					var timer = GameAutoload.create_timer(check_interval)
+					await timer.timeout
+					elapsed += check_interval
+			
+				if !in_explo:
+					return
+				
+				if rolled_in_time:
+					MPLogger.print_info("Bounce roll exuctute")
+					bounce_con_ref.bounce_away_from_explo(area, (explo_push_div / 2))
+					return
+				bounce_con_ref.bounce_away_from_explo(area, explo_push_div)
+			# Didn't roll in time, take damage
+				var explosion: EXPLOSION_CONTAINER = area.get_node(".").get_parent() as EXPLOSION_CONTAINER
+				
+				excute_collision_damage.rpc(object_pid, explosion.stats, "EXPLOSION", false)
+				
+				return
+				
+	# every match statment has a return at end so if the collision
+	# doesnt match any of those it can end up here
+				
+	if object_is_player == false:
+		if multiplayer.is_server():
+				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key)
+					
+	elif object_is_player:
+		if parent_ref.stats["PID"] == multiplayer.get_unique_id():
+			execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key)
+			
+				
+func _on_area_exited(area: Area2D):
+				
+	if !area.get("collision_key"):
+		return
+		
+	if area.collision_key == "EXPLOSION":
+		in_explo = false
+			
+@rpc("any_peer","call_local","reliable")
+func execute_genaric_collision_effects(victim_pid: int, col_pos: Vector2, col_stats: Dictionary, col_key: String, is_heal = false):
+	if victim_pid != parent_ref.stats["PID"]: # if its a CPU it will be given a pid aswell
+		return
+	
+	if bounce_con_ref != null:
+		var bounce_power = col_stats.get("PUSH_BACK")
+		
+		if bounce_power != null:
+			var duration = col_stats.get("PUSH_BACK_DURATION")
+			
+			if duration == null:
+				duration = .5
+				
+			bounce_con_ref.bounce_away_from(col_pos, bounce_power, duration)
+	
+	excute_collision_damage(victim_pid, col_stats, col_key, is_heal)
+
+# for when you dont want need any pushback
+@rpc("any_peer","call_local","reliable")
+func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is_heal = false): 
+	if victim_pid != parent_ref.stats["PID"]: # if its a CPU it will be given a pid aswell
+		return
+		
+	var owner_pid = col_stats.get("OWNER_PID") 
+	if owner_pid == null:
+		owner_pid = -1
+		
+	var damage = col_stats.get("DAMAGE")
+	var object_UID = col_stats.get("UID")
+	if object_UID == null:
+		object_UID = -1
+		
+	health_node.change_health(victim_pid, owner_pid, damage, col_key, is_heal)

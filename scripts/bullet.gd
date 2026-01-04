@@ -14,6 +14,8 @@ var touched_player: bool = false
 # it wont waste the effort rolling forward
 @export var rollback_cut_off_time: float = .003
 
+@export var collision_key = "BULLET"
+
 
 #changing this will technilly do nothing since all these stats
 #set by spawn stat getter and initilize
@@ -82,7 +84,7 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 	
 	update_bullet_scale()
 	# UID set on fire
-		
+	
 	bullet_TEMP_con_ref._on_stats_set()
 	stats_set.emit()
 	await GameAutoload.game_tree_node.get_tree().process_frame

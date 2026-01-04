@@ -1,4 +1,4 @@
-[gd_scene load_steps=126 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=127 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
 [ext_resource type="Material" uid="uid://can0jwikvgous" path="res://materials/color_mask_mat.tres" id="6_qqp0i"]
 [ext_resource type="Script" uid="uid://mmleuftguf6a" path="res://bounce_control.gd" id="6_scv7n"]
+[ext_resource type="Script" uid="uid://dcsbtxga0pro8" path="res://scripts/damage_coll_detection.gd" id="7_f0b2o"]
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://tnl6mkrcaswg" path="res://art/Goblin/GoGoblin_Falling_Sheet.png" id="12_8ip73"]
@@ -25,7 +26,7 @@
 [ext_resource type="Script" uid="uid://dlpli24tvw0n6" path="res://Scenes/prephabs/player_varible_stat_getter.gd" id="19_bh5jt"]
 [ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="19_jjmr6"]
 [ext_resource type="Script" uid="uid://dy4inxmq41aug" path="res://scripts/on_player_ui.gd" id="19_qqp0i"]
-[ext_resource type="Script" path="res://scripts/animated_sprite_copy.gd" id="23_ubfwx"]
+[ext_resource type="Script" uid="uid://vooe7rl712mv" path="res://scripts/animated_sprite_copy.gd" id="23_ubfwx"]
 [ext_resource type="Script" uid="uid://cdmo6635vnha8" path="res://Scenes/prephabs/passive_perk_container.gd" id="24_fuq8d"]
 
 [sub_resource type="Resource" id="Resource_jjmr6"]
@@ -1265,6 +1266,16 @@ outline_mat = ExtResource("3_unmj5")
 color_mask_mat = ExtResource("6_qqp0i")
 damage_blink_color = Color(0.978287, 0, 0.24679, 1)
 heal_blink_color = Color(0, 0.74559, 0.228649, 1)
+
+[node name="Damage Coll Detection" type="Node2D" parent="." node_paths=PackedStringArray("area_2d", "parent_ref", "bounce_con_ref", "health_node")]
+script = ExtResource("7_f0b2o")
+area_2d = NodePath("../Body Coll")
+parent_ref = NodePath("..")
+bounce_con_ref = NodePath("../Bounce Control")
+health_node = NodePath("../Health")
+explo_wait_time = 0.1
+explo_push_div = 2.0
+object_is_player = true
 
 [node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
 script = ExtResource("6_scv7n")

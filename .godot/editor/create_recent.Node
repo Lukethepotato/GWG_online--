@@ -1,6 +1,8 @@
+Node2D
+Area2D
+CollisionShape2D
 TextureRect
 Panel
-Node2D
 Node
 Sprite2D
 TileMapLayer
@@ -10,5 +12,3 @@ PanelContainer
 HBoxContainer
 VSplitContainer
 AnimatedSprite2D
-AnimationPlayer
-CanvasLayer

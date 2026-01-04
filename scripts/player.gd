@@ -247,100 +247,6 @@ func _detect_inputs():
 	).normalized()
 
 
-func _on_area_2d_area_entered(area: Area2D) -> void:
-	if stats["DEAD"]:
-		return
-	#if stats["PID"] != multiplayer.get_unique_id():
-		##$AnimationPlayer.play($AnimatedSprite2D.an)
-		#return
-	
-	if area.is_in_group("BULLET"):#calls network wide stuff on shot and does all local stuff here
-		if active_roll_state == ROLL_STATE.SAFE_ROLL:
-			return
-		
-		var bullet: Bullet = area.get_node(".") as Bullet
-		
-		if stats["PID"] != multiplayer.get_unique_id():
-			
-			if bullet.stats["OWNER_PID"] == multiplayer.get_unique_id():
-				#MPLogger.print_info("PLAYER: shot player localy with bullet UID:" + str(bullet.stats["UID"]))
-				PersonalAutoload.you_shot_player.emit(stats["PID"], bullet.stats["DAMAGE"], bullet.stats["SPEED"], bullet.global_position)
-
-			
-			bullet._fake_destroy_bullet("PLAYER")
-			
-			#in here we do all the soley visual stuff on other players computers
-			#that way when you shoot somone you feel the impact imeidotly (even if it has not hit them yet)
-			return
-			
-		#every from this point is only on the victims pc, and they decide network wide if he is really shot or not
-	
-		var bullet_stats: Dictionary = bullet.stats
-		var bullet_pos: Vector2 = bullet.global_position
-		
-	
-		if bullet.stats.get("UID") == null: # making sure UID set and sent from shooter computer
-			MpLogger.print_info("PLAYER: shot by bullet waiting for UID")
-			await bullet.object_UID_set_ref.object_UID_set
-		
-		MpLogger.print_info("PLAYER: sending damaged across net")
-		_on_shot.rpc(stats["PID"], bullet_stats, bullet_pos)
-		_im_shot_request.rpc_id(bullet_stats["OWNER_PID"], stats, bullet_stats, bullet_pos)
-		bullet._destroy_bullet("PLAYER")
-		
-		# with connection
-		
-			#var damage_network_send = func(): 
-			#MpLogger.print_info("PLAYER: sending damaged across net")
-			#_on_shot.rpc(stats["PID"], bullet_stats, bullet_pos)
-			#_im_shot_request.rpc_id(bullet_stats["OWNER_PID"], stats, bullet_stats, bullet_pos)
-			#bullet._destroy_bullet("PLAYER")
-	#
-		#if bullet.stats.get("UID") == null: # making sure UID set and sent from shooter computer
-			#MpLogger.print_info("PLAYER: shot by bullet waiting for UID")
-			#bullet.object_UID_set_ref.object_UID_set.connect(damage_network_send.call())
-		#else:
-			#damage_network_send.call()
-		
-	if area.is_in_group("EXPLOSION"):
-		MPLogger.print_info("PLAYER: collided with explo")
-		if stats["PID"] != multiplayer.get_unique_id():
-			return
-		in_explo = true
-	
-		var rolled_in_time = false
-	
-	# Start monitoring for rolls
-		var check_interval = 0.05  # Check every 50ms
-		var elapsed = 0.0
-	
-		while elapsed < explo_wait_time:
-			if active_roll_state == ROLL_STATE.SAFE_ROLL:
-				rolled_in_time = true
-				break
-		
-			var timer = GameAutoload.create_timer(check_interval)
-			await timer.timeout
-			elapsed += check_interval
-	
-		if !in_explo:
-			return
-		
-		if rolled_in_time:
-			MPLogger.print_info("Bounce roll exuctute")
-			$"Bounce Control".bounce_away_from_explo(area)
-			return
-		$"Bounce Control".bounce_away_from_explo(area)
-	# Didn't roll in time, take damage
-		var explosion: EXPLOSION_CONTAINER = area.get_node(".").get_parent() as EXPLOSION_CONTAINER
-		_on_exploded.rpc(stats["PID"], explosion.stats, global_position)
-		
-func on_area_exited(area: Area2D) -> void:
-	if area.is_in_group("EXPLOSION"):
-		in_explo = false
-				
-		
-
 #called remotly from victim PC to be run only on shooter PC
 @rpc("any_peer", "call_remote", "reliable")
 func _im_shot_request(victim_stats: Dictionary,bullet_stats: Dictionary, bullet_pos: Vector2):
@@ -356,8 +262,6 @@ func _on_shot(victim_PID: int, bullet_stats, bullet_pos):
 		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: "+ name + " was shot", true)
 		health_node.change_health(victim_PID,  bullet_stats["OWNER_PID"],  bullet_stats["DAMAGE"], "BULLET", false, bullet_stats["UID"])
 		
-		#might need to change the speed varible to their speed in motion at that time
-		#cuz the speed of the bullet may change over time due to perks
 		GameAutoload.player_shot.emit(stats["PID"], bullet_stats["OWNER_PID"],bullet_stats["DAMAGE"], bullet_stats["SPEED"], bullet_pos)
 		if victim_PID == multiplayer.get_unique_id():
 			PersonalAutoload.your_player_shot.emit(bullet_stats["DAMAGE"], bullet_pos)
@@ -367,16 +271,15 @@ func _on_shot(victim_PID: int, bullet_stats, bullet_pos):
 	if bullet != null:
 		bullet._destroy_bullet("PLAYER")
 		
-@rpc("any_peer","call_local","reliable")
-@warning_ignore("unused_parameter")
-func _on_exploded(victim_pid: int, explosion_stats, player_pos):	
-	if stats["PID"] != victim_pid:
-		return
-		
-	MPLogger.print_info("PENIS")
-	var owner_pid = explosion_stats["OWNER_PID"]
-	var damage = explosion_stats["DAMAGE"]
-	health_node.change_health(victim_pid, owner_pid, damage, "EXPLOSION", false)
+#@rpc("any_peer","call_local","reliable")
+#@warning_ignore("unused_parameter")
+#func _on_exploded(victim_pid: int, explosion_stats, player_pos):	
+	#if stats["PID"] != victim_pid:
+		#return
+		#
+	#var owner_pid = explosion_stats["OWNER_PID"]
+	#var damage = explosion_stats["DAMAGE"]
+	#health_node.change_health(victim_pid, owner_pid, damage, "EXPLOSION", false)
 	
 
 	
