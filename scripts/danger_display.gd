@@ -8,6 +8,7 @@ extends Node2D
 @export var max_distance_anti_fall: float = 400.0  # Max distance for anti-fall safety
 @export var min_alpha: float = 0.3  # Most transparent
 @export var max_alpha: float = 1.0  # Fully opaque
+@export var danger_curve_power: float = 2.0  # Higher = faster change when close (try 2-4)
 @export var debug_mode: bool = true  # Enable to see debug prints
 
 var spectate_man: SPECTATE_MAN
@@ -21,14 +22,14 @@ func _process(delta: float) -> void:
 	# Determine which player to track
 	var target_player: PLAYER = null
 	
-	#if spectate_man.current_spectate_state == SPECTATE_MAN.SPECTATION_STATE.SPECTATE:
-		#target_player = spectate_man.currently_spectating
-		#if debug_mode:
-			#print("=== SPECTATING MODE ===")
-	#else:
-	target_player = PersonalAutoload.governed_player
-	if debug_mode:
-		print("=== GOVERNED PLAYER MODE ===")
+	if spectate_man.current_spectate_state == SPECTATE_MAN.SPECTATION_STATE.SPECTATE:
+		target_player = spectate_man.currently_spectating
+		if debug_mode:
+			print("=== SPECTATING MODE ===")
+	else:
+		target_player = PersonalAutoload.governed_player
+		if debug_mode:
+			print("=== GOVERNED PLAYER MODE ===")
 	
 	# Validate player
 	if target_player == null or not is_instance_valid(target_player):
@@ -37,7 +38,7 @@ func _process(delta: float) -> void:
 		_set_transparency(max_alpha)
 		return
 	
-	var player_pos = target_player.position
+	var player_pos = target_player.global_position
 	
 	if debug_mode:
 		print("Target player pos: ", player_pos)
@@ -55,7 +56,8 @@ func _process(delta: float) -> void:
 	var combined_danger = max(fall_danger, anti_fall_danger)
 	
 	# Convert danger (0-1) to alpha (min_alpha to max_alpha)
-	var target_alpha = lerp(min_alpha, max_alpha, combined_danger)
+	# Higher danger = LOWER alpha (more transparent)
+	var target_alpha = lerp(max_alpha, min_alpha, 1.0 - combined_danger)
 	
 	if debug_mode:
 		print("Combined danger: %.3f | Target alpha: %.3f | Current alpha: %.3f" % [combined_danger, target_alpha, current_alpha])
@@ -79,7 +81,7 @@ func _calculate_fall_danger(player_pos: Vector2) -> float:
 		if not is_instance_valid(collider):
 			continue
 		
-		var distance = player_pos.distance_to(collider.position)
+		var distance = player_pos.distance_to(collider.global_position)
 		if distance < closest_distance:
 			closest_distance = distance
 			closest_collider = collider
@@ -96,6 +98,10 @@ func _calculate_fall_danger(player_pos: Vector2) -> float:
 	
 	# Normalize: 0 distance = 1.0 danger, max_distance = 0.0 danger
 	var normalized_danger = 1.0 - clamp(closest_distance / max_distance_fall, 0.0, 1.0)
+	
+	# Apply curve to make change faster when close
+	normalized_danger = pow(normalized_danger, danger_curve_power)
+	
 	return normalized_danger
 
 func _calculate_anti_fall_danger(player_pos: Vector2) -> float:
@@ -114,7 +120,7 @@ func _calculate_anti_fall_danger(player_pos: Vector2) -> float:
 		if not is_instance_valid(collider):
 			continue
 		
-		var distance = player_pos.distance_to(collider.position)
+		var distance = player_pos.distance_to(collider.global_position)
 		if distance < closest_distance:
 			closest_distance = distance
 			closest_collider = collider
@@ -131,6 +137,10 @@ func _calculate_anti_fall_danger(player_pos: Vector2) -> float:
 	
 	# Normalize: 0 distance = 0.0 danger (safe), max_distance = 1.0 danger
 	var normalized_danger = clamp(closest_distance / max_distance_anti_fall, 0.0, 1.0)
+	
+	# Apply curve to make change faster when far
+	normalized_danger = pow(normalized_danger, danger_curve_power)
+	
 	return normalized_danger
 
 func _set_transparency(target_alpha: float) -> void:

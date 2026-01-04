@@ -50,6 +50,7 @@ shader_parameter/tiling = Vector2(65, 65)
 shader_parameter/offset = Vector2(0.5, 0.5)
 shader_parameter/moving = true
 shader_parameter/alpha = 0.0
+shader_parameter/black_threshold = 0.1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lm2sn"]
 light_mode = 1

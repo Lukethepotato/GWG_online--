@@ -1,4 +1,4 @@
-[gd_scene load_steps=79 format=4 uid="uid://bulxn4k62l4lr"]
+[gd_scene load_steps=80 format=4 uid="uid://bulxn4k62l4lr"]
 
 [ext_resource type="Texture2D" uid="uid://dyjqov8ch46ae" path="res://art/tile_sets_and_data/castleInside/floor_tilemap.png" id="1_fehi0"]
 [ext_resource type="Script" uid="uid://v0u206hnuka8" path="res://scripts/fall_coll_script.gd" id="1_s88s6"]
@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dnke235hwfy1m" path="res://art/tile_sets_and_data/castleInside/walls_tilemap.png" id="4_px4pw"]
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="4_thw35"]
 [ext_resource type="Shader" uid="uid://dwkgcmnthqngn" path="res://Shaders/tile_repeat.gdshader" id="4_vv4h2"]
-[ext_resource type="Texture2D" uid="uid://cjlv0bg7byjx0" path="res://addons/phantom_camera/icons/warning.svg" id="5_g3v0u"]
+[ext_resource type="Texture2D" uid="uid://6jd2vsdhh0tx" path="res://art/warning icon.png" id="5_ci4x3"]
 [ext_resource type="Texture2D" uid="uid://csx3bx04lhdjf" path="res://art/tile_sets_and_data/castleInside/ceiling_tilemap.png" id="5_omrt5"]
 [ext_resource type="Script" uid="uid://ta5ghafoiraa" path="res://scripts/fucky_texture_alpha_set.gd" id="6_nachs"]
 [ext_resource type="Texture2D" uid="uid://de2f454pnugf2" path="res://art/tile_sets_and_data/danger_zone_tiles/danger_tiles1.png" id="7_l42wb"]
@@ -1197,12 +1197,16 @@ fill_to = Vector2(0, 0)
 metadata/_snap_enabled = true
 metadata/_snap_count = 2
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ci4x3"]
+light_mode = 1
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_unxmh"]
 shader = ExtResource("4_vv4h2")
-shader_parameter/tiling = Vector2(65, 65)
+shader_parameter/tiling = Vector2(16, 16)
 shader_parameter/offset = Vector2(0.5, 0.5)
 shader_parameter/moving = true
-shader_parameter/alpha = 1.0
+shader_parameter/alpha = 1.88
+shader_parameter/black_threshold = 0.1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2x077"]
 light_mode = 1
@@ -4879,9 +4883,10 @@ position = Vector2(529, 842)
 position = Vector2(719, 840)
 
 [node name="fall colliders" type="Node2D" parent="."]
-visible = false
 
 [node name="FALL_COLL_SCRIPT" type="Area2D" parent="fall colliders" groups=["fall_collider"]]
+visible = false
+position = Vector2(623, 738)
 script = ExtResource("1_s88s6")
 fall_duration = 0.95
 fall_y_offset = 100.0
@@ -4890,7 +4895,7 @@ display_delay = 0.0
 metadata/_custom_type_script = "uid://v0u206hnuka8"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="fall colliders/FALL_COLL_SCRIPT"]
-position = Vector2(563, 678)
+position = Vector2(-61, -56)
 polygon = PackedVector2Array(-5, 0, 125, 0, 124, 131, -6, 131)
 
 [node name="colliders" type="Node2D" parent="."]
@@ -4976,24 +4981,28 @@ tile_set = SubResource("TileSet_s88s6")
 
 [node name="Sprite2D" type="Sprite2D" parent="Tileset"]
 z_index = -1
-position = Vector2(494.366, 567.732)
+position = Vector2(479, 603)
 rotation = 1.5708
 scale = Vector2(2.99288, 3.27522)
 texture = SubResource("GradientTexture2D_s88s6")
 
 [node name="Danger Display" type="Node2D" parent="Tileset"]
+material = SubResource("CanvasItemMaterial_ci4x3")
 position = Vector2(-520, -451)
 script = ExtResource("3_ci4x3")
-max_distance_fall = 10000.0
+max_distance_fall = 100000.0
 max_distance_anti_fall = 200.0
-min_alpha = 0.0
+min_alpha = -0.25
+danger_curve_power = 1000.0
 debug_mode = false
 
 [node name="warning" type="Sprite2D" parent="Tileset/Danger Display"]
+texture_filter = 1
+texture_repeat = 2
 material = SubResource("ShaderMaterial_unxmh")
-position = Vector2(979, 927)
+position = Vector2(920, 1107)
 scale = Vector2(20.8984, 20.8984)
-texture = ExtResource("5_g3v0u")
+texture = ExtResource("5_ci4x3")
 script = ExtResource("6_nachs")
 
 [node name="Danger_tiles" type="TileMapLayer" parent="Tileset/Danger Display"]

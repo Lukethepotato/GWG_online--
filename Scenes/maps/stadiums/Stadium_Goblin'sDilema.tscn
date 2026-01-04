@@ -50,6 +50,7 @@ shader_parameter/tiling = Vector2(65, 65)
 shader_parameter/offset = Vector2(0.5, 0.5)
 shader_parameter/moving = true
 shader_parameter/alpha = 0.0
+shader_parameter/black_threshold = 0.1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lpv5d"]
 light_mode = 1
@@ -481,7 +482,6 @@ position = Vector2(848, 601)
 position = Vector2(520, 451)
 
 [node name="ColorRect" type="ColorRect" parent="Background"]
-visible = false
 z_index = -1
 material = SubResource("ShaderMaterial_xr386")
 offset_left = -2364.0
@@ -491,7 +491,6 @@ offset_bottom = 1850.0
 scale = Vector2(1.1865, 1.1481)
 
 [node name="ColorRect2" type="ColorRect" parent="Background"]
-visible = false
 z_index = -1
 material = SubResource("ShaderMaterial_10h8o")
 offset_left = -2308.0
@@ -505,6 +504,7 @@ color = Color(1, 1, 1, 0.819608)
 position = Vector2(520, 451)
 
 [node name="Danger Display" type="Node2D" parent="Tileset"]
+visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(-520, -451)
 script = ExtResource("4_fw3u5")
