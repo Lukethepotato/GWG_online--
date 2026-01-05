@@ -119,7 +119,7 @@ func _on_area_entered(area: Area2D):
 					return
 				bounce_con_ref.bounce_away_from_explo(area, explo_push_div)
 			# Didn't roll in time, take damage
-				var explosion: EXPLOSION_CONTAINER = area.get_node(".").get_parent() as EXPLOSION_CONTAINER
+				var explosion: EXPLOSION_CONTAINER = coll_node
 				
 				excute_collision_damage.rpc(object_pid, explosion.stats, "EXPLOSION", false)
 				

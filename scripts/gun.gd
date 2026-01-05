@@ -43,15 +43,24 @@ func _handling_inputs():
 	if !owner_ref.input_enabled:
 		return
 		
-	match module_refrence.gun_type:
+	match module_refrence.one_for_all_stats["GUN_TYPE"]:
 		module_refrence.TYPES_OF_GUNS.SINGLE_SHOT:
 			if Input.is_action_pressed("fire"):
-				_fire()
-		module_refrence.TYPES_OF_GUNS.CHARGE_RELEASE:
+				_fire($"Gun Module/SINGLE SHOT")
+				
+			# maybe have melee punch and gun switch if press
+			# F here
+			
+		module_refrence.TYPES_OF_GUNS.MELEE:
+			pass
+			# next up!
+			
+		module_refrence.TYPES_OF_GUNS.LAZER:
 			pass
 			#input.held or sum
 			#road work ahead
 			#lead to diffrent fire module though as well
+			
 	if Input.is_action_pressed("reload"):
 		reload()
 		
@@ -65,15 +74,14 @@ func _gun_handling():
 	else:
 		$Animated_gun_sprite.flip_v =false
 
-func _fire():
+func _fire(fire_module: Node):
 	
 	if can_fire && bullets_loaded > 0:
 		
 		bullets_loaded -= 1
-		play_fire_anim.rpc(get_multiplayer_authority())
 		var fire_pos = $Fire_point.global_position
 		var time_stamp = NetworkAutoload.get_network_time() # passed onto bullet and do roll back their
-		$"Gun Module/SINGLE SHOT".fire.rpc(get_multiplayer_authority(), fire_pos, randi() % 1000, time_stamp)
+		fire_module.fire.rpc(get_multiplayer_authority(), fire_pos, randi() % 1000, time_stamp)
 		#current_gun.fire.rpc($Animated_gun_sprite, $Fire_point)
 		
 		can_fire = false
@@ -90,18 +98,6 @@ func _fire():
 			
 	elif bullets_loaded <= 0:
 		reload()
-		
-@rpc("any_peer","call_local","unreliable")
-func play_fire_anim(shooter_pid: int):
-	if owner_stats["PID"] == shooter_pid:
-		var fire_anim = module_refrence.one_for_all_stats["ANIMATION_SET"]["FIRE"]
-		sprite.play(fire_anim)
-		
-		await sprite.animation_finished
-		
-		var idle_anim = module_refrence.one_for_all_stats["ANIMATION_SET"]["IDLE"]
-		sprite.play(idle_anim)
-		RpcAwaiter
 		
 # make an add function
 func reload():

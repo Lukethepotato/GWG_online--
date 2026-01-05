@@ -4,9 +4,7 @@ class_name GUN_MODULE
 @export var gun_name: String
 @export var bullet_prephab: PackedScene
 
-enum TYPES_OF_GUNS {CHARGE_RELEASE, SINGLE_SHOT}
-@export var gun_type: =TYPES_OF_GUNS.SINGLE_SHOT #probbally put somewhere 
-#in one for all stats maybe in a dict
+enum TYPES_OF_GUNS {SINGLE_SHOT, MELEE, LAZER}
 
 @export var stats: Dictionary = {
 	#sets these things on bullet on spawn
@@ -40,24 +38,8 @@ enum TYPES_OF_GUNS {CHARGE_RELEASE, SINGLE_SHOT}
 		"AUTOMATIC": SoundEffect.SOUND_EFFECT_TYPE.AUTOMATIC,
 	},
 	
-}
-
-
-@export var animation: Dictionary = {
-	"FIRE": "",
-	"IDLE": "",
-	"RELOAD": "",
-	"CHARGE": "",
-	#"RELEASE": "",
-	"AUTOMATIC": "",
-}# Plays the animation name asigned to that key at the aprotiate moment
-
-@export var sound_effects: Dictionary = {
-	"FIRE": SoundEffect.SOUND_EFFECT_TYPE.FIRE,
-	"RELOAD": SoundEffect.SOUND_EFFECT_TYPE.RELOAD,
-	"CHARGE": SoundEffect.SOUND_EFFECT_TYPE.CHARGE,
-	##"RELEASE": AudioStreamMP3,
-	"AUTOMATIC": SoundEffect.SOUND_EFFECT_TYPE.AUTOMATIC,
+	#"COMBO_SET": Array[0],
+	
 }
 
 @export var round_start_stat_getter: GUN_ROUND_START_STAT_GETTER
