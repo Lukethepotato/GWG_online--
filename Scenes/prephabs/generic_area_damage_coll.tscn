@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://2nigvbkytcy5"]
+
+[ext_resource type="Script" uid="uid://b8ggwmkq6rj34" path="res://Scenes/prephabs/generic_area_damage_coll.gd" id="1_wtokk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1c6u"]
+
+[node name="Generic Area Damage Coll" type="Area2D"]
+monitoring = false
+script = ExtResource("1_wtokk")
+stats = {
+"DAMAGE": 2,
+"OWNER_PID": -1,
+"PUSH_BACK": 0,
+"PUSH_BACK_LENGTH": 0
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_a1c6u")

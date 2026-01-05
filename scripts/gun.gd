@@ -52,8 +52,10 @@ func _handling_inputs():
 			# F here
 			
 		module_refrence.TYPES_OF_GUNS.MELEE:
-			pass
-			# next up!
+			if Input.is_action_pressed("fire"):
+				if $"Gun Module/MELEE".in_loop == false:
+					$"Gun Module/MELEE".attack()
+			
 			
 		module_refrence.TYPES_OF_GUNS.LAZER:
 			pass

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MELEE_ATTACK" load_steps=2 format=3 uid="uid://ctogsfkemnjhn"]
+
+[ext_resource type="Script" uid="uid://ditn2ifcu50c6" path="res://Resources/melee_attacks/Melee_Attack.gd" id="1_kk0jg"]
+
+[resource]
+script = ExtResource("1_kk0jg")
+recoil_power = 50.0
+recoil_length = 0.15
+bounce_power = 100.0
+bounce_length = 0.25
+use_anim_length = false
+push_back_power = 50.0
+push_back_length = 0.1
+damage = 3
+animation_name = "knife_attack_0"
+metadata/_custom_type_script = "uid://ditn2ifcu50c6"

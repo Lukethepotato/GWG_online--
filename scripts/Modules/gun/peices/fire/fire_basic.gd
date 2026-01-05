@@ -23,6 +23,14 @@ class_name FIRE_MODULE_SINGLE_SHOT
 # Raycast settings
 @export var raycast_distance: float = 1000.0
 
+func _ready() -> void:
+	module_ref.stats_set.connect(on_stats_set)
+
+# called network wide
+func on_stats_set():
+	pass
+	# play your weapons idle
+
 @rpc("call_local", "reliable", "any_peer")
 func fire(shooter_PID: int, fire_pos: Vector2, spreed_seed: int, time_stamp: float):
 	if shooter_PID == $"../..".owner_stats["PID"]:

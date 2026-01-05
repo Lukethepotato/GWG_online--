@@ -38,11 +38,13 @@ enum TYPES_OF_GUNS {SINGLE_SHOT, MELEE, LAZER}
 		"AUTOMATIC": SoundEffect.SOUND_EFFECT_TYPE.AUTOMATIC,
 	},
 	
-	#"COMBO_SET": Array[0],
+	"COMBO_ARRAY": [],
 	
 }
 
 @export var round_start_stat_getter: GUN_ROUND_START_STAT_GETTER
+
+signal stats_set
 
 
 func _ready() -> void:
@@ -63,4 +65,6 @@ func reset_stats():
 	one_for_all_stats = round_start_stat_getter.get_one_for_all_stats()
 	var gun_idle_anim: String = one_for_all_stats["ANIMATION_SET"]["IDLE"]
 	$"../Animated_gun_sprite".play(gun_idle_anim)
+	
+	stats_set.emit()
 	
