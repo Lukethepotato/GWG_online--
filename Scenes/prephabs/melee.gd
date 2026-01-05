@@ -6,6 +6,7 @@ class_name FIRE_MODULE_MELEE
 @export var gun_parent: GUN
 @export var anim_ref: AnimationPlayer
 @export var module_ref: GUN_MODULE
+@export var stat_getter: GenericStatGetter
 
 # Timers:
 @export var cooldown_timer: Timer
@@ -19,7 +20,6 @@ class_name FIRE_MODULE_MELEE
 @export var combo_end_cooldown = .2
 
 @export_group("")
-@export var all_attack_resources: Array[MELEE_ATTACK]
 
 var in_loop = false
 var next_attack_pressed = false # if pressed at right time to continue combo
@@ -49,19 +49,24 @@ func attack():
 		
 		var attack_res: MELEE_ATTACK = combo_array[combo_index]
 		
+		var attack_stats: Dictionary = attack_res.stats
+		var combined_stats = attack_stats.duplicate()
+		stat_getter.add_stats_by_key_search(combined_stats, module_ref.stats)
+		# this turns "combined_stats" into the combination of attack stats
+		# and the guns stats
+		
 		var anim_name: String = attack_res.animation_name
 		var time_stamp = NetworkAutoload.get_network_time()
-		var attack_res_index: int = all_attack_resources.find(attack_res)
 		
 		MpLogger.print_info("MELEE_MODULE: Initating attack in combo: (" + str(combo_index) + "), Animation Name: (" + anim_name + ")")
 		
-		remote_attack_set_up.rpc(attack_res_index, time_stamp)
+		remote_attack_set_up.rpc(attack_stats, anim_name, time_stamp)
 		
 		
 		play_anim(anim_name)
 		set_up_timers()
 		disable_all_hitboxs()
-		initlize_hit_boxs(attack_res)
+		initlize_hit_boxs(attack_stats)
 		
 		await anim_ref.animation_finished
 		if next_attack_pressed == false && combo_timer.is_stopped() == false:
@@ -89,13 +94,10 @@ func combo_input_detection():
 	
 
 @rpc("any_peer","reliable","call_remote")	
-func remote_attack_set_up(attack_res_index: int, time_stamp):
-	var attack_res = all_attack_resources[attack_res_index]
-	var anim_name: String = attack_res.animation_name
-	
+func remote_attack_set_up(attack_stats,anim_name, time_stamp):
 	play_anim(anim_name, time_stamp)		
 	disable_all_hitboxs()
-	initlize_hit_boxs(attack_res)
+	initlize_hit_boxs(attack_stats)
 
 func play_anim(anim_name: String, time_stamp: float = -1):
 	# use timestamp to skip forward in animation if remote
@@ -112,23 +114,17 @@ func set_up_timers():
 	cooldown_timer.start()
 	combo_timer.start()
 	
-func initlize_hit_boxs(attack_res: MELEE_ATTACK):
+func initlize_hit_boxs(attack_stats: Dictionary):
 	for hitbox: GENERIC_AREA_DAMAGE_COLL in all_hitboxs:
-		var hit_box_stats: Dictionary = {
-			"OWNER_PID": gun_parent.owner_stats["PID"],
-			"PUSH_BACK": attack_res.push_back_power, # add the melee push back power from module
-			"PUSH_BACK_LENGTH": attack_res.push_back_length, # add the melee push back power from module
-			"DAMAGE": attack_res.damage,
-		}
-		
-		# probally should just make these stats a dictionay so I can
-		# more easily add more stats
-		
-		hitbox.initilze_area_damage_coll(hit_box_stats)
+		hitbox.initilze_area_damage_coll(attack_stats, "MELEE")
 		
 func disable_all_hitboxs():
 	for hitbox in all_hitboxs:
-		hitbox.monitoring = false
+		hitbox.set_enable(false)
+
+func enable_all_hitboxs():
+	for hitbox in all_hitboxs:
+		hitbox.set_enable(true)
 		
 func exit_loop():
 	# maybe add delay or sum
@@ -139,6 +135,11 @@ func exit_loop():
 	
 
 # ==== Helper Functions For Animator To Use =====
+
+func flash_all_hitboxs_on():
+	enable_all_hitboxs()
+	await get_tree().process_frame
+	disable_all_hitboxs()
 
 #func bounce_player(): # ill figure out later
 	#if 

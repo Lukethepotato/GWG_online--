@@ -97,8 +97,10 @@ func apply_squash_stretch(direction_vector: Vector2, duration: float):
 
 # Bounce away from a position
 func bounce_away_from(source_pos: Vector2, max_power: float, duration: float = 0.5, max_distance: float = 500.0):
-	var direction_away = (target_node.global_position - source_pos).normalized()
-	var distance = target_node.global_position.distance_to(source_pos)
+	var direction_away = (global_position - source_pos).normalized()
+	var distance = global_position.distance_to(source_pos)
+	# using the position of the bounce controll so you can offset to the
+	# correct position (if doing y sorting the position to low)
 	
 	var falloff = 1.0 - clamp(distance / max_distance, 0.0, 1.0)
 	var actual_power = max_power * falloff

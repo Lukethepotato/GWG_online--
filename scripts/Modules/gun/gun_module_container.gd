@@ -11,11 +11,23 @@ enum TYPES_OF_GUNS {SINGLE_SHOT, MELEE, LAZER}
 	"SPAWN_BULLET_SPEED": 270.0,
 	"SPAWN_BULLET_DAMAGE": 3,
 	
+	# GENERIC GUN:
 	"FIRE_COOLDOWN": .2,
 	"CHAMBER_SIZE": 6,
 	"RELOAD_TIME": 2.0,
 	"FIRE_POINT_NUM": 1,
 	"SPREAD": 20,
+	
+	# MELEE: (mostly 0 starting out, cuz their added to attacks in combo stats)
+	"ATTACK_SPEED": 1, # speed of anim
+	"BOUNCE_POWER": 0,
+	"BOUNCE_LENGTH": 0,
+	"DAMAGE": 0, # this is specificly MELEE damage (I have to name it this for the damage coll)
+	
+	
+	# GENERAL:
+	"WEAPON_SIZE": 1,
+	"PUSH_BACK": 0, 
 }
 
 @export var one_for_all_stats: Dictionary = {

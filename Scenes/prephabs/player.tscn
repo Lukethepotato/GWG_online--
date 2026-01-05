@@ -1278,6 +1278,7 @@ explo_push_div = 2.0
 object_is_player = true
 
 [node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
+position = Vector2(0, -14)
 script = ExtResource("6_scv7n")
 squash_and_stretch = true
 explosion_base_power = 600.0

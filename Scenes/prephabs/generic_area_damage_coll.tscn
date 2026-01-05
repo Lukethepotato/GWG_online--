@@ -6,6 +6,7 @@
 
 [node name="Generic Area Damage Coll" type="Area2D"]
 monitoring = false
+monitorable = false
 script = ExtResource("1_wtokk")
 stats = {
 "DAMAGE": 2,

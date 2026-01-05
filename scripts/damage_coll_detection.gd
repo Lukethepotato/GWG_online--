@@ -19,6 +19,8 @@ func _ready() -> void:
 	area_2d.area_exited.connect(_on_area_exited)
 
 func _on_area_entered(area: Area2D):
+	if GameAutoload.game_tree_node.active_game_sate != GAME.SYNCED_GAME_STATE.GAME:
+		return
 	
 	if parent_ref.get("stats") != null:
 		if parent_ref.stats["DEAD"]:
@@ -32,13 +34,14 @@ func _on_area_entered(area: Area2D):
 			return
 	
 	if !coll_node.get("collision_key"):
+		MpLogger.print_error("DAM COLL DETECT: tried to detect area with (" + area.name + ") but no collison_key found")
 		return
 	
 	if object_is_player:
 		if parent_ref.active_roll_state ==  PLAYER.ROLL_STATE.SAFE_ROLL:
 			return
 			
-	var col_pos = area.position
+	var col_pos = area.global_position
 	var col_stats = coll_node.stats
 	var collision_key = coll_node.collision_key
 	
@@ -83,7 +86,7 @@ func _on_area_entered(area: Area2D):
 				parent_ref._im_shot_request.rpc_id(bullet_stats["OWNER_PID"],  player_stats, bullet_stats, bullet_pos)
 				bullet._destroy_bullet("PLAYER")
 				
-				return
+			return
 				
 		"EXPLOSION":
 			MPLogger.print_info("PLAYER: collided with explo")
@@ -123,7 +126,7 @@ func _on_area_entered(area: Area2D):
 				
 				excute_collision_damage.rpc(object_pid, explosion.stats, "EXPLOSION", false)
 				
-				return
+			return
 				
 	# every match statment has a return at end so if the collision
 	# doesnt match any of those it can end up here

@@ -283,7 +283,24 @@ func display_teams_player_names(team_dict: Dictionary, rich_text_ref: RichTextLa
 		
 		index += 1
 	
-		
+func filter_to_base_keys(new_dict: Dictionary, base_dict: Dictionary) -> Dictionary:
+	"""
+	Returns a new dictionary containing only keys from new_dict that exist in base_dict.
+	
+	Args:
+		new_dict: Dictionary to filter
+		base_dict: Dictionary whose keys define what to keep
+	
+	Returns:
+		Dictionary with only keys that exist in base_dict
+	"""
+	var filtered_dict = {}
+	
+	for key in new_dict.keys():
+		if base_dict.has(key):
+			filtered_dict[key] = new_dict[key]
+	
+	return filtered_dict
 	
 	
 

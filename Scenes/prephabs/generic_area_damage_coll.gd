@@ -11,6 +11,10 @@ class_name GENERIC_AREA_DAMAGE_COLL
 @export var collision_key: String = ""
 
 
-func initilze_area_damage_coll(_stats: Dictionary, _collision_key = ""):
-	stats = _stats
+func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = ""):
+	stats = GameAutoload.filter_to_base_keys(new_stats, stats).duplicate()
 	collision_key = _collision_key
+	
+func set_enable(_set: bool):
+	monitoring =_set
+	monitorable= _set

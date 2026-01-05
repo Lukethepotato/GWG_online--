@@ -220,9 +220,10 @@ func _physics_process(delta: float) -> void:
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
-	update_animation_parameters()
 	if stats["PID"] != multiplayer.get_unique_id():
 		return
+		
+	update_animation_parameters()
 	_detect_inputs()
 	_update_game_state()
 	
