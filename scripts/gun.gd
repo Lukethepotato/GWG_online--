@@ -24,7 +24,7 @@ signal gun_disabled
 @export var module_refrence: GUN_MODULE
 @export var gun_perk_container: GUN_PERK_CONTAINER
 @export var bullet_perk_container: BULLET_PERK_CONTAINER
-@export var sprite: AnimatedSprite2D
+@export var anim_ref: AnimationPlayer
 
 func _ready() -> void:
 	bullets_loaded = module_refrence.stats["CHAMBER_SIZE"]
@@ -36,6 +36,7 @@ func initailize(stats: Dictionary):
 func _process(delta: float) -> void:
 	if !is_multiplayer_authority():
 		return
+	_detect_and_play_idle()
 	_handling_inputs()
 	_gun_handling()
 	
@@ -122,6 +123,13 @@ func reload():
 	is_reloading = false
 	
 	reloaded.emit()
+
+func _detect_and_play_idle():
+	var anim_lib = module_refrence.one_for_all_stats["GUN_NAME"]
+	var idle_name = anim_lib + "/idle"
+	
+	if anim_ref.is_playing() == false && anim_ref.current_animation != idle_name:
+		anim_ref.play(idle_name)
 	
 @rpc("any_peer","call_local","unreliable")
 func disable_gun(can_see: bool):

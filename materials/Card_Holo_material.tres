@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://c2n1dkf3k6trk" path="res://Shaders/Card Shader.gdshader" id="1_b6ofv"]
 [ext_resource type="Texture2D" uid="uid://c1kxbywfx7bwy" path="res://art/hologram-background-iridescent-foil-effect-texture-holography-pattern-pearlescent-gradient-rainbow-surface-design-prints-221006864.jpg" id="3_1k0sv"]
 
+
 [sub_resource type="Gradient" id="Gradient_bcee4"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.108553, 0.230263, 0.375, 0.493421, 0.661184, 0.805921, 0.907895)

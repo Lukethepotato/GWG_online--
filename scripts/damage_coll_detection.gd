@@ -181,4 +181,4 @@ func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is
 	if object_UID == null:
 		object_UID = -1
 		
-	health_node.change_health(victim_pid, owner_pid, damage, col_key, is_heal)
+	health_node.change_health( owner_pid, damage, col_key, is_heal)

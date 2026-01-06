@@ -4,9 +4,9 @@
 
 [resource]
 script = ExtResource("1_kk0jg")
-animation_name = "knife_attack_0"
+animation_name = "attack_0"
 stats = {
-"BOUNCE_LENGTH": 0.5,
+"BOUNCE_LENGTH": 1.0,
 "BOUNCE_POWER": 100.0,
 "DAMAGE": 1,
 "PUSH_BACK": 100.0,

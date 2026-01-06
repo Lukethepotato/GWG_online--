@@ -21,7 +21,9 @@ class_name FIRE_MODULE_MELEE
 
 @export_group("")
 
+
 var in_loop = false
+var current_attack: MELEE_ATTACK = null
 var next_attack_pressed = false # if pressed at right time to continue combo
 
 
@@ -48,6 +50,7 @@ func attack():
 		next_attack_pressed = false
 		
 		var attack_res: MELEE_ATTACK = combo_array[combo_index]
+		current_attack = attack_res
 		
 		var attack_stats: Dictionary = attack_res.stats
 		var combined_stats = attack_stats.duplicate()
@@ -69,12 +72,16 @@ func attack():
 		initlize_hit_boxs(attack_stats)
 		
 		await anim_ref.animation_finished
+		# might have problem here cuz current attack is not null here
 		if next_attack_pressed == false && combo_timer.is_stopped() == false:
 			await combo_timer.timeout # this emmited early when input for combo
 	
 	# maybe add delay/cooldown for combo end here
 	# and ability to continue loop
 	exit_loop()
+	
+func _process(delta: float) -> void:
+	handle_inputs()
 			
 func handle_inputs():
 	if in_loop == false:
@@ -102,7 +109,10 @@ func remote_attack_set_up(attack_stats,anim_name, time_stamp):
 func play_anim(anim_name: String, time_stamp: float = -1):
 	# use timestamp to skip forward in animation if remote
 	# if local just ignore the -1
-	anim_ref.play(anim_name)
+	
+	var anim_spd = module_ref.stats["ATTACK_SPEED"]
+	var anim_lib = module_ref.one_for_all_stats["GUN_NAME"]
+	anim_ref.play(anim_lib +"/" + anim_name, -1 , anim_spd)
 	
 func set_up_timers():
 	await get_tree().process_frame
@@ -116,6 +126,7 @@ func set_up_timers():
 	
 func initlize_hit_boxs(attack_stats: Dictionary):
 	for hitbox: GENERIC_AREA_DAMAGE_COLL in all_hitboxs:
+		attack_stats["OWNER_PID"] = gun_parent.owner_stats["PID"]  # need this for health persucutor
 		hitbox.initilze_area_damage_coll(attack_stats, "MELEE")
 		
 func disable_all_hitboxs():
@@ -128,6 +139,7 @@ func enable_all_hitboxs():
 		
 func exit_loop():
 	# maybe add delay or sum
+	current_attack = null
 	disable_all_hitboxs()
 	cooldown_timer.stop()
 	combo_timer.stop()
@@ -141,5 +153,17 @@ func flash_all_hitboxs_on():
 	await get_tree().process_frame
 	disable_all_hitboxs()
 
-#func bounce_player(): # ill figure out later
-	#if 
+func bounce_player():
+	var attack_stats = current_attack.stats
+	var bounce_ref: BOUNCE_CONTROLL = gun_parent.owner_ref.bounce_ref
+	var direction = gun_parent.rotation
+	
+	var power = attack_stats["BOUNCE_POWER"] * anim_ref.speed_scale
+	var length = attack_stats["BOUNCE_LENGTH"] / anim_ref.speed_scale
+	
+	if attack_stats["USE_ANIM_LENGTH"]:
+		var remaining_time = anim_ref.current_animation_length - anim_ref.current_animation_position
+		length = remaining_time
+		
+	bounce_ref.bounce(power, direction, length)
+	

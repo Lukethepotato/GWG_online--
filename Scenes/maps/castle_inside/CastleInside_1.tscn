@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://de2f454pnugf2" path="res://art/tile_sets_and_data/danger_zone_tiles/danger_tiles1.png" id="7_l42wb"]
 [ext_resource type="Environment" uid="uid://jv2qjihi07s5" path="res://World Environments/CastleInside.tres" id="8_iinca"]
 
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
 resource_local_to_scene = true
 size = Vector2(266, 106)

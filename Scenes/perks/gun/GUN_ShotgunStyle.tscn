@@ -14,15 +14,7 @@ round_start_stat_mod = {
 "SPREAD": 32
 }
 OFA_stat_mod = {
-"ANIMATION_SET": {
-"AUTOMATIC": "",
-"CHARGE": "",
-"FIRE": "shotgun_fire",
-"IDLE": "shotgun_idle",
-"RELEASE": "",
-"RELOAD": "",
-"USE?": true
-},
+"GUN_NAME": "Shotgun",
 "GUN_TYPE": 1,
 "SFX_SET": {
 "AUTOMATIC": 1,

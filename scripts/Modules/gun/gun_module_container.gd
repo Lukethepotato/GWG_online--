@@ -24,7 +24,6 @@ enum TYPES_OF_GUNS {SINGLE_SHOT, MELEE, LAZER}
 	"BOUNCE_LENGTH": 0,
 	"DAMAGE": 0, # this is specificly MELEE damage (I have to name it this for the damage coll)
 	
-	
 	# GENERAL:
 	"WEAPON_SIZE": 1,
 	"PUSH_BACK": 0, 
@@ -33,14 +32,7 @@ enum TYPES_OF_GUNS {SINGLE_SHOT, MELEE, LAZER}
 @export var one_for_all_stats: Dictionary = {
 	
 	"GUN_TYPE": TYPES_OF_GUNS.SINGLE_SHOT,
-	"ANIMATION_SET":  {
-		"FIRE": "",
-		"IDLE": "",
-		"RELOAD": "",
-		"CHARGE": "",
-		"RELEASE": "", 
-		"AUTOMATIC": "",
-	},
+	"GUN_NAME": "PISTOL", # curently just used for animation libary
 	
 	"SFX_SET": {
 		"FIRE": SoundEffect.SOUND_EFFECT_TYPE.FIRE,
@@ -75,8 +67,6 @@ func reset_stats():
 	$"..".bullets_loaded = stats["CHAMBER_SIZE"]
 	
 	one_for_all_stats = round_start_stat_getter.get_one_for_all_stats()
-	var gun_idle_anim: String = one_for_all_stats["ANIMATION_SET"]["IDLE"]
-	$"../Animated_gun_sprite".play(gun_idle_anim)
 	
 	stats_set.emit()
 	

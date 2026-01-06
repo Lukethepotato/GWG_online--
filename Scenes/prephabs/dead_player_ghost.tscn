@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bijuii1ds6dqi" path="res://Scenes/prephabs/dead_player_ghost.gd" id="1_70shh"]
 [ext_resource type="AudioStream" uid="uid://dq0d4wn1dct13" path="res://Sound/sound_effects/temp/GWG_DeathAngelSFX.mp3" id="3_e8rgc"]
 
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_70shh"]
 atlas = ExtResource("1_8xj8m")
 region = Rect2(0, 0, 116, 80)

@@ -1220,7 +1220,7 @@ _data = {
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8ip73"]
 light_mode = 1
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("health_node", "phantom_cam_ref", "passive_perk_container") groups=["bullet_ignore", "player_nodes"]]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("phantom_cam_ref", "bounce_ref", "passive_perk_container", "health_node") groups=["bullet_ignore", "player_nodes"]]
 z_index = 1
 y_sort_enabled = true
 collision_layer = 2
@@ -1232,15 +1232,16 @@ floor_constant_speed = true
 platform_on_leave = 2
 platform_wall_layers = 1
 script = ExtResource("1_6lwbj")
+phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
+bounce_ref = NodePath("Bounce Control")
+passive_perk_container = NodePath("Passive Perk Container")
+health_node = NodePath("Health")
+dead_player_ghost = ExtResource("2_scv7n")
 roll_speed = 550.0
 ROLL_ACCELERATION_TIME = 0.0
 ROLL_DECELERATION_TIME = 0.5
-health_node = NodePath("Health")
 acceleration = 10000.0
 friction = 10000.0
-dead_player_ghost = ExtResource("2_scv7n")
-phantom_cam_ref = NodePath("follow target/PhantomCamera2D")
-passive_perk_container = NodePath("Passive Perk Container")
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
 [node name="Fall Control" type="Node2D" parent="." node_paths=PackedStringArray("ground_detect_ref", "health_ref", "sprite", "bounce_ref")]
@@ -1266,6 +1267,7 @@ outline_mat = ExtResource("3_unmj5")
 color_mask_mat = ExtResource("6_qqp0i")
 damage_blink_color = Color(0.978287, 0, 0.24679, 1)
 heal_blink_color = Color(0, 0.74559, 0.228649, 1)
+self_dam_ignore_sources = Array[String](["MELEE"])
 
 [node name="Damage Coll Detection" type="Node2D" parent="." node_paths=PackedStringArray("area_2d", "parent_ref", "bounce_con_ref", "health_node")]
 script = ExtResource("7_f0b2o")

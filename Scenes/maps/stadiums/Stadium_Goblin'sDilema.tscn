@@ -14,6 +14,7 @@
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="7_dfx45"]
 [ext_resource type="Environment" uid="uid://tpev7728wo4w" path="res://World Environments/Stadium_Type1.tres" id="8_yjocl"]
 
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xr386"]
 shader = ExtResource("2_r20jv")
 shader_parameter/color_hielo = Color(0.574657, 8.56727e-06, 0.395223, 1)

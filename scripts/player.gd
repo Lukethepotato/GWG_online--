@@ -1,55 +1,30 @@
 extends CharacterBody2D
 class_name PLAYER
 
+@export_group("Refrences")
+@export var phantom_cam_ref:PhantomCamera2D
+@export var bounce_ref: BOUNCE_CONTROLL
+@export var passive_perk_container: PASSIVE_PERK_CONTAINER
+@export var health_node: Health
 
-#animation related
-enum AnimationState {
-	IDLE,
-	RUNNING,
-	ROLLING,
-	FALLING
-}
-@export var current_state: AnimationState = AnimationState.IDLE
-var last_state: AnimationState = AnimationState.IDLE
-var current_animation_set: String = "BASIC" # Animation sets for different player states (normal, powered up, etc.)
-var current_animation: String
+@export_group("Packed Scenes")
+@export var dead_player_ghost: PackedScene
 
-var base_z_index = 1
-var roll_z_index = 5
-
-#counted localy
-var UIDS_health_effected: Array[int]
-
-#var input_buffer: float = .5
-var OFA_stats: Dictionary = {}
-
-#roll_stuff
-
-var can_roll = true
-
-enum ROLL_STATE {NOT_IN_ROLL, SAFE_ROLL, UNSAFE_ROLL}
-@export var active_roll_state: ROLL_STATE = ROLL_STATE.NOT_IN_ROLL
-
+@export_group("Settings")
 #difrent speed values
 @export var roll_speed: float = 100
-
-var roll_tween: Tween
-var current_roll_speed: float = 0.0
-
 #these meant to be const
 @export var ROLL_ACCELERATION_TIME = .3 # Time to reach max speed
 @export var ROLL_DECELERATION_TIME = .1   # Time to slow down to 0
-
-@export var health_node: Health
-
 # NEW: Movement feel improvements
 @export var acceleration: float = 2000.0  # How fast you reach max speed
 @export var friction: float = 1500.0  # How fast you stop
 @export var strafe_multiplier: float = 0.85  # Slightly slower diagonal movement for balance
+@export var explo_wait_time = .1
 
-#current stats at runtime
+# STATS: 
 #stat getter gets the values to SET to on round start
-@export var stats: Dictionary = {
+var stats: Dictionary = {
 	"PID" : 0,
 	"HEALTH": 8.0, #changed from health node #eventually when make vampire bullets need make half hearts and round to .5
 	"SPEED": 300, #current speed applied to player
@@ -58,52 +33,78 @@ var current_roll_speed: float = 0.0
 	"ROLL_COOLDOWN" : .5,
 	"ROLL_SPEED_MULT": 1,
 	}
-	
-@export var explo_wait_time = .1
-var in_explo: bool = false
-	
-@export var second_hand_stats: Dictionary = {}
 
-@export var defense: Dictionary = {}
+var OFA_stats: Dictionary = {}
 	
-@export var steam_stats: Dictionary = {
+var second_hand_stats: Dictionary = {}
+
+var defense: Dictionary = {}
+	
+var steam_stats: Dictionary = {
 	"NAME": "",
 	"PROFILE": null
 }
 
-#input storing
-@export var input_vector: Vector2 = Vector2.ZERO
-var last_faced_direction : Vector2
-
-#Gun
-@export var gun_refrence: GUN
-
-@export var game_stats: Dictionary = {
+var game_stats: Dictionary = {
 	"DEATHS": 0,
 	"KILLS": 0,
 	"DAMAGE_DONE": 0,
 	#"GAMES_WON": 0 #held in team stats
-	}
+}
+	
 
-@export var dead_player_ghost: PackedScene
-@export var team_key_refrence: int = -1
-@export var phantom_cam_ref:PhantomCamera2D
-@export var passive_perk_container: PASSIVE_PERK_CONTAINER
-
-signal animation_changed
-@warning_ignore("unused_signal")
-signal died #for when 
-var position_tween: Tween
-
+# input storing:
+var input_vector: Vector2 = Vector2.ZERO
+var last_faced_direction : Vector2
 # should only be changed in enable player
 var input_enabled = true
 var movement_dis = false
+
+# Gun:
+var gun_refrence: GUN
+
+# animation related:
+enum AnimationState {
+	IDLE,
+	RUNNING,
+	ROLLING,
+	FALLING
+}
+
+var current_state: AnimationState = AnimationState.IDLE
+var last_state: AnimationState = AnimationState.IDLE
+var current_animation_set: String = "BASIC" # Animation sets for different player states (normal, powered up, etc.)
+var current_animation: String
+
+var base_z_index = 1
+var roll_z_index = 5
+
+# roll_stuff:
+enum ROLL_STATE {NOT_IN_ROLL, SAFE_ROLL, UNSAFE_ROLL}
+var active_roll_state: ROLL_STATE = ROLL_STATE.NOT_IN_ROLL
+var current_roll_speed: float = 0.0
+var roll_tween: Tween
+var can_roll = true
+
+# signals:
+signal animation_changed
+signal died
+
+# team related: 
+var team_key_refrence: int = -1
+
+# misc:
+var position_tween: Tween
+var UIDS_health_effected: Array[int] #counted localy
+var in_explo: bool = false
+
+
 
 func _ready() -> void:
 	
 	set_multiplayer_authority(int(str(name)))
 	stats["PID"] = int(str(name))
-	health_node.PID = stats["PID"]
+	health_node.object_id = stats["PID"]
 	
 	add_to_group("player_nodes")
 	change_gun(get_multiplayer_authority(),preload("res://Scenes/prephabs/Gun.tscn"))
@@ -261,7 +262,7 @@ func _im_shot_request(victim_stats: Dictionary,bullet_stats: Dictionary, bullet_
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
 	if stats["PID"] == victim_PID:
 		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: "+ name + " was shot", true)
-		health_node.change_health(victim_PID,  bullet_stats["OWNER_PID"],  bullet_stats["DAMAGE"], "BULLET", false, bullet_stats["UID"])
+		health_node.change_health(  bullet_stats["OWNER_PID"],  bullet_stats["DAMAGE"], "BULLET", false, bullet_stats["UID"])
 		
 		GameAutoload.player_shot.emit(stats["PID"], bullet_stats["OWNER_PID"],bullet_stats["DAMAGE"], bullet_stats["SPEED"], bullet_pos)
 		if victim_PID == multiplayer.get_unique_id():

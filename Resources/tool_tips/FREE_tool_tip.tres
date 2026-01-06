@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dhi7o0rrnc7gk" path="res://Resources/tool_tips/tool_tip.gd" id="1_lrn2l"]
 [ext_resource type="Texture2D" uid="uid://cmkpldpimcklt" path="res://art/FREE_badge.png" id="1_x0yds"]
 
+
 [resource]
 script = ExtResource("1_lrn2l")
 icon = ExtResource("1_x0yds")

@@ -23,6 +23,8 @@
 [ext_resource type="PackedScene" uid="uid://2nigvbkytcy5" path="res://Scenes/prephabs/generic_area_damage_coll.tscn" id="14_p2keb"]
 [ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/COOL_1 fire.tres" id="15_lwck1"]
 [ext_resource type="Resource" uid="uid://ctogsfkemnjhn" path="res://Resources/melee_attacks/knife/Knife_Attack_0.tres" id="15_v6vc4"]
+[ext_resource type="Resource" uid="uid://def8xak2a0vqx" path="res://Resources/melee_attacks/knife/Knife_Attack_1.tres" id="23_v6vc4"]
+[ext_resource type="Resource" uid="uid://dpq7lysbojowy" path="res://Resources/melee_attacks/knife/Knife_Attack_2.tres" id="24_kfh63"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_opcp5"]
 shader = ExtResource("2_onukf")
@@ -229,134 +231,16 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0, 0)]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Gun Module/MELEE/Melee Hitbox (SQUARE):monitorable")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Gun Module/MELEE/Melee Hitbox (SQUARE):monitoring")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-
-[sub_resource type="Animation" id="Animation_8mn57"]
-resource_name = "knife_attack_0"
-length = 0.307
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Animated_gun_sprite:animation")
-tracks/0/interp = 0
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [&"shotgun_fire"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Animated_gun_sprite:frame")
-tracks/1/interp = 0
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.0333333, 0.133333, 0.166667, 0.2, 0.233333, 0.233433, 0.266667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 0.965936, 1, 1, 1),
-"update": 0,
-"values": [3, 4, 0, 2, 4, 0, 0, 4]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Gun Module/MELEE/Melee Hitbox (SQUARE):position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(26.82, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Gun Module/MELEE/Melee Hitbox (SQUARE):monitoring")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.138909, 0.160326, 0.166667, 0.225702, 0.233333, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [false, true, true, false, false, true, false]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Gun Module/MELEE/Melee Hitbox (SQUARE):monitorable")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.138909, 0.160326, 0.166667, 0.225702, 0.233333, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [false, true, true, false, false, true, false]
-}
-
-[sub_resource type="Animation" id="Animation_215ma"]
-resource_name = "pistol_fire"
-length = 0.0666667
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Animated_gun_sprite:animation")
-tracks/0/interp = 0
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [&"pistol_fire"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Animated_gun_sprite:frame")
-tracks/1/interp = 0
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.0333333),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0, 1]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p2keb"]
 _data = {
-&"RESET": SubResource("Animation_p2keb"),
-&"knife_attack_0": SubResource("Animation_8mn57"),
-&"pistol_fire": SubResource("Animation_215ma")
+&"RESET": SubResource("Animation_p2keb")
 }
 
 [sub_resource type="Animation" id="Animation_2yvqa"]
-resource_name = "knife_attack_0"
+resource_name = "attack_0"
 length = 0.298
-step = 0.00833333
+step = 0.0166667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -400,21 +284,26 @@ tracks/3/path = NodePath("Gun Module/MELEE")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.141667, 0.241667),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0.133333, 0.134872, 0.233333, 0.235),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "values": [{
 "args": [],
 "method": &"flash_all_hitboxs_on"
 }, {
 "args": [],
+"method": &"bounce_player"
+}, {
+"args": [],
 "method": &"flash_all_hitboxs_on"
+}, {
+"args": [],
+"method": &"bounce_player"
 }]
 }
 
 [sub_resource type="Animation" id="Animation_v6vc4"]
-resource_name = "knife_attack_1"
+resource_name = "attack_1"
 length = 0.25
-loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -434,14 +323,31 @@ tracks/1/path = NodePath("Animated_gun_sprite:frame")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.0333333, 0.133333, 0.166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [0]
+"values": [2, 3, 0, 1]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Gun Module/MELEE")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.133333, 0.135949),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"flash_all_hitboxs_on"
+}, {
+"args": [],
+"method": &"bounce_player"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_kfh63"]
-resource_name = "knife_attack_2"
+resource_name = "attack_2"
 length = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -462,14 +368,34 @@ tracks/1/path = NodePath("Animated_gun_sprite:frame")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.0333333, 0.0659426, 0.100347, 0.132745),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [0]
+"values": [2, 0, 0, 0, 2]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Gun Module/MELEE")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.132745),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"bounce_player"
+}, {
+"args": [],
+"method": &"flash_all_hitboxs_on"
+}, {
+"args": [],
+"method": &"flash_all_hitboxs_on"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_88vm1"]
-resource_name = "knife_idle"
+resource_name = "idle"
 length = 0.0333333
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -498,10 +424,10 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_215ma"]
 _data = {
-&"knife_attack_0": SubResource("Animation_2yvqa"),
-&"knife_attack_1": SubResource("Animation_v6vc4"),
-&"knife_attack_2": SubResource("Animation_kfh63"),
-&"knife_idle": SubResource("Animation_88vm1")
+&"attack_0": SubResource("Animation_2yvqa"),
+&"attack_1": SubResource("Animation_v6vc4"),
+&"attack_2": SubResource("Animation_kfh63"),
+&"idle": SubResource("Animation_88vm1")
 }
 
 [sub_resource type="Animation" id="Animation_uval7"]
@@ -562,8 +488,8 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8mn57"]
 _data = {
-&"pistol_fire": SubResource("Animation_uval7"),
-&"pistol_idle": SubResource("Animation_5ngyj")
+&"fire": SubResource("Animation_uval7"),
+&"idle": SubResource("Animation_5ngyj")
 }
 
 [sub_resource type="Animation" id="Animation_yqcmb"]
@@ -624,8 +550,8 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8iefi"]
 _data = {
-&"SMG_fire": SubResource("Animation_yqcmb"),
-&"SMG_idle": SubResource("Animation_m5dld")
+&"fire": SubResource("Animation_yqcmb"),
+&"idle": SubResource("Animation_m5dld")
 }
 
 [sub_resource type="Animation" id="Animation_2y1wd"]
@@ -686,8 +612,8 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_c1mce"]
 _data = {
-&"shotgun_fire": SubResource("Animation_2y1wd"),
-&"shotgun_idle": SubResource("Animation_135s7")
+&"fire": SubResource("Animation_2y1wd"),
+&"idle": SubResource("Animation_135s7")
 }
 
 [sub_resource type="Animation" id="Animation_bhs8a"]
@@ -747,8 +673,8 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_uval7"]
 _data = {
-&"sniper_fire": SubResource("Animation_bhs8a"),
-&"sniper_idle": SubResource("Animation_i4rwe")
+&"fire": SubResource("Animation_bhs8a"),
+&"idle": SubResource("Animation_i4rwe")
 }
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_08qxd"]
@@ -833,14 +759,14 @@ animations = [{
 "speed": 12.0
 }]
 
-[node name="Gun" type="Node2D" node_paths=PackedStringArray("module_refrence", "gun_perk_container", "bullet_perk_container", "sprite")]
+[node name="Gun" type="Node2D" node_paths=PackedStringArray("module_refrence", "gun_perk_container", "bullet_perk_container", "anim_ref")]
 z_index = 3
 position = Vector2(0, -13)
 script = ExtResource("1_0jlvh")
 module_refrence = NodePath("Gun Module")
 gun_perk_container = NodePath("Gun Perk Container")
 bullet_perk_container = NodePath("Bullet Perk Container")
-sprite = NodePath("Animated_gun_sprite")
+anim_ref = NodePath("AnimationPlayer")
 
 [node name="Fire_point" type="Marker2D" parent="."]
 position = Vector2(21, -1)
@@ -850,7 +776,7 @@ z_index = 2
 material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
-animation = &"shotgun_fire"
+animation = &"SMG_fire"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -861,7 +787,6 @@ libraries = {
 &"Shotgun": SubResource("AnimationLibrary_c1mce"),
 &"Sniper": SubResource("AnimationLibrary_uval7")
 }
-speed_scale = 0.5
 
 [node name="Gun Module" type="Node2D" parent="." node_paths=PackedStringArray("round_start_stat_getter")]
 script = ExtResource("5_lwck1")
@@ -890,6 +815,8 @@ stat_getter = NodePath("../../Round Start Stat Getter")
 cooldown_timer = NodePath("Cooldown Timer")
 combo_timer = NodePath("Combo Timer")
 all_hitboxs = [NodePath("Melee Hitbox (SQUARE)")]
+cooldown_percent = 0.2
+combo_timer_leniency = 2.0
 
 [node name="Cooldown Timer" type="Timer" parent="Gun Module/MELEE"]
 one_shot = true
@@ -934,7 +861,7 @@ script = ExtResource("14_6clxd")
 script = ExtResource("12_8cgkc")
 perk_container = NodePath("../Gun Perk Container")
 base_stats = {
-"ATTACK_SPEED": 1.0,
+"ATTACK_SPEED": 0.2,
 "BOUNCE_LENGTH": 0.0,
 "BOUNCE_POWER": 0.0,
 "CHAMBER_SIZE": 6,
@@ -949,15 +876,8 @@ base_stats = {
 "WEAPON_SIZE": 1.0
 }
 base_OFA_stats = {
-"ANIMATION_SET": {
-"AUTOMATIC": "",
-"CHARGE": "",
-"FIRE": "pistol_fire",
-"IDLE": "pistol_idle",
-"RELEASE": "",
-"RELOAD": ""
-},
-"COMBO_ARRAY": [ExtResource("15_v6vc4")],
+"COMBO_ARRAY": [ExtResource("15_v6vc4"), ExtResource("23_v6vc4"), ExtResource("24_kfh63")],
+"GUN_NAME": "Knife",
 "GUN_TYPE": 1,
 "SFX_SET": {
 "AUTOMATIC": null,

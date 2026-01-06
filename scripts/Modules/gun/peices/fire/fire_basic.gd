@@ -77,13 +77,11 @@ func fire(shooter_PID: int, fire_pos: Vector2, spreed_seed: int, time_stamp: flo
 				bullet.stats["SPEED"] = deflection_result["speed"]
 				
 func play_fire_anim():
-	var fire_anim = module_ref.one_for_all_stats["ANIMATION_SET"]["FIRE"]
-	anim_ref.play(fire_anim)
-	
-	await anim_ref.animation_finished
+	var anim_lib = module_ref.one_for_all_stats["GUN_NAME"]
+	anim_ref.play(anim_lib + "/fire")
 		
-	var idle_anim = module_ref.one_for_all_stats["ANIMATION_SET"]["IDLE"]
-	anim_ref.play(idle_anim)
+	#var idle_anim = module_ref.one_for_all_stats["ANIMATION_SET"]["IDLE"]
+	#anim_ref.play(idle_anim)
 
 func check_raycast_for_player(rotation: float, start_pos: Vector2, shooter_PID: int) -> Dictionary:
 	# Get the direction from rotation

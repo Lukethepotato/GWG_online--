@@ -229,7 +229,7 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 		victim_PID = parent_ref.stats["UID"]
 	
 	sprite.play("idle")
-	health_ref.change_health(victim_PID, persecutor_PID, fall_damage, source)
+	health_ref.change_health( persecutor_PID, fall_damage, source)
 	falling = false
 	in_fall_zone = false
 	

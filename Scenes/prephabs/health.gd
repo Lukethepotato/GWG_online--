@@ -1,7 +1,6 @@
 extends Node2D
 class_name Health
 
-@export var PID: int
 @export var count_for_stats: bool = false
 @export var object_is_player: bool = false
 @export var parent: Node
@@ -18,13 +17,19 @@ class_name Health
 @export var damage_blink_color: Color
 @export var heal_blink_color: Color
 
+@export var self_dam_ignore_sources: Array[String] #sources of damage to igore if come from self
+
+var object_id = -1
 var can_damage: bool
 
 signal object_died
 
 # meant to be called from rpc functions so network wide
 func _ready() -> void:
-	PID = parent.stats["PID"]
+	if object_is_player:
+		object_id = parent.stats["PID"]
+	else:
+		object_id = parent.stats["UID"]
 	#if its a cpu they would have their own UID
 	# and that would be set in place of PID
 
@@ -33,9 +38,8 @@ func _ready() -> void:
 	GameAutoload.last_player_died.connect(on_round_end_initiated)
 	GameAutoload.game_state_changed.connect(on_game_state_change)
 	
-func change_health(victim_PID: int, persecutor_PID: int, damage: float, source: String = "", heal: bool = false, object_UID: int = -1):
-	#MPLogger.print_info("HEALTH: on player "+ str(PID) +" determined as victim (" + str(victim_PID) + ") with damage: " + str(damage))
-	if PID == victim_PID:
+func change_health(persecutor_PID: int, damage: float, source: String = "", heal: bool = false, object_UID: int = -1):
+	#MPLogger.print_info("HEALTH: on player "+ str(PID) +" determined as victim (" + str(object_id) + ") with damage: " + str(damage))
 		
 		var dead_stat = parent.stats.get("DEAD")
 		
@@ -47,17 +51,17 @@ func change_health(victim_PID: int, persecutor_PID: int, damage: float, source: 
 		if heal == false:
 			
 			if (parent.stats["HEALTH"] - damage) <= 0: 
-				_on_death(victim_PID,persecutor_PID,damage)
+				_on_death(persecutor_PID,damage)
 			
 			_count_stats(persecutor_PID, "DAMAGE", damage)
 			var defended_dam = defense_acounting(damage, source)
 			if defended_dam > 0:
-				inflict_damage(victim_PID,persecutor_PID, defended_dam)
+				inflict_damage(persecutor_PID, source, defended_dam)
 			
 		else:
 			#called damage but really is heal amount
 			_count_stats(persecutor_PID, "HEAL", damage)	
-			inflict_heal(victim_PID,persecutor_PID,damage)
+			inflict_heal(persecutor_PID,damage)
 		
 		if object_is_player:
 			#put -1 when health effected by non object
@@ -82,17 +86,20 @@ func defense_acounting(pre_damage: int, source: String) -> int:
 		post_dam -= defense
 	return post_dam
 		
-func inflict_damage(victim_PID: int, persecutor_PID: int, damage: int):
+func inflict_damage( persecutor_PID: int, source: String, damage: int):
 	if !can_damage:
 		return
+	if object_id == persecutor_PID:
+		if self_dam_ignore_sources.has(source):
+			return
 	
-	_damage_shader(victim_PID,persecutor_PID,damage)
+	_damage_shader(persecutor_PID,damage)
 		
 	if object_is_player:
 	
-		GameAutoload.player_damaged.emit(victim_PID, damage)
+		GameAutoload.player_damaged.emit(object_id, damage)
 		
-		if victim_PID == multiplayer.get_unique_id():
+		if object_id == multiplayer.get_unique_id():
 			var old_health = parent.stats["HEALTH"]
 			var new_health = parent.stats["HEALTH"] - damage
 			PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health)
@@ -100,12 +107,12 @@ func inflict_damage(victim_PID: int, persecutor_PID: int, damage: int):
 	
 	parent.stats["HEALTH"] -= damage
 	
-func inflict_heal(victim_PID: int, persecutor_PID: int, heal: int):
-	_heal_shader(victim_PID,persecutor_PID,heal)
+func inflict_heal(persecutor_PID: int, heal: int):
+	_heal_shader(persecutor_PID,heal)
 	if object_is_player:
-		GameAutoload.player_healed.emit(victim_PID, heal)
+		GameAutoload.player_healed.emit(object_id, heal)
 		
-		if victim_PID == multiplayer.get_unique_id():
+		if object_id == multiplayer.get_unique_id():
 			var old_health = parent.stats["HEALTH"]
 			var new_health = parent.stats["HEALTH"] + heal
 			PersonalAutoload.your_player_healed.emit(heal, old_health, new_health)
@@ -116,15 +123,15 @@ func inflict_heal(victim_PID: int, persecutor_PID: int, heal: int):
 	parent.stats["HEALTH"] += heal * heal_mult
 	#need to add somthing to prohibbit healing over max health
 			
-func _on_death(victim_PID: int, persecutor_PID: int, damage: int):
+func _on_death(persecutor_PID: int, damage: int):
 	if object_is_player:
-		GameAutoload.player_died.emit(PID)
+		GameAutoload.player_died.emit(object_id)
 		
 		var round_index = GameAutoload.game_tree_node.round_stats.size() -1
-		GameAutoload.game_tree_node.round_stats[round_index]["PLAYER_DEATH_ORDER"].append(victim_PID)
+		GameAutoload.game_tree_node.round_stats[round_index]["PLAYER_DEATH_ORDER"].append(object_id)
 		
 		if multiplayer.get_unique_id() == persecutor_PID:
-			var player = GameAutoload.get_player_from_PID(victim_PID)
+			var player = GameAutoload.get_player_from_PID(object_id)
 			AudioParent.SFX_man.create_2d_audio_at_location(player.global_position, SoundEffect.SOUND_EFFECT_TYPE.KILL)
 			
 		#if GameAutoload.alive_players.size() == 2:
@@ -161,7 +168,7 @@ func _count_stats(reciver_PID: int, type: String, damage: int):
 			#or who healed themselfs the most you would have to have some
 			#specifications and input the victim as well			
 
-func _damage_shader(victim_PID: int, persecutor_PID: int, damage: int):
+func _damage_shader( persecutor_PID: int, damage: int):
 	if sprite == null:
 		return
 
@@ -188,7 +195,7 @@ func _damage_shader(victim_PID: int, persecutor_PID: int, damage: int):
 		else:
 			sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 
-func _heal_shader(victim_PID: int, persecutor_PID: int, heal: int):
+func _heal_shader( persecutor_PID: int, heal: int):
 	if sprite == null:
 		return
 		
