@@ -302,6 +302,16 @@ func filter_to_base_keys(new_dict: Dictionary, base_dict: Dictionary) -> Diction
 	
 	return filtered_dict
 	
+func has_sibling_of_type(node: Node, type) -> bool:
+	if not node.get_parent():
+		return false
+	
+	for sibling in node.get_parent().get_children():
+		if sibling != node and is_instance_of(sibling, type):
+			return true
+	
+	return false
+	
 	
 
 

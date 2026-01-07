@@ -24,4 +24,7 @@ class_name MELEE_ATTACK
 	
 	# DAMAGE:
 	"DAMAGE": 2,
+	
+	# ANIMATION
+	"ATTACK_SPEED": .2,
 }

@@ -155,4 +155,3 @@ func enable_gun():
 	can_fire = true
 	
 	
-		

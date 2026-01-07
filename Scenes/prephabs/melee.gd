@@ -66,7 +66,7 @@ func attack():
 		remote_attack_set_up.rpc(attack_stats, anim_name, time_stamp)
 		
 		
-		play_anim(anim_name)
+		play_anim(anim_name, attack_stats)
 		set_up_timers()
 		disable_all_hitboxs()
 		initlize_hit_boxs(attack_stats)
@@ -102,15 +102,15 @@ func combo_input_detection():
 
 @rpc("any_peer","reliable","call_remote")	
 func remote_attack_set_up(attack_stats,anim_name, time_stamp):
-	play_anim(anim_name, time_stamp)		
+	play_anim(anim_name, attack_stats, time_stamp)		
 	disable_all_hitboxs()
 	initlize_hit_boxs(attack_stats)
 
-func play_anim(anim_name: String, time_stamp: float = -1):
+func play_anim(anim_name: String,attack_stats: Dictionary, time_stamp: float = -1):
 	# use timestamp to skip forward in animation if remote
 	# if local just ignore the -1
 	
-	var anim_spd = module_ref.stats["ATTACK_SPEED"]
+	var anim_spd = attack_stats["ATTACK_SPEED"]
 	var anim_lib = module_ref.one_for_all_stats["GUN_NAME"]
 	anim_ref.play(anim_lib +"/" + anim_name, -1 , anim_spd)
 	
@@ -149,11 +149,27 @@ func exit_loop():
 # ==== Helper Functions For Animator To Use =====
 
 func flash_all_hitboxs_on():
+	if gun_parent.owner_stats["PID"] == multiplayer.get_unique_id():
+		return
+		# dont want to damage self
 	enable_all_hitboxs()
 	await get_tree().process_frame
 	disable_all_hitboxs()
+	
+func turn_hitbox_on():
+	if gun_parent.owner_stats["PID"] == multiplayer.get_unique_id():
+		return
+		# dont want to damage self
+	enable_all_hitboxs()
+	
+func turn_hitbox_off():
+	disable_all_hitboxs()
 
 func bounce_player():
+	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+		return
+	# bounces shared over net just through player velocity function 
+		
 	var attack_stats = current_attack.stats
 	var bounce_ref: BOUNCE_CONTROLL = gun_parent.owner_ref.bounce_ref
 	var direction = gun_parent.rotation

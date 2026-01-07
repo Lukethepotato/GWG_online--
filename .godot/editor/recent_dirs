@@ -1,3 +1,4 @@
+res://art/Melee
 res://Resources/melee_attacks/knife
 res://Scenes/prephabs
 res://scripts
@@ -19,4 +20,3 @@ res://Resources/maps/stadiums
 res://Resources/maps
 res://art/tile_sets_and_data/castleInside
 res://art/tile_sets_and_data/SewageStation
-res://art/backgrounds/castle_roof
