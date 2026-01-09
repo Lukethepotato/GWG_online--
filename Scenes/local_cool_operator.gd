@@ -12,7 +12,7 @@ extends Node2D
 @export var made_player_fall_shake: float
 
 @export_group("Melee Settings")
-@export var melee_dam_damper = 10
+@export var melee_dam_damper = .5
 
 
 
