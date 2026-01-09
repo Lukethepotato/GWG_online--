@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b8ggwmkq6rj34" path="res://Scenes/prephabs/generic_area_damage_coll.gd" id="1_wtokk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a1c6u"]
+size = Vector2(20, 34)
 
 [node name="Generic Area Damage Coll" type="Area2D"]
 monitoring = false

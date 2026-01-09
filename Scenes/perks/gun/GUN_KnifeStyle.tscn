@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://boxlm5mgwv8v0"]
+
+[ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_66pas"]
+[ext_resource type="Resource" uid="uid://ctogsfkemnjhn" path="res://Resources/melee_attacks/knife/Knife_Attack_0.tres" id="2_sk0cb"]
+[ext_resource type="Resource" uid="uid://def8xak2a0vqx" path="res://Resources/melee_attacks/knife/Knife_Attack_1.tres" id="3_2evcb"]
+[ext_resource type="Resource" uid="uid://djxf7rr16t48m" path="res://Resources/melee_attacks/knife/Knife_Attack_2.tres" id="4_n1wo3"]
+[ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/COOL_1 fire.tres" id="5_tt0on"]
+
+[node name="gun perk preset" type="Node2D"]
+script = ExtResource("1_66pas")
+round_start_stat_mod = {
+"ATTACK_SPEED": 0.0,
+"BOUNCE_LENGTH": 0.0,
+"BOUNCE_POWER": 0.0,
+"CHAMBER_SIZE": 0,
+"DAMAGE": 0,
+"FIRE_COOLDOWN": 0.0,
+"FIRE_POINT_NUM": 0,
+"PUSH_BACK": 0.0,
+"RELOAD_TIME": 0.0,
+"SPAWN_BULLET_DAMAGE": 0,
+"SPAWN_BULLET_SPEED": 0.0,
+"SPREAD": 0,
+"WEAPON_SIZE": 0.0
+}
+OFA_stat_mod = {
+"COMBO_ARRAY": [ExtResource("2_sk0cb"), ExtResource("3_2evcb"), ExtResource("4_n1wo3")],
+"GUN_NAME": "Knife",
+"GUN_TYPE": 1,
+"SFX_SET": {
+"AUTOMATIC": null,
+"CHARGE": null,
+"FIRE": ExtResource("5_tt0on"),
+"RELEASE": null,
+"RELOAD": null
+},
+"USE?": true
+}

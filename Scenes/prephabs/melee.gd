@@ -18,12 +18,14 @@ class_name FIRE_MODULE_MELEE
 @export var cooldown_percent = .75 # how much of the animation you have to wait before your inputs for the next attack will be taken
 @export var combo_timer_leniency = .2 # how much time you get once the animnation is over to input another combo
 @export var combo_end_cooldown = .2
+@export var combo_min_slide_angle = 100
+@export var clash_pushback_mult = 75
 
 @export_group("")
 
 
 var in_loop = false
-var current_attack: MELEE_ATTACK = null
+var current_attack_stats: Dictionary = {}
 var next_attack_pressed = false # if pressed at right time to continue combo
 
 
@@ -39,6 +41,7 @@ func on_stats_set():
 	
 # called localy
 func attack():
+	gun_parent.owner_ref.wall_min_slide_angle = combo_min_slide_angle
 	in_loop = true
 	var combo_array = module_ref.one_for_all_stats["COMBO_ARRAY"]
 	for combo_index in range(0, combo_array.size()):
@@ -50,13 +53,13 @@ func attack():
 		next_attack_pressed = false
 		
 		var attack_res: MELEE_ATTACK = combo_array[combo_index]
-		current_attack = attack_res
 		
 		var attack_stats: Dictionary = attack_res.stats
 		var combined_stats = attack_stats.duplicate()
 		stat_getter.add_stats_by_key_search(combined_stats, module_ref.stats)
 		# this turns "combined_stats" into the combination of attack stats
-		# and the guns stats
+		# and the guns stats]
+		current_attack_stats = combined_stats
 		
 		var anim_name: String = attack_res.animation_name
 		var time_stamp = NetworkAutoload.get_network_time()
@@ -105,14 +108,30 @@ func remote_attack_set_up(attack_stats,anim_name, time_stamp):
 	play_anim(anim_name, attack_stats, time_stamp)		
 	disable_all_hitboxs()
 	initlize_hit_boxs(attack_stats)
-
-func play_anim(anim_name: String,attack_stats: Dictionary, time_stamp: float = -1):
-	# use timestamp to skip forward in animation if remote
-	# if local just ignore the -1
 	
+func play_anim(anim_name: String, attack_stats: Dictionary, time_stamp: float = -1):
 	var anim_spd = attack_stats["ATTACK_SPEED"]
 	var anim_lib = module_ref.one_for_all_stats["GUN_NAME"]
-	anim_ref.play(anim_lib +"/" + anim_name, -1 , anim_spd)
+	anim_ref.play(anim_lib + "/" + anim_name, -1, anim_spd)
+	
+	# If timestamp is provided (not -1), it means this is from a remote player
+	if time_stamp != -1:
+		var current_time = NetworkAutoload.get_network_time()  # Convert to seconds
+		var time_diff = current_time - time_stamp
+		
+		# Only fast-forward if there's a positive time difference
+		if time_diff > 0:
+			# Store original speed
+			var original_speed = anim_ref.speed_scale
+			
+			# Set super fast speed to catch up
+			anim_ref.speed_scale = 1000.0 * anim_spd
+			
+			# Wait for the catch-up duration
+			await get_tree().create_timer(time_diff / 1000.0, false).timeout
+			
+			# Restore to the attack speed
+			anim_ref.speed_scale = original_speed
 	
 func set_up_timers():
 	await get_tree().process_frame
@@ -134,17 +153,42 @@ func disable_all_hitboxs():
 		hitbox.set_enable(false)
 
 func enable_all_hitboxs():
+	if gun_parent.owner_stats["PID"] == multiplayer.get_unique_id():
+		return
+		# dont want to damage self
 	for hitbox in all_hitboxs:
 		hitbox.set_enable(true)
 		
 func exit_loop():
+	gun_parent.owner_ref.wall_min_slide_angle = 30
 	# maybe add delay or sum
-	current_attack = null
+	current_attack_stats.clear()
 	disable_all_hitboxs()
 	cooldown_timer.stop()
 	combo_timer.stop()
 	in_loop = false
 	
+func _on_hitbox_entered_area(area: Area2D) -> void:
+	var collision_key = area.get("collision_key")
+	if collision_key == null:
+		return
+		
+	var col_stats = area.stats
+		
+	match collision_key:
+		"MELEE":
+			on_clash(area.global_position, col_stats, area)
+			
+func on_clash(clash_pos: Vector2, col_stats, clasher_hitbox: GENERIC_AREA_DAMAGE_COLL):
+	clasher_hitbox.set_enable(false)
+	disable_all_hitboxs()
+	var player_ref: PLAYER = gun_parent.owner_ref
+	var bounce_ref: BOUNCE_CONTROLL = player_ref.bounce_ref
+	
+	var bounce_power = col_stats["DAMAGE"] * clash_pushback_mult
+	
+	bounce_ref.bounce_away_from(clash_pos, bounce_power)
+		
 
 # ==== Helper Functions For Animator To Use =====
 
@@ -170,7 +214,7 @@ func bounce_player():
 		return
 	# bounces shared over net just through player velocity function 
 		
-	var attack_stats = current_attack.stats
+	var attack_stats = current_attack_stats
 	var bounce_ref: BOUNCE_CONTROLL = gun_parent.owner_ref.bounce_ref
 	var direction = gun_parent.rotation
 	

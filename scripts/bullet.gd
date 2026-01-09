@@ -242,8 +242,9 @@ func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO):
 func _fake_destroy_bullet(sender: String):
 	_destroy_bullet(sender, Vector2.ZERO)
 
-func _bullet_bounce():
-	stats["BOUNCES_LEFT"] -= 1
+func _bullet_bounce(change_stats = true):
+	if change_stats:
+		stats["BOUNCES_LEFT"] -= 1
 	
 	# Get the current direction vector
 	var current_direction = GameAutoload.rotation_to_direction(rotation)
@@ -255,7 +256,8 @@ func _bullet_bounce():
 	rotation = reflected_direction.angle()
 	
 	# Reduce speed on bounce
-	stats["SPEED"] *= bounce_speed_multiplier
+	if change_stats:
+		stats["SPEED"] *= bounce_speed_multiplier
 	
 	#MPLogger.print_info("BULLET: bullet reflect - normal: " + str(last_collision_normal) + " new direction: " + str(reflected_direction))
 	if stats["BULLET_BOUNCE_DUPES"] > 0:
@@ -299,15 +301,35 @@ func spawn_bounce_dupes(base_direction: Vector2):
 		index += 1
 		
 	queue_free()
+	
 func _on_body_entered(body: Node2D) -> void:
-	# Handle player hits
-	if body is PLAYER:
-		# Let player handle the bullet collision
-		pass
+	destroy_bullets_coll_detection(body)
+	reflect_bullets_coll_detection(body)
 
+func _on_area_entered(area: Area2D) -> void:
+	
+	destroy_bullets_coll_detection(area)
+	reflect_bullets_coll_detection(area)
+
+func destroy_bullets_coll_detection(col):
+	if col.is_in_group("destroy_bullets"):
+		var sender: String = ""
+		if col.get("collision_key") != null:
+			sender = col.collision_key
+		_destroy_bullet(sender)
+		
+func reflect_bullets_coll_detection(col):
+	if col.is_in_group("reflect_bullets"):
+		_bullet_bounce(false)
+		# doesnt reduce the bullet bounces or reduce speed
+		
+		# might want to make bullets go faster on reflect 
+		# for cool rallys (lethal legue blaze like gameplay)
+		
 # BONUS: Debug visualization - add this to see the normals
 func _draw():
 	if last_collision_normal != Vector2.ZERO:
+		
 		# Draw the collision normal as a red line
 		draw_line(Vector2.ZERO, last_collision_normal * 50, Color.RED, 2.0)
 		# Draw the bullet direction as a green line

@@ -28,7 +28,7 @@ stat_mods = Array[Dictionary]([{
 "Speed": "",
 "Spread": ""
 }])
-general_desc = "Turns your gun into a Shotgun"
+general_desc = "Turns your weapon into a Shotgun"
 bullet_perks = Array[PackedScene]([ExtResource("1_vcwc2")])
 gun_perks = Array[PackedScene]([ExtResource("3_767yj")])
 passive_perks = Array[PackedScene]([])

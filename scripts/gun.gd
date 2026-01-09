@@ -21,10 +21,15 @@ signal started_reload
 signal reloaded
 signal gun_disabled
 
+@export_group("Refrences")
 @export var module_refrence: GUN_MODULE
 @export var gun_perk_container: GUN_PERK_CONTAINER
 @export var bullet_perk_container: BULLET_PERK_CONTAINER
 @export var anim_ref: AnimationPlayer
+
+@export_group("Settings")
+@export var max_weapon_size: float = 3
+
 
 func _ready() -> void:
 	bullets_loaded = module_refrence.stats["CHAMBER_SIZE"]
@@ -34,6 +39,7 @@ func initailize(stats: Dictionary):
 	owner_ref = GameAutoload.get_player_from_PID(owner_stats["PID"])
 	
 func _process(delta: float) -> void:
+	update_weapon_size()
 	if !is_multiplayer_authority():
 		return
 	_detect_and_play_idle()
@@ -130,9 +136,16 @@ func _detect_and_play_idle():
 	
 	if anim_ref.is_playing() == false && anim_ref.current_animation != idle_name:
 		anim_ref.play(idle_name)
+		
+func update_weapon_size():
+	var vector_size = Vector2(module_refrence.stats["WEAPON_SIZE"], module_refrence.stats["WEAPON_SIZE"])
+	if module_refrence.stats["WEAPON_SIZE"] < max_weapon_size:
+		scale = vector_size
+	else:
+		module_refrence.stats["WEAPON_SIZE"] = max_weapon_size
 	
 @rpc("any_peer","call_local","unreliable")
-func disable_gun(can_see: bool):
+func disable_weapon(can_see: bool):
 	var sender_PID: int = multiplayer.get_remote_sender_id()
 	
 	gun_disabled.emit()
@@ -146,6 +159,7 @@ func disable_gun(can_see: bool):
 	can_fire = false
 	#reload stuff also here
 	#probbaly cut reload off if in one
+
 
 @rpc("any_peer","call_local","unreliable")
 func enable_gun():

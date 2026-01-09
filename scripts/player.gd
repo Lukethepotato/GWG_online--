@@ -339,7 +339,7 @@ func start_roll(PID: int):
 		roll_tween.tween_property(self, "current_roll_speed", 0.0, ROLL_DECELERATION_TIME)
 	
 	can_roll = false
-	gun_refrence.disable_gun.rpc(false)
+	gun_refrence.disable_weapon.rpc(false)
 	
 	MPLogger.print_info("PLAYER: roll begun")
 	#var roll_length = GameAutoload.create_timer($AnimationPlayer.get_animation(roll_anim).length, true)
@@ -546,7 +546,7 @@ func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bo
 		process_mode = Node.PROCESS_MODE_DISABLED
 	
 	if enable_gun == false:
-		gun_refrence.disable_gun(false)
+		gun_refrence.disable_weapon(false)
 	else:
 		gun_refrence.enable_gun()
 		#can_move = enable

@@ -673,6 +673,7 @@ shader_parameter/blink_color = Color(0.943655, 0, 0.155913, 1)
 shader_parameter/blink_time_scale = 0.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jjmr6"]
+radius = 7.0
 height = 28.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ty8p"]
@@ -1330,6 +1331,7 @@ offset = Vector2(0, -15.99)
 physics_interpolation_mode = 2
 z_index = 1
 position = Vector2(0, -14)
+scale = Vector2(1, 0.835)
 shape = SubResource("CapsuleShape2D_jjmr6")
 script = ExtResource("18_qqp0i")
 
@@ -1365,13 +1367,14 @@ visibility_layer = 514
 material = SubResource("CanvasItemMaterial_8ip73")
 layout_mode = 3
 anchors_preset = 0
-offset_left = -19.0
-offset_top = -72.0
-offset_right = 21.0
-offset_bottom = -32.0
+offset_left = -7.0
+offset_top = -81.0
+offset_right = 33.0
+offset_bottom = -41.0
 script = ExtResource("19_qqp0i")
 
 [node name="name" type="RichTextLabel" parent="on player UI"]
+use_parent_material = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

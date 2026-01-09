@@ -127,6 +127,10 @@ func _on_area_entered(area: Area2D):
 				excute_collision_damage.rpc(object_pid, explosion.stats, "EXPLOSION", false)
 				
 			return
+		"MELEE":
+			if object_pid == multiplayer.get_unique_id():
+				GameAutoload.network_emit_signal("player_meleed", [object_pid ,col_stats["OWNER_PID"], col_stats["DAMAGE"], parent_ref.global_position])
+	
 				
 	# every match statment has a return at end so if the collision
 	# doesnt match any of those it can end up here

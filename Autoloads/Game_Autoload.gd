@@ -16,6 +16,7 @@ signal player_died(PID: int)
 signal player_really_died(PID: int) #when player die with no lives left
 signal last_player_died(PID: int)
 signal player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position: Vector2)
+signal player_meleed(PID: int, persicuter_PID: int, damage: int, pos: Vector2)
 signal explosion(owner_PID: int, damage: int, size: float, pos: Vector2)
 signal player_damaged(PID:int, damage: int)
 signal player_healed(PID:int, heal:int) 
@@ -311,6 +312,14 @@ func has_sibling_of_type(node: Node, type) -> bool:
 			return true
 	
 	return false
+	
+@rpc("any_peer", "call_local", "reliable")
+func network_emit_signal(signal_name: String, args: Array = []) -> void:
+	# Emit the signal locally with the provided arguments
+	if has_signal(signal_name):
+		callv("emit_signal", [signal_name] + args)
+	else:
+		push_error("Signal '%s' does not exist on this node" % signal_name)
 	
 	
 
