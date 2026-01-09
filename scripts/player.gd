@@ -21,6 +21,8 @@ class_name PLAYER
 @export var friction: float = 1500.0  # How fast you stop
 @export var strafe_multiplier: float = 0.85  # Slightly slower diagonal movement for balance
 @export var explo_wait_time = .1
+@export var original_wall_min_slide_angle = 15.0  # Or whatever your default is
+
 
 # STATS: 
 #stat getter gets the values to SET to on round start
@@ -216,8 +218,8 @@ func _update_game_state():
 func _physics_process(delta: float) -> void:
 	if stats["PID"] != multiplayer.get_unique_id():
 		return
-	move_and_slide()
 	update_velocity(delta)
+	move_and_slide()
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
@@ -387,6 +389,7 @@ func update_velocity(delta):
 			if input_vector.length() == 0:
 				current_state = AnimationState.IDLE
 					
+			
 				
 			# IMPROVED: Smooth acceleration instead of instant speed
 			var target_velocity = input_vector * stats["SPEED"]
@@ -416,9 +419,23 @@ func update_velocity(delta):
 	if $"Bounce Control".bounce_velocity.length() > 0.01:
 		velocity_set += $"Bounce Control".bounce_velocity
 	velocity = velocity_set
+	update_min_slide_angle()
+	
 	var time_stamp = NetworkAutoload.get_network_time()
 	remote_position_update.rpc(stats["PID"], global_position, velocity, time_stamp)
-			
+	
+func update_min_slide_angle():
+	
+	# Check what we collided with
+	for i in range(get_slide_collision_count()):
+		var collision = get_slide_collision(i)
+		if collision.get_collider() is CharacterBody2D:  # Hit another player
+			# Increase angle so players DON'T slide past each other
+			motion_mode = MOTION_MODE_FLOATING  # Optional: treat like obstacle
+			wall_min_slide_angle = deg_to_rad(90)  # Max angle = no sliding
+		else:  # Hit a wall
+			# Normal sliding on walls
+			wall_min_slide_angle = deg_to_rad(original_wall_min_slide_angle)
 			
 @rpc("call_remote","unreliable","any_peer")
 func remote_position_update(PID: int, position: Vector2, velocity_received: Vector2, time_stamp: float):

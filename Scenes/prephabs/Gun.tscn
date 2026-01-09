@@ -615,10 +615,10 @@ tracks/0/path = NodePath("Animated_gun_sprite:frame")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(-0.169493, 0, 0.0333333, 0.0663157, 0.1, 0.133333, 0.2, 0.233333, 0.266667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(-0.169493, 0, 0.0333333, 0.0663157, 0.1, 0.133333, 0.166667, 0.2, 0.233333, 0.266667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [5, 0, 1, 2, 3, 4, 6, 7, 8]
+"values": [5, 0, 1, 2, 3, 4, 5, 6, 7, 8]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -651,7 +651,7 @@ tracks/3/path = NodePath("Gun Module/MELEE")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.177981, 0.200287, 0.232651),
+"times": PackedFloat32Array(0.143849, 0.200287, 0.232651),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
 "args": [],
@@ -759,7 +759,7 @@ tracks/2/path = NodePath("Gun Module/MELEE")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.0856049, 0.101101, 0.13393),
+"times": PackedFloat32Array(0.0625547, 0.101101, 0.13393),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
 "args": [],
@@ -891,7 +891,7 @@ tracks/2/path = NodePath("Gun Module/MELEE")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.166667, 0.2, 0.233333, 0.266667, 0.3, 0.333333, 0.366667),
+"times": PackedFloat32Array(0.159915, 0.2, 0.233333, 0.266667, 0.3, 0.333333, 0.366667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "values": [{
 "args": [],
@@ -1395,7 +1395,7 @@ z_index = 2
 material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
-animation = &"knife_attack_0"
+animation = &"knife_attack_2"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -1436,7 +1436,6 @@ combo_timer = NodePath("Combo Timer")
 all_hitboxs = [NodePath("Melee Hitbox (SQUARE)")]
 cooldown_percent = 0.85
 combo_timer_leniency = 2.0
-combo_min_slide_angle = 180
 
 [node name="Cooldown Timer" type="Timer" parent="Gun Module/MELEE"]
 one_shot = true

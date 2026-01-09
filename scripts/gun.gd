@@ -40,9 +40,9 @@ func initailize(stats: Dictionary):
 	
 func _process(delta: float) -> void:
 	update_weapon_size()
+	_detect_and_play_idle()
 	if !is_multiplayer_authority():
 		return
-	_detect_and_play_idle()
 	_handling_inputs()
 	_gun_handling()
 	

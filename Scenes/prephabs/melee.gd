@@ -18,7 +18,6 @@ class_name FIRE_MODULE_MELEE
 @export var cooldown_percent = .75 # how much of the animation you have to wait before your inputs for the next attack will be taken
 @export var combo_timer_leniency = .2 # how much time you get once the animnation is over to input another combo
 @export var combo_end_cooldown = .2
-@export var combo_min_slide_angle = 100
 @export var clash_pushback_mult = 75
 
 @export_group("")
@@ -41,7 +40,6 @@ func on_stats_set():
 	
 # called localy
 func attack():
-	gun_parent.owner_ref.wall_min_slide_angle = combo_min_slide_angle
 	in_loop = true
 	var combo_array = module_ref.one_for_all_stats["COMBO_ARRAY"]
 	for combo_index in range(0, combo_array.size()):
@@ -66,10 +64,10 @@ func attack():
 		
 		MpLogger.print_info("MELEE_MODULE: Initating attack in combo: (" + str(combo_index) + "), Animation Name: (" + anim_name + ")")
 		
-		remote_attack_set_up.rpc(attack_stats, anim_name, time_stamp)
+		remote_attack_set_up.rpc(combined_stats, anim_name, time_stamp)
 		
 		
-		play_anim(anim_name, attack_stats)
+		play_anim(anim_name, combined_stats)
 		set_up_timers()
 		disable_all_hitboxs()
 		initlize_hit_boxs(attack_stats)
@@ -116,22 +114,27 @@ func play_anim(anim_name: String, attack_stats: Dictionary, time_stamp: float = 
 	
 	# If timestamp is provided (not -1), it means this is from a remote player
 	if time_stamp != -1:
-		var current_time = NetworkAutoload.get_network_time()  # Convert to seconds
-		var time_diff = current_time - time_stamp
+		var current_time = NetworkAutoload.get_network_time()
+		var time_diff_ms = current_time - time_stamp  # In milliseconds
+		var time_diff = time_diff_ms / 1000.0  # Convert to seconds
 		
 		# Only fast-forward if there's a positive time difference
 		if time_diff > 0:
-			# Store original speed
-			var original_speed = anim_ref.speed_scale
+			return
+			MPLogger.print_info("MELEE MODULE: rolling back animation, recieved (" + str(time_diff)+") secs late")
+			# Calculate how much animation time needs to pass at normal speed
+			var anim_time_to_catch_up = time_diff * anim_spd
 			
 			# Set super fast speed to catch up
-			anim_ref.speed_scale = 1000.0 * anim_spd
+			var fast_forward_multiplier = 1000.0
+			anim_ref.speed_scale = fast_forward_multiplier * anim_spd
 			
-			# Wait for the catch-up duration
-			await get_tree().create_timer(time_diff / 1000.0, false).timeout
-			
+			# Wait for the real-world time needed to advance that much animation time
+			await get_tree().create_timer(anim_time_to_catch_up / fast_forward_multiplier, false).timeout
 			# Restore to the attack speed
-			anim_ref.speed_scale = original_speed
+			anim_ref.speed_scale = anim_spd
+		
+
 	
 func set_up_timers():
 	await get_tree().process_frame
@@ -160,7 +163,6 @@ func enable_all_hitboxs():
 		hitbox.set_enable(true)
 		
 func exit_loop():
-	gun_parent.owner_ref.wall_min_slide_angle = 30
 	# maybe add delay or sum
 	current_attack_stats.clear()
 	disable_all_hitboxs()

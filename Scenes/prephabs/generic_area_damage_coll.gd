@@ -20,8 +20,8 @@ func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = ""):
 	collision_key = _collision_key
 	
 func set_enable(_set: bool):
-	monitoring =_set
-	monitorable= _set
+	set_deferred("monitoring", _set)
+	set_deferred("monitorable", _set)
 
 func on_area_entered(area: Area2D):
 	if GameAutoload.has_sibling_of_type(area, Health):
