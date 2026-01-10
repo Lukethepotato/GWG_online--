@@ -651,17 +651,17 @@ tracks/3/path = NodePath("Gun Module/MELEE")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.143849, 0.200287, 0.232651),
+"times": PackedFloat32Array(0.143849, 0.20064, 0.239921),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
 "args": [],
 "method": &"bounce_player"
 }, {
 "args": [],
-"method": &"turn_hitbox_on"
+"method": &"enable_all_hitboxs"
 }, {
 "args": [],
-"method": &"turn_hitbox_off"
+"method": &"disable_all_hitboxs"
 }]
 }
 tracks/4/type = "value"
@@ -759,17 +759,17 @@ tracks/2/path = NodePath("Gun Module/MELEE")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.0625547, 0.101101, 0.13393),
+"times": PackedFloat32Array(0.0625547, 0.101664, 0.139615),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
 "args": [],
 "method": &"bounce_player"
 }, {
 "args": [],
-"method": &"turn_hitbox_on"
+"method": &"enable_all_hitboxs"
 }, {
 "args": [],
-"method": &"turn_hitbox_off"
+"method": &"disable_all_hitboxs"
 }]
 }
 tracks/3/type = "value"

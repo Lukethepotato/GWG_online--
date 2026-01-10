@@ -23,7 +23,7 @@ OFA_stat_mod = {
 "RELOAD": "",
 "USE?": false
 },
-"GUN_TYPE": 1,
+"GUN_TYPE": 0,
 "SFX_SET": {
 "AUTOMATIC": 1,
 "CHARGE": 2,

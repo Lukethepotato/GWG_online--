@@ -170,9 +170,6 @@ func disable_all_hitboxs():
 		hitbox.set_enable(false)
 
 func enable_all_hitboxs():
-	if gun_parent.owner_stats["PID"] == multiplayer.get_unique_id():
-		return
-		# dont want to damage self
 	for hitbox in all_hitboxs:
 		hitbox.set_enable(true)
 		
@@ -216,15 +213,8 @@ func flash_all_hitboxs_on():
 	await get_tree().process_frame
 	disable_all_hitboxs()
 	
-func turn_hitbox_on():
-	if gun_parent.owner_stats["PID"] == multiplayer.get_unique_id():
-		return
-		# dont want to damage self
-	enable_all_hitboxs()
+	# can also use enable && and disable all hitboxs
 	
-func turn_hitbox_off():
-	disable_all_hitboxs()
-
 func bounce_player():
 	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
 		return

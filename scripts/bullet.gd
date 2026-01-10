@@ -170,6 +170,9 @@ func roll_back_bullet_sync(time_stamp: float):
 	
 	MPLogger.print_info("BULLET: Rolled back %.1f ms, traveled %.1f units" % [time_elapsed_ms, distance_traveled])
 
+func _process(delta: float) -> void:
+	update_bullet_scale()
+
 func _physics_process(delta: float) -> void:
 	# Update raycast to point forward based on bullet speed
 	raycast.target_position = Vector2(stats["SPEED"] * 1.5  * delta, 0)
@@ -212,12 +215,13 @@ func _physics_process(delta: float) -> void:
 # ex: on bullet grow over time perk
 func update_bullet_scale():
 	var size_stat = stats["SIZE"]
-	if size_stat < max_bullet_size:
+	if scale.x < max_bullet_size:
 		scale = Vector2(size_stat, size_stat)
-		
-		#damage_boost_fx_ref.multiply_scale_curve("ALL", size_stat)
 	else:
+		scale = Vector2(max_bullet_size, max_bullet_size)
 		stats["SIZE"] = max_bullet_size
+		
+		#damage_boost_fx_ref.multiply_scale_curve("ALL", size_stat
 		
 func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO):
 	bullet_break.emit()
@@ -293,7 +297,7 @@ func spawn_bounce_dupes(base_direction: Vector2):
 		# Neccary inintalizeing
 		bullet_TEMP_con_ref.transfer_bullet_perks(dupe_bullet)
 		
-		dupe_bullet.initailize_bullet(stats["OWNER_PID"], -bouce_dupe_speed_reduce, 0, -1, stats, OFA_stats)
+		dupe_bullet.initailize_bullet(stats["OWNER_PID"], -bouce_dupe_speed_reduce, 0, -1, stats.duplicate(true), OFA_stats.duplicate(true))
 		dupe_bullet.object_UID_set_ref.set_object_UID(stats["UID"] + index +1)
 		dupe_bullet.set_multiplayer_authority(stats["OWNER_PID"])
 		

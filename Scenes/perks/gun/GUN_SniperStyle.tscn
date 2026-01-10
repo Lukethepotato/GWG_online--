@@ -15,7 +15,7 @@ round_start_stat_mod = {
 }
 OFA_stat_mod = {
 "GUN_NAME": "Sniper",
-"GUN_TYPE": 1,
+"GUN_TYPE": 0,
 "SFX_SET": {
 "AUTOMATIC": 1,
 "CHARGE": 2,

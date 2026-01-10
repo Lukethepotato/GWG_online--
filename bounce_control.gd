@@ -70,6 +70,8 @@ func bounce(power: float, direction: float, duration: float = 0.5):
 	active_tween.set_trans(trans_type)
 	active_tween.set_ease(ease_type)
 	
+	active_tween.set_speed_scale(1.0 / Engine.time_scale)
+	
 	# Squash and stretch effect
 	if squash_and_stretch:
 		apply_squash_stretch(direction_vector, duration)

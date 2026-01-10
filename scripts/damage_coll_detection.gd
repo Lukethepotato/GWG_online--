@@ -9,6 +9,9 @@ extends Node2D
 @export_group("Settings")
 @export var explo_wait_time = .25 # how much grace time you get to roll after the explosion to bounce roll
 @export var explo_push_div = 1.5
+@export var wont_self_apply_effects: Array[String] # if you are the one to spawn this hitbox the generic effects wont happem
+@export var detect_on_persecutor_pc: Array[String]
+@export var disable_upon_detection: Array[String]
 
 @export_group("")
 @export var object_is_player = false
@@ -128,21 +131,36 @@ func _on_area_entered(area: Area2D):
 				
 			return
 		"MELEE":
-			if object_pid == multiplayer.get_unique_id():
-				GameAutoload.network_emit_signal.rpc("player_meleed", [object_pid ,col_stats["OWNER_PID"], col_stats["DAMAGE"], parent_ref.global_position])
+			if multiplayer.get_unique_id() == col_stats["OWNER_PID"]:
+				if col_stats["OWNER_PID"] != object_pid:
+					GameAutoload.network_emit_signal.rpc("player_meleed", [object_pid ,col_stats["OWNER_PID"], col_stats["DAMAGE"], parent_ref.global_position])
 	
 				
 	# every match statment has a return at end so if the collision
 	# doesnt match any of those it can end up here
-				
+	
+	if object_pid == col_stats["OWNER_PID"]:
+		if wont_self_apply_effects.has(collision_key):
+			return
+			
+	if disable_upon_detection.has(collision_key):
+		area.set_enable(false)
+			
+			
+			
 	if object_is_player == false:
 		if multiplayer.is_server():
-				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key)
+			execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key)
+	
 					
 	elif object_is_player:
-		if parent_ref.stats["PID"] == multiplayer.get_unique_id():
-			execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key)
-			
+		if detect_on_persecutor_pc.has(collision_key):
+			if col_stats["OWNER_PID"] == multiplayer.get_unique_id():
+				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key)
+				
+		else:
+			if parent_ref.stats["PID"] == multiplayer.get_unique_id():
+				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key)
 				
 func _on_area_exited(area: Area2D):
 				
@@ -156,6 +174,8 @@ func _on_area_exited(area: Area2D):
 func execute_genaric_collision_effects(victim_pid: int, col_pos: Vector2, col_stats: Dictionary, col_key: String, is_heal = false):
 	if victim_pid != parent_ref.stats["PID"]: # if its a CPU it will be given a pid aswell
 		return
+	
+	MpLogger.print_info("player (" + str(victim_pid) + ") collision with ("+ col_key+") and sending across net")
 	
 	if bounce_con_ref != null:
 		var bounce_power = col_stats.get("PUSH_BACK")

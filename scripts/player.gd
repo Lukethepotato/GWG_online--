@@ -216,10 +216,10 @@ func _update_game_state():
 			pass
 
 func _physics_process(delta: float) -> void:
+	move_and_slide()
 	if stats["PID"] != multiplayer.get_unique_id():
 		return
 	update_velocity(delta)
-	move_and_slide()
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
@@ -442,13 +442,6 @@ func remote_position_update(PID: int, position: Vector2, velocity_received: Vect
 	if stats["PID"] != PID:
 		return
 	
-	# Set velocity directly - this already accounts for everything:
-	# - Rolling speed with multipliers
-	# - Bounce velocity
-	# - Acceleration/friction
-	# - Strafe penalty
-	velocity = velocity_received
-	
 	# Calculate latency and apply rollback
 	var current_time = NetworkAutoload.get_network_time()
 	var time_elapsed_ms = current_time - time_stamp
@@ -456,8 +449,8 @@ func remote_position_update(PID: int, position: Vector2, velocity_received: Vect
 	
 	# Calculate target position with rollback correction
 	var target_position = position
-	if time_elapsed_ms > 30 and velocity.length() > 0.1:
-		var rollback_distance = velocity * time_elapsed_sec
+	if time_elapsed_ms > 30 and velocity_received.length() > 0.1:
+		var rollback_distance = velocity_received * time_elapsed_sec
 		target_position += rollback_distance
 		
 		MPLogger.print_info("PLAYER: Rollback - latency: %d ms, corrected: %.1f units" % 
@@ -465,22 +458,44 @@ func remote_position_update(PID: int, position: Vector2, velocity_received: Vect
 	
 	# Calculate distance to target
 	var distance_to_target = global_position.distance_to(target_position)
+	var hard_snap_cutoff = 100
 	
-	# Only tween if the correction is significant enough to notice
-	if distance_to_target > 5.0:  # Adjust threshold as needed
-		# Kill existing tween
-		if position_tween:
-			position_tween.kill()
-		
-		# Create smooth interpolation to target position
-		# Interpolation time based on distance (faster for small corrections, slower for large)
-		var interpolation_time = clamp(distance_to_target / 500.0, 0.05, 0.2)
-		
-		position_tween = create_tween()
-		position_tween.tween_property(self, "global_position", target_position, interpolation_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	else:
-		# Small correction, just snap
+	# Physics-based correction approach
+	if distance_to_target > hard_snap_cutoff:
 		global_position = target_position
+		velocity = velocity_received
+		
+	elif distance_to_target > 5.0:
+		# Calculate correction velocity needed to reach target
+		# Use a spring-damper system for smooth physics-based convergence
+		var position_error = target_position - global_position
+		
+		# Spring constant (higher = stronger pull towards target)
+		var spring_strength = 10.0
+		
+		# Damping (higher = less oscillation)
+		var damping = 0.8
+		
+		# Calculate correction force
+		var correction_velocity = position_error * spring_strength
+		
+		# Blend the received velocity with correction velocity
+		# More correction for larger errors
+		var correction_blend = clamp(distance_to_target / 100.0, 0.3, 1.0)
+		velocity = velocity_received.lerp(correction_velocity, correction_blend) * damping
+		
+	else:
+		# Small correction - use received velocity directly
+		velocity = velocity_received
+		
+		# Optionally snap if very close
+		if distance_to_target > 1.0:
+			global_position = target_position
+			velocity = velocity_received
+	
+	# The velocity will be applied in _physics_process via move_and_slide()
+	# Just ensure your _physics_process has something like:
+	# move_and_slide()
 	
 	# Update input_vector and last_faced_direction for animation system
 	if velocity.length() > 0.1:

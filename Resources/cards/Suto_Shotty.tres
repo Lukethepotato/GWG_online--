@@ -18,11 +18,11 @@ card_amps = {
 }
 }
 badges = Array[Texture]([])
-negitive_stats = Array[String](["Chamber Size", "Spread"])
+negitive_stats = Array[String](["Chamber Size"])
 stat_mods = Array[Dictionary]([{
 "Chamber Size": "-2",
 "Fire Points": "+2",
-"Spread": "+a bit"
+"Spread": ""
 }])
 general_desc = "Adds 2 fire points with some drawbacks."
 bullet_perks = Array[PackedScene]([])
