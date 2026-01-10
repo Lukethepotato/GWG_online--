@@ -83,6 +83,20 @@ func attack():
 	
 func _process(delta: float) -> void:
 	handle_inputs()
+	copy_gun_flip()
+
+func copy_gun_flip():
+	for hitbox: Area2D in all_hitboxs:
+		if $"../../Animated_gun_sprite".flip_h:
+			hitbox.scale.x = -abs(hitbox.scale.x)
+		else:
+			hitbox.scale.x = abs(hitbox.scale.x)
+
+# Copy flip_v
+		if$"../../Animated_gun_sprite" .flip_v:
+			hitbox.scale.y = -abs(hitbox.scale.y)
+		else:
+			hitbox.scale.y = abs(hitbox.scale.y)
 			
 func handle_inputs():
 	if in_loop == false:

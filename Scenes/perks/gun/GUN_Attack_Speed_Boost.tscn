@@ -6,10 +6,10 @@
 [ext_resource type="Resource" uid="uid://djxf7rr16t48m" path="res://Resources/melee_attacks/knife/Knife_Attack_2.tres" id="4_xqw3u"]
 [ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/COOL_1 fire.tres" id="5_nkr84"]
 
-[node name="GUN_Attack_Speed_Boost" type="Node2D"]
+[node name="GUN_AttackSpeedBoost" type="Node2D"]
 script = ExtResource("1_l7e5w")
 round_start_stat_mod = {
-"ATTACK_SPEED": 0.8,
+"ATTACK_SPEED": 0.2,
 "BOUNCE_LENGTH": 0.0,
 "BOUNCE_POWER": 0.0,
 "CHAMBER_SIZE": 0,
@@ -36,4 +36,4 @@ OFA_stat_mod = {
 },
 "USE?": false
 }
-perk_name = "GUN_Attack_Speed_Boost"
+perk_name = "GUN_AttackSpeedBoost"
