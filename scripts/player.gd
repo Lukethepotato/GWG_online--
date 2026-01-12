@@ -671,7 +671,7 @@ func remove_player(remove_PID: int):
 @rpc("call_local","reliable", "any_peer")
 func _on_debug_1_pressed(PID: int):
 	if PID == stats["PID"]:
-		pass
+		health_node.change_health(stats["PID"], 100)
 		#var explo = preload("res://Scenes/prephabs/explosion_container.tscn").instantiate()
 		#GameAutoload.game_viewport.add_child(explo)
 		#explo.global_position = global_position

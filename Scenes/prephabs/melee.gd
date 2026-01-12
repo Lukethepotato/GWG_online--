@@ -168,10 +168,13 @@ func initlize_hit_boxs(attack_stats: Dictionary):
 func disable_all_hitboxs():
 	for hitbox in all_hitboxs:
 		hitbox.set_enable(false)
+		#MPLogger.print_info("MELEE_MOD: hitbox disabled")
 
 func enable_all_hitboxs():
 	for hitbox in all_hitboxs:
 		hitbox.set_enable(true)
+		#MPLogger.print_info("MELEE_MOD: hitbox enabled")
+
 		
 func exit_loop():
 	# maybe add delay or sum
@@ -191,7 +194,7 @@ func _on_hitbox_entered_area(area: Area2D) -> void:
 	match collision_key:
 		"MELEE":
 			on_clash(area.global_position, col_stats, area)
-			
+
 func on_clash(clash_pos: Vector2, col_stats, clasher_hitbox: GENERIC_AREA_DAMAGE_COLL):
 	clasher_hitbox.set_enable(false)
 	disable_all_hitboxs()

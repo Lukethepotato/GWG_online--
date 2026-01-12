@@ -1395,7 +1395,7 @@ z_index = 2
 material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
-animation = &"Knife_attack_1"
+animation = &"knife_attack_0"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -1443,10 +1443,14 @@ one_shot = true
 [node name="Combo Timer" type="Timer" parent="Gun Module/MELEE"]
 one_shot = true
 
-[node name="Melee Hitbox (SQUARE)" parent="Gun Module/MELEE" groups=["destroy_bullets"] instance=ExtResource("14_p2keb")]
+[node name="Melee Hitbox (SQUARE)" parent="Gun Module/MELEE" instance=ExtResource("14_p2keb")]
+light_mask = 3
+visibility_layer = 3
 z_index = 2
 no_re_enter_hits = true
 collision_key = "MELEE"
+active_bullet_reaction = 1
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" parent="Gun Module/MELEE/Melee Hitbox (SQUARE)" index="0"]
 position = Vector2(-6.82, 11)
@@ -1522,6 +1526,5 @@ min_overides = {
 }
 
 [connection signal="area_entered" from="Gun Module/MELEE/Melee Hitbox (SQUARE)" to="Gun Module/MELEE" method="_on_hitbox_entered_area"]
-[connection signal="area_entered" from="Gun Module/MELEE/Melee Hitbox (SQUARE)" to="Gun Module/MELEE/Melee Hitbox (SQUARE)" method="_on_area_entered"]
 
 [editable path="Gun Module/MELEE/Melee Hitbox (SQUARE)"]

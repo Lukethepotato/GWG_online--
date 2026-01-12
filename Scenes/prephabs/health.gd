@@ -38,7 +38,7 @@ func _ready() -> void:
 	GameAutoload.last_player_died.connect(on_round_end_initiated)
 	GameAutoload.game_state_changed.connect(on_game_state_change)
 	
-func change_health(persecutor_PID: int, damage: float, source: String = "", heal: bool = false, object_UID: int = -1):
+func change_health(persecutor_PID: int, damage: int, source: String = "", heal: bool = false, object_UID: int = -1):
 	#MPLogger.print_info("HEALTH: on player "+ str(PID) +" determined as victim (" + str(object_id) + ") with damage: " + str(damage))
 		
 		var dead_stat = parent.stats.get("DEAD")

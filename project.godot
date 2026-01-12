@@ -65,8 +65,6 @@ spawn_point=""
 selector_spawn_point=""
 ANTI_fall_collider=""
 bullet_ignore=""
-destroy_bullets="a tag to make bullets destroy themselvs when they touch this"
-reflect_bullets="a tag to make bullets reflect off when they touch this"
 
 [input]
 

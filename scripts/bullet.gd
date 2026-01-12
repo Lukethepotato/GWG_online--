@@ -42,6 +42,8 @@ var touched_player: bool = false
 @export var object_UID_set_ref: OBJECT_UID_SETTER
 @export var damage_boost_fx_ref: DAMAGE_BOOST_FX
 
+@export var debug_overide_dam_0 = false
+
 var last_collision_normal: Vector2 = Vector2.ZERO
 var last_collision_point: Vector2 = Vector2.ZERO  # Store collision point
 
@@ -88,6 +90,8 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 	bullet_TEMP_con_ref._on_stats_set()
 	stats_set.emit()
 	await GameAutoload.game_tree_node.get_tree().process_frame
+	if debug_overide_dam_0:
+		stats["DAMAGE"] = 0
 	
 	if time_stamp != -1:
 		roll_back_bullet_sync(time_stamp)
@@ -306,29 +310,6 @@ func spawn_bounce_dupes(base_direction: Vector2):
 		
 	queue_free()
 	
-func _on_body_entered(body: Node2D) -> void:
-	destroy_bullets_coll_detection(body)
-	reflect_bullets_coll_detection(body)
-
-func _on_area_entered(area: Area2D) -> void:
-	
-	destroy_bullets_coll_detection(area)
-	reflect_bullets_coll_detection(area)
-
-func destroy_bullets_coll_detection(col):
-	if col.is_in_group("destroy_bullets"):
-		var sender: String = ""
-		if col.get("collision_key") != null:
-			sender = col.collision_key
-		_destroy_bullet(sender)
-		
-func reflect_bullets_coll_detection(col):
-	if col.is_in_group("reflect_bullets"):
-		_bullet_bounce(false)
-		# doesnt reduce the bullet bounces or reduce speed
-		
-		# might want to make bullets go faster on reflect 
-		# for cool rallys (lethal legue blaze like gameplay)
 		
 # BONUS: Debug visualization - add this to see the normals
 func _draw():

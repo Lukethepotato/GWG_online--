@@ -12,18 +12,53 @@ class_name GENERIC_AREA_DAMAGE_COLL
 
 @export var collision_key: String = ""
 
+enum bullet_reaction {NONE, DESTROY, REFLECT}
+@export var active_bullet_reaction = bullet_reaction.NONE
+
 func start():
 	area_entered.connect(on_area_entered)
 
 func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = ""):
 	stats = GameAutoload.filter_to_base_keys(new_stats, stats).duplicate()
 	collision_key = _collision_key
+	area_entered.connect(on_area_entered)
 	
 func set_enable(_set: bool):
 	set_deferred("monitoring", _set)
 	set_deferred("monitorable", _set)
+	
+	MpLogger.print_info("GEN_COLL: hitbox: ("+ name +") set to " + str(_set))
 
 func on_area_entered(area: Area2D):
 	if GameAutoload.has_sibling_of_type(area, Health):
 		if no_re_enter_hits:
 			set_enable(false)
+			
+	if area is Bullet:
+		handle_bullet_reaction(area)
+			
+func handle_bullet_reaction(bullet: Bullet):
+	match active_bullet_reaction:
+		bullet_reaction.NONE:
+			pass
+			
+		bullet_reaction.DESTROY:
+			if stats["OWNER_PID"] != -1:
+				if stats["OWNER_PID"] == multiplayer.get_unique_id():
+					destroy_bullet.rpc(bullet.stats["UID"])
+			else:
+				if multiplayer.is_server():
+					destroy_bullet.rpc(bullet.stats["UID"])
+					
+			# making sure only one computer sends the message
+			
+		bullet_reaction.REFLECT:
+			pass
+			
+@rpc("any_peer","call_local","reliable")			
+func destroy_bullet(bullet_UID: int):
+	var bullet: Bullet = GameAutoload.get_object_from_UID(bullet_UID)
+	if bullet == null:
+		return
+	
+	bullet._destroy_bullet("")
