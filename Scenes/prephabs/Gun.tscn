@@ -1389,7 +1389,7 @@ anim_ref = NodePath("AnimationPlayer")
 max_weapon_size = 20.0
 
 [node name="Fire_point" type="Marker2D" parent="."]
-position = Vector2(21, -1)
+position = Vector2(17, -1)
 
 [node name="Animated_gun_sprite" type="AnimatedSprite2D" parent="."]
 z_index = 2

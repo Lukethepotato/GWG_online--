@@ -11,7 +11,7 @@ script = ExtResource("1_jpa0j")
 round_start_stat_mod = {
 "ATTACK_SPEED": 0.0,
 "BOUNCE_LENGTH": 0.3,
-"BOUNCE_POWER": 45.0,
+"BOUNCE_POWER": 37.0,
 "CHAMBER_SIZE": 0,
 "DAMAGE": 0,
 "FIRE_COOLDOWN": 0.0,

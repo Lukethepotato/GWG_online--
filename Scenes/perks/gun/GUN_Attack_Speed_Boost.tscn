@@ -9,7 +9,7 @@
 [node name="GUN_AttackSpeedBoost" type="Node2D"]
 script = ExtResource("1_l7e5w")
 round_start_stat_mod = {
-"ATTACK_SPEED": 0.2,
+"ATTACK_SPEED": 0.12,
 "BOUNCE_LENGTH": 0.0,
 "BOUNCE_POWER": 0.0,
 "CHAMBER_SIZE": 0,

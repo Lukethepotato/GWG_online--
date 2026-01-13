@@ -9,6 +9,15 @@ resource_local_to_scene = true
 script = ExtResource("3_tbjds")
 card_name = "Mr Explosion Push Back"
 card_art = ExtResource("1_f2ftc")
+card_type = "PASSIVE"
+internal_rarity = 1.0
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
 negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
 "Explosion Push back": "x 1.5"
