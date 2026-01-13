@@ -31,16 +31,59 @@ func on_stats_set():
 	pass
 	# play your weapons idle
 
+func initiate_fire():
+	var fire_poses: Array[Vector2]
+	var fire_angles: Array[float]
+	var stat_overides: Array[Dictionary]
+	
+	var fire_point_num = module_ref.stats["FIRE_POINT_NUM"]
+	fire_poses.resize(fire_point_num)
+	fire_angles.resize(fire_point_num)
+	stat_overides.resize(fire_point_num)
+	
+	for i in range(0, module_ref.stats["FIRE_POINT_NUM"]):
+		
+		var fire_pos: Vector2 =$"../../Fire_point".global_position
+		var fire_angle: float = $"../..".rotation
+		var stat_overide: Dictionary = {}
+		
+		var spread_offset = get_random_spread(randi())
+		fire_angle += spread_offset
+		
+		var predicted_stats = $"../../Bullet Perk Container".get_bullet_stats()
+		
+		var raycast_result = check_raycast_for_player(fire_angle, fire_pos, gun_parent.owner_stats["PID"])
+			
+		# Apply deflection and position nudge to prevent self-collision
+		var deflection_result = calculate_deflection_and_nudge(fire_angle, fire_pos, gun_parent.owner_stats["PID"], predicted_stats["SPEED"])
+		
+		if raycast_result["hit"]:
+			fire_pos = raycast_result["hit_position"]
+			# Use base rotation without deflection
+			stat_overide["SPEED"] = deflection_result["speed"]
+		else:
+			# Use deflection result as normal
+			fire_angle = deflection_result["rotation"]
+			fire_pos = deflection_result["position"]
+			stat_overide["SPEED"] = deflection_result["speed"]
+		
+		fire_poses[i]=fire_pos
+		fire_angles[i] = fire_angle
+		stat_overides[i] = stat_overide
+		
+	fire.rpc(multiplayer.get_unique_id(), fire_poses, fire_angles, stat_overides, NetworkAutoload.get_network_time())
+		
 @rpc("call_local", "reliable", "any_peer")
-func fire(shooter_PID: int, fire_pos: Vector2, spreed_seed: int, time_stamp: float):
+func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float], stat_overides: Array[Dictionary], time_stamp: float):
 	if shooter_PID == $"../..".owner_stats["PID"]:
 		
 		play_fire_anim()
 		var fire_sound_effect = module_ref.one_for_all_stats["SFX_SET"]["FIRE"]
-		AudioParent.SFX_man.create_2d_audio_at_location(fire_pos, fire_sound_effect.type)
+		AudioParent.SFX_man.create_2d_audio_at_location(fire_poses[0], fire_sound_effect.type)
 	
 		var spawn_bullet_speed: float = module_ref.stats["SPAWN_BULLET_SPEED"]
 		var spawn_bullet_damage: int = module_ref.stats["SPAWN_BULLET_DAMAGE"]
+		# this shit dont work right now
 		
 		for i in range(0, module_ref.stats["FIRE_POINT_NUM"]):
 			var bullet: Bullet = module_ref.bullet_prephab.instantiate()
@@ -48,33 +91,19 @@ func fire(shooter_PID: int, fire_pos: Vector2, spreed_seed: int, time_stamp: flo
 			GameAutoload.game_viewport.add_child(bullet, true)
 			bullet_perk_container.transfer_perks(bullet)
 			
-			bullet.global_position = fire_pos
+			bullet.global_position = fire_poses[i]
+			bullet.rotation = fire_angles[i]
 			
 			# Initialize bullet first to get its stats
 			bullet.initailize_bullet(shooter_PID, spawn_bullet_speed, spawn_bullet_damage, time_stamp)
-			bullet.object_UID_set_ref.set_object_UID(spreed_seed + i)
+			bullet.object_UID_set_ref.set_object_UID(time_stamp + i)
 			bullet.set_multiplayer_authority(shooter_PID)
+			
+			if stat_overides[i].is_empty() == false:
+				bullet.stats = GameAutoload.replace_merge_dictionaries(bullet.stats, stat_overides[i])
 		
 			# Calculate base rotation with spread
-			var spread_offset = get_random_spread(spreed_seed + i)
-			var base_rotation = $"../..".rotation + spread_offset
 			
-			# Check raycast for player hit
-			var raycast_result = check_raycast_for_player(base_rotation, fire_pos, shooter_PID)
-			
-			# Apply deflection and position nudge to prevent self-collision
-			var deflection_result = calculate_deflection_and_nudge(base_rotation, fire_pos, shooter_PID, bullet.stats["SPEED"])
-			
-			# If raycast hit a player, override position with hit point
-			if raycast_result["hit"]:
-				bullet.global_position = raycast_result["hit_position"]
-				bullet.rotation = base_rotation  # Use base rotation without deflection
-				bullet.stats["SPEED"] = deflection_result["speed"]
-			else:
-				# Use deflection result as normal
-				bullet.rotation = deflection_result["rotation"]
-				bullet.global_position = deflection_result["position"]
-				bullet.stats["SPEED"] = deflection_result["speed"]
 				
 func play_fire_anim():
 	var anim_lib = module_ref.one_for_all_stats["GUN_NAME"]

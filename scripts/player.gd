@@ -436,7 +436,6 @@ func update_min_slide_angle():
 		else:  # Hit a wall
 			# Normal sliding on walls
 			wall_min_slide_angle = deg_to_rad(original_wall_min_slide_angle)
-			
 @rpc("call_remote","unreliable","any_peer")
 func remote_position_update(PID: int, position: Vector2, velocity_received: Vector2, time_stamp: float):
 	if stats["PID"] != PID:
@@ -447,55 +446,37 @@ func remote_position_update(PID: int, position: Vector2, velocity_received: Vect
 	var time_elapsed_ms = current_time - time_stamp
 	var time_elapsed_sec = time_elapsed_ms / 1000.0
 	
-	# Calculate target position with rollback correction
-	var target_position = position
+	# Calculate predicted position with rollback correction
+	var predicted_position = position
 	if time_elapsed_ms > 30 and velocity_received.length() > 0.1:
 		var rollback_distance = velocity_received * time_elapsed_sec
-		target_position += rollback_distance
+		predicted_position += rollback_distance
 		
 		MPLogger.print_info("PLAYER: Rollback - latency: %d ms, corrected: %.1f units" % 
 			[time_elapsed_ms, rollback_distance.length()])
 	
-	# Calculate distance to target
-	var distance_to_target = global_position.distance_to(target_position)
-	var hard_snap_cutoff = 100
+	# Calculate distance to predicted position
+	var distance_to_target = global_position.distance_to(predicted_position)
 	
-	# Physics-based correction approach
-	if distance_to_target > hard_snap_cutoff:
-		global_position = target_position
+	# Interpolate speed based on distance
+	var lerp_speed = 0.3  # Base interpolation speed
+	
+	if distance_to_target > 50.0:
+		# Large desync - snap immediately
+		global_position = predicted_position
 		velocity = velocity_received
-		
-	elif distance_to_target > 5.0:
-		# Calculate correction velocity needed to reach target
-		# Use a spring-damper system for smooth physics-based convergence
-		var position_error = target_position - global_position
-		
-		# Spring constant (higher = stronger pull towards target)
-		var spring_strength = 10.0
-		
-		# Damping (higher = less oscillation)
-		var damping = 0.8
-		
-		# Calculate correction force
-		var correction_velocity = position_error * spring_strength
-		
-		# Blend the received velocity with correction velocity
-		# More correction for larger errors
-		var correction_blend = clamp(distance_to_target / 100.0, 0.3, 1.0)
-		velocity = velocity_received.lerp(correction_velocity, correction_blend) * damping
-		
+	elif distance_to_target > 10.0:
+		# Medium desync - faster interpolation
+		lerp_speed = 0.5
+		global_position = global_position.lerp(predicted_position, lerp_speed)
+		velocity = velocity_received
+	elif distance_to_target > 2.0:
+		# Small desync - smooth interpolation
+		global_position = global_position.lerp(predicted_position, lerp_speed)
+		velocity = velocity_received
 	else:
-		# Small correction - use received velocity directly
+		# Very close - just use received velocity
 		velocity = velocity_received
-		
-		# Optionally snap if very close
-		if distance_to_target > 1.0:
-			global_position = target_position
-			velocity = velocity_received
-	
-	# The velocity will be applied in _physics_process via move_and_slide()
-	# Just ensure your _physics_process has something like:
-	# move_and_slide()
 	
 	# Update input_vector and last_faced_direction for animation system
 	if velocity.length() > 0.1:

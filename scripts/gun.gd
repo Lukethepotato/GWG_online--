@@ -90,7 +90,7 @@ func _fire(fire_module: Node):
 		bullets_loaded -= 1
 		var fire_pos = $Fire_point.global_position
 		var time_stamp = NetworkAutoload.get_network_time() # passed onto bullet and do roll back their
-		fire_module.fire.rpc(get_multiplayer_authority(), fire_pos, randi() % 1000, time_stamp)
+		fire_module.initiate_fire()
 		#current_gun.fire.rpc($Animated_gun_sprite, $Fire_point)
 		
 		can_fire = false

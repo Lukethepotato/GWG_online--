@@ -313,6 +313,17 @@ func has_sibling_of_type(node: Node, type) -> bool:
 	
 	return false
 	
+func replace_merge_dictionaries(base_dict: Dictionary, override_dict: Dictionary) -> Dictionary:
+	# Create a copy of the base dictionary to avoid modifying the original
+	var result = base_dict.duplicate()
+	
+	# Iterate through the override dictionary
+	for key in override_dict.keys():
+		# Replace or add the key-value pair from override_dict
+		result[key] = override_dict[key]
+	
+	return result
+	
 @rpc("any_peer", "call_local", "reliable")
 func network_emit_signal(signal_name: String, args: Array = []) -> void:
 	# Emit the signal locally with the provided arguments
