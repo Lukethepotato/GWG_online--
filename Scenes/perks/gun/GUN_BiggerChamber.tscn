@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0trxjvlngiid"]
+
+[ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_i534p"]
+
+[node name="GUN_BiggerChamber" type="Node2D"]
+script = ExtResource("1_i534p")
+round_start_stat_mod = {
+"CHAMBER_SIZE": 3,
+"FIRE_COOLDOWN": 0.0,
+"FIRE_POINT_NUM": 0,
+"RELOAD_TIME": 0.0,
+"SPAWN_BULLET_DAMAGE": 0,
+"SPAWN_BULLET_SPEED": 0.0,
+"SPREAD": 0
+}
+OFA_stat_mod = {
+"ANIMATION_SET": {
+"AUTOMATIC": "",
+"CHARGE": "",
+"FIRE": "shotgun_fire",
+"IDLE": "shotgun_idle",
+"RELEASE": "",
+"RELOAD": "",
+"USE?": false
+},
+"GUN_TYPE": 0,
+"SFX_SET": {
+"AUTOMATIC": 1,
+"CHARGE": 2,
+"FIRE": 0,
+"RELEASE": 3,
+"RELOAD": 4,
+"USE?": false
+},
+"USE?": false
+}
+perk_name = "GUN_BiggerChamber"

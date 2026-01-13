@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bh4hw6th54d61"]
+
+[ext_resource type="Script" uid="uid://bw5jeuohwvjwf" path="res://scripts/perks/bullet/bullet_perk_class.gd" id="1_5j7m3"]
+
+[node name="BULLET_MeleeBullets" type="Node2D"]
+script = ExtResource("1_5j7m3")
+perk_name = "BULLET_MeleeBullets"

@@ -22,6 +22,9 @@ class_name FIRE_MODULE_MELEE
 
 @export_group("")
 
+# signals
+signal hitboxs_enabled(hitbox_dam: int)
+
 
 var in_loop = false
 var current_attack_stats: Dictionary = {}
@@ -171,6 +174,7 @@ func disable_all_hitboxs():
 		#MPLogger.print_info("MELEE_MOD: hitbox disabled")
 
 func enable_all_hitboxs():
+	hitboxs_enabled.emit(current_attack_stats["DAMAGE"])
 	for hitbox in all_hitboxs:
 		hitbox.set_enable(true)
 		#MPLogger.print_info("MELEE_MOD: hitbox enabled")

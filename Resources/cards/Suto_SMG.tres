@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://coikvymrv0fl4"]
+
+[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_1ah4d"]
+[ext_resource type="PackedScene" uid="uid://idu5qnsxn81d" path="res://Scenes/perks/gun/GUN_SutoSMG.tscn" id="2_1ah4d"]
+[ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="3_jx20f"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("3_jx20f")
+card_name = "Sutto SMG"
+card_art = ExtResource("1_1ah4d")
+card_type = "PASSIVE"
+internal_rarity = 1.0
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
+negitive_stats = Array[String](["Reload Time"])
+stat_mods = Array[Dictionary]([{
+"Chamber Size": "",
+"Fire Cooldown": "- .2 secs",
+"Fire Points": "",
+"Reload Time": "+ .1",
+"Spread": ""
+}])
+general_desc = "Makes your weapon shoot faster but a little bit more reload time."
+bullet_perks = Array[PackedScene]([])
+gun_perks = Array[PackedScene]([ExtResource("2_1ah4d")])
+passive_perks = Array[PackedScene]([])

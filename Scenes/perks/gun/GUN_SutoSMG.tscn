@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://idu5qnsxn81d"]
+
+[ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_fjm3d"]
+
+[node name="GUN_SutoSMG" type="Node2D"]
+script = ExtResource("1_fjm3d")
+round_start_stat_mod = {
+"CHAMBER_SIZE": 0,
+"FIRE_COOLDOWN": -0.15,
+"FIRE_POINT_NUM": 0,
+"RELOAD_TIME": 0.25,
+"SPAWN_BULLET_DAMAGE": 0,
+"SPAWN_BULLET_SPEED": 0.0,
+"SPREAD": 10
+}
+OFA_stat_mod = {
+"ANIMATION_SET": {
+"AUTOMATIC": "",
+"CHARGE": "",
+"FIRE": "shotgun_fire",
+"IDLE": "shotgun_idle",
+"RELEASE": "",
+"RELOAD": "",
+"USE?": false
+},
+"GUN_TYPE": 0,
+"SFX_SET": {
+"AUTOMATIC": 1,
+"CHARGE": 2,
+"FIRE": 0,
+"RELEASE": 3,
+"RELOAD": 4,
+"USE?": false
+},
+"USE?": false
+}
+perk_name = "GUN_SutoSMG"

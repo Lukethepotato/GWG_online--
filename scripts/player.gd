@@ -70,7 +70,8 @@ enum AnimationState {
 	IDLE,
 	RUNNING,
 	ROLLING,
-	FALLING
+	FALLING,
+	
 }
 
 var current_state: AnimationState = AnimationState.IDLE
@@ -292,7 +293,7 @@ func _on_shot(victim_PID: int, bullet_stats, bullet_pos):
 	
 @rpc("any_peer","call_local")
 func start_roll(PID: int):
-	if stats["PID"] != PID || can_roll == false:
+	if stats["PID"] != PID || can_roll == false || gun_refrence.get_node("Gun Module/MELEE").in_loop:
 		return
 		
 	if !input_vector:

@@ -11,7 +11,7 @@ round_start_stat_mod = {
 "RELOAD_TIME": 0.75,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": 32
+"SPREAD": 25
 }
 OFA_stat_mod = {
 "GUN_NAME": "Shotgun",

@@ -69,9 +69,12 @@ func _handling_inputs():
 			#input.held or sum
 			#road work ahead
 			#lead to diffrent fire module though as well
-			
-	if Input.is_action_pressed("reload"):
-		reload()
+	var non_reload_gun_types: Array[String] = ["MELEE"]
+	var current_gun_type =  module_refrence.one_for_all_stats["GUN_TYPE"]
+	
+	if !non_reload_gun_types.has(current_gun_type):		
+		if Input.is_action_pressed("reload"):
+			reload()
 		
 
 func _gun_handling():

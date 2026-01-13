@@ -34,6 +34,4 @@ OFA_stat_mod = {
 },
 "USE?": false
 }
-perk_name = "GUN_ShotgunStyle"
-OFA_type = "GUN_TYPE"
-stackable = false
+perk_name = "GUN_SutoShotty"

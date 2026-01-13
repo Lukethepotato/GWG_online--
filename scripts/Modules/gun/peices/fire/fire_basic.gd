@@ -31,7 +31,7 @@ func on_stats_set():
 	pass
 	# play your weapons idle
 
-func initiate_fire():
+func initiate_fire(spread_overide: float = -1):
 	var fire_poses: Array[Vector2]
 	var fire_angles: Array[float]
 	var stat_overides: Array[Dictionary]
@@ -47,12 +47,15 @@ func initiate_fire():
 		var fire_angle: float = $"../..".rotation
 		var stat_overide: Dictionary = {}
 		
-		var spread_offset = get_random_spread(randi())
+		var spread_offset = get_random_spread(randi(), spread_overide)
 		fire_angle += spread_offset
 		
 		var predicted_stats = $"../../Bullet Perk Container".get_bullet_stats()
 		
 		var raycast_result = check_raycast_for_player(fire_angle, fire_pos, gun_parent.owner_stats["PID"])
+		if raycast_result["hit"] == false:
+			raycast_result = check_raycast_for_player(fire_angle + PI, fire_pos, gun_parent.owner_stats["PID"])
+			# Trying to see if gun is past player pos (shotgun issue)
 			
 		# Apply deflection and position nudge to prevent self-collision
 		var deflection_result = calculate_deflection_and_nudge(fire_angle, fire_pos, gun_parent.owner_stats["PID"], predicted_stats["SPEED"])
@@ -60,7 +63,7 @@ func initiate_fire():
 		if raycast_result["hit"]:
 			fire_pos = raycast_result["hit_position"]
 			# Use base rotation without deflection
-			stat_overide["SPEED"] = deflection_result["speed"]
+			stat_overide["SPEED"] = 0
 		else:
 			# Use deflection result as normal
 			fire_angle = deflection_result["rotation"]
@@ -238,10 +241,15 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 		"speed": new_speed
 	}
 
-func get_random_spread(spread_seed: int) -> float:
+func get_random_spread(spread_seed: int, spread_overide: float = -1) -> float:
 	seed(spread_seed)
+	var spread_radians
 	
-	var spread_radians = deg_to_rad($"..".stats["SPREAD"])
+	if spread_overide == -1:
+		spread_radians = deg_to_rad($"..".stats["SPREAD"] )
+	else:
+		spread_radians = deg_to_rad(spread_overide)
+		
 	var random_spread = randf_range(-spread_radians / 2.0, spread_radians / 2.0)
 	
 	randomize()

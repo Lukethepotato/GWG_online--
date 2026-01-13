@@ -1,3 +1,4 @@
+res://scripts/perks/gun
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/Knife Debug build
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_14
 res://art/Melee
@@ -19,6 +20,3 @@ res://scripts/perks/bullet
 res://Scenes/maps/stadiums
 res://World Environments
 res://Resources/maps/stadiums
-res://Resources/maps
-res://art/tile_sets_and_data/castleInside
-res://art/tile_sets_and_data/SewageStation
