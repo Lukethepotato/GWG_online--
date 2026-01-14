@@ -8,6 +8,10 @@ class_name FIRE_MODULE_SINGLE_SHOT
 @export var module_ref: GUN_MODULE
 
 @export_group("Settings")
+
+# when your above this velocity all max's get doubled
+@export var whiff_threshold: float = 500
+
 # Minimum angle deflection in degrees when player is moving toward bullet path
 @export var min_deflection_angle: float = 15.0
 # Maximum angle deflection in degrees
@@ -31,7 +35,7 @@ func on_stats_set():
 	pass
 	# play your weapons idle
 
-func initiate_fire(spread_overide: float = -1):
+func initiate_fire(bullet_UID_imunitys: Array[int] = []):
 	var fire_poses: Array[Vector2]
 	var fire_angles: Array[float]
 	var stat_overides: Array[Dictionary]
@@ -47,7 +51,7 @@ func initiate_fire(spread_overide: float = -1):
 		var fire_angle: float = $"../..".rotation
 		var stat_overide: Dictionary = {}
 		
-		var spread_offset = get_random_spread(randi(), spread_overide)
+		var spread_offset = get_random_spread(randi())
 		fire_angle += spread_offset
 		
 		var predicted_stats = $"../../Bullet Perk Container".get_bullet_stats()
@@ -74,10 +78,10 @@ func initiate_fire(spread_overide: float = -1):
 		fire_angles[i] = fire_angle
 		stat_overides[i] = stat_overide
 		
-	fire.rpc(multiplayer.get_unique_id(), fire_poses, fire_angles, stat_overides, NetworkAutoload.get_network_time())
+	fire.rpc(multiplayer.get_unique_id(), fire_poses, fire_angles, stat_overides, NetworkAutoload.get_network_time(), bullet_UID_imunitys)
 		
 @rpc("call_local", "reliable", "any_peer")
-func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float], stat_overides: Array[Dictionary], time_stamp: float):
+func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float], stat_overides: Array[Dictionary], time_stamp: float, bullet_UID_imunitys:Array[int] = []):
 	if shooter_PID == $"../..".owner_stats["PID"]:
 		
 		play_fire_anim()
@@ -98,7 +102,7 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 			bullet.rotation = fire_angles[i]
 			
 			# Initialize bullet first to get its stats
-			bullet.initailize_bullet(shooter_PID, spawn_bullet_speed, spawn_bullet_damage, time_stamp)
+			bullet.initailize_bullet(shooter_PID, spawn_bullet_speed, spawn_bullet_damage, time_stamp, bullet_UID_imunitys)
 			bullet.object_UID_set_ref.set_object_UID(time_stamp + i)
 			bullet.set_multiplayer_authority(shooter_PID)
 			
@@ -165,9 +169,19 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	var player_velocity = shooter.velocity
 	var player_speed = player_velocity.length()
 	
+	MpLogger.print_info(str(player_speed))
+	
 	# Only deflect if player is moving fast enough
 	if player_speed < player_speed_threshold:
 		return {"rotation": base_rotation, "position": fire_pos, "speed": bullet_speed}
+	
+	var max_angle = max_deflection_angle
+	var max_nudge = max_nudge_distance
+	
+	if player_speed > whiff_threshold:
+		max_angle *= 2
+		max_nudge *=2
+	
 	
 	# Get bullet direction from base rotation
 	var bullet_direction = Vector2.RIGHT.rotated(base_rotation)
@@ -198,7 +212,7 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	var combined_strength = deflection_strength * speed_ratio
 	
 	# Calculate final deflection angle
-	var deflection_degrees = lerp(min_deflection_angle, max_deflection_angle, combined_strength)
+	var deflection_degrees = lerp(min_deflection_angle, max_angle, combined_strength)
 	var deflection_radians = deg_to_rad(deflection_degrees)
 	
 	# Determine deflection direction using cross product
@@ -217,7 +231,7 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	# Calculate position nudge based on how severe the collision risk is
 	# More negative dot = more severe (player running into bullet)
 	var nudge_strength = clamp(dot / 1.5, 0.0, 1.0)  # Same calculation as deflection_strength
-	var nudge_distance = nudge_strength * max_nudge_distance
+	var nudge_distance = nudge_strength * max_nudge
 	
 	# Calculate perpendicular direction to nudge (sideways from bullet path)
 	# Use the same cross product to determine which side to nudge

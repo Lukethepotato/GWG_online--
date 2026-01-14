@@ -22,7 +22,7 @@ func on_break():
 	var player_owner: PLAYER = GameAutoload.get_player_from_PID(owner_PID)
 	var explo_stats: Dictionary = player_owner.second_hand_stats["EXPLOSION"].duplicate()
 	
-	explo_stats["SIZE"] *= stacks
+	explo_stats["SIZE"] *= stacks 
 	explo_stats["DAMAGE"] *= stacks
 	explo_stats["PUSH_BACK"] *= stacks
 	

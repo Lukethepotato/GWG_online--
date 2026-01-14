@@ -6,7 +6,7 @@
 script = ExtResource("1_a7ocl")
 round_start_stat_mod = {
 "CHAMBER_SIZE": -2,
-"FIRE_COOLDOWN": 0.0,
+"FIRE_COOLDOWN": 0.05,
 "FIRE_POINT_NUM": 2,
 "RELOAD_TIME": 0.0,
 "SPAWN_BULLET_DAMAGE": 0,

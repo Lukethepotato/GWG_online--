@@ -69,7 +69,7 @@ func _handling_inputs():
 			#input.held or sum
 			#road work ahead
 			#lead to diffrent fire module though as well
-	var non_reload_gun_types: Array[String] = ["MELEE"]
+	var non_reload_gun_types: Array[int] = [1]
 	var current_gun_type =  module_refrence.one_for_all_stats["GUN_TYPE"]
 	
 	if !non_reload_gun_types.has(current_gun_type):		

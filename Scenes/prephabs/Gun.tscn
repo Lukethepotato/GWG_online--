@@ -1421,7 +1421,7 @@ gun_parent = NodePath("../..")
 anim_ref = NodePath("../../AnimationPlayer")
 module_ref = NodePath("..")
 min_deflection_angle = 0.0
-max_deflection_angle = 10.0
+max_deflection_angle = 25.0
 max_speed_inc = 30.0
 raycast_distance = 20.0
 

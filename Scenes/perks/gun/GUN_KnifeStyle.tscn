@@ -36,3 +36,6 @@ OFA_stat_mod = {
 },
 "USE?": true
 }
+perk_name = "GUN_KnifeStyle"
+OFA_type = "GUN_TYPE"
+stackable = false

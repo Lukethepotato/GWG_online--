@@ -4,12 +4,15 @@
 
 [node name="GUN_MeleeBullets" type="Node2D"]
 script = ExtResource("1_2re3d")
+dependent_name_options = Array[String](["GUN_KnifeStyle", "GUN_SwordStyle", "GUN_SpearStyle"])
 round_start_stat_mod = {
 "CHAMBER_SIZE": 0,
 "FIRE_COOLDOWN": 0.0,
-"FIRE_POINT_NUM": 0,
+"FIRE_POINT_NUM": 3,
 "RELOAD_TIME": 0.0,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": 0
+"SPREAD": 300
 }
+perk_name = "GUN_MeleeBullets"
+non_stackable_stats = Array[String](["SPREAD"])

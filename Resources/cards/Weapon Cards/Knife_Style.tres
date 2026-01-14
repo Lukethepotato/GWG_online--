@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://cj30gngd5mh0h"]
+[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://cj30gngd5mh0h"]
 
+[ext_resource type="PackedScene" uid="uid://cuuxdu7okwrbi" path="res://Scenes/perks/bullet/BULLET_KnifeStyle.tscn" id="1_gv4oi"]
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_mgi3u"]
 [ext_resource type="PackedScene" uid="uid://boxlm5mgwv8v0" path="res://Scenes/perks/gun/GUN_KnifeStyle.tscn" id="2_lhrda"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_sqy3u"]
@@ -28,6 +29,6 @@ stat_mods = Array[Dictionary]([{
 "Spread": ""
 }])
 general_desc = "Turns your weapon into a Knife."
-bullet_perks = Array[PackedScene]([])
+bullet_perks = Array[PackedScene]([ExtResource("1_gv4oi")])
 gun_perks = Array[PackedScene]([ExtResource("2_lhrda")])
 passive_perks = Array[PackedScene]([])

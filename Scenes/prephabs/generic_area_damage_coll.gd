@@ -18,9 +18,12 @@ enum bullet_reaction {NONE, DESTROY, REFLECT}
 func start():
 	area_entered.connect(on_area_entered)
 
-func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = ""):
+func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = "", UID = -1):
 	stats = GameAutoload.filter_to_base_keys(new_stats, stats).duplicate()
 	collision_key = _collision_key
+	if UID != -1:
+		stats["UID"] = UID
+	
 	area_entered.connect(on_area_entered)
 	
 func set_enable(_set: bool):
@@ -61,4 +64,4 @@ func destroy_bullet(bullet_UID: int):
 	if bullet == null:
 		return
 	
-	bullet._destroy_bullet("")
+	bullet._destroy_bullet("",  Vector2.ZERO, stats["UID"])

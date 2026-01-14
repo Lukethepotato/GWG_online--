@@ -47,6 +47,8 @@ var touched_player: bool = false
 var last_collision_normal: Vector2 = Vector2.ZERO
 var last_collision_point: Vector2 = Vector2.ZERO  # Store collision point
 
+var imune_UIDs: Array[int] # collisions from objects that input theses UIDs wont destroy the bullet when requestedw
+
 @onready var raycast: RayCast2D = $RayCast2D
 signal perks_transfered
 signal bullet_initailized
@@ -64,8 +66,9 @@ func _ready() -> void:
 	
 	
 # charge amount (from gun) would probally be a parameter here
-func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: float = -1, stat_overide = {}, OFA_overide = {}):
+func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}):
 	# intial stat setting	
+	MpLogger.print_important("bullet inited")
 	if stat_overide.is_empty():
 		stats = spawn_stat_getter.get_spawn_base_stats()
 		OFA_stats = spawn_stat_getter.get_one_for_all_stats()
@@ -84,6 +87,8 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 	else:
 		OFA_stats = OFA_overide
 	
+	imune_UIDs = bullet_UID_imunitys
+	print(bullet_UID_imunitys)
 	update_bullet_scale()
 	# UID set on fire
 	
@@ -227,7 +232,11 @@ func update_bullet_scale():
 		
 		#damage_boost_fx_ref.multiply_scale_curve("ALL", size_stat
 		
-func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO):
+func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO, persictor_PID: int =-1):
+	var can_destroy = _can_destroy(persictor_PID)
+	if can_destroy == false:
+		return
+		
 	bullet_break.emit()
 	damage_boost_fx_ref.remove_particles_gracefully(3)		
 	await get_tree().process_frame
@@ -245,7 +254,14 @@ func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO):
 			break_particles._continue_bullet_momentum(stats["SPEED"], rotation)
 	
 	GameAutoload.game_viewport.call_deferred("add_child", break_particles)
+	
 	call_deferred("queue_free")
+	
+func _can_destroy(persicutor_PID: int) -> bool:
+	if imune_UIDs.has(persicutor_PID):
+		return false
+	
+	return true
 
 func _fake_destroy_bullet(sender: String):
 	_destroy_bullet(sender, Vector2.ZERO)
@@ -301,7 +317,7 @@ func spawn_bounce_dupes(base_direction: Vector2):
 		# Neccary inintalizeing
 		bullet_TEMP_con_ref.transfer_bullet_perks(dupe_bullet)
 		
-		dupe_bullet.initailize_bullet(stats["OWNER_PID"], -bouce_dupe_speed_reduce, 0, -1, stats.duplicate(true), OFA_stats.duplicate(true))
+		dupe_bullet.initailize_bullet(stats["OWNER_PID"], -bouce_dupe_speed_reduce, 0, -1, [], stats.duplicate(true), OFA_stats.duplicate(true))
 		dupe_bullet.object_UID_set_ref.set_object_UID(stats["UID"] + index +1)
 		dupe_bullet.set_multiplayer_authority(stats["OWNER_PID"])
 		

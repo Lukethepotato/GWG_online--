@@ -23,13 +23,12 @@ class_name FIRE_MODULE_MELEE
 @export_group("")
 
 # signals
-signal hitboxs_enabled(hitbox_dam: int)
+signal hitboxs_enabled(hitbox_dam: int, hitbox_UID: int)
 
 
 var in_loop = false
 var current_attack_stats: Dictionary = {}
 var next_attack_pressed = false # if pressed at right time to continue combo
-
 
 func _ready() -> void:
 	disable_all_hitboxs()
@@ -62,18 +61,19 @@ func attack():
 		# and the guns stats]
 		current_attack_stats = combined_stats
 		
+		var attack_UID = GameAutoload.generate_unique_id()
 		var anim_name: String = attack_res.animation_name
 		var time_stamp = NetworkAutoload.get_network_time()
 		
 		MpLogger.print_info("MELEE_MODULE: Initating attack in combo: (" + str(combo_index) + "), Animation Name: (" + anim_name + ")")
 		
-		remote_attack_set_up.rpc(combined_stats, anim_name, time_stamp)
+		remote_attack_set_up.rpc(combined_stats, anim_name, time_stamp, attack_UID)
 		
 		
 		play_anim(anim_name, combined_stats)
 		set_up_timers()
 		disable_all_hitboxs()
-		initlize_hit_boxs(attack_stats)
+		initlize_hit_boxs(attack_stats, attack_UID)
 		
 		await anim_ref.animation_finished
 		# might have problem here cuz current attack is not null here
@@ -119,10 +119,10 @@ func combo_input_detection():
 	
 
 @rpc("any_peer","reliable","call_remote")	
-func remote_attack_set_up(attack_stats,anim_name, time_stamp):
+func remote_attack_set_up(attack_stats,anim_name, time_stamp, attack_UID):
 	play_anim(anim_name, attack_stats, time_stamp)		
 	disable_all_hitboxs()
-	initlize_hit_boxs(attack_stats)
+	initlize_hit_boxs(attack_stats, attack_UID)
 	
 func play_anim(anim_name: String, attack_stats: Dictionary, time_stamp: float = -1):
 	var anim_spd = attack_stats["ATTACK_SPEED"]
@@ -163,10 +163,10 @@ func set_up_timers():
 	cooldown_timer.start()
 	combo_timer.start()
 	
-func initlize_hit_boxs(attack_stats: Dictionary):
+func initlize_hit_boxs(attack_stats: Dictionary, attack_UID):
 	for hitbox: GENERIC_AREA_DAMAGE_COLL in all_hitboxs:
 		attack_stats["OWNER_PID"] = gun_parent.owner_stats["PID"]  # need this for health persucutor
-		hitbox.initilze_area_damage_coll(attack_stats, "MELEE")
+		hitbox.initilze_area_damage_coll(attack_stats, "MELEE", attack_UID)
 		
 func disable_all_hitboxs():
 	for hitbox in all_hitboxs:
@@ -174,7 +174,8 @@ func disable_all_hitboxs():
 		#MPLogger.print_info("MELEE_MOD: hitbox disabled")
 
 func enable_all_hitboxs():
-	hitboxs_enabled.emit(current_attack_stats["DAMAGE"])
+	var attack_dam = current_attack_stats.get("DAMAGE" , 0)
+	hitboxs_enabled.emit(attack_dam, all_hitboxs[0].stats["UID"])
 	for hitbox in all_hitboxs:
 		hitbox.set_enable(true)
 		#MPLogger.print_info("MELEE_MOD: hitbox enabled")

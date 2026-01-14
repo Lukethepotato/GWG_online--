@@ -6,12 +6,12 @@
 script = ExtResource("1_fjm3d")
 round_start_stat_mod = {
 "CHAMBER_SIZE": 0,
-"FIRE_COOLDOWN": -0.15,
+"FIRE_COOLDOWN": -0.1,
 "FIRE_POINT_NUM": 0,
-"RELOAD_TIME": 0.25,
+"RELOAD_TIME": 0.35,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": 10
+"SPREAD": 15
 }
 OFA_stat_mod = {
 "ANIMATION_SET": {

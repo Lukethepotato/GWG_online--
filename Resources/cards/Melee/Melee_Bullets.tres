@@ -1,7 +1,9 @@
-[gd_resource type="Resource" script_class="Card" load_steps=3 format=3 uid="uid://bycgtdn8mg5iy"]
+[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://bycgtdn8mg5iy"]
 
+[ext_resource type="PackedScene" uid="uid://bh4hw6th54d61" path="res://Scenes/perks/bullet/BULLET_MeleeBullets.tscn" id="1_6vx6r"]
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_cu6og"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_fqjqf"]
+[ext_resource type="PackedScene" uid="uid://b3d6n55mk6neu" path="res://Scenes/perks/gun/GUN_MeleeBullets.tscn" id="3_ltuw4"]
 
 [resource]
 resource_local_to_scene = true
@@ -26,7 +28,7 @@ stat_mods = Array[Dictionary]([{
 "Speed": "",
 "Spread": ""
 }])
-general_desc = "Everytime you use your melee bullets come from your weapon."
-bullet_perks = Array[PackedScene]([])
-gun_perks = Array[PackedScene]([])
+general_desc = "Everytime you use your melee attack bullets come from your weapon."
+bullet_perks = Array[PackedScene]([ExtResource("1_6vx6r")])
+gun_perks = Array[PackedScene]([ExtResource("3_ltuw4")])
 passive_perks = Array[PackedScene]([])
