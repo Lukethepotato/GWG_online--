@@ -33,7 +33,7 @@ func check_dependecys():
 			set_stats() 
 			return
 		
-		if dependent_names_set.has(perk.name):
+		if dependent_names_set.has(perk.perk_name):
 			dependencys_completed +=1
 			
 	if dependencys_completed == dependent_names_set.size():

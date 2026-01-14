@@ -23,6 +23,7 @@ signal player_healed(PID:int, heal:int)
 signal player_fell(PID: int, persecutor_PID: int, position: Vector2)
 #signal round_end_initiated # called before buffer on last player died
 signal round_end(winner_team: int) #emmited after win screen instantiated
+signal pre_new_round() # bit prior to new round
 signal new_round(new_map: map_class)
 signal load_initiated()
 signal loaded(scene_path: String) #called once all intsiated but before "end" anim

@@ -192,6 +192,9 @@ func reset_team_stats_on_rematch():
 @rpc("call_local", "authority", "reliable")
 func start_new_round(time_stamp: float):
 	change_game_state(SYNCED_GAME_STATE.PRE_GAME)
+	GameAutoload.pre_new_round.emit()
+	MpLogger.print_important("GAME: Pre new round emmitted")
+	
 	GameAutoload.alive_players.clear()
 	GameAutoload.dead_players.clear()
 	reset_round_stats()

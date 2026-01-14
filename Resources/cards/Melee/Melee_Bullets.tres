@@ -8,7 +8,7 @@
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_fqjqf")
-card_name = "Melee_Bullets"
+card_name = "Melee Bullets"
 card_art = ExtResource("1_cu6og")
 card_type = "PASSIVE"
 internal_rarity = 1.0

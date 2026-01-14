@@ -177,10 +177,12 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	
 	var max_angle = max_deflection_angle
 	var max_nudge = max_nudge_distance
+	var max_speed = max_speed_inc
 	
 	if player_speed > whiff_threshold:
 		max_angle *= 2
-		max_nudge *=2
+		max_nudge *= 2
+		max_speed *= 2
 	
 	
 	# Get bullet direction from base rotation
@@ -240,7 +242,7 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	# Apply the nudge to the fire position
 	var nudged_position = fire_pos + (bullet_direction* nudge_distance)
 	
-	var speed_inc = max_speed_inc * dot
+	var speed_inc = max_speed * dot
 	var new_speed = bullet_speed + speed_inc
 	
 	

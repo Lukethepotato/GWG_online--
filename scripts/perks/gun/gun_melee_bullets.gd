@@ -6,6 +6,7 @@ var gun_ref: GUN
 var melee_module: FIRE_MODULE_MELEE
 
 func _ready() -> void:
+	super()
 	gun_ref = parent_ref
 	melee_module = gun_ref.get_node("Gun Module/MELEE")
 	
