@@ -51,11 +51,12 @@ func _physics_process(delta: float) -> void:
 		# The parent's move_and_slide() will handle collision detection
 
 # Main bounce function
-func bounce(power: float, direction: float, duration: float = 0.5):
+func bounce(power: float, direction: float, duration: float = 0.5, _bounce_owner = -1):
 	if not target_node:
 		push_error("No target node set for bounce")
 		return
 	
+	bounce_owner = _bounce_owner
 	in_bounce = true
 	# Cancel existing bounce
 	if active_tween and active_tween.is_running():
@@ -98,7 +99,7 @@ func apply_squash_stretch(direction_vector: Vector2, duration: float):
 	squash_tween.tween_property(target_node, "scale", Vector2.ONE, duration * 0.3).set_delay(duration * 0.2)
 
 # Bounce away from a position
-func bounce_away_from(source_pos: Vector2, max_power: float, duration: float = 0.5, max_distance: float = 500.0):
+func bounce_away_from(source_pos: Vector2, max_power: float, duration: float = 0.5, bounce_owner = -1, max_distance: float = 500.0):
 	var direction_away = (global_position - source_pos).normalized()
 	var distance = global_position.distance_to(source_pos)
 	# using the position of the bounce controll so you can offset to the
@@ -107,7 +108,7 @@ func bounce_away_from(source_pos: Vector2, max_power: float, duration: float = 0
 	var falloff = 1.0 - clamp(distance / max_distance, 0.0, 1.0)
 	var actual_power = max_power * falloff
 	
-	bounce(actual_power, direction_away.angle(), duration)
+	bounce(actual_power, direction_away.angle(), duration, bounce_owner)
 
 func bounce_away_from_explo(area: Area2D, power_div: int =1):
 	var container: EXPLOSION_CONTAINER = area.get_parent()

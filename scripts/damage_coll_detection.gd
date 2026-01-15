@@ -13,6 +13,7 @@ extends Node2D
 @export var detect_on_persecutor_pc: Array[String]
 @export var disable_upon_detection: Array[String]
 
+
 @export_group("")
 @export var object_is_player = false
 
@@ -64,6 +65,10 @@ func _on_area_entered(area: Area2D):
 				
 			elif object_is_player: 
 				var player_stats = parent_ref.stats
+				if player_stats["PID"] == bullet_stats["OWNER_PID"]:
+					if bullet.self_imune == true:
+						return
+				
 				if player_stats["PID"] != multiplayer.get_unique_id():
 					
 					if bullet.stats["OWNER_PID"] == multiplayer.get_unique_id():
@@ -186,7 +191,10 @@ func execute_genaric_collision_effects(victim_pid: int, col_pos: Vector2, col_st
 			if duration == null:
 				duration = .5
 				
-			bounce_con_ref.bounce_away_from(col_pos, bounce_power, duration)
+			var bounce_owner = col_stats.get("OWNER_PID")
+			if bounce_owner == null:
+				bounce_owner = -1
+			bounce_con_ref.bounce_away_from(col_pos, bounce_power, duration, bounce_owner)
 	
 	excute_collision_damage(victim_pid, col_stats, col_key, is_heal)
 

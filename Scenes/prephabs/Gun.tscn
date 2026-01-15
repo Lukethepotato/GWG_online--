@@ -1391,6 +1391,9 @@ max_weapon_size = 20.0
 [node name="Fire_point" type="Marker2D" parent="."]
 position = Vector2(17, -1)
 
+[node name="Melee Fire_point" type="Marker2D" parent="."]
+position = Vector2(23, -1)
+
 [node name="Animated_gun_sprite" type="AnimatedSprite2D" parent="."]
 z_index = 2
 material = SubResource("ShaderMaterial_opcp5")

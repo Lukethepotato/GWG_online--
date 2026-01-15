@@ -6,8 +6,9 @@ class_name Bullet
 var touched_player: bool = false
 @export var max_bounces: int = 0
 @export var bounce_speed_multiplier: float = 0.9
+@export var bounce_self_imune_time = .5
 @export var bounce_dupe_spread: float = 15.0  # Degrees of spread per dupe
-@export var bouce_dupe_speed_reduce: float = 0
+@export var bouce_dupe_speed_reduce: float = .25
 @export var max_bullet_size: float = 3
 
 # if your latency is less then this 
@@ -48,6 +49,7 @@ var last_collision_normal: Vector2 = Vector2.ZERO
 var last_collision_point: Vector2 = Vector2.ZERO  # Store collision point
 
 var imune_UIDs: Array[int] # collisions from objects that input theses UIDs wont destroy the bullet when requestedw
+var self_imune = false # cant damage owner when true
 
 @onready var raycast: RayCast2D = $RayCast2D
 signal perks_transfered
@@ -66,7 +68,7 @@ func _ready() -> void:
 	
 	
 # charge amount (from gun) would probally be a parameter here
-func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}):
+func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, self_imunity_time = -1):
 	# intial stat setting	
 	if stat_overide.is_empty():
 		stats = spawn_stat_getter.get_spawn_base_stats()
@@ -93,6 +95,10 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 	
 	bullet_TEMP_con_ref._on_stats_set()
 	stats_set.emit()
+	
+	if self_imunity_time != -1:
+		set_self_imunity(self_imunity_time)
+		
 	await GameAutoload.game_tree_node.get_tree().process_frame
 	if debug_overide_dam_0:
 		stats["DAMAGE"] = 0
@@ -102,6 +108,11 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 	
 	name = name + str(stats["UID"])
 	bullet_initailized.emit()
+	
+func set_self_imunity(self_imunity_time: float):
+	self_imune = true
+	await GameAutoload.create_timer(self_imunity_time)
+	self_imune = false
 	
 func roll_back_bullet_sync(time_stamp: float):
 	# Calculate how much time has passed since the bullet was fired
@@ -212,7 +223,11 @@ func _physics_process(delta: float) -> void:
 				return
 	
 	# Move bullet
-	stats["SPEED"] += (stats["SPEED_CHANGE"] * delta)
+	if stats["SPEED"] > 0:
+		stats["SPEED"] += (stats["SPEED_CHANGE"] * delta)
+	else:
+		_destroy_bullet("")
+		return
 	# never change global position (outside of this)
 	# just change speed and rotation
 	
@@ -268,6 +283,8 @@ func _fake_destroy_bullet(sender: String):
 func _bullet_bounce(change_stats = true):
 	if change_stats:
 		stats["BOUNCES_LEFT"] -= 1
+		
+	set_self_imunity(bounce_self_imune_time)
 	
 	# Get the current direction vector
 	var current_direction = GameAutoload.rotation_to_direction(rotation)

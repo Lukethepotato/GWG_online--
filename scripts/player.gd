@@ -298,7 +298,7 @@ func start_roll(PID: int):
 		
 	if !input_vector:
 		return
-	
+		
 	current_state = AnimationState.ROLLING
 	
 	# Kill any existing tween
@@ -340,9 +340,11 @@ func start_roll(PID: int):
 		
 		# Tween speed down
 		roll_tween.tween_property(self, "current_roll_speed", 0.0, ROLL_DECELERATION_TIME)
+	else:
+		return
 	
-	can_roll = false
 	gun_refrence.disable_weapon.rpc(false)
+	can_roll = false
 	
 	MPLogger.print_info("PLAYER: roll begun")
 	#var roll_length = GameAutoload.create_timer($AnimationPlayer.get_animation(roll_anim).length, true)

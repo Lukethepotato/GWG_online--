@@ -138,7 +138,7 @@ func initiate_fall(area):
 	tracking_enabled = false
 		
 	# If a player hits you with pushback bullets you don't get coyote time
-	if bounce_ref != null && bounce_ref.in_bounce == false:
+	if bounce_ref != null && bounce_ref.in_bounce == false ||  bounce_ref != null && bounce_ref.bounce_owner == parent_ref.stats["PID"]:
 		var coyote_timer = GameAutoload.create_timer(coyote_time)
 		await coyote_timer.timeout
 			

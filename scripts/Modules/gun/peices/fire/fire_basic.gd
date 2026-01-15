@@ -35,7 +35,7 @@ func on_stats_set():
 	pass
 	# play your weapons idle
 
-func initiate_fire(bullet_UID_imunitys: Array[int] = []):
+func initiate_fire(bullet_UID_imunitys: Array[int] = [], fire_point_overide: Vector2 = Vector2.ZERO, deflection_mult: float = 1, self_imunity_time: float =-1):
 	var fire_poses: Array[Vector2]
 	var fire_angles: Array[float]
 	var stat_overides: Array[Dictionary]
@@ -46,8 +46,12 @@ func initiate_fire(bullet_UID_imunitys: Array[int] = []):
 	stat_overides.resize(fire_point_num)
 	
 	for i in range(0, module_ref.stats["FIRE_POINT_NUM"]):
-		
-		var fire_pos: Vector2 =$"../../Fire_point".global_position
+		var fire_pos
+		if fire_point_overide== Vector2.ZERO:
+			fire_pos =$"../../Fire_point".global_position
+		else:
+			fire_pos = fire_point_overide
+			
 		var fire_angle: float = $"../..".rotation
 		var stat_overide: Dictionary = {}
 		
@@ -62,7 +66,7 @@ func initiate_fire(bullet_UID_imunitys: Array[int] = []):
 			# Trying to see if gun is past player pos (shotgun issue)
 			
 		# Apply deflection and position nudge to prevent self-collision
-		var deflection_result = calculate_deflection_and_nudge(fire_angle, fire_pos, gun_parent.owner_stats["PID"], predicted_stats["SPEED"])
+		var deflection_result = calculate_deflection_and_nudge(fire_angle, fire_pos, gun_parent.owner_stats["PID"], predicted_stats["SPEED"], deflection_mult)
 		
 		if raycast_result["hit"]:
 			fire_pos = raycast_result["hit_position"]
@@ -78,10 +82,10 @@ func initiate_fire(bullet_UID_imunitys: Array[int] = []):
 		fire_angles[i] = fire_angle
 		stat_overides[i] = stat_overide
 		
-	fire.rpc(multiplayer.get_unique_id(), fire_poses, fire_angles, stat_overides, NetworkAutoload.get_network_time(), bullet_UID_imunitys)
+	fire.rpc(multiplayer.get_unique_id(), fire_poses, fire_angles, stat_overides, NetworkAutoload.get_network_time(), bullet_UID_imunitys, self_imunity_time)
 		
 @rpc("call_local", "reliable", "any_peer")
-func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float], stat_overides: Array[Dictionary], time_stamp: float, bullet_UID_imunitys:Array[int] = []):
+func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float], stat_overides: Array[Dictionary], time_stamp: float, bullet_UID_imunitys:Array[int] = [], self_imunity_time = -1):
 	if shooter_PID == $"../..".owner_stats["PID"]:
 		
 		play_fire_anim()
@@ -102,7 +106,7 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 			bullet.rotation = fire_angles[i]
 			
 			# Initialize bullet first to get its stats
-			bullet.initailize_bullet(shooter_PID, spawn_bullet_speed, spawn_bullet_damage, time_stamp, bullet_UID_imunitys)
+			bullet.initailize_bullet(shooter_PID, spawn_bullet_speed, spawn_bullet_damage, time_stamp, bullet_UID_imunitys, {}, {}, self_imunity_time)
 			bullet.object_UID_set_ref.set_object_UID(time_stamp + i)
 			bullet.set_multiplayer_authority(shooter_PID)
 			
@@ -159,7 +163,7 @@ func check_raycast_for_player(rotation: float, start_pos: Vector2, shooter_PID: 
 	
 	return {"hit": false, "hit_position": start_pos, "hit_player": null}
 
-func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, shooter_PID: int, bullet_speed: float) -> Dictionary:
+func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, shooter_PID: int, bullet_speed: float, deflection_mult: int = 1) -> Dictionary:
 	# Get the shooter player
 	var shooter: PLAYER = GameAutoload.get_player_from_PID(shooter_PID)
 	if !shooter:
@@ -175,14 +179,16 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	if player_speed < player_speed_threshold:
 		return {"rotation": base_rotation, "position": fire_pos, "speed": bullet_speed}
 	
-	var max_angle = max_deflection_angle
-	var max_nudge = max_nudge_distance
-	var max_speed = max_speed_inc
+	var max_angle = max_deflection_angle * deflection_mult
+	var max_nudge = max_nudge_distance * deflection_mult
+	var max_speed = max_speed_inc * deflection_mult
 	
 	if player_speed > whiff_threshold:
 		max_angle *= 2
 		max_nudge *= 2
 		max_speed *= 2
+		
+	
 	
 	
 	# Get bullet direction from base rotation
@@ -261,11 +267,19 @@ func get_random_spread(spread_seed: int, spread_overide: float = -1) -> float:
 	seed(spread_seed)
 	var spread_radians
 	
+	var spread_input
+	
 	if spread_overide == -1:
-		spread_radians = deg_to_rad($"..".stats["SPREAD"] )
+		spread_input = $"..".stats["SPREAD"] 
 	else:
-		spread_radians = deg_to_rad(spread_overide)
+		spread_radians = spread_overide
 		
+	
+	if spread_input > 180:
+		spread_input = 180
+	
+	spread_radians = deg_to_rad(spread_input)
+	
 	var random_spread = randf_range(-spread_radians / 2.0, spread_radians / 2.0)
 	
 	randomize()

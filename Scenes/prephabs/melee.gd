@@ -239,5 +239,5 @@ func bounce_player():
 		var remaining_time = anim_ref.current_animation_length - anim_ref.current_animation_position
 		length = remaining_time
 		
-	bounce_ref.bounce(power, direction, length)
+	bounce_ref.bounce(power, direction, length, gun_parent.owner_stats["PID"])
 	

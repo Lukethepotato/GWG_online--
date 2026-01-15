@@ -160,6 +160,7 @@ func disable_weapon(can_see: bool):
 	is_reloading = false
 	visible = can_see
 	can_fire = false
+	
 	#reload stuff also here
 	#probbaly cut reload off if in one
 

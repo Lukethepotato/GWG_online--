@@ -106,12 +106,26 @@ func get_player_from_PID(search_PID: int) -> PLAYER:
 	return null
 	
 func get_object_from_UID(search_UID: int) -> Node:
-	for i in game_tree_node.get_tree().get_nodes_in_group("has_UID"):
-		var object: Node = i
-		if i.stats["UID"] == search_UID:
-			return i
-				
+	# Start searching from the root node
+	var root = game_tree_node.get_tree().root
+	return _search_node_for_UID(root, search_UID)
+
+# Recursive helper function to search through all children
+func _search_node_for_UID(node: Node, search_UID: int) -> Node:
+	# Check if current node has the UID
+	if node.get("stats") != null:
+		if node.stats.get("UID") != null:
+			if node.stats["UID"] == search_UID:
+				return node
+	
+	# Search all children recursively
+	for child in node.get_children():
+		var result = _search_node_for_UID(child, search_UID)
+		if result != null:
+			return result
+	
 	return null
+
 	
 func get_direction_key(direction: Vector2) -> String:
 	if direction.length() < 0.1:
