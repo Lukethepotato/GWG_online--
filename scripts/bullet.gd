@@ -33,6 +33,7 @@ var touched_player: bool = false
 	"BOUNCE_BULLET_DUPES": 0,
 	
 	"SIZE": 1.0,
+	"LIFE_TIME": 0.0,
 }
 
 #nothing here since its just set from spawn stat getter
@@ -76,9 +77,12 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 		
 		
 		stats["OWNER_PID"] = PID
+		stats["LIFE_TIME"] = 0.0
+		
 		stats["SPEED"] += speed_set
 		stats["DAMAGE"] += damage_set 
 		stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
+		
 	else:
 		stats = stat_overide
 		
@@ -191,6 +195,8 @@ func roll_back_bullet_sync(time_stamp: float):
 
 func _process(delta: float) -> void:
 	update_bullet_scale()
+	
+	stats["LIFE_TIME"] += delta
 
 func _physics_process(delta: float) -> void:
 	# Update raycast to point forward based on bullet speed

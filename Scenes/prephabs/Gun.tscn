@@ -1415,6 +1415,22 @@ libraries = {
 script = ExtResource("5_lwck1")
 gun_name = "PISTOL"
 bullet_prephab = ExtResource("6_6clxd")
+stats = {
+"ATTACK_SPEED": 1,
+"BOUNCE_LENGTH": 0,
+"BOUNCE_POWER": 0,
+"CHAMBER_SIZE": 6,
+"DAMAGE": 0,
+"FIRE_COOLDOWN": 0.2,
+"FIRE_POINT_NUM": 1,
+"PUSH_BACK": 0,
+"REFLECT_POWER": 0.0,
+"RELOAD_TIME": 2.0,
+"SPAWN_BULLET_DAMAGE": 3,
+"SPAWN_BULLET_SPEED": 270.0,
+"SPREAD": 20,
+"WEAPON_SIZE": 1
+}
 round_start_stat_getter = NodePath("../Round Start Stat Getter")
 
 [node name="SINGLE SHOT" parent="Gun Module" node_paths=PackedStringArray("bullet_perk_container", "gun_parent", "anim_ref", "module_ref") instance=ExtResource("7_c0fhj")]
@@ -1459,6 +1475,7 @@ stats = {
 "REFLECT_POWER": 0.0
 }
 no_re_enter_hits = true
+gun_rotation_deflection = true
 collision_key = "MELEE"
 active_bullet_reaction = 1
 metadata/_edit_group_ = true

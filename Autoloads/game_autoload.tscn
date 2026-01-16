@@ -45,6 +45,6 @@
 script = ExtResource("1_qda48")
 damage_lev_thres = Array[int]([4, 5, 7, 10])
 all_cards = Array[ExtResource("2_gnkst")]([ExtResource("9_7op4w"), ExtResource("9_7op4w"), ExtResource("8_acb4p"), ExtResource("10_e1uxv"), ExtResource("20_x0jfp"), ExtResource("11_mnehc"), ExtResource("11_mnehc"), ExtResource("12_ne4mm"), ExtResource("13_wlhnt"), ExtResource("14_so843"), ExtResource("6_w7vtw"), ExtResource("5_gocnt"), ExtResource("11_410i8"), ExtResource("7_exn5t"), ExtResource("15_hwnbu"), ExtResource("16_e0by3"), ExtResource("17_w7vtw"), ExtResource("17_qhs6a"), ExtResource("18_nwdwh"), ExtResource("7_rtir3"), ExtResource("19_fipwp"), ExtResource("22_exn5t"), ExtResource("24_e1uxv"), ExtResource("23_7op4w"), ExtResource("25_e1uxv"), ExtResource("26_mnehc"), ExtResource("27_wlhnt"), ExtResource("27_ne4mm"), ExtResource("29_so843"), ExtResource("30_hwnbu"), ExtResource("31_e0by3")])
-debug_cards_overide = Array[ExtResource("2_gnkst")]([ExtResource("9_7op4w"), ExtResource("31_e0by3"), ExtResource("22_exn5t")])
+debug_cards_overide = Array[ExtResource("2_gnkst")]([ExtResource("9_7op4w"), ExtResource("31_e0by3"), ExtResource("22_exn5t"), ExtResource("27_wlhnt"), ExtResource("23_7op4w")])
 all_maps = Array[ExtResource("4_thdwg")]([ExtResource("27_7ocfa"), ExtResource("25_bt70d"), ExtResource("18_jqair"), ExtResource("13_by7oe"), ExtResource("12_snf24"), ExtResource("15_by7oe"), ExtResource("16_jqair"), ExtResource("17_410i8")])
 playlist_exluded = Array[int]([0, 1, 2])

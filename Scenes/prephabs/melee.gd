@@ -73,7 +73,7 @@ func attack():
 		play_anim(anim_name, combined_stats)
 		set_up_timers()
 		disable_all_hitboxs()
-		initlize_hit_boxs(attack_stats, attack_UID)
+		initlize_hit_boxs(combined_stats, attack_UID)
 		
 		await anim_ref.animation_finished
 		# might have problem here cuz current attack is not null here
