@@ -14,6 +14,7 @@ stats = {
 "PUSH_BACK_LENGTH": 0.5,
 "RECOIL_LENGTH": 0.15,
 "RECOIL_POWER": 200.0,
+"REFLECT_POWER": 0.0,
 "USE_ANIM_LENGTH": false
 }
 metadata/_custom_type_script = "uid://ditn2ifcu50c6"

@@ -6,9 +6,11 @@ class_name GENERIC_AREA_DAMAGE_COLL
 	"PUSH_BACK": 0,
 	"PUSH_BACK_LENGTH": 0,
 	"DAMAGE": 0,
+	"REFLECT_POWER": 0.0,
 }
 
 @export var no_re_enter_hits = false
+@export var hitbox_rotation_deflection = false
 
 @export var collision_key: String = ""
 
@@ -24,6 +26,9 @@ func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = "", UID =
 	if UID != -1:
 		stats["UID"] = UID
 	
+	if stats["REFLECT_POWER"] > 0:
+		active_bullet_reaction = bullet_reaction.REFLECT
+	
 	area_entered.connect(on_area_entered)
 	
 func set_enable(_set: bool):
@@ -38,6 +43,7 @@ func on_area_entered(area: Area2D):
 			set_enable(false)
 			
 	if area is Bullet:
+			
 		handle_bullet_reaction(area)
 			
 func handle_bullet_reaction(bullet: Bullet):
@@ -56,9 +62,27 @@ func handle_bullet_reaction(bullet: Bullet):
 			# making sure only one computer sends the message
 			
 		bullet_reaction.REFLECT:
-			pass
-			
-@rpc("any_peer","call_local","reliable")			
+			var reflect_angle = bullet.rotation + PI
+			if hitbox_rotation_deflection:
+				reflect_angle = rotation
+				
+			bullet_reflection.rpc(reflect_angle, bullet.global_position, bullet.stats["UID"], NetworkAutoload.get_network_time())
+	
+@rpc("any_peer","call_local", "reliable")		
+func bullet_reflection(reflect_angle: float, bullet_pos: Vector2, bullet_UID: int, time_stamp: float):
+	var bullet:Bullet = GameAutoload.get_object_from_UID(bullet_UID)
+	if bullet == null:
+		return
+	
+	bullet.position = bullet_pos
+	bullet.rotation = reflect_angle
+	
+	bullet.stats["SPEED"] *= stats["REFLECT_POWER"]
+	bullet.roll_back_bullet_sync(time_stamp)
+	
+	
+	
+@rpc("any_peer","call_local","reliable")
 func destroy_bullet(bullet_UID: int):
 	var bullet: Bullet = GameAutoload.get_object_from_UID(bullet_UID)
 	if bullet == null:

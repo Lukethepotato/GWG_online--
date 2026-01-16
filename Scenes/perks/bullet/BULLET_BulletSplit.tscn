@@ -7,7 +7,7 @@ script = ExtResource("1_1m2i4")
 spawn_stat_mod = {
 "BULLET_BOUNCE_DUPES": 1,
 "DAMAGE": 0,
-"MAX_BOUNCES": 0,
+"MAX_BOUNCES": -1,
 "PUSH_BACK": 0.0,
 "SPEED": 0.0,
 "SPEED_CHANGE": 0.0

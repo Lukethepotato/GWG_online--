@@ -18,10 +18,12 @@ card_amps = {
 }
 }
 badges = Array[Texture]([])
-negitive_stats = Array[String]([])
+negitive_stats = Array[String](["Bullet Speed Decrease"])
 stat_mods = Array[Dictionary]([{
+"Bullet Speed Decrease": "+ 75 per sec",
 "Damage": "",
 "Delay": "",
+"Explosion power": "+ a lot more",
 "Fire Points": "",
 "Size": "",
 "Speed": "",

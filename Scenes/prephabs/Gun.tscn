@@ -1451,6 +1451,13 @@ one_shot = true
 light_mask = 3
 visibility_layer = 3
 z_index = 2
+stats = {
+"DAMAGE": 2,
+"OWNER_PID": -1,
+"PUSH_BACK": 0,
+"PUSH_BACK_LENGTH": 0,
+"REFLECT_POWER": 0.0
+}
 no_re_enter_hits = true
 collision_key = "MELEE"
 active_bullet_reaction = 1
@@ -1506,6 +1513,7 @@ base_stats = {
 "FIRE_COOLDOWN": 0.25,
 "FIRE_POINT_NUM": 1,
 "PUSH_BACK": 0.0,
+"REFLECT_POWER": 0.0,
 "RELOAD_TIME": 2.0,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,

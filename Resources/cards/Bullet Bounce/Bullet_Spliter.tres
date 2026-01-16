@@ -18,8 +18,10 @@ card_amps = {
 }
 }
 badges = Array[Texture]([])
-negitive_stats = Array[String]([])
+negitive_stats = Array[String](["Bullet Bounces"])
 stat_mods = Array[Dictionary]([{
+"Bullet Bounce Dupes": "+ 1",
+"Bullet Bounces": "-1",
 "Damage": "",
 "Delay": "",
 "Fire Points": "",
@@ -27,7 +29,7 @@ stat_mods = Array[Dictionary]([{
 "Speed": "",
 "Spread": ""
 }])
-general_desc = "When your bullets bounce they split in 2"
+general_desc = "When your bullets bounce they duplicate."
 bullet_perks = Array[PackedScene]([ExtResource("1_s3hrb")])
 gun_perks = Array[PackedScene]([])
 passive_perks = Array[PackedScene]([])

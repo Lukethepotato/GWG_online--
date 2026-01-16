@@ -6,4 +6,11 @@
 [node name="BULLET_BulletBreakExplosion" type="Node2D"]
 script = ExtResource("1_yndf4")
 explo_prephab = ExtResource("2_f1udv")
+spawn_stat_mod = {
+"DAMAGE": 0,
+"MAX_BOUNCES": 0,
+"PUSH_BACK": 0.0,
+"SPEED": 0.0,
+"SPEED_CHANGE": -75.0
+}
 perk_name = "BULLET_BulletBreakExplosion"

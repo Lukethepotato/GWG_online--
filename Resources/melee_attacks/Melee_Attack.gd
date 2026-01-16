@@ -27,4 +27,6 @@ class_name MELEE_ATTACK
 	
 	# ANIMATION
 	"ATTACK_SPEED": .2,
+	
+	"REFLECT_POWER": 0,
 }
