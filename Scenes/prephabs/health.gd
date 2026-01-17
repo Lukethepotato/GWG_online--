@@ -1,22 +1,33 @@
 extends Node2D
 class_name Health
 
-@export var count_for_stats: bool = false
-@export var object_is_player: bool = false
+@export_group("Refrences:")
 @export var parent: Node
 @export var sprite: AnimatedSprite2D
 
+@export_group("Prephabs:")
+@export var pop_up_prephab: PackedScene
+
+@export_group("Pop Up:")
+@export var display_pop_ups: bool = true
+@export var pop_up_radius: float
+
+@export_group("Damage Blink:")
 @export var damage_blink_length: float
 @export var damage_blink_mult: int
 
 @export var low_health_blink_gate: int
 
-@export var outline_mat: Material
-@export var color_mask_mat: Material
-
 @export var damage_blink_color: Color
 @export var heal_blink_color: Color
 
+@export_group("Outline:")
+@export var outline_mat: Material
+@export var color_mask_mat: Material
+
+@export_group("")
+@export var count_for_stats: bool = false
+@export var object_is_player: bool = false
 @export var self_dam_ignore_sources: Array[String] #sources of damage to igore if come from self
 
 var object_id = -1
@@ -46,7 +57,9 @@ func change_health(persecutor_PID: int, damage: int, source: String = "", heal: 
 		if dead_stat != null:
 			if dead_stat == true:
 				return
-			
+		
+		if display_pop_ups:
+			_pop_up_display(damage, heal)
 		
 		if heal == false:
 			
@@ -210,6 +223,16 @@ func _heal_shader( persecutor_PID: int, heal: int):
 	await cooldown_timer.timeout
 	sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 
+func _pop_up_display(damage: int, is_heal: bool):
+	# need to make sure THIS NODE is in the center of the object
+	# inorder for the radis to work
+	var pos = GameAutoload.get_random_position_in_radius(global_position, pop_up_radius)
+	var pop_up: HealthChangePopUp = pop_up_prephab.instantiate()
+	
+	GameAutoload.game_viewport.add_child(pop_up)
+	pop_up.global_position = pos
+	
+	pop_up.initlize(damage, is_heal)
 
 func on_new_round(map):
 	if sprite.material.get_shader_parameter("blink_time_scale") != null:

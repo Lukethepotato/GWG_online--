@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://bgdplb7ghmly8"]
+
+[ext_resource type="Script" uid="uid://8ybh3myyivqp" path="res://scripts/health_change_pop_up.gd" id="1_cn881"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3d1mm"]
+light_mode = 1
+
+[node name="Health Change Pop Up" type="Node2D" node_paths=PackedStringArray("text_ref")]
+z_index = 7
+script = ExtResource("1_cn881")
+text_ref = NodePath("RichTextLabel")
+damage_color_thresholds = Array[Color]([Color(0.909804, 0.768627, 0, 1), Color(0.996078, 0, 0.188235, 1), Color(0.117647, 0.364706, 1, 1), Color(0, 0, 0, 1)])
+heal_color_thresholds = Array[Color]([Color(0, 0.78, 0.208, 1), Color(0, 0.8, 0.24, 1), Color(0.272, 0.68, 0, 1), Color(0.39419, 0.777477, 1.15514e-06, 1)])
+outline_thresholds = Array[Color]([Color(0.145098, 0.0784314, 0, 1), Color(0.192157, 0, 0, 1), Color(0.0196078, 0, 0.278431, 1), Color(1, 1, 1, 1)])
+text_size_mult = 0.75
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+material = SubResource("CanvasItemMaterial_3d1mm")
+offset_left = -84.0
+offset_top = -43.0
+offset_right = 86.0
+offset_bottom = 42.0
+theme_override_colors/default_color = Color(0.91067, 0.768281, 0, 1)
+theme_override_colors/font_outline_color = Color(0.143934, 0.0789672, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/normal_font_size = 21
+bbcode_enabled = true
+text = "10"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

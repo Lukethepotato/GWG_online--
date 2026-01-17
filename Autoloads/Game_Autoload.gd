@@ -340,6 +340,18 @@ func replace_merge_dictionaries(base_dict: Dictionary, override_dict: Dictionary
 	
 	return result
 	
+func get_random_position_in_radius(parent_position: Vector2, radius: float) -> Vector2:
+	# Generate random angle in radians
+	var angle = randf() * TAU  # TAU is 2*PI (full circle)
+	
+	# Generate random distance from center (0 to radius)
+	var distance = randf() * radius
+	
+	# Convert polar coordinates to cartesian and add to parent position
+	var offset = Vector2(cos(angle), sin(angle)) * distance
+	
+	return parent_position + offset
+	
 @rpc("any_peer", "call_local", "reliable")
 func network_emit_signal(signal_name: String, args: Array = []) -> void:
 	# Emit the signal locally with the provided arguments

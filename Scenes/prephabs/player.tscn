@@ -1,4 +1,4 @@
-[gd_scene load_steps=127 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=128 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dpj4lpmh8c1dv" path="res://art/Goblin/Run-idle/Goblin_BackLeft_Run-Sheet.png" id="4_ml3jg"]
 [ext_resource type="Texture2D" uid="uid://bt7r38vj26aj1" path="res://art/Goblin/roll/Goblin_Forward_Roll-Sheet.png" id="4_xtrvg"]
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
+[ext_resource type="PackedScene" uid="uid://bgdplb7ghmly8" path="res://Scenes/prephabs/health_change_pop_up.tscn" id="5_ucgnq"]
 [ext_resource type="Material" uid="uid://can0jwikvgous" path="res://materials/color_mask_mat.tres" id="6_qqp0i"]
 [ext_resource type="Script" uid="uid://mmleuftguf6a" path="res://bounce_control.gd" id="6_scv7n"]
 [ext_resource type="Script" uid="uid://dcsbtxga0pro8" path="res://scripts/damage_coll_detection.gd" id="7_f0b2o"]
@@ -1254,19 +1255,21 @@ bounce_ref = NodePath("../Bounce Control")
 fall_delay = 0.1
 
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
-position = Vector2(-5, -1)
+position = Vector2(0, -14)
 script = ExtResource("19_jjmr6")
-count_for_stats = true
-object_is_player = true
 parent = NodePath("..")
 sprite = NodePath("../AnimatedSprite2D")
+pop_up_prephab = ExtResource("5_ucgnq")
+pop_up_radius = 5.0
 damage_blink_length = 1.0
 damage_blink_mult = 7
 low_health_blink_gate = 2
-outline_mat = ExtResource("3_unmj5")
-color_mask_mat = ExtResource("6_qqp0i")
 damage_blink_color = Color(0.978287, 0, 0.24679, 1)
 heal_blink_color = Color(0, 0.74559, 0.228649, 1)
+outline_mat = ExtResource("3_unmj5")
+color_mask_mat = ExtResource("6_qqp0i")
+count_for_stats = true
+object_is_player = true
 self_dam_ignore_sources = Array[String](["MELEE"])
 
 [node name="Damage Coll Detection" type="Node2D" parent="." node_paths=PackedStringArray("area_2d", "parent_ref", "bounce_con_ref", "health_node")]

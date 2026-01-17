@@ -10,8 +10,8 @@ func on_stats_set():
 	parent_ref.bullet_bounced.connect(on_bullet_bounced)
 	
 func on_bullet_bounced():
-	var pitch_add = (picth_offset * curent_boucne) * stacks
-	AudioParent.SFX_man.create_2d_audio_at_location(parent_ref.global_position,SoundEffect.SOUND_EFFECT_TYPE.BULLET_DAMAGE_BOUNCE,pitch_add)	
+	#var pitch_add = (picth_offset * curent_boucne) * stacks
+	#AudioParent.SFX_man.create_2d_audio_at_location(parent_ref.global_position,SoundEffect.SOUND_EFFECT_TYPE.BULLET_DAMAGE_BOUNCE,pitch_add)	
 	damage_bank += inc_per_bounce
 	
 	if damage_bank >= 1:
