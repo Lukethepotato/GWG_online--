@@ -9,6 +9,10 @@ class_name GENERIC_AREA_DAMAGE_COLL
 	"REFLECT_POWER": 0.0,
 }
 
+@export var ofa_stats: Dictionary = {
+	"HEAL": false
+}
+
 @export var no_re_enter_hits = false
 @export var gun_rotation_deflection = false
 @export var base_life_time_reflect_req: float = 500

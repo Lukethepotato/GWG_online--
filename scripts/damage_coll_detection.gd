@@ -47,6 +47,10 @@ func _on_area_entered(area: Area2D):
 			
 	var col_pos = area.global_position
 	var col_stats = coll_node.stats
+	var col_ofa_stats = {}
+	if coll_node.get("ofa_stats") != null:
+		col_ofa_stats = coll_node.ofa_stats
+		
 	var collision_key = coll_node.collision_key
 	
 	var object_pid = parent_ref.stats["PID"]
@@ -155,20 +159,22 @@ func _on_area_entered(area: Area2D):
 			
 	if object_is_player == false:
 		if multiplayer.is_server():
-			execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key)
+			execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, col_ofa_stats, false)
 	
 					
 	elif object_is_player:
 		if detect_on_persecutor_pc.has(collision_key):
 			if col_stats["OWNER_PID"] == multiplayer.get_unique_id():
-				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key)
+				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, col_ofa_stats, false)
 				
 		else:
 			if parent_ref.stats["PID"] == multiplayer.get_unique_id():
-				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key)
+				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, col_ofa_stats, false)
+			else:
+				# perdiction
+				execute_genaric_collision_effects(object_pid, col_pos, col_stats, collision_key, col_ofa_stats, true)
 				
-func _on_area_exited(area: Area2D):
-				
+func _on_area_exited(area: Area2D):	
 	if !area.get("collision_key"):
 		return
 		
@@ -176,31 +182,37 @@ func _on_area_exited(area: Area2D):
 		in_explo = false
 			
 @rpc("any_peer","call_local","reliable")
-func execute_genaric_collision_effects(victim_pid: int, col_pos: Vector2, col_stats: Dictionary, col_key: String, is_heal = false):
+func execute_genaric_collision_effects(victim_pid: int, col_pos: Vector2, col_stats: Dictionary, ofa_stats: Dictionary, col_key: String, is_prediction = false,):
 	if victim_pid != parent_ref.stats["PID"]: # if its a CPU it will be given a pid aswell
 		return
 	
 	MpLogger.print_info("player (" + str(victim_pid) + ") collision with ("+ col_key+") and sending across net")
 	
 	if bounce_con_ref != null:
-		var bounce_power = col_stats.get("PUSH_BACK")
-		
-		if bounce_power != null:
-			var duration = col_stats.get("PUSH_BACK_DURATION")
+		if is_prediction == false:
+			var bounce_power = col_stats.get("PUSH_BACK")
 			
-			if duration == null:
-				duration = .5
+			if bounce_power != null:
+				var duration = col_stats.get("PUSH_BACK_DURATION")
 				
-			var bounce_owner = col_stats.get("OWNER_PID")
-			if bounce_owner == null:
-				bounce_owner = -1
-			bounce_con_ref.bounce_away_from(col_pos, bounce_power, duration, bounce_owner)
+				if duration == null:
+					duration = .5
+					
+				var bounce_owner = col_stats.get("OWNER_PID")
+				if bounce_owner == null:
+					bounce_owner = -1
+				bounce_con_ref.bounce_away_from(col_pos, bounce_power, duration, bounce_owner)
+		else:
+			# want to add some sort of pediction bounce but, cuz normal bounce wont work because of the seprate
+			# movment update for remote players
+			pass
+			
 	
-	excute_collision_damage(victim_pid, col_stats, col_key, is_heal)
+	excute_collision_damage(victim_pid, col_stats, ofa_stats, col_key, is_prediction)
 
 # for when you dont want need any pushback
 @rpc("any_peer","call_local","reliable")
-func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is_heal = false): 
+func excute_collision_damage(victim_pid: int, col_stats: Dictionary,  ofa_stats: Dictionary, col_key, is_prediction = false): 
 	if victim_pid != parent_ref.stats["PID"]: # if its a CPU it will be given a pid aswell
 		return
 		
@@ -210,7 +222,18 @@ func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is
 		
 	var damage = col_stats.get("DAMAGE")
 	var object_UID = col_stats.get("UID")
+	var is_heal = ofa_stats.get("HEAL")
+	
 	if object_UID == null:
 		object_UID = -1
 		
-	health_node.change_health( owner_pid, damage, col_key, is_heal)
+	var display_effects = false
+	
+	# only displaying the effect if their health has not been already effected by it
+	# (might have already been perdicted)
+	if parent_ref.UIDS_health_effected.find(col_stats["UID"]) == -1:
+		display_effects = true
+		
+	health_node.change_health( owner_pid, damage, col_key, is_heal, object_UID, display_effects, !is_prediction)
+	# if this is all just a prediction the actual health wont change because "real_health_change" was set to the opistite
+	# of true (is_prediction)

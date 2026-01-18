@@ -11,6 +11,7 @@ class_name Health
 @export_group("Pop Up:")
 @export var display_pop_ups: bool = true
 @export var pop_up_radius: float
+@export var offset: Vector2 = Vector2(0, 5)
 
 @export_group("Damage Blink:")
 @export var damage_blink_length: float
@@ -49,7 +50,7 @@ func _ready() -> void:
 	GameAutoload.last_player_died.connect(on_round_end_initiated)
 	GameAutoload.game_state_changed.connect(on_game_state_change)
 	
-func change_health(persecutor_PID: int, damage: int, source: String = "", heal: bool = false, object_UID: int = -1):
+func change_health(persecutor_PID: int, damage: int, source: String = "", heal: bool = false, object_UID: int = -1, display_effects = true, real_health_change = true):
 	#MPLogger.print_info("HEALTH: on player "+ str(PID) +" determined as victim (" + str(object_id) + ") with damage: " + str(damage))
 		
 		var dead_stat = parent.stats.get("DEAD")
@@ -58,8 +59,11 @@ func change_health(persecutor_PID: int, damage: int, source: String = "", heal: 
 			if dead_stat == true:
 				return
 		
-		if display_pop_ups:
-			_pop_up_display(damage, heal)
+		if display_effects:
+			_display_effects(damage,heal)
+			
+		if real_health_change == false:
+			return
 		
 		if heal == false:
 			
@@ -81,6 +85,17 @@ func change_health(persecutor_PID: int, damage: int, source: String = "", heal: 
 			#example: player used active to heal them selfs
 			if object_UID > 0:
 				parent.UIDS_health_effected.append(object_UID)
+
+
+func _display_effects(damage: int, heal = false):
+	if display_pop_ups:
+		_pop_up_display(damage, heal)
+	
+	if heal == false:
+		_damage_shader(damage)
+	else:
+		_heal_shader(damage)
+	
 		
 # returns damage after defense subracted and plays sheild animation if done	
 func defense_acounting(pre_damage: int, source: String) -> int:
@@ -105,8 +120,6 @@ func inflict_damage( persecutor_PID: int, source: String, damage: int):
 	if object_id == persecutor_PID:
 		if self_dam_ignore_sources.has(source):
 			return
-	
-	_damage_shader(persecutor_PID,damage)
 		
 	if object_is_player:
 	
@@ -121,7 +134,6 @@ func inflict_damage( persecutor_PID: int, source: String, damage: int):
 	parent.stats["HEALTH"] -= damage
 	
 func inflict_heal(persecutor_PID: int, heal: int):
-	_heal_shader(persecutor_PID,heal)
 	if object_is_player:
 		GameAutoload.player_healed.emit(object_id, heal)
 		
@@ -181,7 +193,7 @@ func _count_stats(reciver_PID: int, type: String, damage: int):
 			#or who healed themselfs the most you would have to have some
 			#specifications and input the victim as well			
 
-func _damage_shader( persecutor_PID: int, damage: int):
+func _damage_shader( damage: int):
 	if sprite == null:
 		return
 
@@ -208,7 +220,7 @@ func _damage_shader( persecutor_PID: int, damage: int):
 		else:
 			sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 
-func _heal_shader( persecutor_PID: int, heal: int):
+func _heal_shader( heal: int):
 	if sprite == null:
 		return
 		
@@ -230,7 +242,7 @@ func _pop_up_display(damage: int, is_heal: bool):
 	var pop_up: HealthChangePopUp = pop_up_prephab.instantiate()
 	
 	GameAutoload.game_viewport.add_child(pop_up)
-	pop_up.global_position = pos
+	pop_up.global_position = pos + offset
 	
 	pop_up.initlize(damage, is_heal)
 

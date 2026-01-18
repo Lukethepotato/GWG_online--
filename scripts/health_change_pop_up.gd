@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 class_name HealthChangePopUp
 
 @export_group("Refrences:")
@@ -9,11 +9,14 @@ class_name HealthChangePopUp
 @export var heal_color_thresholds: Array[Color]
 @export var outline_thresholds: Array[Color] 
 @export var text_size_mult: float = .5
+@export var max_text_size: float = 5
 @export var tween_duration: float = 0.5
-@export var base_text_hold_time: float = .25
+@export var base_text_hold_time: float = 20
+@export var max_text_hold_time: float = 1
+
 
 func _ready() -> void:
-	text_ref.size = Vector2.ZERO
+	pass
 
 func initlize(amount: int, is_heal = false):
 	text_ref.text = str(amount)
@@ -22,25 +25,37 @@ func initlize(amount: int, is_heal = false):
 	
 func play_pop_up(amount: int, is_heal = false):
 	# Calculate target size
-	var target_size = Vector2(amount, amount) * text_size_mult
+	var target_size = amount * text_size_mult
+	var min_text_size = .09
+	if target_size < min_text_size:
+		target_size = min_text_size
+		
+	if target_size > max_text_size:
+		target_size = max_text_size
+	
 	
 	# Create the tween and set easing/transition
 	var tween = create_tween()
 	tween.set_ease(Tween.EASE_OUT)
-	tween.set_trans(Tween.TRANS_BACK)
+	tween.set_trans(Tween.TRANS_EXPO)
 	
 	# Tween from 0 to target size
-	tween.tween_property(text_ref, "scale", target_size, tween_duration)
+	tween.tween_property(self, "scale", Vector2(target_size, target_size), tween_duration).from(Vector2.ZERO)
 	
 	var hold_length = base_text_hold_time * amount
+	if hold_length > max_text_hold_time:
+		hold_length = max_text_hold_time
+		
 	tween.tween_interval(hold_length)
 	
 	# Tween back to 0
+	tween.set_trans(Tween.TRANS_LINEAR)
 	tween.set_ease(Tween.EASE_IN)
-	tween.tween_property(text_ref, "scale", Vector2.ZERO, tween_duration)
+	tween.tween_property(self, "scale", Vector2.ZERO, tween_duration).from(target_size)
 	
 	# Queue free when done
-	tween.tween_callback(queue_free)
+	await tween.finished
+	queue_free()
 	
 func set_colors(amount: int, is_heal = false):
 	# setting default color:
