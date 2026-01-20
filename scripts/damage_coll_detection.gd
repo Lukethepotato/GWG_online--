@@ -159,20 +159,20 @@ func _on_area_entered(area: Area2D):
 			
 	if object_is_player == false:
 		if multiplayer.is_server():
-			execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, col_ofa_stats, false)
+			execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key,  false)
 	
 					
 	elif object_is_player:
 		if detect_on_persecutor_pc.has(collision_key):
 			if col_stats["OWNER_PID"] == multiplayer.get_unique_id():
-				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, col_ofa_stats, false)
+				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, false)
 				
 		else:
 			if parent_ref.stats["PID"] == multiplayer.get_unique_id():
-				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, col_ofa_stats, false)
+				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, false)
 			else:
 				# perdiction
-				execute_genaric_collision_effects(object_pid, col_pos, col_stats, collision_key, col_ofa_stats, true)
+				execute_genaric_collision_effects(object_pid, col_pos, col_stats, collision_key, true)
 				
 func _on_area_exited(area: Area2D):	
 	if !area.get("collision_key"):
@@ -182,7 +182,7 @@ func _on_area_exited(area: Area2D):
 		in_explo = false
 			
 @rpc("any_peer","call_local","reliable")
-func execute_genaric_collision_effects(victim_pid: int, col_pos: Vector2, col_stats: Dictionary, ofa_stats: Dictionary, col_key: String, is_prediction = false,):
+func execute_genaric_collision_effects(victim_pid: int, col_pos: Vector2, col_stats: Dictionary, col_key: String, is_prediction = false,):
 	if victim_pid != parent_ref.stats["PID"]: # if its a CPU it will be given a pid aswell
 		return
 	
@@ -208,11 +208,11 @@ func execute_genaric_collision_effects(victim_pid: int, col_pos: Vector2, col_st
 			pass
 			
 	
-	excute_collision_damage(victim_pid, col_stats, ofa_stats, col_key, is_prediction)
+	excute_collision_damage(victim_pid, col_stats, col_key, is_prediction)
 
 # for when you dont want need any pushback
 @rpc("any_peer","call_local","reliable")
-func excute_collision_damage(victim_pid: int, col_stats: Dictionary,  ofa_stats: Dictionary, col_key, is_prediction = false): 
+func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is_prediction = false): 
 	if victim_pid != parent_ref.stats["PID"]: # if its a CPU it will be given a pid aswell
 		return
 		
@@ -222,7 +222,7 @@ func excute_collision_damage(victim_pid: int, col_stats: Dictionary,  ofa_stats:
 		
 	var damage = col_stats.get("DAMAGE")
 	var object_UID = col_stats.get("UID")
-	var is_heal = ofa_stats.get("HEAL")
+	var is_heal = col_stats.get("HEAL")
 	
 	if object_UID == null:
 		object_UID = -1

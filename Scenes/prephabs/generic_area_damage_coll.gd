@@ -7,9 +7,6 @@ class_name GENERIC_AREA_DAMAGE_COLL
 	"PUSH_BACK_LENGTH": 0,
 	"DAMAGE": 0,
 	"REFLECT_POWER": 0.0,
-}
-
-@export var ofa_stats: Dictionary = {
 	"HEAL": false
 }
 
