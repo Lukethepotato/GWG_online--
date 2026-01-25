@@ -32,6 +32,7 @@ signal gun_disabled
 
 
 func _ready() -> void:
+	module_refrence.stats_set.connect(on_stats_reset)
 	bullets_loaded = module_refrence.stats["CHAMBER_SIZE"]
 
 func initailize(stats: Dictionary):
@@ -45,6 +46,14 @@ func _process(delta: float) -> void:
 		return
 	_handling_inputs()
 	_gun_handling()
+	
+	
+func on_stats_reset():
+	set_fire_point_pos()
+	
+func set_fire_point_pos():
+	$Fire_point.position = module_refrence.one_for_all_stats["FIRE_POINT_POS"]
+	
 	
 func _handling_inputs():
 	if !owner_ref.input_enabled:

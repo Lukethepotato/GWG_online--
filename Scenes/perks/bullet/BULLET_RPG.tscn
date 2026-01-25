@@ -10,8 +10,17 @@ spawn_stat_mod = {
 "DAMAGE": 2,
 "MAX_BOUNCES": 0,
 "PUSH_BACK": 0.0,
-"SPEED": -30.0,
-"SPEED_CHANGE": 50.0
+"SPEED": -10.0,
+"SPEED_CHANGE": 90.0
+}
+OFA_stat_mod = {
+"ANIMATION": "rocket",
+"SFX_SET": {
+"BOUNCE": null,
+"BREAK": null,
+"USE?": false
+},
+"USE?": true
 }
 perk_name = "BULLET_RPG"
 OFA_type = "GUN_TYPE"

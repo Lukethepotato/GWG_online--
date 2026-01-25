@@ -119,7 +119,7 @@ func combo_input_detection():
 	
 
 @rpc("any_peer","reliable","call_remote")	
-func remote_attack_set_up(attack_stats,anim_name, time_stamp, attack_UID):
+func remote_attack_set_up(attack_stats,anim_name, attack_sound, time_stamp, attack_UID):
 	play_anim(anim_name, attack_stats, time_stamp)		
 	disable_all_hitboxs()
 	initlize_hit_boxs(attack_stats, attack_UID)
@@ -179,8 +179,10 @@ func enable_all_hitboxs():
 	for hitbox in all_hitboxs:
 		hitbox.set_enable(true)
 		#MPLogger.print_info("MELEE_MOD: hitbox enabled")
-
 		
+func play_sound_effect(sound_effect: SoundEffect.SOUND_EFFECT_TYPE):
+	AudioParent.SFX_man.create_2d_audio_at_location($"../..".global_position, sound_effect)
+
 func exit_loop():
 	# maybe add delay or sum
 	current_attack_stats.clear()

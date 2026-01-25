@@ -1,7 +1,9 @@
-[gd_resource type="Resource" script_class="Card" load_steps=3 format=3 uid="uid://durrjjnh7xk1f"]
+[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://durrjjnh7xk1f"]
 
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_0fhrr"]
+[ext_resource type="PackedScene" uid="uid://dtf8v6ghxy8va" path="res://Scenes/perks/bullet/BULLET_RPG.tscn" id="1_8qiy6"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_dduoi"]
+[ext_resource type="PackedScene" uid="uid://b5hwy7bh65yyb" path="res://Scenes/perks/gun/GUN_RPG.tscn" id="3_m4hld"]
 
 [resource]
 resource_local_to_scene = true
@@ -26,7 +28,7 @@ stat_mods = Array[Dictionary]([{
 "Speed": "",
 "Spread": ""
 }])
-general_desc = "Turns your weapon into "
-bullet_perks = Array[PackedScene]([null])
-gun_perks = Array[PackedScene]([null])
+general_desc = "Turns your weapon into an RPG"
+bullet_perks = Array[PackedScene]([ExtResource("1_8qiy6")])
+gun_perks = Array[PackedScene]([ExtResource("3_m4hld")])
 passive_perks = Array[PackedScene]([])

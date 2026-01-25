@@ -1405,6 +1405,21 @@ script = ExtResource("24_fuq8d")
 
 [node name="round start stat getter" type="Node" parent="." node_paths=PackedStringArray("perk_container")]
 script = ExtResource("19_bh5jt")
+base_sencond_hand_stats = {
+"ELECTRICITY": null,
+"EXPLOSION": {
+"DAMAGE": 3,
+"DELAY": 0.3,
+"DUPLICATIONS": 1,
+"PUSH_BACK": 1.0,
+"SIZE": 1.3
+},
+"FIRE": null,
+"HEALING": {
+"MULT": 1
+},
+"WATER": null
+}
 perk_container = NodePath("../Passive Perk Container")
 base_stats = {
 "MAX_HEALTH": 8,

@@ -7,6 +7,9 @@ class_name MELEE_ATTACK
 @export_group("Animation Settings")
 @export var animation_name: String
 
+@export_group("Sound Settings")
+@export var sound_effect: SoundEffect
+
 @export_group("")
 @export var stats: Dictionary ={
 	# RECOIL:

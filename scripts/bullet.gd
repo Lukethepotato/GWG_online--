@@ -94,12 +94,13 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 	
 	imune_UIDs = bullet_UID_imunitys
 	print(bullet_UID_imunitys)
-	update_bullet_scale()
 	# UID set on fire
 	
 	bullet_TEMP_con_ref._on_stats_set()
 	stats_set.emit()
 	
+	update_bullet_scale()
+	play_bullet_animation()
 	if self_imunity_time != -1:
 		set_self_imunity(self_imunity_time)
 		
@@ -117,6 +118,9 @@ func set_self_imunity(self_imunity_time: float):
 	self_imune = true
 	await GameAutoload.create_timer(self_imunity_time)
 	self_imune = false
+	
+func play_bullet_animation():
+	$AnimatedSprite2D.play(OFA_stats["ANIMATION"])
 	
 func roll_back_bullet_sync(time_stamp: float):
 	# Calculate how much time has passed since the bullet was fired

@@ -52,14 +52,17 @@ signal stats_set
 
 
 func _ready() -> void:
-	GameAutoload.new_round.connect(on_new_round)
-	GameAutoload.game_started.connect(on_new_round)
+	GameAutoload.pre_new_round.connect(on_pre_round)
+	GameAutoload.game_started.connect(on_game_started)
 	NetworkAutoload.party_started.connect(on_party_started)
 
 func on_party_started():
 	reset_stats()
 
-func on_new_round(new_map):
+func on_game_started(new_map):
+	reset_stats()
+	
+func on_pre_round():
 	reset_stats()
 	
 func reset_stats():

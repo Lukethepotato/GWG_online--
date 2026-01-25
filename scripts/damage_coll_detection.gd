@@ -224,15 +224,22 @@ func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is
 	var object_UID = col_stats.get("UID")
 	var is_heal = col_stats.get("HEAL")
 	
-	if object_UID == null:
-		object_UID = -1
+	if is_heal == null:
+		is_heal = false
+	
 		
-	var display_effects = false
+	var display_effects = true
 	
 	# only displaying the effect if their health has not been already effected by it
 	# (might have already been perdicted)
-	if parent_ref.UIDS_health_effected.find(col_stats["UID"]) == -1:
-		display_effects = true
+
+	if object_UID != null:
+		if parent_ref.UIDS_health_effected.find(object_UID) == -1:
+			display_effects = true
+		else:
+			display_effects = false
+	else:
+		object_UID = -1
 		
 	health_node.change_health( owner_pid, damage, col_key, is_heal, object_UID, display_effects, !is_prediction)
 	# if this is all just a prediction the actual health wont change because "real_health_change" was set to the opistite
