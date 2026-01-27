@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://cba8enscbxhaw"]
+[gd_scene load_steps=29 format=3 uid="uid://cba8enscbxhaw"]
 
 [ext_resource type="Script" uid="uid://bnimlv6r26ur6" path="res://audio_parent.gd" id="1_nufvj"]
 [ext_resource type="PackedScene" uid="uid://vkrvu71tgl1a" path="res://Scenes/audio_manager.tscn" id="2_4yhf0"]
@@ -25,6 +25,7 @@
 [ext_resource type="Resource" uid="uid://cfw84hd0w77xn" path="res://Resources/sound_effects/Bullet_Damage_Bounce.tres" id="15_r0gpy"]
 [ext_resource type="Resource" uid="uid://be3b3qybmm7i8" path="res://Resources/sound_effects/Knife_Stab.tres" id="16_p8ton"]
 [ext_resource type="Resource" uid="uid://b3dlqcp3845ve" path="res://Resources/sound_effects/Knife_Swing.tres" id="17_jwf7d"]
+[ext_resource type="Resource" uid="uid://onc4gfcoumow" path="res://Resources/sound_effects/Knife_Jab.tres" id="18_jwf7d"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_15dwl"]
 fade_time = 0.0
@@ -100,7 +101,7 @@ SFX_man = NodePath("SFX Man")
 music_man = NodePath("Music Man")
 
 [node name="SFX Man" parent="." instance=ExtResource("2_4yhf0")]
-sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResource("5_mu5r2"), ExtResource("6_bfrub"), ExtResource("7_gmidb"), ExtResource("8_why78"), ExtResource("9_4pvf1"), ExtResource("12_fauqe"), ExtResource("14_enh4n"), ExtResource("10_enh4n"), ExtResource("11_r0gpy"), ExtResource("13_4pvf1"), ExtResource("15_r0gpy"), ExtResource("16_p8ton"), ExtResource("17_jwf7d")])
+sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResource("5_mu5r2"), ExtResource("6_bfrub"), ExtResource("7_gmidb"), ExtResource("8_why78"), ExtResource("9_4pvf1"), ExtResource("12_fauqe"), ExtResource("14_enh4n"), ExtResource("10_enh4n"), ExtResource("11_r0gpy"), ExtResource("13_4pvf1"), ExtResource("15_r0gpy"), ExtResource("16_p8ton"), ExtResource("17_jwf7d"), ExtResource("18_jwf7d")])
 
 [node name="Music Man" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamInteractive_6jeyj")

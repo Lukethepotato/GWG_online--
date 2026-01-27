@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/knife_swing.mp3-3199ce19b99712f1d9e930a8f6d09
 
 [params]
 
-loop=true
+loop=false
 loop_offset=0.0
 bpm=0.0
 beat_count=0

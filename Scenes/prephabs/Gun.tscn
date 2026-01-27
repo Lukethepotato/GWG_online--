@@ -1,4 +1,4 @@
-[gd_scene load_steps=119 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=120 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_onukf"]
@@ -31,6 +31,7 @@
 [ext_resource type="Resource" uid="uid://ctogsfkemnjhn" path="res://Resources/melee_attacks/knife/Knife_Attack_0.tres" id="15_v6vc4"]
 [ext_resource type="Resource" uid="uid://b3dlqcp3845ve" path="res://Resources/sound_effects/Knife_Swing.tres" id="16_8iefi"]
 [ext_resource type="Resource" uid="uid://be3b3qybmm7i8" path="res://Resources/sound_effects/Knife_Stab.tres" id="17_2y1wd"]
+[ext_resource type="Resource" uid="uid://onc4gfcoumow" path="res://Resources/sound_effects/Knife_Jab.tres" id="18_2y1wd"]
 [ext_resource type="Resource" uid="uid://def8xak2a0vqx" path="res://Resources/melee_attacks/knife/Knife_Attack_1.tres" id="23_v6vc4"]
 [ext_resource type="Resource" uid="uid://djxf7rr16t48m" path="res://Resources/melee_attacks/knife/Knife_Attack_2.tres" id="24_kfh63"]
 
@@ -827,7 +828,7 @@ tracks/9/path = NodePath("Gun Module/MELEE")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.199381),
+"times": PackedFloat32Array(0.201169),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [ExtResource("16_8iefi")],
@@ -1122,13 +1123,13 @@ tracks/9/keys = {
 "times": PackedFloat32Array(0.198214, 0.265716, 0.333998),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
-"args": [ExtResource("16_8iefi")],
+"args": [ExtResource("18_2y1wd")],
 "method": &"play_sound_effect"
 }, {
-"args": [ExtResource("16_8iefi")],
+"args": [ExtResource("18_2y1wd")],
 "method": &"play_sound_effect"
 }, {
-"args": [ExtResource("16_8iefi")],
+"args": [ExtResource("18_2y1wd")],
 "method": &"play_sound_effect"
 }]
 }

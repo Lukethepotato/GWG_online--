@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://coec5y70bxtjo" path="res://Sound/sound_effects/melee/knife/knife_swing.mp3" id="4_gvmpl"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a3js2"]
-random_volume_offset_db = 0.1
+playback_mode = 1
 streams_count = 3
 stream_0/stream = ExtResource("2_t2170")
 stream_1/stream = ExtResource("3_hu3bu")
@@ -14,8 +14,8 @@ stream_2/stream = ExtResource("4_gvmpl")
 
 [resource]
 script = ExtResource("1_3o1x6")
-limit = 5
-type = 0
+limit = 10
+type = 21
 sound_effect = SubResource("AudioStreamRandomizer_a3js2")
 audio_bus = 6
 volume = 1.0

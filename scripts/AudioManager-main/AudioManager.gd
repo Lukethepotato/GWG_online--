@@ -43,6 +43,7 @@ func create_2d_audio_at_location(location: Vector2, type: SoundEffect.SOUND_EFFE
 			# Add the pitch offset after randomization
 			new_2D_audio.pitch_scale += pitch_offset
 			
+			new_2D_audio.autoplay = false
 			new_2D_audio.finished.connect(sound_effect.on_audio_finished)
 			new_2D_audio.finished.connect(new_2D_audio.queue_free)
 			new_2D_audio.play()

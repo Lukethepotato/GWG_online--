@@ -2,7 +2,6 @@ class_name SoundEffect
 extends Resource
 
 enum SOUND_EFFECT_TYPE {
-	KNIFE_STAB, KNIFE_SWING,
 	
 	FIRE, AUTOMATIC, CHARGE, RELEASE, RELOAD,
 	
@@ -15,6 +14,8 @@ enum SOUND_EFFECT_TYPE {
 	EXPLOSION,
 	
 	UI_CLICK, UI_SCROLL, UI_QUESTION_CLICK, UI_INPORTANT_CLICK, UI_REVERSE_CLICK,
+	
+	KNIFE_STAB, KNIFE_SWING, KNIFE_JAB
 }
 
 # Add bus enum for dropdown selection

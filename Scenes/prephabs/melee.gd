@@ -180,9 +180,10 @@ func enable_all_hitboxs():
 		hitbox.set_enable(true)
 		#MPLogger.print_info("MELEE_MOD: hitbox enabled")
 		
-func play_sound_effect(sound_effect: SoundEffect.SOUND_EFFECT_TYPE):
-	AudioParent.SFX_man.create_2d_audio_at_location($"../..".global_position, sound_effect)
-
+func play_sound_effect(sound_effect: SoundEffect):
+	AudioParent.SFX_man.create_2d_audio_at_location($"../..".global_position, sound_effect.type)
+	MpLogger.print_info("MELEE_MOD: sfx play")
+	
 func exit_loop():
 	# maybe add delay or sum
 	current_attack_stats.clear()

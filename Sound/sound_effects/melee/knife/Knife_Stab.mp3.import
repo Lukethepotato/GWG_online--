@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/Knife_Stab.mp3-c708b6bae7cb9bff344891000da096
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

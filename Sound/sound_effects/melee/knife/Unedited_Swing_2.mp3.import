@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/Unedited_Swing_2.mp3-30f323fb2a4e9f48d0a36d6c
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

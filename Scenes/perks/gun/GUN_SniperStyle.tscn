@@ -8,10 +8,10 @@ round_start_stat_mod = {
 "CHAMBER_SIZE": -5,
 "FIRE_COOLDOWN": 0.2,
 "FIRE_POINT_NUM": 0,
-"RELOAD_TIME": 0.0,
+"RELOAD_TIME": 0.5,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": -25
+"SPREAD": -30
 }
 OFA_stat_mod = {
 "GUN_NAME": "Sniper",
