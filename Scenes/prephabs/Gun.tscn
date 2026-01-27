@@ -1,4 +1,4 @@
-[gd_scene load_steps=117 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=119 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_onukf"]
@@ -29,6 +29,8 @@
 [ext_resource type="PackedScene" uid="uid://2nigvbkytcy5" path="res://Scenes/prephabs/generic_area_damage_coll.tscn" id="14_p2keb"]
 [ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/COOL_1 fire.tres" id="15_lwck1"]
 [ext_resource type="Resource" uid="uid://ctogsfkemnjhn" path="res://Resources/melee_attacks/knife/Knife_Attack_0.tres" id="15_v6vc4"]
+[ext_resource type="Resource" uid="uid://b3dlqcp3845ve" path="res://Resources/sound_effects/Knife_Swing.tres" id="16_8iefi"]
+[ext_resource type="Resource" uid="uid://be3b3qybmm7i8" path="res://Resources/sound_effects/Knife_Stab.tres" id="17_2y1wd"]
 [ext_resource type="Resource" uid="uid://def8xak2a0vqx" path="res://Resources/melee_attacks/knife/Knife_Attack_1.tres" id="23_v6vc4"]
 [ext_resource type="Resource" uid="uid://djxf7rr16t48m" path="res://Resources/melee_attacks/knife/Knife_Attack_2.tres" id="24_kfh63"]
 
@@ -551,6 +553,62 @@ tracks/8/keys = {
 "values": [SubResource("RectangleShape2D_8mn57")]
 }
 
+[sub_resource type="Animation" id="Animation_2vjb0"]
+resource_name = "RPG_fire"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Animated_gun_sprite:animation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [&"RPG_fire"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Animated_gun_sprite:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.0666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_xok6d"]
+resource_name = "RPG_idle"
+length = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Animated_gun_sprite:animation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [&"RPG_idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Animated_gun_sprite:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+
 [sub_resource type="Animation" id="Animation_auaqj"]
 length = 0.3
 tracks/0/type = "value"
@@ -630,62 +688,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [0, 1, 2, 3]
-}
-
-[sub_resource type="Animation" id="Animation_xok6d"]
-resource_name = "RPG_idle"
-length = 0.0333333
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Animated_gun_sprite:animation")
-tracks/0/interp = 0
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [&"RPG_idle"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Animated_gun_sprite:frame")
-tracks/1/interp = 0
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Animation_2vjb0"]
-resource_name = "RPG_fire"
-length = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Animated_gun_sprite:animation")
-tracks/0/interp = 0
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [&"RPG_fire"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Animated_gun_sprite:frame")
-tracks/1/interp = 0
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.0333333, 0.0666667),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0, 1, 2]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p2keb"]
@@ -817,6 +819,20 @@ tracks/8/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [SubResource("RectangleShape2D_5ngyj")]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Gun Module/MELEE")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.199381),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("16_8iefi")],
+"method": &"play_sound_effect"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_v6vc4"]
@@ -950,6 +966,20 @@ tracks/9/keys = {
 "update": 0,
 "values": [Vector2(4.235, -8.645)]
 }
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Gun Module/MELEE")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.100934),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("17_2y1wd")],
+"method": &"play_sound_effect"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_kfh63"]
 resource_name = "attack_2"
@@ -1081,6 +1111,26 @@ tracks/8/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(15.395, -0.57)]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Gun Module/MELEE")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.198214, 0.265716, 0.333998),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [ExtResource("16_8iefi")],
+"method": &"play_sound_effect"
+}, {
+"args": [ExtResource("16_8iefi")],
+"method": &"play_sound_effect"
+}, {
+"args": [ExtResource("16_8iefi")],
+"method": &"play_sound_effect"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_88vm1"]
@@ -1556,7 +1606,7 @@ z_index = 2
 material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
-animation = &"knife_attack_0"
+animation = &"knife_attack_2"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

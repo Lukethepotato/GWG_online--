@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=4 format=3 uid="uid://be3b3qybmm7i8"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_7vwyb"]
+[ext_resource type="AudioStream" uid="uid://c7t4gsoefeprk" path="res://Sound/sound_effects/melee/knife/Knife_Stab.mp3" id="2_ffdc1"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ud3p7"]
+streams_count = 1
+stream_0/stream = ExtResource("2_ffdc1")
+
+[resource]
+script = ExtResource("1_7vwyb")
+limit = 5
+type = 0
+sound_effect = SubResource("AudioStreamRandomizer_ud3p7")
+audio_bus = 6
+volume = 1.0
+pitch_scale = 1.0
+pitch_randomness = 0.15
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

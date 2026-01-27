@@ -160,7 +160,32 @@ func _on_player_join_sync_stats(_player_stats: Dictionary, _game_stats_dict: Dic
 		game_stats = _game_stats_dict
 		team_key_refrence = _team_key
 		
+		if stats.is_empty():
+			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["PID"])
+			return
+			
+		if steam_stats.is_empty():
+			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["PID"])
+			return
+			
+		if game_stats.is_empty():
+			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["PID"])
+			return
+			
+		if team_key_refrence == -1:
+			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["PID"])
+			return
+			
+		# Jermey whats a better way to do this that still looks nice
+		
+		
 		PersonalAutoload.player_data_synced.emit(_player_stats["PID"])
+
+@rpc("call_remote","any_peer","reliable")
+func resend_player_stats_request(requester_pid: int, requested_pid: int):
+	if stats["PID"] == requested_pid:
+		_on_player_join_sync_stats.rpc_id(requester_pid, stats, game_stats, team_key_refrence, steam_stats)
+	
 	
 #network wide cuz steam stats on multiplayeer syncronizer
 func _set_steam_stats():
