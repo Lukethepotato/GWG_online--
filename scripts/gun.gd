@@ -58,6 +58,11 @@ func set_fire_point_pos():
 func _handling_inputs():
 	if !owner_ref.input_enabled:
 		return
+	
+	if module_refrence.one_for_all_stats["GUN_TYPE"] != module_refrence.TYPES_OF_GUNS.MELEE:
+		if Input.is_action_pressed("punch"):
+			pass
+			# do melee punch
 		
 	match module_refrence.one_for_all_stats["GUN_TYPE"]:
 		module_refrence.TYPES_OF_GUNS.SINGLE_SHOT:

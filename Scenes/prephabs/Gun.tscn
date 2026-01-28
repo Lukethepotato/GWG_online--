@@ -1,4 +1,4 @@
-[gd_scene load_steps=120 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=134 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_onukf"]
@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://bx7b5em0cgkl2" path="res://art/ReloadIcon-Sheet.png" id="11_bhs8a"]
 [ext_resource type="Script" uid="uid://g0gfsb025pyi" path="res://Scenes/prephabs/gun_perk_container.gd" id="11_onukf"]
 [ext_resource type="Script" uid="uid://cu534r154yw2k" path="res://Scenes/prephabs/gun_round_start_stat_setter.gd" id="12_8cgkc"]
+[ext_resource type="Texture2D" uid="uid://b64ag4qhsnr7e" path="res://art/Melee/Punch-Sheet.png" id="13_135s7"]
 [ext_resource type="Script" uid="uid://bamtwnwqb0k6v" path="res://Scenes/prephabs/melee.gd" id="13_bhs8a"]
 [ext_resource type="Script" uid="uid://beqbal10f171m" path="res://scripts/bullet_perk_container.gd" id="14_6clxd"]
 [ext_resource type="PackedScene" uid="uid://2nigvbkytcy5" path="res://Scenes/prephabs/generic_area_damage_coll.tscn" id="14_p2keb"]
@@ -176,6 +177,54 @@ region = Rect2(0, 0, 41, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_6clxd"]
 atlas = ExtResource("4_pilxa")
 region = Rect2(41, 0, 41, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xok6d"]
+atlas = ExtResource("13_135s7")
+region = Rect2(0, 0, 120, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vjb0"]
+atlas = ExtResource("13_135s7")
+region = Rect2(120, 0, 120, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cp5on"]
+atlas = ExtResource("13_135s7")
+region = Rect2(240, 0, 120, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dt63f"]
+atlas = ExtResource("13_135s7")
+region = Rect2(360, 0, 120, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pior8"]
+atlas = ExtResource("13_135s7")
+region = Rect2(480, 0, 120, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjjk6"]
+atlas = ExtResource("13_135s7")
+region = Rect2(600, 0, 120, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewrdv"]
+atlas = ExtResource("13_135s7")
+region = Rect2(720, 0, 120, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4u41"]
+atlas = ExtResource("13_135s7")
+region = Rect2(840, 0, 120, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrg8w"]
+atlas = ExtResource("13_135s7")
+region = Rect2(960, 0, 120, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2ges"]
+atlas = ExtResource("13_135s7")
+region = Rect2(1080, 0, 120, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nh0bu"]
+atlas = ExtResource("13_135s7")
+region = Rect2(1200, 0, 120, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8j7k"]
+atlas = ExtResource("13_135s7")
+region = Rect2(1320, 0, 120, 112)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2yvqa"]
 atlas = ExtResource("6_bhs8a")
@@ -381,6 +430,47 @@ animations = [{
 }],
 "loop": true,
 "name": &"pistol_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xok6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vjb0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cp5on")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dt63f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pior8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjjk6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewrdv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4u41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrg8w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2ges")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nh0bu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8j7k")
+}],
+"loop": true,
+"name": &"punch",
 "speed": 5.0
 }, {
 "frames": [{
@@ -691,6 +781,115 @@ tracks/1/keys = {
 "values": [0, 1, 2, 3]
 }
 
+[sub_resource type="Animation" id="Animation_5lr8h"]
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Animated_gun_sprite:animation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [&"punch"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Animated_gun_sprite:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.1, 0.133333, 0.166667, 0.2, 0.233333, 0.266667, 0.3, 0.333333, 0.366667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Animated_gun_sprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.51, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Gun Module/MELEE/Melee Hitbox (SQUARE)/CollisionShape2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(34.905, -5.51)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Gun Module/MELEE/Melee Hitbox (SQUARE)/CollisionShape2D2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-6.445, -1.25)]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Gun Module/MELEE")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.222902, 0.267681, 0.318974),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"bounce_player"
+}, {
+"args": [],
+"method": &"enable_all_hitboxs"
+}, {
+"args": [],
+"method": &"disable_all_hitboxs"
+}]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Gun Module/MELEE/Melee Hitbox (SQUARE)/CollisionShape2D:shape:size")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.00218242),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(45.525, 31.625)]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Gun Module/MELEE")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.266653),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [null],
+"method": &"play_sound_effect"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p2keb"]
 _data = {
 &"RESET": SubResource("Animation_p2keb"),
@@ -698,6 +897,7 @@ _data = {
 &"RPG_idle": SubResource("Animation_xok6d"),
 &"knife_attack_0": SubResource("Animation_auaqj"),
 &"knife_attack_2": SubResource("Animation_kjliq"),
+&"punch": SubResource("Animation_5lr8h"),
 &"sniper_fire": SubResource("Animation_ja1op")
 }
 
@@ -1607,7 +1807,7 @@ z_index = 2
 material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
-animation = &"knife_attack_2"
+animation = &"punch"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
