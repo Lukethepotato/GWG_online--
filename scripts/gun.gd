@@ -59,9 +59,15 @@ func _handling_inputs():
 	if !owner_ref.input_enabled:
 		return
 	
+	if $"Gun Module/MELEE".in_loop:
+		return
+		
+	if is_reloading:
+		return
+	
 	if module_refrence.one_for_all_stats["GUN_TYPE"] != module_refrence.TYPES_OF_GUNS.MELEE:
 		if Input.is_action_pressed("punch"):
-			pass
+				$"Gun Module/MELEE".attack()
 			# do melee punch
 		
 	match module_refrence.one_for_all_stats["GUN_TYPE"]:
@@ -74,8 +80,7 @@ func _handling_inputs():
 			
 		module_refrence.TYPES_OF_GUNS.MELEE:
 			if Input.is_action_pressed("fire"):
-				if $"Gun Module/MELEE".in_loop == false:
-					$"Gun Module/MELEE".attack()
+				$"Gun Module/MELEE".attack()
 			
 			
 		module_refrence.TYPES_OF_GUNS.LAZER:

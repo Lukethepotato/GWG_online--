@@ -1,4 +1,4 @@
-[gd_scene load_steps=134 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=132 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_onukf"]
@@ -29,12 +29,10 @@
 [ext_resource type="Script" uid="uid://beqbal10f171m" path="res://scripts/bullet_perk_container.gd" id="14_6clxd"]
 [ext_resource type="PackedScene" uid="uid://2nigvbkytcy5" path="res://Scenes/prephabs/generic_area_damage_coll.tscn" id="14_p2keb"]
 [ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/COOL_1 fire.tres" id="15_lwck1"]
-[ext_resource type="Resource" uid="uid://ctogsfkemnjhn" path="res://Resources/melee_attacks/knife/Knife_Attack_0.tres" id="15_v6vc4"]
 [ext_resource type="Resource" uid="uid://b3dlqcp3845ve" path="res://Resources/sound_effects/Knife_Swing.tres" id="16_8iefi"]
 [ext_resource type="Resource" uid="uid://be3b3qybmm7i8" path="res://Resources/sound_effects/Knife_Stab.tres" id="17_2y1wd"]
 [ext_resource type="Resource" uid="uid://onc4gfcoumow" path="res://Resources/sound_effects/Knife_Jab.tres" id="18_2y1wd"]
-[ext_resource type="Resource" uid="uid://def8xak2a0vqx" path="res://Resources/melee_attacks/knife/Knife_Attack_1.tres" id="23_v6vc4"]
-[ext_resource type="Resource" uid="uid://djxf7rr16t48m" path="res://Resources/melee_attacks/knife/Knife_Attack_2.tres" id="24_kfh63"]
+[ext_resource type="Resource" uid="uid://0fed4vn0siu3" path="res://Resources/melee_attacks/Punch.tres" id="32_8iefi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_opcp5"]
 shader = ExtResource("2_onukf")
@@ -754,33 +752,6 @@ tracks/1/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 }
 
-[sub_resource type="Animation" id="Animation_ja1op"]
-length = 0.133333
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Animated_gun_sprite:animation")
-tracks/0/interp = 0
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [&"sniper_fire"]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Animated_gun_sprite:frame")
-tracks/1/interp = 0
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.1),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [0, 1, 2, 3]
-}
-
 [sub_resource type="Animation" id="Animation_5lr8h"]
 length = 0.4
 tracks/0/type = "value"
@@ -885,9 +856,36 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0.266653),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [null],
+"args": [ExtResource("17_2y1wd")],
 "method": &"play_sound_effect"
 }]
+}
+
+[sub_resource type="Animation" id="Animation_ja1op"]
+length = 0.133333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Animated_gun_sprite:animation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [&"sniper_fire"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Animated_gun_sprite:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p2keb"]
@@ -1947,7 +1945,7 @@ base_stats = {
 "WEAPON_SIZE": 1.0
 }
 base_OFA_stats = {
-"COMBO_ARRAY": [ExtResource("15_v6vc4"), ExtResource("23_v6vc4"), ExtResource("24_kfh63")],
+"COMBO_ARRAY": [ExtResource("32_8iefi")],
 "FIRE_POINT_POS": Vector2(17, -1),
 "GUN_NAME": "Pistol",
 "GUN_TYPE": 0,

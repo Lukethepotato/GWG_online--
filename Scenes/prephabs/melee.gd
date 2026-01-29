@@ -80,8 +80,10 @@ func attack():
 		if next_attack_pressed == false && combo_timer.is_stopped() == false:
 			await combo_timer.timeout # this emmited early when input for combo
 	
+	
 	# maybe add delay/cooldown for combo end here
 	# and ability to continue loop
+		
 	exit_loop()
 	
 func _process(delta: float) -> void:
@@ -111,7 +113,7 @@ func combo_input_detection():
 	if next_attack_pressed:
 		return
 	
-	if Input.is_action_pressed("fire"):
+	if Input.is_action_pressed("fire") || (Input.is_action_pressed("punch") && module_ref.one_for_all_stats["GUN_TYPE"] != $"..".TYPES_OF_GUNS.MELEE):
 		if cooldown_timer.is_stopped() && combo_timer.is_stopped() == false:
 			
 			combo_timer.timeout.emit()
@@ -127,7 +129,11 @@ func remote_attack_set_up(attack_stats,anim_name, attack_sound, time_stamp, atta
 func play_anim(anim_name: String, attack_stats: Dictionary, time_stamp: float = -1):
 	var anim_spd = attack_stats["ATTACK_SPEED"]
 	var anim_lib = module_ref.one_for_all_stats["GUN_NAME"]
-	anim_ref.play(anim_lib + "/" + anim_name, -1, anim_spd)
+	if module_ref.one_for_all_stats["GUN_TYPE"] == $"..".TYPES_OF_GUNS.MELEE:
+		anim_ref.play(anim_lib + "/" + anim_name, -1, anim_spd)
+	else:
+		# do it like this for Punch
+		anim_ref.play(anim_name, -1, anim_spd)
 	
 	# If timestamp is provided (not -1), it means this is from a remote player
 	if time_stamp != -1:

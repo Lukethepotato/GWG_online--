@@ -1409,7 +1409,7 @@ base_sencond_hand_stats = {
 "ELECTRICITY": null,
 "EXPLOSION": {
 "DAMAGE": 3,
-"DELAY": 0.3,
+"DELAY": 0.5,
 "DUPLICATIONS": 1,
 "PUSH_BACK": 1.0,
 "SIZE": 1.3

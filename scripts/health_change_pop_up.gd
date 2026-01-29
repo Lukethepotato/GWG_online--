@@ -69,8 +69,7 @@ func set_colors(amount: int, is_heal = false):
 	
 	# setting outline:
 	if is_heal == false:
-		var outline_color = outline_thresholds[GameAutoload.find_threshold_index(amount, GameAutoload.damage_lev_thres)] 
-		text_ref.add_theme_color_override("outline_color", outline_color)
-		
+		var outline_color: Color = outline_thresholds[GameAutoload.find_threshold_index(amount, GameAutoload.damage_lev_thres)] 
+		text_ref.add_theme_color_override("font_outline_color", outline_color)
 	else:
-		text_ref.add_theme_color_override("outline_color", Color.BLACK)
+		text_ref.add_theme_color_override("font_outline_color", Color.BLACK)

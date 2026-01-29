@@ -1,4 +1,4 @@
-res://art/Melee
+res://Resources/melee_attacks
 res://Resources/sound_effects
 res://materials/bullet palletes
 res://scripts/shaders
@@ -12,6 +12,7 @@ res://scripts/perks
 res://scripts/perks/gun
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/Knife Debug build
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_14
+res://art/Melee
 res://Resources/melee_attacks/knife
 res://Shaders
 res://art/tile_sets_and_data
@@ -19,7 +20,6 @@ C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/L
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_12
 res://Resources/tool_tips
 res://Scenes/prephabs/tool_tip_buttons
-res://Resources/cards/explosion
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_10
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_9
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_8
