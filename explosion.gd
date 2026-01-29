@@ -23,6 +23,7 @@ var stats : Dictionary = {
 	"DUPLICATIONS": 1,
 	"DEFENSE": 1.0, # ignore this one only for player sending it
 	"OWNER_PID": -1, # new to this script
+	"UID": -1
 	}
 
 func initilize(owner_PID :int, _explo_stats: Dictionary = {},  _explo_delay: float = -1, time_stamp: float = -1):
@@ -60,6 +61,7 @@ func initilize(owner_PID :int, _explo_stats: Dictionary = {},  _explo_delay: flo
 		
 	stats = explo_stats.duplicate()
 	stats["OWNER_PID"] = owner_PID  # Fixed: was missing =
+	stats["UID"] = GameAutoload.generate_unique_id(time_stamp)
 	
 	if (stats["DAMAGE"] * stats["SIZE"]) >= explo_2_thres:
 		explsion_sets[0].visible = false

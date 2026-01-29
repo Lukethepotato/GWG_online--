@@ -12,6 +12,10 @@ spawn_stat_mod = {
 "SPEED": 0.0,
 "SPEED_CHANGE": 0.0
 }
+OFA_stat_mod = {
+"ANIMATION": "basic",
+"USE?": true
+}
 perk_name = "BULLET_KnifeStyle"
 OFA_type = "GUN_TYPE"
 stackable = false

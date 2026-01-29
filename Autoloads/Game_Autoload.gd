@@ -213,13 +213,20 @@ func get_global_positions(nodes: Array) -> Array[Vector2]:
 	return positions
 	
 
-func generate_unique_id() -> int:
+func generate_unique_id(_time_stamp: float = -1) -> int:
 	#_id_counter += 1
 	#commented this out cuz do it in OBJECT_UID_SETTER
-	
-	var timestamp = Time.get_ticks_msec()
+	var time_stamp
+	if _time_stamp == -1:
+		time_stamp = Time.get_ticks_msec()
+	else:
+		time_stamp = _time_stamp
+		
+	seed(time_stamp)
 	# Combine timestamp with counter
-	return (timestamp * 10000 - randi() % 20) + _id_counter
+	return (time_stamp * 10000 - randi() % 200)
+	
+	seed(randi())
 
 func find_threshold_index(input_value: float, thresholds: Array) -> int:
 	# Handle edge cases

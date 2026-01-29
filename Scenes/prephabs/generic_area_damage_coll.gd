@@ -108,4 +108,6 @@ func destroy_bullet(bullet_UID: int):
 	if bullet == null:
 		return
 	
+	if stats.get("UID") == null:
+		return
 	bullet._destroy_bullet("",  Vector2.ZERO, stats["UID"])

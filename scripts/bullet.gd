@@ -69,7 +69,7 @@ func _ready() -> void:
 	
 	
 # charge amount (from gun) would probally be a parameter here
-func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, self_imunity_time = -1):
+func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, stat_mod = {}, self_imunity_time = -1):
 	# intial stat setting	
 	if stat_overide.is_empty():
 		stats = spawn_stat_getter.get_spawn_base_stats()
@@ -91,6 +91,8 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 		OFA_stats = spawn_stat_getter.get_one_for_all_stats()
 	else:
 		OFA_stats = OFA_overide
+	
+	spawn_stat_getter.add_stats_by_key_search(stats, stat_mod)
 	
 	imune_UIDs = bullet_UID_imunitys
 	print(bullet_UID_imunitys)

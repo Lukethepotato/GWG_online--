@@ -35,17 +35,20 @@ func on_stats_set():
 	pass
 	# play your weapons idle
 
-func initiate_fire(bullet_UID_imunitys: Array[int] = [], fire_point_overide: Vector2 = Vector2.ZERO, deflection_mult: float = 1, self_imunity_time: float =-1):
+func initiate_fire(bullet_UID_imunitys: Array[int] = [], fire_point_overide: Vector2 = Vector2.ZERO, deflection_mult: float = 1, self_imunity_time: float =-1, fire_stat_mod: Dictionary = {}, bullet_stat_mod: Dictionary = {}, play_anim = true):
 	var fire_poses: Array[Vector2]
 	var fire_angles: Array[float]
 	var stat_overides: Array[Dictionary]
 	
-	var fire_point_num = module_ref.stats["FIRE_POINT_NUM"]
+	var fire_stats: Dictionary = module_ref.stats.duplicate(true)
+	$"../../Round Start Stat Getter".add_stats_by_key_search(fire_stats, fire_stat_mod)
+	
+	var fire_point_num = fire_stats["FIRE_POINT_NUM"]
 	fire_poses.resize(fire_point_num)
 	fire_angles.resize(fire_point_num)
 	stat_overides.resize(fire_point_num)
 	
-	for i in range(0, module_ref.stats["FIRE_POINT_NUM"]):
+	for i in range(0, fire_point_num):
 		var fire_pos
 		if fire_point_overide== Vector2.ZERO:
 			fire_pos =$"../../Fire_point".global_position
@@ -82,21 +85,21 @@ func initiate_fire(bullet_UID_imunitys: Array[int] = [], fire_point_overide: Vec
 		fire_angles[i] = fire_angle
 		stat_overides[i] = stat_overide
 		
-	fire.rpc(multiplayer.get_unique_id(), fire_poses, fire_angles, stat_overides, NetworkAutoload.get_network_time(), bullet_UID_imunitys, self_imunity_time)
+	fire.rpc(multiplayer.get_unique_id(), fire_poses, fire_angles, fire_stats, stat_overides, NetworkAutoload.get_network_time(), bullet_UID_imunitys, bullet_stat_mod,self_imunity_time, play_anim)
 		
 @rpc("call_local", "reliable", "any_peer")
-func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float], stat_overides: Array[Dictionary], time_stamp: float, bullet_UID_imunitys:Array[int] = [], self_imunity_time = -1):
+func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float], fire_stats: Dictionary, stat_overides: Array[Dictionary], time_stamp: float, bullet_UID_imunitys:Array[int] = [], bullet_stat_mod: Dictionary = {}, self_imunity_time = -1, play_anim = true):
 	if shooter_PID == $"../..".owner_stats["PID"]:
-		
-		play_fire_anim()
+		if play_anim:
+			play_fire_anim()
 		var fire_sound_effect = module_ref.one_for_all_stats["SFX_SET"]["FIRE"]
 		AudioParent.SFX_man.create_2d_audio_at_location(fire_poses[0], fire_sound_effect.type)
 	
-		var spawn_bullet_speed: float = module_ref.stats["SPAWN_BULLET_SPEED"]
-		var spawn_bullet_damage: int = module_ref.stats["SPAWN_BULLET_DAMAGE"]
+		var spawn_bullet_speed: float = fire_stats["SPAWN_BULLET_SPEED"]
+		var spawn_bullet_damage: int = fire_stats["SPAWN_BULLET_DAMAGE"]
 		# this shit dont work right now
 		
-		for i in range(0, module_ref.stats["FIRE_POINT_NUM"]):
+		for i in range(0, fire_stats["FIRE_POINT_NUM"]):
 			var bullet: Bullet = module_ref.bullet_prephab.instantiate()
 			
 			GameAutoload.game_viewport.add_child(bullet, true)
@@ -106,7 +109,7 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 			bullet.rotation = fire_angles[i]
 			
 			# Initialize bullet first to get its stats
-			bullet.initailize_bullet(shooter_PID, spawn_bullet_speed, spawn_bullet_damage, time_stamp, bullet_UID_imunitys, {}, {}, self_imunity_time)
+			bullet.initailize_bullet(shooter_PID, spawn_bullet_speed, spawn_bullet_damage, time_stamp, bullet_UID_imunitys, {}, {}, bullet_stat_mod, self_imunity_time)
 			bullet.object_UID_set_ref.set_object_UID(time_stamp + i)
 			bullet.set_multiplayer_authority(shooter_PID)
 			

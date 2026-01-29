@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://cb7d2pw4h1hl2"]
+
+[ext_resource type="Script" uid="uid://d306vf3itmnhs" path="res://Scenes/perks/passive/passive_perk_class.gd" id="1_dhn22"]
+
+[node name="PASSIVE_KnifeStyle" type="Node2D"]
+script = ExtResource("1_dhn22")
+round_start_stat_mod = {
+"LIVES": 0,
+"MAX_HEALTH": 0,
+"ROLL_COOLDOWN": 0.0,
+"ROLL_SPEED_MULT": 0.0,
+"SPEED": 35.0,
+"VIEW_RANGE": 0.0
+}
+sencond_hand_stat_mod = {
+"ELECTRICITY": null,
+"EXPLOSION": {
+"DAMAGE": 0,
+"DELAY": 0.0,
+"DUPLICATIONS": 0,
+"PUSH_BACK": 0.0,
+"SIZE": 0.0
+},
+"FIRE": null,
+"HEALING": {
+"MULT": 0
+},
+"WATER": null
+}
+perk_name = "PASSIVE_KnifeStyle"
+OFA_type = "GUN_TYPE"
