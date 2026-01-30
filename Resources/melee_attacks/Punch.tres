@@ -6,12 +6,12 @@
 script = ExtResource("1_7o43v")
 animation_name = "punch"
 stats = {
-"ATTACK_SPEED": 0.35,
+"ATTACK_SPEED": 0.3,
 "BOUNCE_LENGTH": 0.65,
 "BOUNCE_POWER": 250.0,
-"DAMAGE": 5,
-"PUSH_BACK": 100.0,
-"PUSH_BACK_LENGTH": 0.5,
+"DAMAGE": 3,
+"PUSH_BACK": 200.0,
+"PUSH_BACK_LENGTH": 0.75,
 "RECOIL_LENGTH": 0.15,
 "RECOIL_POWER": 50.0,
 "REFLECT_POWER": 0,

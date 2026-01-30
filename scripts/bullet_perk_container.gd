@@ -43,11 +43,11 @@ func transfer_perks(bullet: Bullet):
 			bullet_TEMP_con.add_child(new_perk)
 	#perks_transferd.emit()
 		
-func get_bullet_stats() -> Dictionary:
+func get_bullet_stats(bullet_stat_mod: Dictionary) -> Dictionary:
 	var nothing_bullet: Bullet = load("res://Scenes/prephabs/nothing_bullet.tscn").instantiate()
 	transfer_perks(nothing_bullet)
 	
-	nothing_bullet.initailize_bullet($"..".owner_stats["PID"], $"../Gun Module".stats["SPAWN_BULLET_SPEED"], $"../Gun Module".stats["SPAWN_BULLET_DAMAGE"])
+	nothing_bullet.initailize_bullet($"..".owner_stats["PID"], -1, [], {}, {}, bullet_stat_mod)
 	var return_stats = nothing_bullet.stats
 	nothing_bullet.call_deferred("queue_free")
 	

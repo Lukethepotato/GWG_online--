@@ -20,7 +20,7 @@ round_start_stat_mod = {
 "RELOAD_TIME": 0.0,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": -25,
+"SPREAD": -45,
 "WEAPON_SIZE": 0.0
 }
 OFA_stat_mod = {

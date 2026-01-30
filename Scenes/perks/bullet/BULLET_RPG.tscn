@@ -7,7 +7,7 @@
 script = ExtResource("1_2riqg")
 explo_prephab = ExtResource("2_ki5b5")
 spawn_stat_mod = {
-"DAMAGE": 2,
+"DAMAGE": 0,
 "MAX_BOUNCES": 0,
 "PUSH_BACK": 0.0,
 "SPEED": -10.0,

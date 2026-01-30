@@ -51,6 +51,7 @@ var last_collision_point: Vector2 = Vector2.ZERO  # Store collision point
 
 var imune_UIDs: Array[int] # collisions from objects that input theses UIDs wont destroy the bullet when requestedw
 var self_imune = false # cant damage owner when true
+var break_queued = false
 
 @onready var raycast: RayCast2D = $RayCast2D
 signal perks_transfered
@@ -69,7 +70,7 @@ func _ready() -> void:
 	
 	
 # charge amount (from gun) would probally be a parameter here
-func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, stat_mod = {}, self_imunity_time = -1):
+func initailize_bullet(PID: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, stat_mod = {}, self_imunity_time = -1):
 	# intial stat setting	
 	if stat_overide.is_empty():
 		stats = spawn_stat_getter.get_spawn_base_stats()
@@ -79,8 +80,6 @@ func initailize_bullet(PID: int, speed_set: float, damage_set: int, time_stamp: 
 		stats["OWNER_PID"] = PID
 		stats["LIFE_TIME"] = 0.0
 		
-		stats["SPEED"] += speed_set
-		stats["DAMAGE"] += damage_set 
 		stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
 		
 	else:
@@ -263,6 +262,12 @@ func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO, pers
 	if can_destroy == false:
 		return
 		
+	if break_queued:
+		return
+	
+	break_queued = true
+	
+	MpLogger.print_info("BULLET: bullet: " + str(stats["UID"])+ " break emmit")
 	bullet_break.emit()
 	damage_boost_fx_ref.remove_particles_gracefully(3)		
 	await get_tree().process_frame
@@ -345,7 +350,8 @@ func spawn_bounce_dupes(base_direction: Vector2):
 		# Neccary inintalizeing
 		bullet_TEMP_con_ref.transfer_bullet_perks(dupe_bullet)
 		
-		dupe_bullet.initailize_bullet(stats["OWNER_PID"], -bouce_dupe_speed_reduce, 0, -1, [], stats.duplicate(true), OFA_stats.duplicate(true))
+		var dupe_stat_mod = {}
+		dupe_bullet.initailize_bullet(stats["OWNER_PID"], -1, [], stats.duplicate(true), OFA_stats.duplicate(true), dupe_stat_mod)
 		dupe_bullet.object_UID_set_ref.set_object_UID(stats["UID"] + index +1)
 		dupe_bullet.set_multiplayer_authority(stats["OWNER_PID"])
 		

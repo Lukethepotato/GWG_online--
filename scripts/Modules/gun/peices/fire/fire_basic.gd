@@ -61,7 +61,7 @@ func initiate_fire(bullet_UID_imunitys: Array[int] = [], fire_point_overide: Vec
 		var spread_offset = get_random_spread(randi())
 		fire_angle += spread_offset
 		
-		var predicted_stats = $"../../Bullet Perk Container".get_bullet_stats()
+		var predicted_stats = $"../../Bullet Perk Container".get_bullet_stats(bullet_stat_mod)
 		
 		var raycast_result = check_raycast_for_player(fire_angle, fire_pos, gun_parent.owner_stats["PID"])
 		if raycast_result["hit"] == false:
@@ -94,9 +94,6 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 			play_fire_anim()
 		var fire_sound_effect = module_ref.one_for_all_stats["SFX_SET"]["FIRE"]
 		AudioParent.SFX_man.create_2d_audio_at_location(fire_poses[0], fire_sound_effect.type)
-	
-		var spawn_bullet_speed: float = fire_stats["SPAWN_BULLET_SPEED"]
-		var spawn_bullet_damage: int = fire_stats["SPAWN_BULLET_DAMAGE"]
 		# this shit dont work right now
 		
 		for i in range(0, fire_stats["FIRE_POINT_NUM"]):
@@ -109,7 +106,7 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 			bullet.rotation = fire_angles[i]
 			
 			# Initialize bullet first to get its stats
-			bullet.initailize_bullet(shooter_PID, spawn_bullet_speed, spawn_bullet_damage, time_stamp, bullet_UID_imunitys, {}, {}, bullet_stat_mod, self_imunity_time)
+			bullet.initailize_bullet(shooter_PID, time_stamp, bullet_UID_imunitys, {}, {}, bullet_stat_mod, self_imunity_time)
 			bullet.object_UID_set_ref.set_object_UID(time_stamp + i)
 			bullet.set_multiplayer_authority(shooter_PID)
 			
