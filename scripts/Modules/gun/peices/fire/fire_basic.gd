@@ -98,16 +98,16 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 		
 		for i in range(0, fire_stats["FIRE_POINT_NUM"]):
 			var bullet: Bullet = module_ref.bullet_prephab.instantiate()
+			var UID_set = time_stamp + i
 			
 			GameAutoload.game_viewport.add_child(bullet, true)
 			bullet_perk_container.transfer_perks(bullet)
 			
 			bullet.global_position = fire_poses[i]
 			bullet.rotation = fire_angles[i]
-			
+
 			# Initialize bullet first to get its stats
-			bullet.initailize_bullet(shooter_PID, time_stamp, bullet_UID_imunitys, {}, {}, bullet_stat_mod, self_imunity_time)
-			bullet.object_UID_set_ref.set_object_UID(time_stamp + i)
+			bullet.initailize_bullet(shooter_PID, UID_set, time_stamp, bullet_UID_imunitys, {}, {}, bullet_stat_mod, self_imunity_time)
 			bullet.set_multiplayer_authority(shooter_PID)
 			
 			if stat_overides[i].is_empty() == false:

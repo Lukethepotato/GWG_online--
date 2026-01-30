@@ -35,8 +35,9 @@ func transfer_perks(bullet: Bullet):
 		# CHECKING FOR PERKS THAT TAKE UP SAME OFA TYPE TO REMOVE_
 		for _perk: BULLET_PERK in bullet_TEMP_con.get_children():
 			if _perk.OFA_type == new_OFA_type && _perk.OFA_type != "":
-				#MPLogger.print_info("BULLET_P_CON: found perk of same OFA type queing orginal")
-				_perk.queue_free()
+				MPLogger.print_info("BULLET_P_CON: found perk of same OFA type queing orginal, perk name: " + _perk.name)
+				
+				_perk.free()
 				
 		if new_perk != null:
 			new_perk.initilize_perk($"..".owner_stats["PID"],bullet)
@@ -47,7 +48,7 @@ func get_bullet_stats(bullet_stat_mod: Dictionary) -> Dictionary:
 	var nothing_bullet: Bullet = load("res://Scenes/prephabs/nothing_bullet.tscn").instantiate()
 	transfer_perks(nothing_bullet)
 	
-	nothing_bullet.initailize_bullet($"..".owner_stats["PID"], -1, [], {}, {}, bullet_stat_mod)
+	nothing_bullet.initailize_bullet($"..".owner_stats["PID"], randi(), -1, [], {}, {}, bullet_stat_mod)
 	var return_stats = nothing_bullet.stats
 	nothing_bullet.call_deferred("queue_free")
 	

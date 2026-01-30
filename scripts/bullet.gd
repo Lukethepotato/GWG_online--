@@ -70,14 +70,17 @@ func _ready() -> void:
 	
 	
 # charge amount (from gun) would probally be a parameter here
-func initailize_bullet(PID: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, stat_mod = {}, self_imunity_time = -1):
+func initailize_bullet(PID: int, UID_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, stat_mod = {}, self_imunity_time = -1):
 	# intial stat setting	
+	MpLogger.print_info("BULLET: inilize starting")
 	if stat_overide.is_empty():
 		stats = spawn_stat_getter.get_spawn_base_stats()
+		MpLogger.print_info(str(stats))
 		OFA_stats = spawn_stat_getter.get_one_for_all_stats()
 		
 		
 		stats["OWNER_PID"] = PID
+		stats["UID"] = UID_set
 		stats["LIFE_TIME"] = 0.0
 		
 		stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
@@ -105,7 +108,6 @@ func initailize_bullet(PID: int, time_stamp: float = -1, bullet_UID_imunitys: Ar
 	if self_imunity_time != -1:
 		set_self_imunity(self_imunity_time)
 		
-	await GameAutoload.game_tree_node.get_tree().process_frame
 	if debug_overide_dam_0:
 		stats["DAMAGE"] = 0
 	
@@ -351,7 +353,7 @@ func spawn_bounce_dupes(base_direction: Vector2):
 		bullet_TEMP_con_ref.transfer_bullet_perks(dupe_bullet)
 		
 		var dupe_stat_mod = {}
-		dupe_bullet.initailize_bullet(stats["OWNER_PID"], -1, [], stats.duplicate(true), OFA_stats.duplicate(true), dupe_stat_mod)
+		dupe_bullet.initailize_bullet(stats["OWNER_PID"], stats["UID"], -1, [], stats.duplicate(true), OFA_stats.duplicate(true), dupe_stat_mod)
 		dupe_bullet.object_UID_set_ref.set_object_UID(stats["UID"] + index +1)
 		dupe_bullet.set_multiplayer_authority(stats["OWNER_PID"])
 		
