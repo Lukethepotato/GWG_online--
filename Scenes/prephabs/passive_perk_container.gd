@@ -20,7 +20,7 @@ func add_perk( _perk: PackedScene):
 
 	for perk: PASSIVE_PERK in get_children():
 		if perk.OFA_type == new_OFA_type:
-			perk.queue_free()
+			perk.free()
 	
 	if new_perk != null:
 		new_perk.initilize_perk($"..".stats["PID"],$"..")		
