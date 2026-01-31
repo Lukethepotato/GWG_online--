@@ -96,6 +96,7 @@ func _calculate_fall_danger(player_pos: Vector2) -> float:
 	# Apply curve to make change faster when close
 	normalized_danger = pow(normalized_danger, danger_curve_power)
 	
+	$warning.material.set_shader_parameter("mask_center", player_pos)
 	return normalized_danger
 
 func _set_transparency(target_alpha: float) -> void:
