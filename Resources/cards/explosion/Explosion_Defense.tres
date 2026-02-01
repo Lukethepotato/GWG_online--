@@ -22,7 +22,7 @@ negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
 "Explosion Defense": "+3"
 }])
-general_desc = "Take less damage from explosions at the cost of your max health."
+general_desc = "Take less damage from explosions."
 bullet_perks = Array[PackedScene]([])
 gun_perks = Array[PackedScene]([])
 passive_perks = Array[PackedScene]([ExtResource("2_uad8u")])

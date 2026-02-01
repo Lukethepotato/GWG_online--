@@ -8,7 +8,7 @@ animation_name = "attack_2"
 stats = {
 "ATTACK_SPEED": 0.3,
 "BOUNCE_LENGTH": 0.65,
-"BOUNCE_POWER": 300.0,
+"BOUNCE_POWER": 265.0,
 "DAMAGE": 1,
 "PUSH_BACK": 300.0,
 "PUSH_BACK_LENGTH": 0.5,

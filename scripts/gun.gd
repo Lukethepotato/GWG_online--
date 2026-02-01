@@ -66,7 +66,7 @@ func _handling_inputs():
 		return
 	
 	if module_refrence.one_for_all_stats["GUN_TYPE"] != module_refrence.TYPES_OF_GUNS.MELEE:
-		if Input.is_action_pressed("punch"):
+		if Input.is_action_pressed("alt fire"):
 				$"Gun Module/MELEE".attack()
 			# do melee punch
 		

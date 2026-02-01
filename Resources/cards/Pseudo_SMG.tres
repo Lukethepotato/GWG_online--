@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://coikvymrv0fl4"]
+
+[ext_resource type="PackedScene" uid="uid://bij1cmq7nrkd" path="res://Scenes/perks/bullet/BULLET_PseudoSMG.tscn" id="1_21aur"]
+[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="2_p1rf3"]
+[ext_resource type="PackedScene" uid="uid://idu5qnsxn81d" path="res://Scenes/perks/gun/GUN_PseudoSMG.tscn" id="3_02njk"]
+[ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="4_v6obx"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("4_v6obx")
+card_name = "Pseudo SMG"
+card_art = ExtResource("2_p1rf3")
+card_type = "PASSIVE"
+internal_rarity = 1.0
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
+negitive_stats = Array[String](["Reload Time"])
+stat_mods = Array[Dictionary]([{
+"Chamber Size": "",
+"Fire Cooldown": "- .2 secs",
+"Fire Points": "",
+"Reload Time": "+ .1",
+"Spread": ""
+}])
+general_desc = "Makes your weapon shoot faster but a little bit more reload time."
+bullet_perks = Array[PackedScene]([ExtResource("1_21aur")])
+gun_perks = Array[PackedScene]([ExtResource("3_02njk")])
+passive_perks = Array[PackedScene]([])

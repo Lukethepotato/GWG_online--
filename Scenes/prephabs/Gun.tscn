@@ -1715,9 +1715,16 @@ properties/2/replication_mode = 2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m077v"]
 shader = ExtResource("9_qeocn")
-shader_parameter/index_offset = 1
-shader_parameter/colors = PackedColorArray(1, 1, 1, 1)
-shader_parameter/array_max = 1
+shader_parameter/original_0 = Color(0, 0, 0, 1)
+shader_parameter/original_1 = Color(0, 0, 0, 1)
+shader_parameter/original_2 = Color(0, 0, 0, 1)
+shader_parameter/original_3 = Color(0, 0, 0, 1)
+shader_parameter/original_4 = Color(0, 0, 0, 1)
+shader_parameter/replace_0 = Color(1, 1, 1, 1)
+shader_parameter/replace_1 = Color(0, 0, 0, 1)
+shader_parameter/replace_2 = Color(0, 0, 0, 1)
+shader_parameter/replace_3 = Color(0, 0, 0, 1)
+shader_parameter/replace_4 = Color(0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jcn51"]
 atlas = ExtResource("11_bhs8a")
@@ -1959,6 +1966,7 @@ base_OFA_stats = {
 }
 min_overides = {
 "CHAMBER_SIZE": 1,
+"FIRE_COOLDOWN": 0.001,
 "FIRE_POINT_NUM": 1
 }
 

@@ -1,27 +1,29 @@
 shader_type canvas_item;
 
-uniform int index_offset;
-uniform vec4 colors[11]: source_color;
-uniform int array_max = 11;
+uniform vec4 original_0: source_color;
+uniform vec4 original_1: source_color;
+uniform vec4 original_2: source_color;
+uniform vec4 original_3: source_color;
+uniform vec4 original_4: source_color;
+uniform vec4 replace_0: source_color;
+uniform vec4 replace_1: source_color;
+uniform vec4 replace_2: source_color;
+uniform vec4 replace_3: source_color;
+uniform vec4 replace_4: source_color;
 
+const float precision = 0.1;
 
-// 	Swap out the following return_index() funcs to change index shift behavior.
-
-//   LOOPING -- Out-of-range indices are looped around to the other side of the array.
-//   Useful for flashing effects. If using negative offset values, start at -15.
-int return_index(float raw) { return (int(round(raw * 10.0)) + index_offset) % array_max; }
-
-//   CLAMPING -- Out-of-range indices are clamped to the edges of the array.
-//   Useful for fading effects.
-// int return_index(float raw) { return min(array_max-1, max(0, (int(round(raw * 10.0)) + index_offset))); }
-
-//   NONE -- Disable index shifting.
-//   You can also comment out the index_offset and array_max declarations.
-// int return_index(float raw) { return int(round(raw * 10.0)) }
-
+vec4 swap_color(vec4 color){
+	vec4 original_colors[5] = vec4[5](original_0, original_1, original_2, original_3, original_4);
+	vec4 replace_colors[5] = vec4[5](replace_0, replace_1, replace_2, replace_3, replace_4);
+	for (int i = 0; i < 5; i++) {
+		if (distance(color, original_colors[i]) <= precision){
+			return replace_colors[i];
+		}
+	}
+	return color;
+}
 
 void fragment() {
-	float alpha = COLOR.a;
-	COLOR = colors[return_index(COLOR.r)]; // Red 25 == COLOR.r .1 == colors[1]
-	COLOR.a *= alpha;
+	COLOR = swap_color(texture(TEXTURE, UV));
 }

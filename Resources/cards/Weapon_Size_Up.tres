@@ -7,7 +7,7 @@
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_6fvqq")
-card_name = "Weapon_Size_Up"
+card_name = "Weapon Size Up"
 card_art = ExtResource("1_0vdq0")
 card_type = "Passive"
 internal_rarity = 1.0

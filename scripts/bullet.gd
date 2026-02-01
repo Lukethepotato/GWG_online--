@@ -85,6 +85,8 @@ func initailize_bullet(PID: int, UID_set: int, time_stamp: float = -1, bullet_UI
 		
 		stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
 		
+		spawn_stat_getter.add_stats_by_key_search(stats, stat_mod)
+		
 	else:
 		stats = stat_overide
 		
@@ -94,7 +96,6 @@ func initailize_bullet(PID: int, UID_set: int, time_stamp: float = -1, bullet_UI
 	else:
 		OFA_stats = OFA_overide
 	
-	spawn_stat_getter.add_stats_by_key_search(stats, stat_mod)
 	
 	imune_UIDs = bullet_UID_imunitys
 	print(bullet_UID_imunitys)

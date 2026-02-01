@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://bi40m2oh5v0jn" path="res://art/LifeIdle.png" id="1_hhgo3"]
 [ext_resource type="Texture2D" uid="uid://cdl03tedenfph" path="res://art/LifeDie-Sheet.png" id="3_udd1h"]
 
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_q30t1"]
 atlas = ExtResource("3_udd1h")
 region = Rect2(847, 0, 121, 77)
@@ -139,9 +138,7 @@ animations = [{
 
 [node name="health_sprite" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_jgk4d")
-animation = &"health_loss"
-frame = 7
-frame_progress = 1.0
+animation = &"Idle"
 offset = Vector2(1.24, -0.705)
 
 [node name="Area2D" type="Area2D" parent="." groups=["BULLET"]]

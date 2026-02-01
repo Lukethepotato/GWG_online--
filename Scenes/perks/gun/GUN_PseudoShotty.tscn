@@ -1,9 +1,9 @@
 [gd_scene load_steps=2 format=3 uid="uid://cp01fl8ggegv5"]
 
-[ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_a7ocl"]
+[ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_gaqyp"]
 
-[node name="GUN_SutoShotty" type="Node2D"]
-script = ExtResource("1_a7ocl")
+[node name="GUN_PseudoShotty" type="Node2D"]
+script = ExtResource("1_gaqyp")
 round_start_stat_mod = {
 "CHAMBER_SIZE": -2,
 "FIRE_COOLDOWN": 0.35,
@@ -34,4 +34,4 @@ OFA_stat_mod = {
 },
 "USE?": false
 }
-perk_name = "GUN_SutoShotty"
+perk_name = "GUN_PseudoShotty"

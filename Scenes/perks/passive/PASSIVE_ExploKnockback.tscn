@@ -1,9 +1,9 @@
 [gd_scene load_steps=2 format=3 uid="uid://crpofbj5hg17e"]
 
-[ext_resource type="Script" uid="uid://d306vf3itmnhs" path="res://Scenes/perks/passive/passive_perk_class.gd" id="1_x5kdu"]
+[ext_resource type="Script" uid="uid://d306vf3itmnhs" path="res://Scenes/perks/passive/passive_perk_class.gd" id="1_4lee2"]
 
-[node name="PASSIVE_ExploPush" type="Node2D"]
-script = ExtResource("1_x5kdu")
+[node name="PASSIVE_ExploKnockback" type="Node2D"]
+script = ExtResource("1_4lee2")
 sencond_hand_stat_mod = {
 "ELECTRICITY": null,
 "EXPLOSION": {
@@ -19,4 +19,4 @@ sencond_hand_stat_mod = {
 },
 "WATER": null
 }
-perk_name = "PASSIVE_ExploDefense"
+perk_name = "PASSIVE_ExploKnockback"
