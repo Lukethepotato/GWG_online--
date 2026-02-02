@@ -222,11 +222,14 @@ func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is
 		
 	var damage = col_stats.get("DAMAGE")
 	var object_UID = col_stats.get("UID")
-	var is_heal = col_stats.get("HEAL")
+	var heal_type = col_stats.get("HEAL_TYPE")
+	var temp_heal_length = col_stats.get("TEMP_HEAL_LENGTH")
 	
-	if is_heal == null:
-		is_heal = false
+	if heal_type == null:
+		heal_type = health_node.HealType.NONE
 	
+	if temp_heal_length == null:
+		temp_heal_length = -1
 		
 	var display_effects = true
 	
@@ -241,6 +244,6 @@ func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is
 	else:
 		object_UID = -1
 		
-	health_node.change_health( owner_pid, damage, col_key, is_heal, object_UID, display_effects, !is_prediction)
+	health_node.change_health( owner_pid, damage, col_key, heal_type, temp_heal_length,  object_UID, display_effects, !is_prediction)
 	# if this is all just a prediction the actual health wont change because "real_health_change" was set to the opistite
 	# of true (is_prediction)

@@ -3,8 +3,9 @@ extends Node
 var governed_player: PLAYER
 
 signal your_player_shot(damage: int, position: Vector2)
-signal your_player_damaged(damage: int, old_health: int, new_health: int)
+signal your_player_damaged(damage: int, old_health: int, new_health: int, old_temp_health: int, new_temp_health: int)
 signal your_player_healed(heal: int, old_health: int, new_health: int)
+signal your_player_temp_healed(heal: int, old_temp_health: int, new_temp_health:int)
 signal your_player_really_died()
 signal you_shot_player(victim_PID: int, damage: int,speed: int, position: Vector2)
 signal your_player_spawned()

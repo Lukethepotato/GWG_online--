@@ -53,10 +53,6 @@ region = Rect2(0, 0, 121, 77)
 atlas = ExtResource("2_xddhn")
 region = Rect2(0, 0, 121, 77)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_t061s"]
-atlas = ExtResource("2_xddhn")
-region = Rect2(121, 0, 121, 77)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_s16ya"]
 atlas = ExtResource("2_xddhn")
 region = Rect2(242, 0, 121, 77)
@@ -68,6 +64,10 @@ region = Rect2(363, 0, 121, 77)
 [sub_resource type="AtlasTexture" id="AtlasTexture_4cviy"]
 atlas = ExtResource("2_xddhn")
 region = Rect2(484, 0, 121, 77)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t061s"]
+atlas = ExtResource("2_xddhn")
+region = Rect2(121, 0, 121, 77)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3g37v"]
 atlas = ExtResource("2_xddhn")
@@ -125,9 +125,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_8yy2e")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_t061s")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_s16ya")
 }, {
 "duration": 1.0,
@@ -135,6 +132,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4cviy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t061s")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3g37v")
@@ -153,7 +153,9 @@ animations = [{
 [node name="health_sprite" type="AnimatedSprite2D"]
 material = SubResource("ShaderMaterial_xm2nv")
 sprite_frames = SubResource("SpriteFrames_jgk4d")
-animation = &"Idle"
+animation = &"health_loss"
+frame = 7
+frame_progress = 1.0
 offset = Vector2(1.24, -0.705)
 
 [node name="Area2D" type="Area2D" parent="." groups=["BULLET"]]

@@ -28,6 +28,7 @@ class_name PLAYER
 #stat getter gets the values to SET to on round start
 var stats: Dictionary = {
 	"PID" : 0,
+	"TEMP_HEALTH": 0,
 	"HEALTH": 8.0, #changed from health node #eventually when make vampire bullets need make half hearts and round to .5
 	"SPEED": 300, #current speed applied to player
 	"LIVES": 1,
@@ -290,7 +291,7 @@ func _im_shot_request(victim_stats: Dictionary,bullet_stats: Dictionary, bullet_
 func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
 	if stats["PID"] == victim_PID:
 		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: "+ name + " was shot", true)
-		health_node.change_health(  bullet_stats["OWNER_PID"],  bullet_stats["DAMAGE"], "BULLET", false, bullet_stats["UID"])
+		health_node.change_health(  bullet_stats["OWNER_PID"],  bullet_stats["DAMAGE"], "BULLET",  Health.HealType.NONE, -1 , bullet_stats["UID"])
 		
 		GameAutoload.player_shot.emit(stats["PID"], bullet_stats["OWNER_PID"],bullet_stats["DAMAGE"], bullet_stats["SPEED"], bullet_pos)
 		if victim_PID == multiplayer.get_unique_id():
@@ -622,6 +623,7 @@ func reset_stats():
 	stats = $"round start stat getter".get_round_start_stats()
 	stats["LIVES"] = stats["MAX_LIVES"]
 	stats["HEALTH"] = stats["MAX_HEALTH"]
+	stats["TEMP_HEALTH"] = 0
 	stats["DEAD"] = false
 	#$"follow target".mouse_follow_max_distance = stats["VEIW_RANGE"]
 	
@@ -680,11 +682,11 @@ func remove_player(remove_PID: int):
 @rpc("call_local","reliable", "any_peer")
 func _on_debug_1_pressed(PID: int):
 	if PID == stats["PID"]:
-		health_node.change_health(stats["PID"], 100)
+		#health_node.change_health(stats["PID"], 100)
 		#var explo = preload("res://Scenes/prephabs/explosion_container.tscn").instantiate()
 		#GameAutoload.game_viewport.add_child(explo)
 		#explo.global_position = global_position
 		#explo.initilize(-1, second_hand_stats["EXPLOSION"], stats["PID"])
 		
-		#health_node.change_health(PID, PID, 1, true, -1)
+		health_node.change_health(PID, 2, "", Health.HealType.BASIC)
 		#put negitive one cuz not changed by an object

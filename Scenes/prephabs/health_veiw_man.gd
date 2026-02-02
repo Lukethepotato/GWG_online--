@@ -14,7 +14,7 @@ func _ready() -> void:
 	PersonalAutoload.your_player_healed.connect(_on_healed)
 	PersonalAutoload.your_player_really_died.connect(_on_died)
 
-func _on_damaged(damage, old_health, new_health):
+func _on_damaged(damage, old_health, new_health, old_temp_health, new_temp_health):
 	health_change_queue.append({"type": "damage", "damage": damage, "old": old_health, "new": new_health})
 	_process_queue()
 

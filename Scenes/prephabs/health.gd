@@ -31,10 +31,18 @@ class_name Health
 @export var object_is_player: bool = false
 @export var self_dam_ignore_sources: Array[String] #sources of damage to igore if come from self
 
+enum HealType {
+	NONE,
+	BASIC,
+	TEMP,	
+}
+
 var object_id = -1
 var can_damage: bool
 
 signal object_died
+
+
 
 # meant to be called from rpc functions so network wide
 func _ready() -> void:
@@ -50,7 +58,7 @@ func _ready() -> void:
 	GameAutoload.last_player_died.connect(on_round_end_initiated)
 	GameAutoload.game_state_changed.connect(on_game_state_change)
 	
-func change_health(persecutor_PID: int, damage: int, source: String = "", heal: bool = false, object_UID: int = -1, display_effects = true, real_health_change = true):
+func change_health(persecutor_PID: int, damage: int, source: String = "", heal_type: HealType = HealType.NONE, temp_heal_length = -1,  object_UID: int = -1, display_effects = true, real_health_change = true):
 	#MPLogger.print_info("HEALTH: on player "+ str(PID) +" determined as victim (" + str(object_id) + ") with damage: " + str(damage))
 		
 		var dead_stat = parent.stats.get("DEAD")
@@ -60,12 +68,12 @@ func change_health(persecutor_PID: int, damage: int, source: String = "", heal: 
 				return
 		
 		if display_effects:
-			_display_effects(damage,heal)
+			_display_effects(damage, heal_type)
 			
 		if real_health_change == false:
 			return
 		
-		if heal == false:
+		if heal_type == HealType.NONE:
 			
 			if (parent.stats["HEALTH"] - damage) <= 0: 
 				_on_death(persecutor_PID,damage)
@@ -77,8 +85,12 @@ func change_health(persecutor_PID: int, damage: int, source: String = "", heal: 
 			
 		else:
 			#called damage but really is heal amount
-			_count_stats(persecutor_PID, "HEAL", damage)	
-			inflict_heal(persecutor_PID,damage)
+			match heal_type:
+				HealType.BASIC:
+					_count_stats(persecutor_PID, "HEAL", damage)	
+					inflict_heal(persecutor_PID,damage)
+				HealType.TEMP:
+					inflict_temp_heal(persecutor_PID, damage, temp_heal_length)
 		
 		if object_is_player:
 			#put -1 when health effected by non object
@@ -87,14 +99,15 @@ func change_health(persecutor_PID: int, damage: int, source: String = "", heal: 
 				parent.UIDS_health_effected.append(object_UID)
 
 
-func _display_effects(damage: int, heal = false):
+func _display_effects(damage: int, heal_type: HealType = HealType.NONE):
 	if display_pop_ups:
-		_pop_up_display(damage, heal)
+		_pop_up_display(damage, heal_type)
 	
-	if heal == false:
-		_damage_shader(damage)
-	else:
-		_heal_shader(damage)
+	match heal_type:
+		HealType.NONE:
+			_damage_shader(damage)
+		HealType.BASIC:
+			_heal_shader(damage)
 	
 		
 # returns damage after defense subracted and plays sheild animation if done	
@@ -114,39 +127,81 @@ func defense_acounting(pre_damage: int, source: String) -> int:
 		post_dam -= defense
 	return post_dam
 		
-func inflict_damage( persecutor_PID: int, source: String, damage: int):
+func inflict_damage( persecutor_PID: int, source: String, damage: int, play_effects = true):
 	if !can_damage:
 		return
 	if object_id == persecutor_PID:
 		if self_dam_ignore_sources.has(source):
 			return
+	
+	var old_health = parent.stats["HEALTH"]
+	var old_temp_health = parent.stats["TEMP_HEALTH"]
+	
+	# actual damage acounting
+	parent.stats["TEMP_HEALTH"] -= damage
+	if parent.stats["TEMP_HEALTH"] < 0:
+		parent.stats["HEALTH"] += parent.stats["TEMP_HEALTH"] # cuz temp health is negitive in this case works out
+		parent.stats["TEMP_HEALTH"] = 0
 		
+	var new_health = parent.stats["HEALTH"]
+	var new_temp_health = parent.stats["TEMP_HEALTH"]
+	
 	if object_is_player:
-	
-		GameAutoload.player_damaged.emit(object_id, damage)
 		
-		if object_id == multiplayer.get_unique_id():
-			var old_health = parent.stats["HEALTH"]
-			var new_health = parent.stats["HEALTH"] - damage
-			PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health)
-			AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.DAMAGED)
-	
-	parent.stats["HEALTH"] -= damage
+		if play_effects:
+			GameAutoload.player_damaged.emit(object_id, damage)
+			
+		if object_id == multiplayer.get_unique_id():	
+			if play_effects:
+					PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health, old_temp_health, new_temp_health)
+					AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.DAMAGED)
+		
 	
 func inflict_heal(persecutor_PID: int, heal: int):
-	if object_is_player:
-		GameAutoload.player_healed.emit(object_id, heal)
-		
-		if object_id == multiplayer.get_unique_id():
-			var old_health = parent.stats["HEALTH"]
-			var new_health = parent.stats["HEALTH"] + heal
-			PersonalAutoload.your_player_healed.emit(heal, old_health, new_health)
+	var old_health = parent.stats["HEALTH"]
 	
 	var heal_mult = 1
 	if parent.second_hand_stats["HEALING"]["MULT"] != null:
 		heal_mult =  parent.second_hand_stats["HEALING"]["MULT"]
+		
+	# actual healing acounting
 	parent.stats["HEALTH"] += heal * heal_mult
+	
+	
+	if parent.stats["HEALTH"] > parent.stats["MAX_HEALTH"]:
+		parent.stats["HEALTH"] = parent.stats["MAX_HEALTH"]
+		
+	var new_health = parent.stats["HEALTH"]
+	
+	
+	if object_is_player	&& old_health != new_health:
+		GameAutoload.player_healed.emit(object_id, heal)
+		
+		if object_id == multiplayer.get_unique_id():
+			PersonalAutoload.your_player_healed.emit(heal, old_health, new_health)
 	#need to add somthing to prohibbit healing over max health
+	
+func inflict_temp_heal(persecutor_PID: int, heal: int, length: float = -1):
+	var old_temp_health = parent.stats["TEMP_HEALTH"]
+			
+	var heal_mult = 1
+	if parent.second_hand_stats["HEALING"]["MULT"] != null:
+		heal_mult =  parent.second_hand_stats["HEALING"]["MULT"]
+		
+		
+	parent.stats["TEMP_HEALTH"] += heal * heal_mult
+	
+	
+	var new_temp_health = parent.stats["TEMP_HEALTH"]
+	if object_is_player:
+		if object_id == multiplayer.get_unique_id():
+			PersonalAutoload.your_player_temp_healed.emit(heal, old_temp_health, new_temp_health)
+			
+	if length != -1:
+		await GameAutoload.create_timer(length).timeout
+		if parent.stats["TEMP_HEALTH"] > 0:
+			inflict_damage(parent.stats["PID"], "", parent.stats["TEMP_HEALTH"], false)
+			
 			
 func _on_death(persecutor_PID: int, damage: int):
 	if object_is_player:
@@ -235,7 +290,7 @@ func _heal_shader( heal: int):
 	await cooldown_timer.timeout
 	sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 
-func _pop_up_display(damage: int, is_heal: bool):
+func _pop_up_display(damage: int, heal_type: HealType):
 	# need to make sure THIS NODE is in the center of the object
 	# inorder for the radis to work
 	var pos = GameAutoload.get_random_position_in_radius(global_position, pop_up_radius)
@@ -244,7 +299,7 @@ func _pop_up_display(damage: int, is_heal: bool):
 	GameAutoload.game_viewport.add_child(pop_up)
 	pop_up.global_position = pos + offset
 	
-	pop_up.initlize(damage, is_heal)
+	pop_up.initlize(damage, heal_type)
 
 func on_new_round(map):
 	if sprite.material.get_shader_parameter("blink_time_scale") != null:
