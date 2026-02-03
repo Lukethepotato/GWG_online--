@@ -54,8 +54,8 @@ func attack():
 		
 		var attack_res: MELEE_ATTACK = combo_array[combo_index]
 		
-		var attack_stats: Dictionary = attack_res.stats
-		var combined_stats = attack_stats.duplicate()
+		var attack_stats: Dictionary = attack_res.stats # STOP USING THIS INSTEAD OF COMBINED STATS, thats why it doesnt work
+		var combined_stats = attack_stats.duplicate(true)
 		stat_getter.add_stats_by_key_search(combined_stats, module_ref.stats)
 		# this turns "combined_stats" into the combination of attack stats
 		# and the guns stats]
@@ -74,6 +74,8 @@ func attack():
 		set_up_timers()
 		disable_all_hitboxs()
 		initlize_hit_boxs(combined_stats, attack_UID)
+		apply_temp_health(anim_name, combined_stats, -1)
+		
 		
 		await anim_ref.animation_finished
 		# might have problem here cuz current attack is not null here
@@ -125,6 +127,7 @@ func remote_attack_set_up(attack_stats,anim_name, time_stamp, attack_UID):
 	play_anim(anim_name, attack_stats, time_stamp)		
 	disable_all_hitboxs()
 	initlize_hit_boxs(attack_stats, attack_UID)
+	apply_temp_health(anim_name, attack_stats, time_stamp)
 	
 func play_anim(anim_name: String, attack_stats: Dictionary, time_stamp: float = -1):
 	var anim_spd = attack_stats["ATTACK_SPEED"]
@@ -158,6 +161,25 @@ func play_anim(anim_name: String, attack_stats: Dictionary, time_stamp: float = 
 			anim_ref.speed_scale = anim_spd
 		
 
+func apply_temp_health(anim_name: String, attack_stats: Dictionary, time_stamp = -1):
+	var animation_length: float = (anim_ref.get_animation(anim_name).get_length() / attack_stats["ATTACK_SPEED"])
+	
+	if time_stamp != -1:
+		var current_time = NetworkAutoload.get_network_time()
+		var time_diff_ms = current_time - time_stamp  # In milliseconds
+		var time_diff = time_diff_ms / 1000.0  # Convert to seconds
+		
+		animation_length -= time_diff
+	
+	var player: PLAYER = gun_parent.owner_ref
+	var health_node: Health = player.health_node
+	
+	print("melee temp healyth = " + str(attack_stats["MELEE_TEMP_HEALTH"]))
+	health_node.change_health(player.stats["PID"], attack_stats["MELEE_TEMP_HEALTH"], "", Health.HealType.TEMP, animation_length)
+	
+	
+		
+	
 	
 func set_up_timers():
 	await get_tree().process_frame

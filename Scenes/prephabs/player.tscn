@@ -1458,7 +1458,7 @@ base_OFA_stats = {
 min_overides = {
 "DAMAGE": 1,
 "MAX_HEALTH": 1,
-"ROLL_SPEED_MULT": 0.1,
+"ROLL_SPEED_MULT": 0.005,
 "SIZE": 0.5,
 "SPEED": 1.0,
 "VIEW_RANGE_LIMIT": 0.0

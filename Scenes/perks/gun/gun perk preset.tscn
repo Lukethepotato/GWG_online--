@@ -16,6 +16,7 @@ round_start_stat_mod = {
 "DAMAGE": 0,
 "FIRE_COOLDOWN": 0.0,
 "FIRE_POINT_NUM": 0,
+"MELEE_TEMP_HEALTH": 0,
 "PUSH_BACK": 0.0,
 "RELOAD_TIME": 0.0,
 "SPAWN_BULLET_DAMAGE": 0,

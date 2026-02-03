@@ -152,9 +152,9 @@ func inflict_damage( persecutor_PID: int, source: String, damage: int, play_effe
 			GameAutoload.player_damaged.emit(object_id, damage)
 			
 		if object_id == multiplayer.get_unique_id():	
+			PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health, old_temp_health, new_temp_health)
 			if play_effects:
-					PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health, old_temp_health, new_temp_health)
-					AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.DAMAGED)
+				AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.DAMAGED)
 		
 	
 func inflict_heal(persecutor_PID: int, heal: int):
