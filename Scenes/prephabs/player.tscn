@@ -1243,6 +1243,9 @@ ROLL_DECELERATION_TIME = 0.5
 acceleration = 10000.0
 friction = 10000.0
 original_wall_min_slide_angle = 5.0
+physics_settings = {
+"WEIGHT": 1.0
+}
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
 [node name="Fall Control" type="Node2D" parent="." node_paths=PackedStringArray("ground_detect_ref", "health_ref", "sprite", "bounce_ref")]
@@ -1291,7 +1294,9 @@ script = ExtResource("6_scv7n")
 squash_and_stretch = true
 explosion_base_power = 600.0
 explosion_base_dist = 120.0
-bullet_base_power = 300.0
+collision_velocity_retention = 0.75
+min_bounce_velocity = 30.0
+duration_calc_div = 200.0
 area_2d = NodePath("../Body Coll")
 is_player = true
 
@@ -1411,7 +1416,8 @@ base_sencond_hand_stats = {
 "DAMAGE": 3,
 "DELAY": 0.5,
 "DUPLICATIONS": 1,
-"PUSH_BACK": 1.0,
+"PUSH_BACK": 275.0,
+"PUSH_BACK_LENGTH": 0.75,
 "SIZE": 1.3
 },
 "FIRE": null,

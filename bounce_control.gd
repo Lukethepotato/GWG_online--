@@ -14,9 +14,14 @@ class_name BOUNCE_CONTROLL
 @export var explosion_base_dist: float
 
 @export_group("Bullet Settings")
-@export var bullet_base_power: float
+
+@export_group("Collision Bounce Settings")
+@export var collision_bounce_enabled: bool = true
+@export var collision_velocity_retention: float = 0.7  # How much velocity to keep after collision (0-1)
+@export var min_bounce_velocity: float = 50.0  # Minimum velocity needed to bounce off collision
 
 @export_group("")
+@export var duration_calc_div: float = 100
 @export var area_2d: Area2D
 @export var is_player: bool = false
 
@@ -27,6 +32,11 @@ var bounce_velocity: Vector2 = Vector2.ZERO
 var in_bounce = false
 var bounce_owner: int = -1 # the pid of the player that made you bounce
 
+# Collision tracking to prevent multiple bounces
+var last_collision_normal: Vector2 = Vector2.ZERO
+var collision_cooldown: float = 0.0
+var collision_cooldown_time: float = 0.1  # Seconds between allowed collision bounces
+
 func _ready():
 	area_2d.area_entered.connect(on_area_entered)
 	target_node = get_parent()
@@ -35,29 +45,100 @@ func _ready():
 		push_error("BOUNCE_CONTROL: Parent must be CharacterBody2D!")
 
 func _physics_process(delta: float) -> void:
-	# Add bounce velocity to the target's velocity
-	#if bounce_velocity.length() > 0.01:
-		#target_node.velocity += bounce_velocity
-		
-	# i think the problem is when the roll velocity doesnt hard set it
-	# and its just set here it adds to it then adds to it and the veloity just increases
-	# rather being an increased version of the already exisity velocity
+	# Update collision cooldown
+	if collision_cooldown > 0:
+		collision_cooldown -= delta
 	
-	# try doing this in parent (player) Update Animation Parameters
-	# and adding after everything
+	# Handle collision-based bounce redirection
+	if in_bounce and collision_bounce_enabled and bounce_velocity.length() > min_bounce_velocity:
+		# Check if there was a collision during move_and_slide
+		if target_node.get_slide_collision_count() > 0 and collision_cooldown <= 0:
+			handle_collision_bounce()
 		
 	if in_bounce == false:
 		bounce_owner = -1
-		# The parent's move_and_slide() will handle collision detection
+		last_collision_normal = Vector2.ZERO
+
+# Handle bouncing off collisions
+func handle_collision_bounce():
+	var collision = target_node.get_last_slide_collision()
+	if not collision:
+		return
+	
+	var collision_normal = collision.get_normal()
+	
+	# Check if this is the same wall we just bounced off (prevent bouncing back and forth)
+	if last_collision_normal.length() > 0 and last_collision_normal.dot(collision_normal) > 0.9:
+		return  # Same wall, ignore
+	
+	var current_velocity = bounce_velocity
+	
+	# Reflect the velocity based on the collision normal
+	var reflected_velocity = current_velocity.bounce(collision_normal)
+	
+	# Apply velocity retention (energy loss from collision)
+	reflected_velocity *= collision_velocity_retention
+	
+	# If the reflected velocity is too small, just stop the bounce
+	if reflected_velocity.length() < min_bounce_velocity:
+		bounce_velocity = Vector2.ZERO
+		if active_tween and active_tween.is_running():
+			active_tween.kill()
+		in_bounce = false
+		return
+	
+	# Update the bounce velocity
+	bounce_velocity = reflected_velocity
+	last_collision_normal = collision_normal
+	collision_cooldown = collision_cooldown_time
+	
+	# If we have an active tween, we need to restart it with the new direction
+	if active_tween and active_tween.is_running():
+		# Get remaining tween time
+		var current_power = bounce_velocity.length()
+		var new_duration = caculate_duration_based_on_power(current_power)
+		
+		# Kill the old tween and start a new one with the reflected direction
+		active_tween.kill()
+		restart_bounce_tween(new_duration)
+		
+		# Optional: Apply squash and stretch in the new direction
+		if squash_and_stretch:
+			apply_squash_stretch(bounce_velocity.normalized(), new_duration)
+
+# Restart the bounce tween with current bounce_velocity
+func restart_bounce_tween(duration: float):
+	start_bounce_tween(duration)
+
+# Start or restart the bounce tween
+func start_bounce_tween(duration: float):
+	# Kill any existing tween
+	if active_tween and active_tween.is_running():
+		active_tween.kill()
+	
+	# Create new tween
+	active_tween = create_tween()
+	active_tween.set_trans(trans_type)
+	active_tween.set_ease(ease_type)
+	active_tween.set_speed_scale(1.0 / Engine.time_scale)
+	
+	# Tween from current bounce_velocity to zero
+	active_tween.tween_property(self, "bounce_velocity", Vector2.ZERO, duration)
+	active_tween.finished.connect(func(): in_bounce = false, CONNECT_ONE_SHOT)
 
 # Main bounce function
-func bounce(power: float, direction: float, duration: float = 0.5, _bounce_owner = -1):
+func bounce(power: float, direction: float, _bounce_owner = -1, duration: float = -1):
 	if not target_node:
 		push_error("No target node set for bounce")
 		return
 	
 	bounce_owner = _bounce_owner
 	in_bounce = true
+	
+	# Reset collision tracking for new bounce
+	last_collision_normal = Vector2.ZERO
+	collision_cooldown = 0.0
+	
 	# Cancel existing bounce
 	if active_tween and active_tween.is_running():
 		active_tween.kill()
@@ -65,13 +146,6 @@ func bounce(power: float, direction: float, duration: float = 0.5, _bounce_owner
 	# Calculate direction vector
 	var direction_vector = Vector2.RIGHT.rotated(direction)
 	var target_impulse = direction_vector * power
-	
-	# Create tween
-	active_tween = create_tween()
-	active_tween.set_trans(trans_type)
-	active_tween.set_ease(ease_type)
-	
-	active_tween.set_speed_scale(1.0 / Engine.time_scale)
 	
 	# Squash and stretch effect
 	if squash_and_stretch:
@@ -81,9 +155,24 @@ func bounce(power: float, direction: float, duration: float = 0.5, _bounce_owner
 	
 	# Tween bounce_velocity from impulse to zero
 	bounce_velocity = target_impulse
-	active_tween.tween_property(self, "bounce_velocity", Vector2.ZERO, duration)
-	await active_tween.finished
-	in_bounce = false
+	
+	var calc_duration = duration
+	
+	if calc_duration == -1:
+		calc_duration = caculate_duration_based_on_power(power)
+	
+	MPLogger.print_info("BOUNCE_CONTROL: bounced with a power of " + str(power)+ " and duratiom of "+ str(calc_duration) )
+
+	# Start the bounce tween
+	start_bounce_tween(calc_duration)
+	
+func caculate_duration_based_on_power(power: float) -> float:
+	var weight: float = target_node.physics_settings["WEIGHT"]
+	var duration: float
+	
+	duration = (power * weight) / duration_calc_div
+	
+	return duration
 
 func apply_squash_stretch(direction_vector: Vector2, duration: float):
 	var squash_tween = create_tween()
@@ -99,7 +188,7 @@ func apply_squash_stretch(direction_vector: Vector2, duration: float):
 	squash_tween.tween_property(target_node, "scale", Vector2.ONE, duration * 0.3).set_delay(duration * 0.2)
 
 # Bounce away from a position
-func bounce_away_from(source_pos: Vector2, max_power: float, duration: float = 0.5, bounce_owner = -1, max_distance: float = 500.0):
+func bounce_away_from(source_pos: Vector2, max_power: float, bounce_owner = -1, duration: float = 0.5, max_distance: float = 500.0):
 	var direction_away = (global_position - source_pos).normalized()
 	var distance = global_position.distance_to(source_pos)
 	# using the position of the bounce controll so you can offset to the
@@ -108,39 +197,19 @@ func bounce_away_from(source_pos: Vector2, max_power: float, duration: float = 0
 	var falloff = 1.0 - clamp(distance / max_distance, 0.0, 1.0)
 	var actual_power = max_power * falloff
 	
-	bounce(actual_power, direction_away.angle(), duration, bounce_owner)
+	bounce(actual_power, direction_away.angle(), bounce_owner, duration)
 
-func bounce_away_from_explo(area: Area2D, power_div: int =1):
+func bounce_away_from_explo(area: Area2D, power_div: int = 1):
 	var container: EXPLOSION_CONTAINER = area.get_parent()
 	var push_back = container.stats["PUSH_BACK"]
 	var owner = container.stats["OWNER_PID"]
 		
 	bounce_owner = owner
-	var max_dist = explosion_base_dist
+	var max_dist = explosion_base_dist 
 	var max_power = (explosion_base_power * push_back) / power_div
 		
-	bounce_away_from(container.global_position, max_power, 0.5, max_dist)
+	bounce_away_from(container.global_position, max_power, owner, 0.5, max_dist)
 
 func on_area_entered(area: Area2D):
 	if $"..".stats["PID"] != multiplayer.get_unique_id():
 		return
-	
-	if area.is_in_group("EXPLOSION"):
-		if is_player == false:
-			bounce_away_from_explo(area)
-			# called here for objects cuz player needs time to roll
-		
-		
-	if area.is_in_group("BULLET"):
-		if target_node.active_roll_state != target_node.ROLL_STATE.SAFE_ROLL:
-			var bullet = area
-			var owner = bullet.stats["OWNER_PID"]
-			var push_back = bullet.stats["PUSH_BACK"]
-			var power = bullet_base_power * push_back
-			
-			bounce_owner = owner
-			bounce(power, area.rotation, 0.3)
-			
-	
-	
-			

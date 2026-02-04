@@ -7,7 +7,7 @@ extends Node2D
 func _ready() -> void:
 	PersonalAutoload.your_player_damaged.connect(_you_got_damaged)
 	
-func _you_got_damaged(damage: int, old_health: int, new_health: int):
+func _you_got_damaged(damage: int, old_health: int, new_health: int, temp_old: int, temp_new: int):
 	
 	var health_overlay:HEALTH_CHANGE_OVERLAY= GameAutoload.player_UI_node.health_change_overlay
 	health_overlay.apply_damage_overlay(damage)

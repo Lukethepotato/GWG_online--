@@ -10,7 +10,7 @@ sencond_hand_stat_mod = {
 "DAMAGE": 0,
 "DELAY": 0.0,
 "DUPLICATIONS": 0,
-"PUSH_BACK": 0.5,
+"PUSH_BACK": 150.0,
 "SIZE": 0.0
 },
 "FIRE": null,

@@ -18,7 +18,8 @@ var explo_delay: float
 var stats : Dictionary = {
 	"DAMAGE": 2,
 	"SIZE": 1.0, 
-	"PUSH_BACK": 1.0,
+	"PUSH_BACK": 200.0,
+	"PUSH_BACK_LENGTH": .5,
 	"DELAY": .5,
 	"DUPLICATIONS": 1,
 	"DEFENSE": 1.0, # ignore this one only for player sending it

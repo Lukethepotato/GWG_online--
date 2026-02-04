@@ -102,7 +102,7 @@ collider = NodePath("Area2D/CollisionShape2D")
 zone_draw = NodePath("zone draw")
 explo_2_thres = 10.0
 explsion_sets = [NodePath("Explo_1"), NodePath("Explo_2")]
-push_back_vel_damp = 5.0
+push_back_vel_damp = 300.0
 all_CPU_particles = [NodePath("Explo_1/back_black"), NodePath("Explo_1/red balls"), NodePath("Explo_1/spikes"), NodePath("Explo_1/circle"), NodePath("Explo_1/front yellow balls"), NodePath("Explo_2/back_blue"), NodePath("Explo_2/blue balls"), NodePath("Explo_2/spikes"), NodePath("Explo_2/circle"), NodePath("Explo_2/front blue balls")]
 
 [node name="zone draw" type="Node2D" parent="."]

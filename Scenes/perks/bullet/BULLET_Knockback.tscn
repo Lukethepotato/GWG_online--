@@ -7,7 +7,7 @@ script = ExtResource("1_kf4p2")
 spawn_stat_mod = {
 "DAMAGE": 0,
 "MAX_BOUNCES": 0,
-"PUSH_BACK": 1.0,
+"PUSH_BACK": 300.0,
 "SPEED": 0.0,
 "SPEED_CHANGE": 0.0
 }

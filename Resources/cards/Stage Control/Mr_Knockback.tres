@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Card" load_steps=6 format=3 uid="uid://bwg1tymy2da1u"]
+
+[ext_resource type="PackedScene" uid="uid://cbgqq17275s2b" path="res://Scenes/perks/bullet/BULLET_Knockback.tscn" id="1_rokiu"]
+[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="2_jdvrq"]
+[ext_resource type="PackedScene" uid="uid://dh55auc8lgpn8" path="res://Scenes/perks/gun/GUN_MeleeKnockback.tscn" id="3_jdvrq"]
+[ext_resource type="PackedScene" uid="uid://crpofbj5hg17e" path="res://Scenes/perks/passive/PASSIVE_ExploKnockback.tscn" id="3_y4jj4"]
+[ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="4_srjr1"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("4_srjr1")
+card_name = "Mr Knock Back"
+card_art = ExtResource("2_jdvrq")
+card_type = "PASSIVE"
+internal_rarity = 1.0
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+}
+}
+badges = Array[Texture]([])
+negitive_stats = Array[String]([])
+stat_mods = Array[Dictionary]([{
+"Knockback": "+ 125m"
+}])
+general_desc = "Increase every form of knockback (bullets, explosions, melee, esc)"
+bullet_perks = Array[PackedScene]([ExtResource("1_rokiu")])
+gun_perks = Array[PackedScene]([ExtResource("3_jdvrq")])
+passive_perks = Array[PackedScene]([ExtResource("3_y4jj4")])

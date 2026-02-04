@@ -115,7 +115,7 @@ func combo_input_detection():
 	if next_attack_pressed:
 		return
 	
-	if Input.is_action_pressed("fire") || (Input.is_action_pressed("punch") && module_ref.one_for_all_stats["GUN_TYPE"] != $"..".TYPES_OF_GUNS.MELEE):
+	if Input.is_action_pressed("fire") || (Input.is_action_pressed("alt fire") && module_ref.one_for_all_stats["GUN_TYPE"] != $"..".TYPES_OF_GUNS.MELEE):
 		if cooldown_timer.is_stopped() && combo_timer.is_stopped() == false:
 			
 			combo_timer.timeout.emit()
@@ -162,7 +162,13 @@ func play_anim(anim_name: String, attack_stats: Dictionary, time_stamp: float = 
 		
 
 func apply_temp_health(anim_name: String, attack_stats: Dictionary, time_stamp = -1):
-	var animation_length: float = (anim_ref.get_animation(anim_name).get_length() / attack_stats["ATTACK_SPEED"])
+	var _anim_name = anim_name
+	var anim_lib = module_ref.one_for_all_stats["GUN_NAME"]
+	
+	if module_ref.one_for_all_stats["GUN_TYPE"] == $"..".TYPES_OF_GUNS.MELEE:
+		_anim_name = anim_lib + "/" + anim_name
+		
+	var animation_length: float = (anim_ref.get_animation(_anim_name).get_length() / attack_stats["ATTACK_SPEED"])
 	
 	if time_stamp != -1:
 		var current_time = NetworkAutoload.get_network_time()
@@ -175,7 +181,7 @@ func apply_temp_health(anim_name: String, attack_stats: Dictionary, time_stamp =
 	var health_node: Health = player.health_node
 	
 	print("melee temp healyth = " + str(attack_stats["MELEE_TEMP_HEALTH"]))
-	health_node.change_health(player.stats["PID"], attack_stats["MELEE_TEMP_HEALTH"], "", Health.HealType.TEMP, animation_length)
+	health_node.change_health(player.stats["PID"], attack_stats["MELEE_TEMP_HEALTH"], "", Health.HealType.TEMP, animation_length, -1, false)
 	
 	
 		
@@ -270,5 +276,5 @@ func bounce_player():
 		var remaining_time = anim_ref.current_animation_length - anim_ref.current_animation_position
 		length = remaining_time
 		
-	bounce_ref.bounce(power, direction, length, gun_parent.owner_stats["PID"])
+	bounce_ref.bounce(power, direction,gun_parent.owner_stats["PID"],length )
 	

@@ -93,6 +93,13 @@ func _on_area_entered(area: Area2D):
 					MpLogger.print_info("PLAYER: shot by bullet waiting for UID")
 					await bullet.object_UID_set_ref.object_UID_set
 				
+				if bullet.stats["PUSH_BACK"] > 0:
+					var push_back = bullet.stats["PUSH_BACK"]
+					var power = push_back
+					var bounce_owner = bullet_stats["OWNER_PID"]
+							
+					bounce_con_ref.bounce(power, bullet.rotation, 0.3)
+				
 				MpLogger.print_info("PLAYER: sending damaged across net")
 				parent_ref._on_shot.rpc(player_stats["PID"], bullet_stats, bullet_pos)
 				parent_ref._im_shot_request.rpc_id(bullet_stats["OWNER_PID"],  player_stats, bullet_stats, bullet_pos)
@@ -102,6 +109,9 @@ func _on_area_entered(area: Area2D):
 				
 		"EXPLOSION":
 			MPLogger.print_info("PLAYER: collided with explo")
+			var explo_script: EXPLOSION_CONTAINER = area.get_parent()
+			var explo_stats: Dictionary = explo_script.stats
+			
 			if object_is_player == false:
 				pass
 			elif object_is_player:
@@ -127,12 +137,16 @@ func _on_area_entered(area: Area2D):
 			
 				if !in_explo:
 					return
+					
 				
 				if rolled_in_time:
 					MPLogger.print_info("Bounce roll exuctute")
-					bounce_con_ref.bounce_away_from_explo(area, (explo_push_div / 2))
+					
+					execute_bounce(area.global_position, explo_stats)
 					return
-				bounce_con_ref.bounce_away_from_explo(area, explo_push_div)
+					
+				
+				execute_bounce(area.global_position, explo_stats)
 			# Didn't roll in time, take damage
 				var explosion: EXPLOSION_CONTAINER = coll_node
 				
@@ -142,8 +156,19 @@ func _on_area_entered(area: Area2D):
 		"MELEE":
 			if multiplayer.get_unique_id() == col_stats["OWNER_PID"]:
 				if col_stats["OWNER_PID"] != object_pid:
+					MpLogger.print_info("melee colision sending")
 					GameAutoload.network_emit_signal.rpc("player_meleed", [object_pid ,col_stats["OWNER_PID"], col_stats["DAMAGE"], parent_ref.global_position])
-	
+					var gun: GUN = PersonalAutoload.governed_player.gun_refrence
+					
+					excute_collision_damage.rpc(object_pid, col_stats, collision_key, false)
+					
+					if object_is_player:
+						execute_bounce.rpc_id(object_pid ,area.global_position, col_stats, gun.rotation)
+					else:
+						execute_bounce.rpc(area.global_position, col_stats, gun.rotation)
+			
+			area.set_enable(false)
+			return
 				
 	# every match statment has a return at end so if the collision
 	# doesnt match any of those it can end up here
@@ -183,32 +208,44 @@ func _on_area_exited(area: Area2D):
 			
 @rpc("any_peer","call_local","reliable")
 func execute_genaric_collision_effects(victim_pid: int, col_pos: Vector2, col_stats: Dictionary, col_key: String, is_prediction = false,):
+	MpLogger.print_info("player (" + str(victim_pid) + ") collision with ("+ col_key+") and sending across net")
+	
 	if victim_pid != parent_ref.stats["PID"]: # if its a CPU it will be given a pid aswell
 		return
 	
-	MpLogger.print_info("player (" + str(victim_pid) + ") collision with ("+ col_key+") and sending across net")
-	
-	if bounce_con_ref != null:
-		if is_prediction == false:
-			var bounce_power = col_stats.get("PUSH_BACK")
-			
-			if bounce_power != null:
-				var duration = col_stats.get("PUSH_BACK_DURATION")
-				
-				if duration == null:
-					duration = .5
-					
-				var bounce_owner = col_stats.get("OWNER_PID")
-				if bounce_owner == null:
-					bounce_owner = -1
-				bounce_con_ref.bounce_away_from(col_pos, bounce_power, duration, bounce_owner)
-		else:
-			# want to add some sort of pediction bounce but, cuz normal bounce wont work because of the seprate
-			# movment update for remote players
-			pass
-			
+	if object_is_player:
+		if multiplayer.get_unique_id() == victim_pid:
+			execute_bounce(col_pos,col_stats)
+	else:
+		if col_stats["OWNER_PID"] == multiplayer.get_unique_id(): # if the owner_pid is a cpu this could be a problem
+			execute_bounce.rpc(col_pos,col_stats)
 	
 	excute_collision_damage(victim_pid, col_stats, col_key, is_prediction)
+
+@rpc("any_peer","call_local","reliable")
+func execute_bounce(col_pos: Vector2, col_stats: Dictionary, direction_overide: float = -1):
+	# need to make its so only the local system does this but if not player
+	# the "col_stats.get("OWNER_PID")"  
+	
+	if bounce_con_ref != null:
+		var bounce_power = col_stats.get("PUSH_BACK")
+			
+		if bounce_power != null:
+			var duration = col_stats.get("PUSH_BACK_LENGTH")
+				
+			if duration == null || duration < .001:
+				duration = -1
+					
+			var bounce_owner = col_stats.get("OWNER_PID")
+			if bounce_owner == null:
+				bounce_owner = -1
+				
+			if direction_overide == -1:
+				bounce_con_ref.bounce_away_from(col_pos, bounce_power,  bounce_owner, duration)
+			else:
+				MpLogger.print_important("bounce!!!")
+				bounce_con_ref.bounce(bounce_power, direction_overide, bounce_owner, duration)
+				
 
 # for when you dont want need any pushback
 @rpc("any_peer","call_local","reliable")

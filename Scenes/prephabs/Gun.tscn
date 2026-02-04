@@ -1886,7 +1886,6 @@ stats = {
 "DAMAGE": 2,
 "OWNER_PID": -1,
 "PUSH_BACK": 0,
-"PUSH_BACK_LENGTH": 0,
 "REFLECT_POWER": 0.0
 }
 no_re_enter_hits = true

@@ -23,7 +23,9 @@ class_name PLAYER
 @export var explo_wait_time = .1
 @export var original_wall_min_slide_angle = 15.0  # Or whatever your default is
 
-
+@export var physics_settings: Dictionary = {
+	"WEIGHT": 0.0
+}
 # STATS: 
 #stat getter gets the values to SET to on round start
 var stats: Dictionary = {
@@ -465,6 +467,10 @@ func update_min_slide_angle():
 		else:  # Hit a wall
 			# Normal sliding on walls
 			wall_min_slide_angle = deg_to_rad(original_wall_min_slide_angle)
+	
+	if bounce_ref.in_bounce && bounce_ref.bounce_owner != stats["PID"]:
+		wall_min_slide_angle = deg_to_rad(180)
+		
 @rpc("call_remote","unreliable","any_peer")
 func remote_position_update(PID: int, position: Vector2, velocity_received: Vector2, time_stamp: float):
 	if stats["PID"] != PID:
@@ -475,14 +481,15 @@ func remote_position_update(PID: int, position: Vector2, velocity_received: Vect
 	var time_elapsed_ms = current_time - time_stamp
 	var time_elapsed_sec = time_elapsed_ms / 1000.0
 	
-	# Calculate predicted position with rollback correction
+	# Calculate predicted position using physics simulation
 	var predicted_position = position
 	if time_elapsed_ms > 30 and velocity_received.length() > 0.1:
-		var rollback_distance = velocity_received * time_elapsed_sec
-		predicted_position += rollback_distance
+		# Use physics to predict position (respects collisions)
+		predicted_position = _predict_position_with_physics(position, velocity_received, time_elapsed_sec)
 		
+		var rollback_distance = position.distance_to(predicted_position)
 		MPLogger.print_info("PLAYER: Rollback - latency: %d ms, corrected: %.1f units" % 
-			[time_elapsed_ms, rollback_distance.length()])
+			[time_elapsed_ms, rollback_distance])
 	
 	# Calculate distance to predicted position
 	var distance_to_target = global_position.distance_to(predicted_position)
@@ -512,6 +519,38 @@ func remote_position_update(PID: int, position: Vector2, velocity_received: Vect
 		input_vector = velocity.normalized()
 		last_faced_direction = velocity.normalized()
 
+
+# Physics-based position prediction that respects collisions
+func _predict_position_with_physics(start_pos: Vector2, vel: Vector2, delta_time: float) -> Vector2:
+	# Store current state
+	var original_position = global_position
+	var original_velocity = velocity
+	
+	# Temporarily set position and velocity for physics query
+	global_position = start_pos
+	velocity = vel
+	
+	# Simulate physics movement using move_and_collide or move_and_slide
+	# depending on what your player uses
+	var motion = velocity * delta_time
+	
+	# Option 1: If using CharacterBody2D with move_and_slide
+		# Simulate the movement
+	var collision = move_and_collide(motion, true)  # test_only = true
+	if collision:
+			# Hit a wall, return collision point
+		var result = start_pos + collision.get_travel()
+			# Restore original state
+		global_position = original_position
+		velocity = original_velocity
+		return result
+	else:
+			# No collision, return predicted position
+		var result = start_pos + motion
+		# Restore original state
+		global_position = original_position
+		velocity = original_velocity
+		return result
 #this called on puppets as well
 func update_animation_parameters():
 	#if stats["PID"] != multiplayer.get_unique_id():
@@ -682,11 +721,11 @@ func remove_player(remove_PID: int):
 @rpc("call_local","reliable", "any_peer")
 func _on_debug_1_pressed(PID: int):
 	if PID == stats["PID"]:
-		health_node.change_health(stats["PID"], 1)
+		#health_node.change_health(stats["PID"], 1)
 		#var explo = preload("res://Scenes/prephabs/explosion_container.tscn").instantiate()
 		#GameAutoload.game_viewport.add_child(explo)
 		#explo.global_position = global_position
 		#explo.initilize(-1, second_hand_stats["EXPLOSION"], stats["PID"])
 		
-		#health_node.change_health(PID, 2, "", Health.HealType.BASIC)
+		health_node.change_health(PID, 2, "", Health.HealType.BASIC)
 		#put negitive one cuz not changed by an object

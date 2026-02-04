@@ -109,8 +109,7 @@ func initailize_bullet(PID: int, UID_set: int, time_stamp: float = -1, bullet_UI
 	if self_imunity_time != -1:
 		set_self_imunity(self_imunity_time)
 		
-	if debug_overide_dam_0:
-		stats["DAMAGE"] = 0
+	#stats["DAMAGE"] = 0
 	
 	if time_stamp != -1:
 		roll_back_bullet_sync(time_stamp)
@@ -367,7 +366,7 @@ func spawn_bounce_dupes(base_direction: Vector2):
 # BONUS: Debug visualization - add this to see the normals
 func _draw():
 	if last_collision_normal != Vector2.ZERO:
-		
+		return
 		# Draw the collision normal as a red line
 		draw_line(Vector2.ZERO, last_collision_normal * 50, Color.RED, 2.0)
 		# Draw the bullet direction as a green line

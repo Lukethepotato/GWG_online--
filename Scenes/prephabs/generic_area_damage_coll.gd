@@ -33,9 +33,6 @@ func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = "", UID =
 	if stats["REFLECT_POWER"] > 0:
 		MpLogger.print_info("GEN_DAM_COLL: set to reflect ")
 		active_bullet_reaction = bullet_reaction.REFLECT
-		
-	
-	area_entered.connect(on_area_entered)
 	
 func set_enable(_set: bool):
 	set_deferred("monitoring", _set)
