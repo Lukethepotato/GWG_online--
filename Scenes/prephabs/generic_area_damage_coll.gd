@@ -23,9 +23,9 @@ func start():
 	area_entered.connect(on_area_entered)
 
 func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = "", UID = -1):
-	MpLogger.print_info("GEN_DAM_COLL: gun stats has reflect power: " + str(new_stats["REFLECT_POWER"]))
+	MpLogger.print_info("GEN_COLL: gun stats has reflect power: " + str(new_stats["REFLECT_POWER"]))
 	stats = GameAutoload.filter_to_base_keys(new_stats, stats).duplicate()
-	MpLogger.print_info("GEN_DAM_COLL: filtered reflect power: " + str(stats["REFLECT_POWER"]))
+	MpLogger.print_info("GEN_COLL: filtered reflect power: " + str(stats["REFLECT_POWER"]))
 	collision_key = _collision_key
 	if UID != -1:
 		stats["UID"] = UID
@@ -35,8 +35,8 @@ func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = "", UID =
 		active_bullet_reaction = bullet_reaction.REFLECT
 	
 func set_enable(_set: bool):
-	set_deferred("monitoring", _set)
-	set_deferred("monitorable", _set)
+	monitorable = _set
+	monitoring = _set
 	
 	MpLogger.print_info("GEN_COLL: hitbox: ("+ name +") set to " + str(_set))
 
@@ -50,7 +50,7 @@ func on_area_entered(area: Area2D):
 		handle_bullet_reaction(area)
 			
 func handle_bullet_reaction(bullet: Bullet):
-	MpLogger.print_info("GEN_DAM_COLL: handling bullet reaction, active bullet reaction: " + str(active_bullet_reaction))
+	MpLogger.print_info("GEN_COLL: handling bullet reaction, active bullet reaction: " + str(active_bullet_reaction))
 	match active_bullet_reaction:
 		bullet_reaction.NONE:
 			pass
@@ -87,7 +87,7 @@ func bullet_reflection(reflect_angle: float, bullet_pos: Vector2, bullet_UID: in
 	bullet.position = bullet_pos
 	bullet.rotation = reflect_angle
 	
-	MpLogger.print_info("GEN_DAM_COLL: bullet reflection with reflection power: " + str(stats["REFLECT_POWER"]))
+	MpLogger.print_info("GEN_COLL: bullet reflection with reflection power: " + str(stats["REFLECT_POWER"]))
 	
 	bullet.stats["SPEED"] *= stats["REFLECT_POWER"]
 	bullet.stats["DAMAGE"] *= (stats["REFLECT_POWER"] / 2)

@@ -9,9 +9,9 @@ extends Node2D
 @export_group("Settings")
 @export var explo_wait_time = .25 # how much grace time you get to roll after the explosion to bounce roll
 @export var explo_push_div = 1.5
-@export var wont_self_apply_effects: Array[String] # if you are the one to spawn this hitbox the generic effects wont happem
-@export var detect_on_persecutor_pc: Array[String]
-@export var disable_upon_detection: Array[String]
+#@export var wont_self_apply_effects: Array[String] # if you are the one to spawn this hitbox the generic effects wont happem
+#@export var detect_on_persecutor_pc: Array[String]
+#@export var disable_upon_detection: Array[String]
 
 
 @export_group("")
@@ -156,6 +156,10 @@ func _on_area_entered(area: Area2D):
 		"MELEE":
 			if multiplayer.get_unique_id() == col_stats["OWNER_PID"]:
 				if col_stats["OWNER_PID"] != object_pid:
+					
+					if parent_ref.UIDS_health_effected.has(col_stats["UID"]):
+						return
+					
 					MpLogger.print_info("melee colision sending")
 					GameAutoload.network_emit_signal.rpc("player_meleed", [object_pid ,col_stats["OWNER_PID"], col_stats["DAMAGE"], parent_ref.global_position])
 					var gun: GUN = PersonalAutoload.governed_player.gun_refrence
@@ -166,19 +170,14 @@ func _on_area_entered(area: Area2D):
 						execute_bounce.rpc_id(object_pid ,area.global_position, col_stats, gun.rotation)
 					else:
 						execute_bounce.rpc(area.global_position, col_stats, gun.rotation)
+						
+					area.set_enable(false)
 			
-			area.set_enable(false)
 			return
 				
 	# every match statment has a return at end so if the collision
 	# doesnt match any of those it can end up here
-	
-	if object_pid == col_stats["OWNER_PID"]:
-		if wont_self_apply_effects.has(collision_key):
-			return
 			
-	if disable_upon_detection.has(collision_key):
-		area.set_enable(false)
 			
 			
 			
@@ -188,16 +187,11 @@ func _on_area_entered(area: Area2D):
 	
 					
 	elif object_is_player:
-		if detect_on_persecutor_pc.has(collision_key):
-			if col_stats["OWNER_PID"] == multiplayer.get_unique_id():
-				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, false)
-				
+		if parent_ref.stats["PID"] == multiplayer.get_unique_id():
+			execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, false)
 		else:
-			if parent_ref.stats["PID"] == multiplayer.get_unique_id():
-				execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, false)
-			else:
-				# perdiction
-				execute_genaric_collision_effects(object_pid, col_pos, col_stats, collision_key, true)
+			# perdiction
+			execute_genaric_collision_effects(object_pid, col_pos, col_stats, collision_key, true)
 				
 func _on_area_exited(area: Area2D):	
 	if !area.get("collision_key"):
@@ -261,6 +255,9 @@ func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is
 	var object_UID = col_stats.get("UID")
 	var heal_type = col_stats.get("HEAL_TYPE")
 	var temp_heal_length = col_stats.get("TEMP_HEAL_LENGTH")
+	
+	if heal_type == Health.HealType.NONE:
+		MpLogger.print_info("GENERIC_HITBOX: executing damage: " + str(damage) + " from col_key: " + col_key)
 	
 	if heal_type == null:
 		heal_type = health_node.HealType.NONE

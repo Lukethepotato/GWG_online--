@@ -125,8 +125,8 @@ func combo_input_detection():
 @rpc("any_peer","reliable","call_remote")	
 func remote_attack_set_up(attack_stats,anim_name, time_stamp, attack_UID):
 	play_anim(anim_name, attack_stats, time_stamp)		
-	disable_all_hitboxs()
-	initlize_hit_boxs(attack_stats, attack_UID)
+	#disable_all_hitboxs()
+	#initlize_hit_boxs(attack_stats, attack_UID)
 	apply_temp_health(anim_name, attack_stats, time_stamp)
 	
 func play_anim(anim_name: String, attack_stats: Dictionary, time_stamp: float = -1):
@@ -203,11 +203,17 @@ func initlize_hit_boxs(attack_stats: Dictionary, attack_UID):
 		hitbox.initilze_area_damage_coll(attack_stats, "MELEE", attack_UID)
 		
 func disable_all_hitboxs():
+	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+		return
+		
 	for hitbox in all_hitboxs:
 		hitbox.set_enable(false)
 		#MPLogger.print_info("MELEE_MOD: hitbox disabled")
 
 func enable_all_hitboxs():
+	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+		return
+		
 	var attack_dam = current_attack_stats.get("DAMAGE" , 0)
 	hitboxs_enabled.emit(attack_dam, all_hitboxs[0].stats["UID"])
 	for hitbox in all_hitboxs:
@@ -235,7 +241,8 @@ func _on_hitbox_entered_area(area: Area2D) -> void:
 		
 	match collision_key:
 		"MELEE":
-			on_clash(area.global_position, col_stats, area)
+			pass
+			#on_clash(area.global_position, col_stats, area)
 
 func on_clash(clash_pos: Vector2, col_stats, clasher_hitbox: GENERIC_AREA_DAMAGE_COLL):
 	clasher_hitbox.set_enable(false)

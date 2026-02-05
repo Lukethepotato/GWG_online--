@@ -1888,7 +1888,6 @@ stats = {
 "PUSH_BACK": 0,
 "REFLECT_POWER": 0.0
 }
-no_re_enter_hits = true
 gun_rotation_deflection = true
 collision_key = "MELEE"
 active_bullet_reaction = 1

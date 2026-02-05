@@ -409,8 +409,9 @@ func end_roll():
 # handle all velocity for player
 func update_velocity(delta):
 	var game_state = GameAutoload.game_tree_node.active_game_sate
-		
 	var velocity_set: Vector2
+	
+	update_min_slide_angle()
 	match current_state:
 		AnimationState.ROLLING:
 			velocity_set = (last_faced_direction * current_roll_speed) * stats["ROLL_SPEED_MULT"]
@@ -450,26 +451,28 @@ func update_velocity(delta):
 	if $"Bounce Control".bounce_velocity.length() > 0.01:
 		velocity_set += $"Bounce Control".bounce_velocity
 	velocity = velocity_set
-	update_min_slide_angle()
 	
 	var time_stamp = NetworkAutoload.get_network_time()
 	remote_position_update.rpc(stats["PID"], global_position, velocity, time_stamp)
 	
 func update_min_slide_angle():
 	
-	# Check what we collided with
-	for i in range(get_slide_collision_count()):
-		var collision = get_slide_collision(i)
-		if collision.get_collider() is CharacterBody2D:  # Hit another player
-			# Increase angle so players DON'T slide past each other
-			motion_mode = MOTION_MODE_FLOATING  # Optional: treat like obstacle
-			wall_min_slide_angle = deg_to_rad(90)  # Max angle = no sliding
-		else:  # Hit a wall
-			# Normal sliding on walls
-			wall_min_slide_angle = deg_to_rad(original_wall_min_slide_angle)
-	
+	set_wall_min_slide_angle(deg_to_rad(1))
+
+	## Check what we collided with
+	#for i in range(get_slide_collision_count()):
+		#var collision = get_slide_collision(i)
+		#if collision.get_collider() is CharacterBody2D:  # Hit another player
+			## Increase angle so players DON'T slide past each other
+			#motion_mode = MOTION_MODE_FLOATING  # Optional: treat like obstacle
+			#wall_min_slide_angle = deg_to_rad(5)  # Max angle = no sliding
+		#else:  # Hit a wall
+			## Normal sliding on walls
+			#wall_min_slide_angle = deg_to_rad(original_wall_min_slide_angle)
+	#
 	if bounce_ref.in_bounce && bounce_ref.bounce_owner != stats["PID"]:
-		wall_min_slide_angle = deg_to_rad(180)
+		pass
+		#wall_min_slide_angle = deg_to_rad(180)
 		
 @rpc("call_remote","unreliable","any_peer")
 func remote_position_update(PID: int, position: Vector2, velocity_received: Vector2, time_stamp: float):

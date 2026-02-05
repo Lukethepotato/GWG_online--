@@ -1283,9 +1283,6 @@ bounce_con_ref = NodePath("../Bounce Control")
 health_node = NodePath("../Health")
 explo_wait_time = 0.1
 explo_push_div = 2.0
-wont_self_apply_effects = Array[String](["MELEE"])
-detect_on_persecutor_pc = Array[String](["MELEE"])
-disable_upon_detection = Array[String](["MELEE"])
 object_is_player = true
 
 [node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]

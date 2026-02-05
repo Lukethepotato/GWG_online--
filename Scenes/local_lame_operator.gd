@@ -9,10 +9,13 @@ func _ready() -> void:
 	
 func _you_got_damaged(damage: int, old_health: int, new_health: int, temp_old: int, temp_new: int):
 	
-	var health_overlay:HEALTH_CHANGE_OVERLAY= GameAutoload.player_UI_node.health_change_overlay
-	health_overlay.apply_damage_overlay(damage)
+	var temp_damage = temp_old - temp_new
+	var real_damage = damage - temp_damage
 	
-	var shake_amount: float = (damage/bullet_damage_damper)
+	var shake_amount: float = (real_damage/bullet_damage_damper)
+	
+	var health_overlay:HEALTH_CHANGE_OVERLAY= GameAutoload.player_UI_node.health_change_overlay
+	health_overlay.apply_damage_overlay(real_damage)
 	
 	var player_pos = PersonalAutoload.governed_player.global_position
 	MPLogger.print_info("LOCAL_COOL_OPERATOR: shake baby")
