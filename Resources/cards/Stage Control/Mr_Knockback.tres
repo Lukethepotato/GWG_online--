@@ -24,7 +24,7 @@ negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
 "Knockback": "+ 125m"
 }])
-general_desc = "Increase every form of knockback (bullets, explosions, melee, esc)"
+general_desc = "Increase every form of knockback (bullets, explosions, esc)"
 bullet_perks = Array[PackedScene]([ExtResource("1_rokiu")])
 gun_perks = Array[PackedScene]([ExtResource("3_jdvrq")])
 passive_perks = Array[PackedScene]([ExtResource("3_y4jj4")])

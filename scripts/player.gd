@@ -471,8 +471,7 @@ func update_min_slide_angle():
 			#wall_min_slide_angle = deg_to_rad(original_wall_min_slide_angle)
 	#
 	if bounce_ref.in_bounce && bounce_ref.bounce_owner != stats["PID"]:
-		pass
-		#wall_min_slide_angle = deg_to_rad(180)
+		wall_min_slide_angle = deg_to_rad(180)
 		
 @rpc("call_remote","unreliable","any_peer")
 func remote_position_update(PID: int, position: Vector2, velocity_received: Vector2, time_stamp: float):
@@ -724,11 +723,11 @@ func remove_player(remove_PID: int):
 @rpc("call_local","reliable", "any_peer")
 func _on_debug_1_pressed(PID: int):
 	if PID == stats["PID"]:
-		#health_node.change_health(stats["PID"], 1)
+		health_node.change_health(stats["PID"], 1)
 		#var explo = preload("res://Scenes/prephabs/explosion_container.tscn").instantiate()
 		#GameAutoload.game_viewport.add_child(explo)
 		#explo.global_position = global_position
 		#explo.initilize(-1, second_hand_stats["EXPLOSION"], stats["PID"])
 		
-		health_node.change_health(PID, 2, "", Health.HealType.BASIC)
+		#health_node.change_health(PID, 2, "", Health.HealType.BASIC)
 		#put negitive one cuz not changed by an object

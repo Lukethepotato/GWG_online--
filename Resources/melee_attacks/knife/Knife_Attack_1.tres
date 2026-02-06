@@ -7,9 +7,9 @@ script = ExtResource("1_fnn7b")
 animation_name = "attack_1"
 stats = {
 "ATTACK_SPEED": 0.2,
-"BOUNCE_LENGTH": 0.75,
-"BOUNCE_POWER": 255.0,
-"DAMAGE": 3,
+"BOUNCE_LENGTH": 0.5,
+"BOUNCE_POWER": 275.0,
+"DAMAGE": 4,
 "MELEE_TEMP_HEALTH": 2,
 "PUSH_BACK": 350.0,
 "RECOIL_LENGTH": 0.15,

@@ -75,7 +75,7 @@ func change_health(persecutor_PID: int, damage: int, source: String = "", heal_t
 		
 		if heal_type == HealType.NONE:
 			
-			if (parent.stats["HEALTH"] - damage) <= 0: 
+			if ((parent.stats["HEALTH"] + parent.stats["TEMP_HEALTH"])- damage) <= 0: 
 				_on_death(persecutor_PID,damage)
 			
 			_count_stats(persecutor_PID, "DAMAGE", damage)

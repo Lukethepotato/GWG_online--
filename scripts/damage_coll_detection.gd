@@ -166,12 +166,12 @@ func _on_area_entered(area: Area2D):
 					
 					excute_collision_damage.rpc(object_pid, col_stats, collision_key, false)
 					
-					if object_is_player:
-						execute_bounce.rpc_id(object_pid ,area.global_position, col_stats, gun.rotation)
-					else:
-						execute_bounce.rpc(area.global_position, col_stats, gun.rotation)
+					#if object_is_player:
+						#execute_bounce.rpc_id(object_pid ,area.global_position, col_stats, gun.rotation)
+					#else:
+						#execute_bounce.rpc(area.global_position, col_stats, gun.rotation)
 						
-					area.set_enable(false)
+					#area.set_enable(false)
 			
 			return
 				

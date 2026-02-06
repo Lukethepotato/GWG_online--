@@ -574,7 +574,7 @@ base_stats = {
 "SPEED_CHANGE": 0.0
 }
 base_OFA_stats = {
-"ANIMATION": "1_idle",
+"ANIMATION": "basic",
 "SFX_SET": {
 "BOUNCE": null,
 "BREAK": null,

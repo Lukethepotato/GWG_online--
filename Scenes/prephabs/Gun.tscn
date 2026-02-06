@@ -1812,7 +1812,7 @@ z_index = 2
 material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")
-animation = &"punch"
+animation = &"knife_attack_2"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

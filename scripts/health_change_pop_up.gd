@@ -51,7 +51,7 @@ func play_pop_up(amount: int, heal_type: Health.HealType):
 	# Tween back to 0
 	tween.set_trans(Tween.TRANS_LINEAR)
 	tween.set_ease(Tween.EASE_IN)
-	tween.tween_property(self, "scale", Vector2.ZERO, tween_duration).from(target_size)
+	tween.tween_property(self, "scale", Vector2.ZERO, tween_duration).from(Vector2(target_size, target_size))
 	
 	# Queue free when done
 	await tween.finished

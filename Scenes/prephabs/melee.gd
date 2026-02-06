@@ -61,19 +61,18 @@ func attack():
 		# and the guns stats]
 		current_attack_stats = combined_stats
 		
-		var attack_UID = GameAutoload.generate_unique_id()
 		var anim_name: String = attack_res.animation_name
 		var time_stamp = NetworkAutoload.get_network_time()
 		
 		MpLogger.print_info("MELEE_MODULE: Initating attack in combo: (" + str(combo_index) + "), Animation Name: (" + anim_name + ")")
 		
-		remote_attack_set_up.rpc(combined_stats, anim_name, time_stamp, attack_UID)
+		remote_attack_set_up.rpc(combined_stats, anim_name, time_stamp)
 		
 		
 		play_anim(anim_name, combined_stats)
 		set_up_timers()
 		disable_all_hitboxs()
-		initlize_hit_boxs(combined_stats, attack_UID)
+		#initlize_hit_boxs(combined_stats, attack_UID) done when hitbox enabled
 		apply_temp_health(anim_name, combined_stats, -1)
 		
 		
@@ -213,7 +212,10 @@ func disable_all_hitboxs():
 func enable_all_hitboxs():
 	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
 		return
-		
+	
+	var attack_UID = GameAutoload.generate_unique_id()
+	initlize_hit_boxs(current_attack_stats, attack_UID)
+	
 	var attack_dam = current_attack_stats.get("DAMAGE" , 0)
 	hitboxs_enabled.emit(attack_dam, all_hitboxs[0].stats["UID"])
 	for hitbox in all_hitboxs:

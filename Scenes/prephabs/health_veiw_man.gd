@@ -229,6 +229,6 @@ func _execute_new_round(map):
 		
 		health_sprite.play("Idle")
 		health_sprite.global_position.x = self.global_position.x + (pos_x_offset * (i + 1))
-	
+		
 	# Wait one frame
 	await get_tree().process_frame
