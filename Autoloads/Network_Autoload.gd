@@ -60,9 +60,9 @@ func _host():
 			multiplayer.multiplayer_peer = peer
 			
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_PUBLIC, 8)
+			Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_INVISIBLE, 8)
 			Steam.lobby_created.connect(_on_lobby_created)
-
+	
 	print("host 1")
 	party_initiated.emit()
 	
@@ -72,9 +72,29 @@ func _host():
 	
 	var fake_connection_time = GameAutoload.create_timer(1, true)
 	await fake_connection_time.timeout
+	
 	party_started.emit()
 	
+	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
+		change_lobby_type(Steam.LobbyType.LOBBY_TYPE_PUBLIC)
+	# could maybe choose lobby type before and set to that here or not
+	
 	push_warning("lobby hosted")
+
+func change_lobby_type(new_type: Steam.LobbyType) -> void:
+	if !multiplayer.is_server():
+		return
+	# Set the new lobby type
+	# Types: Steam.LOBBY_TYPE_PRIVATE, Steam.LOBBY_TYPE_FRIENDS_ONLY, 
+	#        Steam.LOBBY_TYPE_PUBLIC, Steam.LOBBY_TYPE_INVISIBLE
+	
+	var success = Steam.setLobbyType(steam_lobby_id, new_type)
+	
+	if success:
+		MpLogger.print_important("Lobby type changed successfully")
+	else:
+		MpLogger.print_error("Failed to change lobby type")
+		
 
 @rpc("authority", "call_local", "reliable")
 func set_lobby_locked(locked: bool):

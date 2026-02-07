@@ -52,10 +52,10 @@ func set_player_names():
 			name_text = orgin_player_text
 		else:
 			name_text = orgin_player_text.duplicate()
+			player_names_parent.add_child(name_text)
 			
 		var player_name = player.steam_stats["NAME"]
 		name_text.text = player_name
 		
-		player_names_parent.add_child(name_text)
 		
 		index += 1

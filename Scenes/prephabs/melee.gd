@@ -122,7 +122,7 @@ func combo_input_detection():
 	
 
 @rpc("any_peer","reliable","call_remote")	
-func remote_attack_set_up(attack_stats,anim_name, time_stamp, attack_UID):
+func remote_attack_set_up(attack_stats,anim_name, time_stamp):
 	play_anim(anim_name, attack_stats, time_stamp)		
 	#disable_all_hitboxs()
 	#initlize_hit_boxs(attack_stats, attack_UID)

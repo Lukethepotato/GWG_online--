@@ -96,7 +96,7 @@ func handle_collision_bounce():
 	if active_tween and active_tween.is_running():
 		# Get remaining tween time
 		var current_power = bounce_velocity.length()
-		var new_duration = caculate_duration_based_on_power(current_power)
+		var new_duration = caculate_duration(current_power)
 		
 		# Kill the old tween and start a new one with the reflected direction
 		active_tween.kill()
@@ -143,9 +143,11 @@ func bounce(power: float, direction: float, _bounce_owner = -1, duration: float 
 	if active_tween and active_tween.is_running():
 		active_tween.kill()
 	
+	var calc_power = caculate_power(power)
+	
 	# Calculate direction vector
 	var direction_vector = Vector2.RIGHT.rotated(direction)
-	var target_impulse = direction_vector * power
+	var target_impulse = direction_vector * calc_power
 	
 	# Squash and stretch effect
 	if squash_and_stretch:
@@ -159,18 +161,25 @@ func bounce(power: float, direction: float, _bounce_owner = -1, duration: float 
 	var calc_duration = duration
 	
 	if calc_duration == -1:
-		calc_duration = caculate_duration_based_on_power(power)
+		calc_duration = caculate_duration(power)
 	
-	MPLogger.print_info("BOUNCE_CONTROL: bounced with a power of " + str(power)+ " and duratiom of "+ str(calc_duration) )
+	MPLogger.print_info("BOUNCE_CONTROL: bounced with a power of " + str(calc_power)+ " and duratiom of "+ str(calc_duration) )
 
 	# Start the bounce tween
 	start_bounce_tween(calc_duration)
 	
-func caculate_duration_based_on_power(power: float) -> float:
+func caculate_power(orgin_power: float) -> float:
+	var weight: float = target_node.physics_settings["WEIGHT"]
+	var power: float = (orgin_power / weight)
+	
+	return power
+	
+	
+func caculate_duration(orgin_power: float) -> float:
 	var weight: float = target_node.physics_settings["WEIGHT"]
 	var duration: float
 	
-	duration = (power * weight) / duration_calc_div
+	duration = (orgin_power / weight) / duration_calc_div
 	
 	return duration
 
