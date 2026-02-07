@@ -77,6 +77,7 @@ func change_health(persecutor_PID: int, damage: int, source: String = "", heal_t
 			
 			if ((parent.stats["HEALTH"] + parent.stats["TEMP_HEALTH"])- damage) <= 0: 
 				_on_death(persecutor_PID,damage)
+				return
 			
 			_count_stats(persecutor_PID, "DAMAGE", damage)
 			var defended_dam = defense_acounting(damage, source)
@@ -92,12 +93,11 @@ func change_health(persecutor_PID: int, damage: int, source: String = "", heal_t
 				HealType.TEMP:
 					inflict_temp_heal(persecutor_PID, damage, temp_heal_length)
 		
-		if object_is_player:
+
+		if object_UID > 0:
+			parent.UIDS_health_effected.append(object_UID)
 			#put -1 when health effected by non object
 			#example: player used active to heal them selfs
-			if object_UID > 0:
-				parent.UIDS_health_effected.append(object_UID)
-
 
 func _display_effects(damage: int, heal_type: HealType = HealType.NONE):
 	if display_pop_ups:
@@ -107,8 +107,7 @@ func _display_effects(damage: int, heal_type: HealType = HealType.NONE):
 		HealType.NONE:
 			_damage_shader(damage)
 		HealType.BASIC:
-			_heal_shader(damage)
-	
+			_heal_shader(damage)	
 		
 # returns damage after defense subracted and plays sheild animation if done	
 func defense_acounting(pre_damage: int, source: String) -> int:
