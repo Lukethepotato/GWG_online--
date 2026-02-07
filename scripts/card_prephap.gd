@@ -216,7 +216,7 @@ func on_card_selected():
 	
 	var card_index: int = GameAutoload.all_cards.find(card_resource)	
 	
-	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID)
+	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID, get_card_index())
 	
 	if card_resource.card_amps["FREE"] == false:
 		selected_card = true
@@ -251,7 +251,7 @@ func initiate_stadium(selector_team_id: int):
 		GameAutoload.game_tree_node.upcoming_stadium_selectors_teams.push_front(selector_team_id)
 
 @rpc("call_local", "reliable","any_peer")		
-func card_selected_network_wide(PID:int, selected_UID: int):
+func card_selected_network_wide(PID:int, selected_UID: int, card_index: int):
 	if UID != selected_UID:
 		return
 		
@@ -260,8 +260,6 @@ func card_selected_network_wide(PID:int, selected_UID: int):
 	reparent(card_selection_ref.outside_container, true)
 	# this is so when the player chooses a free card
 	# i can check if theres cards left in container correctly
-	
-	var card_index = get_card_index()
 	
 	card_selection_ref.player_selected_card.emit(PID, card_index)
 	var tween = create_tween()

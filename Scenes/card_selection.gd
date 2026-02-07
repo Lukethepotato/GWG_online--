@@ -130,75 +130,7 @@ func get_cards_pulled_per_player() -> int:
 		amount = 1
 	
 	return amount
-
-#@rpc("call_local","authority","reliable")
-#func set_player_order(round_stats: Dictionary):	
-	#MPLogger.print_info("CARD_SELECTION: started setting player order")
-	#
-	#var player_death_order = round_stats["PLAYER_DEATH_ORDER"].duplicate()
-	#var game_tree = GameAutoload.game_tree_node
-	#
-	## Safety check
-	#if player_death_order.is_empty():
-		#MPLogger.print_error("CARD_SELECTION: player_death_order is empty!")
-		#player_order = []
-		#player_order_set.emit()
-		#return
-	#
-	## Get the winning team
-	#var winning_team_index = round_stats["WINNING_TEAM"]
-	#var winning_team: Dictionary = game_tree.teams[winning_team_index]
-	#var winning_team_pids = winning_team["TEAM_PLAYERS_PIDS"]
-	#
-	## Build the final order with teammates grouped together
-	#var final_order: Array = []
-	#var processed_pids: Array = []
-	#
-	#for PID in player_death_order:
-		## Skip if already processed
-		#if processed_pids.has(PID):
-			#continue
-			#
-		#var player: PLAYER = GameAutoload.get_player_from_PID(PID)
-		#if player == null:
-			#MPLogger.print_error("CARD_SELECTION: Could not find player for PID: " + str(PID))
-			#continue
-			#
-		#var team_index: int = player.team_key_refrence
-		#var team: Dictionary = game_tree.teams[team_index]
-		#var team_pids = team["TEAM_PLAYERS_PIDS"]
-		#
-		## Skip if this player is on the winning team
-		#if team_index == winning_team_index:
-			#processed_pids.append(PID)
-			#continue
-		#
-		## Add this player
-		#final_order.append(PID)
-		#processed_pids.append(PID)
-		#
-		## Add all teammates who died after this player, in death order
-		#for teamate_PID in team_pids:
-			#if teamate_PID == PID:
-				#continue
-			#if processed_pids.has(teamate_PID):
-				#continue
-			#if player_death_order.has(teamate_PID):
-				#final_order.append(teamate_PID)
-				#processed_pids.append(teamate_PID)
-	#
-	## Safety check before setting
-	#if final_order.is_empty():
-		#MPLogger.print_error("CARD_SELECTION: final_order is empty! All players may be on winning team.")
-	#
-	#player_order = final_order
-	#
-	#MPLogger.print_info("CARD_SELECTION: order has been set to: " + str(player_order))
-	#MPLogger.print_info("CARD_SELECTION: order has been sent now emmit signal")
-	#
-	#var timer = GameAutoload.create_timer(.01, true)
-	#await timer.timeout
-	#player_order_set.emit()
+	
 	
 func get_random_card(seed: int) -> Card:
 	# Set the seed for deterministic randomness
