@@ -160,11 +160,11 @@ func _detect_and_play_idle():
 		anim_ref.play(idle_name)
 		
 func update_weapon_size():
-	var vector_size = Vector2(module_refrence.stats["WEAPON_SIZE"], module_refrence.stats["WEAPON_SIZE"])
-	if module_refrence.stats["WEAPON_SIZE"] < max_weapon_size:
+	var vector_size = Vector2(module_refrence.stats["SIZE"], module_refrence.stats["SIZE"])
+	if module_refrence.stats["SIZE"] < max_weapon_size:
 		scale = vector_size
 	else:
-		module_refrence.stats["WEAPON_SIZE"] = max_weapon_size
+		module_refrence.stats["SIZE"] = max_weapon_size
 	
 @rpc("any_peer","call_local","unreliable")
 func disable_weapon(can_see: bool):

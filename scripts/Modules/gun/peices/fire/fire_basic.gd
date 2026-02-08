@@ -105,6 +105,11 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 			
 			bullet.global_position = fire_poses[i]
 			bullet.rotation = fire_angles[i]
+			
+			if bullet_stat_mod.get("SIZE") == null:
+				bullet_stat_mod["SIZE"] = 0
+				
+			bullet_stat_mod["SIZE"] += module_ref.stats["SIZE"] -1
 
 			# Initialize bullet first to get its stats
 			bullet.initailize_bullet(shooter_PID, UID_set, time_stamp, bullet_UID_imunitys, {}, {}, bullet_stat_mod, self_imunity_time)

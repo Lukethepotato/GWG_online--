@@ -18,10 +18,10 @@ round_start_stat_mod = {
 "FIRE_POINT_NUM": 0,
 "PUSH_BACK": 0.0,
 "RELOAD_TIME": 0.0,
+"SIZE": 0.75,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": 0,
-"WEAPON_SIZE": 0.75
+"SPREAD": 0
 }
 OFA_stat_mod = {
 "COMBO_ARRAY": [ExtResource("2_ab2td"), ExtResource("3_5tor5"), ExtResource("4_tlsjv")],

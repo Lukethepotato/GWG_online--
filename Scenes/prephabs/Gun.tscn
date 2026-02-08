@@ -1841,10 +1841,10 @@ stats = {
 "PUSH_BACK": 0,
 "REFLECT_POWER": 0.0,
 "RELOAD_TIME": 2.0,
+"SIZE": 0.0,
 "SPAWN_BULLET_DAMAGE": 3,
 "SPAWN_BULLET_SPEED": 270.0,
-"SPREAD": 20,
-"WEAPON_SIZE": 1
+"SPREAD": 20
 }
 round_start_stat_getter = NodePath("../Round Start Stat Getter")
 
@@ -1946,10 +1946,10 @@ base_stats = {
 "PUSH_BACK": 0.0,
 "REFLECT_POWER": 0.0,
 "RELOAD_TIME": 2.0,
+"SIZE": 1.0,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": 20,
-"WEAPON_SIZE": 1.0
+"SPREAD": 20
 }
 base_OFA_stats = {
 "COMBO_ARRAY": [ExtResource("32_8iefi")],
@@ -1971,5 +1971,6 @@ min_overides = {
 }
 
 [connection signal="area_entered" from="Gun Module/MELEE/Melee Hitbox (SQUARE)" to="Gun Module/MELEE" method="_on_hitbox_entered_area"]
+[connection signal="area_entered" from="Gun Module/MELEE/Melee Hitbox (SQUARE)" to="Gun Module/MELEE/Melee Hitbox (SQUARE)" method="_on_area_entered"]
 
 [editable path="Gun Module/MELEE/Melee Hitbox (SQUARE)"]

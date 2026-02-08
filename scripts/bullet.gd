@@ -53,6 +53,8 @@ var imune_UIDs: Array[int] # collisions from objects that input theses UIDs wont
 var self_imune = false # cant damage owner when true
 var break_queued = false
 
+var gun_ref: GUN = null
+
 @onready var raycast: RayCast2D = $RayCast2D
 signal perks_transfered
 signal bullet_initailized
@@ -73,6 +75,8 @@ func _ready() -> void:
 func initailize_bullet(PID: int, UID_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, stat_mod = {}, self_imunity_time = -1):
 	# intial stat setting	
 	MpLogger.print_info("BULLET: inilize starting")
+	
+	
 	if stat_overide.is_empty():
 		stats = spawn_stat_getter.get_spawn_base_stats()
 		MpLogger.print_info(str(stats))
@@ -108,8 +112,6 @@ func initailize_bullet(PID: int, UID_set: int, time_stamp: float = -1, bullet_UI
 	play_bullet_animation()
 	if self_imunity_time != -1:
 		set_self_imunity(self_imunity_time)
-		
-	#stats["DAMAGE"] = 0
 	
 	if time_stamp != -1:
 		roll_back_bullet_sync(time_stamp)

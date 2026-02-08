@@ -20,7 +20,7 @@ enum bullet_reaction {NONE, DESTROY, REFLECT}
 @export var active_bullet_reaction = bullet_reaction.NONE
 
 func start():
-	area_entered.connect(on_area_entered)
+	area_entered.connect(_on_area_entered)
 
 func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = "", UID = -1):
 	MpLogger.print_info("GEN_COLL: gun stats has reflect power: " + str(new_stats["REFLECT_POWER"]))
@@ -40,7 +40,8 @@ func set_enable(_set: bool):
 	
 	MpLogger.print_info("GEN_COLL: hitbox: ("+ name +") set to " + str(_set))
 
-func on_area_entered(area: Area2D):
+func _on_area_entered(area: Area2D):
+	# MUST USE EDITOR SIGNAL CONECTING
 	if GameAutoload.has_sibling_of_type(area, Health):
 		if no_re_enter_hits:
 			set_enable(false)
