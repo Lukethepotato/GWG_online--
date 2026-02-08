@@ -2,6 +2,7 @@ extends BULLET_PERK
 class_name BULLET_BREAK_EXPLO_PERK
 
 @export var explo_prephab: PackedScene
+@export var bullet_size_div = 6
 #@export var bullet_size_limiter: float = 2
 
 func on_stats_set():
@@ -22,7 +23,7 @@ func on_break():
 	var player_owner: PLAYER = GameAutoload.get_player_from_PID(owner_PID)
 	var explo_stats: Dictionary = player_owner.second_hand_stats["EXPLOSION"].duplicate()
 	
-	explo_stats["SIZE"] * parent_ref.stats["SIZE"]
+	explo_stats["SIZE"] += (parent_ref.stats["SIZE"] / bullet_size_div)
 	explo_stats["SIZE"] *= stacks 
 	explo_stats["DAMAGE"] *= stacks
 	explo_stats["PUSH_BACK"] *= stacks
