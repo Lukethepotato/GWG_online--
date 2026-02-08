@@ -359,6 +359,9 @@ func get_random_position_in_radius(parent_position: Vector2, radius: float) -> V
 	
 	return parent_position + offset
 	
+func is_in_range(value, min_val, max_val) -> bool:
+	return value >= min_val and value <= max_val
+	
 @rpc("any_peer", "call_local", "reliable")
 func network_emit_signal(signal_name: String, args: Array = []) -> void:
 	# Emit the signal locally with the provided arguments

@@ -32,7 +32,7 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="Health veiw man" type="Control" parent="SubViewportContainer/SubViewport"]
+[node name="Health veiw man" type="Control" parent="SubViewportContainer/SubViewport" node_paths=PackedStringArray("sub_veiwport")]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 483.75
@@ -44,6 +44,7 @@ script = ExtResource("1_ohrjl")
 health_sprite_prefab = ExtResource("2_dxtgh")
 temp_health_sprite_prephab = ExtResource("4_uflt7")
 pos_x_offset = -20.0
+sub_veiwport = NodePath("..")
 
 [node name="health change edge" type="ColorRect" parent="SubViewportContainer/SubViewport"]
 light_mask = 1023

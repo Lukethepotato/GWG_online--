@@ -1,8 +1,9 @@
-[gd_scene load_steps=22 format=3 uid="uid://cfprwxotvmmhl"]
+[gd_scene load_steps=23 format=3 uid="uid://cfprwxotvmmhl"]
 
 [ext_resource type="Shader" uid="uid://c5ibmi6syp2s" path="res://Shaders/palete_swap.gdshader" id="1_5uyxv"]
 [ext_resource type="Texture2D" uid="uid://bi40m2oh5v0jn" path="res://art/LifeIdle.png" id="1_h8hx5"]
 [ext_resource type="Texture2D" uid="uid://cdl03tedenfph" path="res://art/LifeDie-Sheet.png" id="2_xddhn"]
+[ext_resource type="Texture2D" uid="uid://d22r548epbx2w" path="res://art/transparent.png" id="3_xm2nv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xm2nv"]
 shader = ExtResource("1_5uyxv")
@@ -93,6 +94,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("3_xm2nv")
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_q30t1")
 }, {
 "duration": 1.0,
@@ -153,9 +162,7 @@ animations = [{
 [node name="health_sprite" type="AnimatedSprite2D"]
 material = SubResource("ShaderMaterial_xm2nv")
 sprite_frames = SubResource("SpriteFrames_jgk4d")
-animation = &"health_loss"
-frame = 7
-frame_progress = 1.0
+animation = &"empty"
 offset = Vector2(1.24, -0.705)
 
 [node name="Area2D" type="Area2D" parent="." groups=["BULLET"]]

@@ -8,6 +8,7 @@ class_name FALL_CONTROL
 @export var bounce_ref: BOUNCE_CONTROLL
 
 @export var coyote_time: float = .1
+@export var can_fall_game_states: Array[GAME.SYNCED_GAME_STATE] = [GAME.SYNCED_GAME_STATE.GAME, GAME.SYNCED_GAME_STATE.PRE_ROUND_END]
 @export_group("Fall Animation")
 @export var fall_delay: float = 0.2
 @export var shrink_scale: Vector2 = Vector2(0.1, 0.1)
@@ -124,8 +125,9 @@ func initiate_fall(area):
 	var game: GAME = GameAutoload.game_tree_node
 	var game_state = game.active_game_sate
 	
-	if game_state != GAME.SYNCED_GAME_STATE.GAME:
+	if !can_fall_game_states.has(game_state):
 		return
+
 	
 	var dead_stat = parent_ref.stats.get("DEAD")
 	if dead_stat != null:

@@ -27,6 +27,7 @@ class_name Health
 @export var color_mask_mat: Material
 
 @export_group("")
+@export var max_temp_health = 6
 @export var count_for_stats: bool = false
 @export var object_is_player: bool = false
 @export var self_dam_ignore_sources: Array[String] #sources of damage to igore if come from self
@@ -204,6 +205,9 @@ func inflict_temp_heal(persecutor_PID: int, heal: int, length: float = -1):
 			
 func _on_death(persecutor_PID: int, damage: int):
 	if object_is_player:
+		parent.stats["HEALTH"] = 0
+		parent.stats["TEMP_HEALTH"] = 0
+		
 		GameAutoload.player_died.emit(object_id)
 		
 		var round_index = GameAutoload.game_tree_node.round_stats.size() -1

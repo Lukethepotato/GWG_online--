@@ -39,6 +39,9 @@ func initailize(team_won: int):
 	
 # showing all the players on the winning team
 func set_player_names():
+	if NetworkAutoload.peer == null:
+		return
+	
 	var player_pids = team_dict["TEAM_PLAYERS_PIDS"]
 
 	var index = 0
