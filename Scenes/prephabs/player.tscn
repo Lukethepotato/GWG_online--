@@ -1415,7 +1415,7 @@ base_sencond_hand_stats = {
 "DUPLICATIONS": 1,
 "PUSH_BACK": 275.0,
 "PUSH_BACK_LENGTH": 0.75,
-"SIZE": 1.3
+"SIZE": 1.15
 },
 "FIRE": null,
 "HEALING": {

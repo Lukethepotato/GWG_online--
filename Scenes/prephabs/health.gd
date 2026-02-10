@@ -77,7 +77,14 @@ func change_health(persecutor_PID: int, damage: int, source: String = "", heal_t
 		if heal_type == HealType.NONE:
 			
 			if ((parent.stats["HEALTH"] + parent.stats["TEMP_HEALTH"])- damage) <= 0: 
-				_on_death(persecutor_PID,damage)
+				
+				if object_is_player:
+					if object_id == multiplayer.get_unique_id():
+						_on_death.rpc(object_id, persecutor_PID, damage)
+						
+				else:
+					_on_death(object_id ,persecutor_PID,damage)
+					
 				return
 			
 			_count_stats(persecutor_PID, "DAMAGE", damage)
@@ -203,7 +210,11 @@ func inflict_temp_heal(persecutor_PID: int, heal: int, length: float = -1):
 			inflict_damage(parent.stats["PID"], "", parent.stats["TEMP_HEALTH"], false)
 			
 			
-func _on_death(persecutor_PID: int, damage: int):
+@rpc("call_local","any_peer","reliable")			
+func _on_death(_object_id: int, persecutor_PID: int, damage: int):
+	if object_id != _object_id:
+		return
+		
 	if object_is_player:
 		parent.stats["HEALTH"] = 0
 		parent.stats["TEMP_HEALTH"] = 0

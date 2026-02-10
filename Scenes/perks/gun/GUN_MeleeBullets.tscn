@@ -11,6 +11,7 @@ fire_stat_mod = {
 }
 bullet_stat_mod = {
 "DAMAGE": -2,
+"SIZE": -0.25,
 "SPEED": -75.0
 }
 round_start_stat_mod = {

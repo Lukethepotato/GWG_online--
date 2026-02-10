@@ -27,6 +27,8 @@ class_name FIRE_MODULE_SINGLE_SHOT
 # Raycast settings
 @export var raycast_distance: float = 1000.0
 
+@export var weapon_size_to_bullet_div: float = 3
+
 func _ready() -> void:
 	module_ref.stats_set.connect(on_stats_set)
 
@@ -96,6 +98,10 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 		AudioParent.SFX_man.create_2d_audio_at_location(fire_poses[0], fire_sound_effect.type)
 		# this shit dont work right now
 		
+		if bullet_stat_mod.get("SIZE") == null:
+			bullet_stat_mod["SIZE"] = 0
+			bullet_stat_mod["SIZE"] += (module_ref.stats["SIZE"] -1) / weapon_size_to_bullet_div
+		
 		for i in range(0, fire_stats["FIRE_POINT_NUM"]):
 			var bullet: Bullet = module_ref.bullet_prephab.instantiate()
 			var UID_set = time_stamp + i
@@ -106,11 +112,6 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 			bullet.global_position = fire_poses[i]
 			bullet.rotation = fire_angles[i]
 			
-			if bullet_stat_mod.get("SIZE") == null:
-				bullet_stat_mod["SIZE"] = 0
-				
-			bullet_stat_mod["SIZE"] += module_ref.stats["SIZE"] -1
-
 			# Initialize bullet first to get its stats
 			bullet.initailize_bullet(shooter_PID, UID_set, time_stamp, bullet_UID_imunitys, {}, {}, bullet_stat_mod, self_imunity_time)
 			bullet.set_multiplayer_authority(shooter_PID)
@@ -275,7 +276,7 @@ func get_random_spread(spread_seed: int, spread_overide: float = -1) -> float:
 	var spread_input
 	
 	if spread_overide == -1:
-		spread_input = $"..".stats["SPREAD"] 
+		spread_input = ($"..".stats["SPREAD"] / $"..".stats["SPREAD_DIV"])
 	else:
 		spread_radians = spread_overide
 		

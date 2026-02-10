@@ -8,13 +8,13 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var time_left: float
 @export var current_map: map_class
 @export var teams: Array[Dictionary] = [
-	{"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": [], "ROUNDS_WON" : 0, "KEY": 0},
-	{"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : 0, "KEY": 1},
-	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : 0, "KEY": 2},
-	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : 0, "KEY": 3},
+	{"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": [], "ROUNDS_WON" : -1, "KEY": 0},
+	{"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : -1, "KEY": 1},
+	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : -1, "KEY": 2},
+	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : -1, "KEY": 3},
 ]
 @export var team_stats: Dictionary = {
-	"STANDINGS": [0],
+	"STANDINGS": [0, 1, 2, 3],
 }
 
 @export var round_stats: Array[Dictionary] = []
@@ -82,14 +82,14 @@ func round_win_check(PID):
 	
 @rpc("call_local","authority", "reliable")
 func on_round_win(round_winner: int):
+	var winning_team: Dictionary = teams[round_winner]
+	teams[round_winner]["ROUNDS_WON"] += 1
+	update_team_standings()
+	# this needs to be before because of win ui
+		
 	change_game_state(SYNCED_GAME_STATE.PRE_ROUND_END)	
 	GameAutoload.last_player_died.emit(round_winner)
 	MPLogger.print_important("GAME: team: " + str(round_winner) + " has won round")
-	
-	var winning_team: Dictionary = teams[round_winner]
-	teams[round_winner]["ROUNDS_WON"] += 1
-	if multiplayer.is_server():
-		update_team_standings.rpc()
 	
 	if teams[round_winner]["ROUNDS_WON"] >= rounds_to_win_game:
 		if multiplayer.is_server():
@@ -164,6 +164,7 @@ func on_game_started(new_map: map_class):
 		_initiate_map_change()
 	var player_ui = load(player_UI_path).instantiate()
 	reset_round_stats()
+	reset_team_stats_on_new_game()
 	add_child(player_ui)
 
 func reset_round_stats():
@@ -174,6 +175,15 @@ func reset_round_stats():
 	}
 	
 	round_stats.append(round_stats_dict.duplicate())
+	
+func reset_team_stats_on_new_game():
+	for i in teams:
+		if i["TEAM_PLAYERS_PIDS"].size() > 0:
+			i["ROUNDS_WON"] = 0
+		else:
+			i["ROUNDS_WON"] = -1
+			# so when displaying rankings teams with no players dont show up
+	team_stats["STANDINGS"].clear()
 		
 @rpc("authority", "call_local", "reliable")
 func initiate_rematch(keep_stats: bool):
@@ -182,12 +192,7 @@ func initiate_rematch(keep_stats: bool):
 		await GameAutoload.loaded
 		change_game_state.rpc(SYNCED_GAME_STATE.GAME)
 	
-	reset_team_stats_on_rematch()
-		
-func reset_team_stats_on_rematch():
-	for i in teams:
-		i["ROUNDS_WON"] = 0
-	team_stats["STANDINGS"].clear()
+	reset_team_stats_on_new_game()
 
 @rpc("call_local", "authority", "reliable")
 func start_new_round(time_stamp: float):

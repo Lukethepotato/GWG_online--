@@ -25,7 +25,7 @@ stat_mods = Array[Dictionary]([{
 "Fire Points": "",
 "Size": "",
 "Speed": "",
-"Spread": "-30"
+"Spread": "-50%"
 }])
 general_desc = "Decrease your weapons bullet spread"
 bullet_perks = Array[PackedScene]([])

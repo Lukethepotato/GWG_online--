@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://yxcwui4de3r3"]
+[gd_scene load_steps=23 format=3 uid="uid://yxcwui4de3r3"]
 
 [ext_resource type="Script" uid="uid://dkh3gis7k40r4" path="res://Scenes/player_ui.gd" id="1_jbpjp"]
 [ext_resource type="Script" uid="uid://dwfhg0j7uqq73" path="res://Scenes/prephabs/health_veiw_man.gd" id="1_ohrjl"]
@@ -7,6 +7,94 @@
 [ext_resource type="Material" uid="uid://clie6bexqrbar" path="res://materials/screen_edge_mat.tres" id="3_vi3dy"]
 [ext_resource type="Script" uid="uid://c13ljhg1l4ie" path="res://scripts/health_change_vingnet.gd" id="4_46yqn"]
 [ext_resource type="PackedScene" uid="uid://cfprwxotvmmhl" path="res://Scenes/prephabs/temp_health_sprite.tscn" id="4_uflt7"]
+[ext_resource type="Script" uid="uid://dkrs83wdo4xvh" path="res://scripts/Player_UI_Wins_Display.gd" id="8_byt00"]
+[ext_resource type="Shader" uid="uid://bgwu55quespwe" path="res://Shaders/color_tint.gdshader" id="9_2l008"]
+[ext_resource type="Texture2D" uid="uid://cko0gky3527uy" path="res://art/UI/game wins display/left_bar.png" id="9_dneem"]
+[ext_resource type="Texture2D" uid="uid://clnmde8um6ni2" path="res://art/UI/game wins display/right_bar.png" id="10_cfvot"]
+[ext_resource type="Texture2D" uid="uid://d3aeqtxo11yuw" path="res://art/UI/game wins display/to_win_bar.png" id="11_2l008"]
+[ext_resource type="FontFile" uid="uid://em3ebkqx7epj" path="res://Fonts/boldpixels/BoldPixels.otf" id="11_cfvot"]
+[ext_resource type="Texture2D" uid="uid://cfmey1pfsqhsx" path="res://art/UI/game wins display/white_bars.png" id="12_r1ks8"]
+[ext_resource type="FontFile" uid="uid://c8bjsfwxh03lv" path="res://Fonts/pixel_3/pixel.ttf" id="13_2l008"]
+
+[sub_resource type="Animation" id="Animation_r1ks8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(158.75, 283.75)]
+}
+
+[sub_resource type="Animation" id="Animation_rj6p3"]
+resource_name = "down"
+length = 1.66
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 1.53333),
+"transitions": PackedFloat32Array(2.46229, 2.46229),
+"update": 0,
+"values": [Vector2(158.75, 230.5), Vector2(158.75, 280.08)]
+}
+
+[sub_resource type="Animation" id="Animation_2l008"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(158.75, 230.5)]
+}
+
+[sub_resource type="Animation" id="Animation_4o5rs"]
+resource_name = "up"
+length = 1.3425
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(0.143587, 0.143587),
+"update": 0,
+"values": [Vector2(158.75, 284.83), Vector2(158.75, 230.5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xibup"]
+_data = {
+&"RESET": SubResource("Animation_r1ks8"),
+&"down": SubResource("Animation_rj6p3"),
+&"idle": SubResource("Animation_2l008"),
+&"up": SubResource("Animation_4o5rs")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r1ks8"]
+shader = ExtResource("9_2l008")
+shader_parameter/tint_color = Color(0.995298, 0, 0.335498, 1)
+shader_parameter/tint_strength = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2l008"]
+shader = ExtResource("9_2l008")
+shader_parameter/tint_color = Color(0, 0.430269, 0.95471, 1)
+shader_parameter/tint_strength = 1.0
 
 [node name="player UI" type="CanvasLayer" node_paths=PackedStringArray("health_change_overlay")]
 layer = 2
@@ -68,3 +156,158 @@ damage_tweem_time = 0.05
 heal_tween_time = 0.4
 damage_hold_time = 2.0
 metadata/_edit_use_anchors_ = true
+
+[node name="Win Stats" type="Control" parent="SubViewportContainer/SubViewport" node_paths=PackedStringArray("left_bar", "right_bar", "left_name", "right_name", "left_score", "right_score", "to_win_text", "anim_player")]
+clip_contents = true
+custom_minimum_size = Vector2(75.515, 48.31)
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -81.25
+offset_top = 13.75
+offset_right = 80.75
+offset_bottom = 62.06
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("8_byt00")
+left_bar = NodePath("Team Bars/Left Bar")
+right_bar = NodePath("Team Bars/Right Bar")
+left_name = NodePath("Team Bars/Left Name")
+right_name = NodePath("Team Bars/Right Name")
+left_score = NodePath("Team Bars/Left Score")
+right_score = NodePath("Team Bars/Right Score")
+to_win_text = NodePath("To Win Bar/Text")
+anim_player = NodePath("AnimationPlayer")
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport/Win Stats"]
+libraries = {
+&"": SubResource("AnimationLibrary_xibup")
+}
+
+[node name="Team Bars" type="Control" parent="SubViewportContainer/SubViewport/Win Stats"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Left Bar" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+material = SubResource("ShaderMaterial_r1ks8")
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 21.0
+texture = ExtResource("9_dneem")
+metadata/_edit_use_anchors_ = true
+
+[node name="Right Bar" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+material = SubResource("ShaderMaterial_2l008")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.49537
+anchor_right = 0.49537
+offset_left = 60.4352
+offset_right = 140.435
+offset_bottom = 21.0
+texture = ExtResource("10_cfvot")
+metadata/_edit_use_anchors_ = true
+
+[node name="Left Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 1.0
+offset_right = 56.0
+offset_bottom = 21.0
+theme_override_fonts/normal_font = ExtResource("11_cfvot")
+bbcode_enabled = true
+text = "BRO"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="Right Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 1.0
+offset_right = 142.0
+offset_bottom = 21.0
+theme_override_fonts/normal_font = ExtResource("11_cfvot")
+bbcode_enabled = true
+text = "BRO"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="Left Score" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 21.0
+theme_override_fonts/normal_font = ExtResource("11_cfvot")
+bbcode_enabled = true
+text = "5"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right Score" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+layout_mode = 0
+offset_left = 82.75
+offset_top = 0.75
+offset_right = 102.75
+offset_bottom = 20.75
+theme_override_fonts/normal_font = ExtResource("11_cfvot")
+bbcode_enabled = true
+text = "5
+"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="To Win Bar" type="Control" parent="SubViewportContainer/SubViewport/Win Stats"]
+anchors_preset = 0
+offset_left = 81.25
+offset_top = 21.0
+offset_right = 121.25
+offset_bottom = 61.0
+
+[node name="Bar" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats/To Win Bar"]
+layout_mode = 0
+offset_right = 79.0
+offset_bottom = 40.0
+texture = ExtResource("11_2l008")
+stretch_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/To Win Bar"]
+layout_mode = 0
+offset_left = 19.75
+offset_top = -2.0
+offset_right = 61.75
+offset_bottom = 9.0
+theme_override_fonts/normal_font = ExtResource("13_2l008")
+theme_override_font_sizes/normal_font_size = 5
+bbcode_enabled = true
+text = "5  to  win"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats"]
+layout_mode = 0
+offset_left = 58.5
+offset_right = 102.5
+offset_bottom = 40.0
+texture = ExtResource("12_r1ks8")
+stretch_mode = 2
+
+[node name="Left Score" type="RichTextLabel" parent="."]
+offset_left = 61.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 21.0
+theme_override_fonts/normal_font = ExtResource("11_cfvot")
+bbcode_enabled = true
+text = "5"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

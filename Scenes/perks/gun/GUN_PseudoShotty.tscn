@@ -5,13 +5,13 @@
 [node name="GUN_PseudoShotty" type="Node2D"]
 script = ExtResource("1_gaqyp")
 round_start_stat_mod = {
-"CHAMBER_SIZE": -2,
-"FIRE_COOLDOWN": 0.35,
-"FIRE_POINT_NUM": 2,
+"CHAMBER_SIZE": -1,
+"FIRE_COOLDOWN": 0.2,
+"FIRE_POINT_NUM": 1,
 "RELOAD_TIME": 0.15,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": 45
+"SPREAD": 22.0
 }
 OFA_stat_mod = {
 "ANIMATION_SET": {

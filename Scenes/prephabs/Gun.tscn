@@ -1949,7 +1949,8 @@ base_stats = {
 "SIZE": 1.0,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": 20
+"SPREAD": 20,
+"SPREAD_DIV": 1.0
 }
 base_OFA_stats = {
 "COMBO_ARRAY": [ExtResource("32_8iefi")],

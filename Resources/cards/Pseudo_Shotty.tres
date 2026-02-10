@@ -18,13 +18,14 @@ card_amps = {
 }
 }
 badges = Array[Texture]([])
-negitive_stats = Array[String](["Chamber Size", "Spread"])
+negitive_stats = Array[String](["Chamber Size", "Spread", "Reload Time"])
 stat_mods = Array[Dictionary]([{
-"Bullets Per Shot": "+ 2",
-"Chamber Size": "-2",
-"Spread": "+45"
+"Bullets Per Shot": "+1",
+"Chamber Size": "-1",
+"Reload Time": "+.1",
+"Spread": "+25"
 }])
-general_desc = "Adds 2 bullets per shot with some drawbacks."
+general_desc = "Adds extra bullets per shot with some drawbacks."
 bullet_perks = Array[PackedScene]([])
 gun_perks = Array[PackedScene]([ExtResource("2_ku50i")])
 passive_perks = Array[PackedScene]([])
