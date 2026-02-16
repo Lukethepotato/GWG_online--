@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MELEE_ATTACK" load_steps=2 format=3 uid="uid://dchkvnrgh5ket"]
+
+[ext_resource type="Script" uid="uid://ditn2ifcu50c6" path="res://Resources/melee_attacks/Melee_Attack.gd" id="1_tc0o7"]
+
+[resource]
+script = ExtResource("1_tc0o7")
+animation_name = "attack_1"
+stats = {
+"ATTACK_SPEED": 0.45,
+"BOUNCE_LENGTH": 0.65,
+"BOUNCE_POWER": 295.0,
+"DAMAGE": 4,
+"MELEE_TEMP_HEALTH": 2,
+"PUSH_BACK": 0.0,
+"RECOIL_LENGTH": 0.15,
+"RECOIL_POWER": 50.0,
+"REFLECT_POWER": 0.0,
+"USE_ANIM_LENGTH": false
+}
+metadata/_custom_type_script = "uid://ditn2ifcu50c6"
