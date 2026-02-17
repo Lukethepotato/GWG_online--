@@ -156,12 +156,13 @@ func inflict_damage( persecutor_PID: int, source: String, damage: int, play_effe
 	if object_is_player:
 		
 		if play_effects:
-			GameAutoload.player_damaged.emit(object_id, damage)
+			GameAutoload.player_damaged.emit(object_id, damage, source)
+			AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.DAMAGED)
 			
 		if object_id == multiplayer.get_unique_id():	
 			PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health, old_temp_health, new_temp_health)
-			if play_effects:
-				AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.DAMAGED)
+			#if play_effects:
+				#AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.DAMAGED)
 		
 	
 func inflict_heal(persecutor_PID: int, heal: int):
@@ -232,7 +233,12 @@ func _on_death(_object_id: int, persecutor_PID: int, damage: int):
 			#GameAutoload.last_player_died.emit()
 			
 		# done in game script
-	
+	var killer: PLAYER = GameAutoload.get_player_from_PID(persecutor_PID)
+	if killer != null:
+		MpLogger.print_important("HEALTH: player: " + parent.steam_stats["NAME"] + " was killed by: " + killer.steam_stats["NAME"])
+	else:
+		MpLogger.print_important("HEALTH: player: " + parent.steam_stats["NAME"] + " was killed by NON PLAYER")
+		
 	_count_stats(persecutor_PID,"KILL", damage)
 	object_died.emit()
 	

@@ -12,28 +12,35 @@ class_name FIRE_MODULE_MELEE
 @export var cooldown_timer: Timer
 @export var combo_timer: Timer
 
-@export var all_hitboxs: Array[GENERIC_AREA_DAMAGE_COLL]
+@export var hitbox: GENERIC_AREA_DAMAGE_COLL
 
 @export_group("Settings")
 @export var cooldown_percent = .75 # how much of the animation you have to wait before your inputs for the next attack will be taken
 @export var combo_timer_leniency = .2 # how much time you get once the animnation is over to input another combo
 @export var combo_end_cooldown = .2
 @export var clash_pushback_mult = 75
+@export var non_governed_sfx_mult = .5
 
 @export_group("")
 
 # signals
 signal hitboxs_enabled(hitbox_dam: int, hitbox_UID: int)
 
-
 var in_loop = false
 var current_attack_stats: Dictionary = {}
 var next_attack_pressed = false # if pressed at right time to continue combo
+
+# the intail UID for the current attack in the combo
+var inital_attack_UID: int = -1
+# the number of times the hit box has turned on for this attack in the combo
+var attack_count: int = 0
 
 func _ready() -> void:
 	disable_all_hitboxs()
 	
 	module_ref.stats_set.connect(on_stats_set)
+	GameAutoload.player_damaged.connect(on_player_damaged)
+	
 
 # called network wide
 func on_stats_set():
@@ -66,6 +73,8 @@ func attack():
 		
 		MpLogger.print_info("MELEE_MODULE: Initating attack in combo: (" + str(combo_index) + "), Animation Name: (" + anim_name + ")")
 		
+		inital_attack_UID = time_stamp
+		
 		remote_attack_set_up.rpc(combined_stats, anim_name, time_stamp)
 		
 		
@@ -92,17 +101,16 @@ func _process(delta: float) -> void:
 	copy_gun_flip()
 
 func copy_gun_flip():
-	for hitbox: Area2D in all_hitboxs:
-		if $"../../Animated_gun_sprite".flip_h:
-			hitbox.scale.x = -abs(hitbox.scale.x)
-		else:
-			hitbox.scale.x = abs(hitbox.scale.x)
+	if $"../../Animated_gun_sprite".flip_h:
+		hitbox.scale.x = -abs(hitbox.scale.x)
+	else:
+		hitbox.scale.x = abs(hitbox.scale.x)
 
 # Copy flip_v
-		if$"../../Animated_gun_sprite" .flip_v:
-			hitbox.scale.y = -abs(hitbox.scale.y)
-		else:
-			hitbox.scale.y = abs(hitbox.scale.y)
+	if $"../../Animated_gun_sprite" .flip_v:
+		hitbox.scale.y = -abs(hitbox.scale.y)
+	else:
+		hitbox.scale.y = abs(hitbox.scale.y)
 			
 func handle_inputs():
 	if in_loop == false:
@@ -123,12 +131,16 @@ func combo_input_detection():
 
 @rpc("any_peer","reliable","call_remote")	
 func remote_attack_set_up(attack_stats,anim_name, time_stamp):
+	inital_attack_UID = time_stamp
+	current_attack_stats = attack_stats
+	
+	disable_all_hitboxs()
 	play_anim(anim_name, attack_stats, time_stamp)		
-	#disable_all_hitboxs()
-	#initlize_hit_boxs(attack_stats, attack_UID)
 	apply_temp_health(anim_name, attack_stats, time_stamp)
 	
 func play_anim(anim_name: String, attack_stats: Dictionary, time_stamp: float = -1):
+	attack_count = 0
+	
 	var anim_spd = attack_stats["ATTACK_SPEED"]
 	var anim_lib = module_ref.one_for_all_stats["GUN_NAME"]
 	if module_ref.one_for_all_stats["GUN_TYPE"] == $"..".TYPES_OF_GUNS.MELEE:
@@ -197,42 +209,64 @@ func set_up_timers():
 	combo_timer.start()
 	
 func initlize_hit_boxs(attack_stats: Dictionary, attack_UID):
-	for hitbox: GENERIC_AREA_DAMAGE_COLL in all_hitboxs:
-		attack_stats["OWNER_PID"] = gun_parent.owner_stats["PID"]  # need this for health persucutor
-		hitbox.initilze_area_damage_coll(attack_stats, "MELEE", attack_UID)
+	var new_attack_stats = attack_stats.duplicate()
+	new_attack_stats["OWNER_PID"] = gun_parent.owner_stats["PID"]  # need this for health persucutor
+	hitbox.initilze_area_damage_coll(new_attack_stats, "MELEE", attack_UID)
 		
 func disable_all_hitboxs():
-	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
-		return
+	#if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+		#return
 		
-	for hitbox in all_hitboxs:
-		hitbox.set_enable(false)
+	hitbox.set_enable(false)
 		#MPLogger.print_info("MELEE_MOD: hitbox disabled")
 
 func enable_all_hitboxs():
-	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
-		return
+	#if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+		#return
 	
-	var attack_UID = GameAutoload.generate_unique_id()
+	var attack_UID = inital_attack_UID + attack_count
+	attack_count += 1
+	
 	initlize_hit_boxs(current_attack_stats, attack_UID)
 	
 	var attack_dam = current_attack_stats.get("DAMAGE" , 0)
-	hitboxs_enabled.emit(attack_dam, all_hitboxs[0].stats["UID"])
-	for hitbox in all_hitboxs:
-		hitbox.set_enable(true)
+	hitboxs_enabled.emit(attack_dam, hitbox.stats["UID"])
+	hitbox.set_enable(true)
 		#MPLogger.print_info("MELEE_MOD: hitbox enabled")
 		
 func play_sound_effect(sound_effect: SoundEffect):
-	AudioParent.SFX_man.create_2d_audio_at_location($"../..".global_position, sound_effect.type)
+	var volume_mult = 1
+	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+		volume_mult = non_governed_sfx_mult
+		
+	AudioParent.SFX_man.create_2d_audio_at_location($"../..".global_position, sound_effect.type, 0 , volume_mult)
 	MpLogger.print_info("MELEE_MOD: sfx play")
 	
 func exit_loop():
+	var anim_lib = module_ref.one_for_all_stats["GUN_NAME"]
+	var idle_name = anim_lib + "/idle"
+	
+	if anim_ref.current_animation != idle_name:
+		anim_ref.stop()
 	# maybe add delay or sum
 	current_attack_stats.clear()
 	disable_all_hitboxs()
 	cooldown_timer.stop()
 	combo_timer.stop()
 	in_loop = false
+	
+# ==== MELEE ON MELEE STRATEGY MAXING ====
+
+func on_player_damaged(PID: int, damage: int, collision_key: String = ""):
+	if PID == gun_parent.owner_stats["PID"]:
+		
+		if gun_parent.owner_ref.stats["TEMP_HEALTH"] <= 0 && collision_key == "MELEE" && hitbox.enabled == false:
+			on_break()
+
+# when some one attacks you mid wind up it interupts your combo
+func on_break():
+	MpLogger.print_info("MELEE: player: " + gun_parent.owner_ref.steam_stats["NAME"] +" has been broken")
+	exit_loop()
 	
 func _on_hitbox_entered_area(area: Area2D) -> void:
 	var collision_key = area.get("collision_key")
@@ -255,13 +289,14 @@ func on_clash(clash_pos: Vector2, col_stats, clasher_hitbox: GENERIC_AREA_DAMAGE
 	var bounce_power = col_stats["DAMAGE"] * clash_pushback_mult
 	
 	bounce_ref.bounce_away_from(clash_pos, bounce_power)
+	exit_loop()
 		
 
 # ==== Helper Functions For Animator To Use =====
 
 func flash_all_hitboxs_on():
-	if gun_parent.owner_stats["PID"] == multiplayer.get_unique_id():
-		return
+	#if gun_parent.owner_stats["PID"] == multiplayer.get_unique_id():
+		#return
 		# dont want to damage self
 	enable_all_hitboxs()
 	await get_tree().process_frame

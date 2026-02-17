@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=9 format=3 uid="uid://crmehldnbuxvl"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_aqj07"]
+[ext_resource type="AudioStream" uid="uid://bdqbf4oqqrwi4" path="res://Sound/sound_effects/melee/punch/woosh_0.mp3" id="2_jlv3w"]
+[ext_resource type="AudioStream" uid="uid://yn4p1n15jgyr" path="res://Sound/sound_effects/melee/punch/woosh_1.mp3" id="3_uqy7j"]
+[ext_resource type="AudioStream" uid="uid://bcj3weerlad68" path="res://Sound/sound_effects/melee/punch/woosh_2.mp3" id="4_hc3bl"]
+[ext_resource type="AudioStream" uid="uid://b5aoedcibeqaj" path="res://Sound/sound_effects/melee/punch/woosh_3.mp3" id="5_sqsmd"]
+[ext_resource type="AudioStream" uid="uid://rwq5p5lkpfmk" path="res://Sound/sound_effects/melee/punch/woosh_4.mp3" id="6_plnr6"]
+[ext_resource type="AudioStream" uid="uid://wabr7ailrpb" path="res://Sound/sound_effects/melee/punch/woosh_5.mp3" id="7_mpuhc"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a3js2"]
+playback_mode = 1
+streams_count = 6
+stream_0/stream = ExtResource("2_jlv3w")
+stream_1/stream = ExtResource("3_uqy7j")
+stream_2/stream = ExtResource("4_hc3bl")
+stream_3/stream = ExtResource("5_sqsmd")
+stream_4/stream = ExtResource("6_plnr6")
+stream_5/stream = ExtResource("7_mpuhc")
+
+[resource]
+script = ExtResource("1_aqj07")
+limit = 10
+type = 23
+sound_effect = SubResource("AudioStreamRandomizer_a3js2")
+audio_bus = 6
+volume = 1.0
+pitch_scale = 1.0
+pitch_randomness = 0.12
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

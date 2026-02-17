@@ -29,6 +29,9 @@ class_name FIRE_MODULE_SINGLE_SHOT
 
 @export var weapon_size_to_bullet_div: float = 3
 
+# Sound Settings
+@export var non_governed_sfx_mult = .5
+
 func _ready() -> void:
 	module_ref.stats_set.connect(on_stats_set)
 
@@ -94,8 +97,8 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 	if shooter_PID == $"../..".owner_stats["PID"]:
 		if play_anim:
 			play_fire_anim()
-		var fire_sound_effect = module_ref.one_for_all_stats["SFX_SET"]["FIRE"]
-		AudioParent.SFX_man.create_2d_audio_at_location(fire_poses[0], fire_sound_effect.type)
+		
+		play_fire_sfx()
 		# this shit dont work right now
 		
 		if bullet_stat_mod.get("SIZE") == null:
@@ -125,6 +128,14 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 func play_fire_anim():
 	var anim_lib = module_ref.one_for_all_stats["GUN_NAME"]
 	anim_ref.play(anim_lib + "/fire")
+	
+func play_fire_sfx():
+	var volume_mult = 1
+	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+		volume_mult = non_governed_sfx_mult
+		
+	var fire_sound_effect = module_ref.one_for_all_stats["SFX_SET"]["FIRE"]
+	AudioParent.SFX_man.create_2d_audio_at_location($"../../Fire_point".global_position, fire_sound_effect.type, 0, volume_mult)
 		
 	#var idle_anim = module_ref.one_for_all_stats["ANIMATION_SET"]["IDLE"]
 	#anim_ref.play(idle_anim)

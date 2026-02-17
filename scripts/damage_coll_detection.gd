@@ -278,6 +278,6 @@ func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is
 	else:
 		object_UID = -1
 		
-	health_node.change_health( owner_pid, damage, col_key, heal_type, temp_heal_length,  object_UID, display_effects, !is_prediction)
+	health_node.change_health(owner_pid, damage, col_key, heal_type, temp_heal_length,  object_UID, display_effects, !is_prediction)
 	# if this is all just a prediction the actual health wont change because "real_health_change" was set to the opistite
 	# of true (is_prediction)

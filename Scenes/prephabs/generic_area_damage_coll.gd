@@ -19,6 +19,8 @@ class_name GENERIC_AREA_DAMAGE_COLL
 enum bullet_reaction {NONE, DESTROY, REFLECT}
 @export var active_bullet_reaction = bullet_reaction.NONE
 
+var enabled = true
+
 func start():
 	area_entered.connect(_on_area_entered)
 
@@ -37,6 +39,8 @@ func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = "", UID =
 func set_enable(_set: bool):
 	monitorable = _set
 	monitoring = _set
+	
+	enabled = _set
 	
 	MpLogger.print_info("GEN_COLL: hitbox: ("+ name +") set to " + str(_set))
 
