@@ -23,7 +23,7 @@ stat_mods = Array[Dictionary]([{
 "Damage": "",
 "Delay": "",
 "Fire Points": "",
-"Melee Distance": "+ a lot",
+"Melee Distance": "+50%",
 "Size": "",
 "Speed": "",
 "Spread": ""

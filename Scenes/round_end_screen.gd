@@ -19,7 +19,7 @@ func _ready() -> void:
 func initailize(team_won: int):
 	var game_tree: GAME = GameAutoload.game_tree_node
 	team_dict = game_tree.teams[team_won]
-	win_team_text.text = team_dict["TEAM_NAME"]
+	win_team_text.text = team_dict["TEAM_NAME"] + " won round"
 	
 	var team_color: Color = team_dict["TEAM_COLOR"]
 	win_team_text.add_theme_color_override("font_outline_color", team_color)

@@ -2978,6 +2978,7 @@ stats = {
 "DAMAGE": 0,
 "FIRE_COOLDOWN": 0.2,
 "FIRE_POINT_NUM": 1,
+"MELEE_BOUNCE_MULT": 1.0,
 "MELEE_TEMP_HEALTH": 0,
 "PUSH_BACK": 0,
 "REFLECT_POWER": 0.0,
@@ -3085,6 +3086,7 @@ base_stats = {
 "DAMAGE": 0,
 "FIRE_COOLDOWN": 0.25,
 "FIRE_POINT_NUM": 1,
+"MELEE_BOUNCE_MULT": 1.0,
 "MELEE_TEMP_HEALTH": 0,
 "PUSH_BACK": 0.0,
 "REFLECT_POWER": 0.0,
@@ -3111,7 +3113,8 @@ base_OFA_stats = {
 min_overides = {
 "CHAMBER_SIZE": 1,
 "FIRE_COOLDOWN": 0.001,
-"FIRE_POINT_NUM": 1
+"FIRE_POINT_NUM": 1,
+"MELEE_BOUNCE_MULT": 0.05
 }
 
 [connection signal="area_entered" from="Gun Module/MELEE/Melee Hitbox (SQUARE)" to="Gun Module/MELEE" method="_on_hitbox_entered_area"]

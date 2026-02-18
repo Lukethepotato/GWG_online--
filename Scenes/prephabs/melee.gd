@@ -313,8 +313,8 @@ func bounce_player():
 	var bounce_ref: BOUNCE_CONTROLL = gun_parent.owner_ref.bounce_ref
 	var direction = gun_parent.rotation
 	
-	var power = attack_stats["BOUNCE_POWER"] * anim_ref.speed_scale
-	var length = attack_stats["BOUNCE_LENGTH"] / anim_ref.speed_scale
+	var power = (attack_stats["BOUNCE_POWER"] * module_ref.stats["MELEE_BOUNCE_MULT"]) * anim_ref.speed_scale
+	var length = (attack_stats["BOUNCE_LENGTH"] * module_ref.stats["MELEE_BOUNCE_MULT"]) / anim_ref.speed_scale
 	
 	if attack_stats["USE_ANIM_LENGTH"]:
 		var remaining_time = anim_ref.current_animation_length - anim_ref.current_animation_position

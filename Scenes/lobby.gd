@@ -5,6 +5,7 @@ class_name LOBBY
 @export var server_control: Control
 
 @export var team_options:OptionButton
+@export var team_text_edit: TextEdit
 @export var ready_up_but:Button
 @export var start_game_but:Button
 
@@ -17,6 +18,7 @@ var players_readied_up: int
 func _ready() -> void:
 	ready_up_but.pressed.connect(_on_ready_up_pressed)
 	start_game_but.pressed.connect(_on_start_game_pressed)
+	team_text_edit.text_changed.connect(_on_team_text_changed)
 	
 	if !multiplayer.is_server():
 		server_control.queue_free()
@@ -41,6 +43,8 @@ func _ready() -> void:
 		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), team_with_least_players)	
 		team_options.select(team_with_least_players)
 		
+		update_team_name_UI(true)
+		
 	else:
 		#print("dokwowd")
 		
@@ -50,15 +54,34 @@ func _ready() -> void:
 		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY)
 		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), 0)	
 		team_options.select(0)	
-	
-	
-		
-
+		update_team_name_UI(true)
 
 func _on_option_button_item_selected(index: int) -> void:
 	PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(),index)
+	update_team_name_UI()
+	
+func _on_team_text_changed():
+	var team_index: int =  PersonalAutoload.governed_player.team_key_refrence
+	set_team_name.rpc(team_text_edit.text, team_index)
+	
+	
+@rpc("call_local","any_peer","reliable")
+func set_team_name(new_team_name: String, team_index: int):
+	var governed_team_id = PersonalAutoload.governed_player.team_key_refrence
+	GameAutoload.game_tree_node.teams[team_index]["TEAM_NAME"] = new_team_name
+	
+	var update_text_edit = true
+	if multiplayer.get_unique_id() == multiplayer.get_remote_sender_id():
+		update_text_edit = false
+	update_team_name_UI(update_text_edit)
 
-
+func update_team_name_UI(update_text_edit: bool = true):
+	var governed_team_id = PersonalAutoload.governed_player.team_key_refrence
+	var	team_name: String = GameAutoload.game_tree_node.teams[governed_team_id]["TEAM_NAME"]
+	if update_text_edit:
+		team_text_edit.text = team_name
+	team_options.set_item_text(governed_team_id, team_name)
+	
 func _on_ready_up_pressed():
 	is_readied_up = true
 	player_readied_up.rpc()
