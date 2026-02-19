@@ -1,4 +1,4 @@
-[gd_scene load_steps=128 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=126 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -9,13 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://c6qceugiywaeb" path="res://art/Goblin/Run-idle/Goblin_Forward_Run-Sheet.png" id="3_qpnc7"]
 [ext_resource type="Texture2D" uid="uid://kbbtnj837omf" path="res://art/Goblin/Run-idle/Goblin_Back_Run-Sheet.png" id="3_t5eye"]
-[ext_resource type="Material" uid="uid://c7ibvvmba14n6" path="res://materials/pixel_outline_shader.tres" id="3_unmj5"]
 [ext_resource type="Texture2D" uid="uid://1cw5nj411v4n" path="res://art/Goblin/roll/goblin_Left_Roll-Sheet.png" id="4_cdmlv"]
 [ext_resource type="Texture2D" uid="uid://dpj4lpmh8c1dv" path="res://art/Goblin/Run-idle/Goblin_BackLeft_Run-Sheet.png" id="4_ml3jg"]
 [ext_resource type="Texture2D" uid="uid://bt7r38vj26aj1" path="res://art/Goblin/roll/Goblin_Forward_Roll-Sheet.png" id="4_xtrvg"]
 [ext_resource type="Texture2D" uid="uid://bwcpry7uep62e" path="res://art/Goblin/Run-idle/Goblin_BackRight_Run-Sheet.png" id="5_4p618"]
 [ext_resource type="PackedScene" uid="uid://bgdplb7ghmly8" path="res://Scenes/prephabs/health_change_pop_up.tscn" id="5_ucgnq"]
-[ext_resource type="Material" uid="uid://can0jwikvgous" path="res://materials/color_mask_mat.tres" id="6_qqp0i"]
 [ext_resource type="Script" uid="uid://mmleuftguf6a" path="res://bounce_control.gd" id="6_scv7n"]
 [ext_resource type="Script" uid="uid://dcsbtxga0pro8" path="res://scripts/damage_coll_detection.gd" id="7_f0b2o"]
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
@@ -1251,11 +1249,9 @@ metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 [node name="Fall Control" type="Node2D" parent="." node_paths=PackedStringArray("ground_detect_ref", "health_ref", "sprite", "bounce_ref")]
 script = ExtResource("3_5ty8p")
 ground_detect_ref = NodePath("../DETECT_GroundColl")
-is_player = true
 health_ref = NodePath("../Health")
 sprite = NodePath("../AnimationPlayer")
 bounce_ref = NodePath("../Bounce Control")
-fall_delay = 0.1
 
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
 position = Vector2(0, -14)
@@ -1264,13 +1260,8 @@ parent = NodePath("..")
 sprite = NodePath("../AnimatedSprite2D")
 pop_up_prephab = ExtResource("5_ucgnq")
 pop_up_radius = 20.0
-damage_blink_length = 1.0
-damage_blink_mult = 7
-low_health_blink_gate = 2
 damage_blink_color = Color(0.978287, 0, 0.24679, 1)
 heal_blink_color = Color(0, 0.74559, 0.228649, 1)
-outline_mat = ExtResource("3_unmj5")
-color_mask_mat = ExtResource("6_qqp0i")
 count_for_stats = true
 object_is_player = true
 self_dam_ignore_sources = Array[String](["MELEE"])
@@ -1291,9 +1282,6 @@ script = ExtResource("6_scv7n")
 squash_and_stretch = true
 explosion_base_power = 600.0
 explosion_base_dist = 120.0
-collision_velocity_retention = 0.75
-min_bounce_velocity = 30.0
-duration_calc_div = 200.0
 area_2d = NodePath("../Body Coll")
 is_player = true
 

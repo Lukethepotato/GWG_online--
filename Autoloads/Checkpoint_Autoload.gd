@@ -29,7 +29,7 @@ func create_checkpoint(checkpoint_id: String, timeout: float = -1) -> void:
 	# Get all player PIDs
 	var all_players = get_tree().get_nodes_in_group("player_nodes")
 	for player in all_players:
-		checkpoints[checkpoint_id]["players"][player.stats["PID"]] = false
+		checkpoints[checkpoint_id]["players"][player.stats["ID"]] = false
 	
 	MPLogger.print_info("SYNC_TRACKER: Checkpoint '%s' created, waiting for %d players" % [checkpoint_id, all_players.size()])
 

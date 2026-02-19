@@ -192,7 +192,7 @@ func apply_temp_health(anim_name: String, attack_stats: Dictionary, time_stamp =
 	var health_node: Health = player.health_node
 	
 	print("melee temp healyth = " + str(attack_stats["MELEE_TEMP_HEALTH"]))
-	health_node.change_health(player.stats["PID"], attack_stats["MELEE_TEMP_HEALTH"], "", Health.HealType.TEMP, animation_length, -1, false)
+	health_node.change_health(player.stats["ID"], attack_stats["MELEE_TEMP_HEALTH"], "", Health.HealType.TEMP, animation_length, -1, false)
 	
 	
 		
@@ -210,18 +210,18 @@ func set_up_timers():
 	
 func initlize_hit_boxs(attack_stats: Dictionary, attack_UID):
 	var new_attack_stats = attack_stats.duplicate()
-	new_attack_stats["OWNER_PID"] = gun_parent.owner_stats["PID"]  # need this for health persucutor
+	new_attack_stats["OWNER_ID"] = gun_parent.owner_stats["ID"]  # need this for health persucutor
 	hitbox.initilze_area_damage_coll(new_attack_stats, "MELEE", attack_UID)
 		
 func disable_all_hitboxs():
-	#if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+	#if gun_parent.owner_stats["ID"] != multiplayer.get_unique_id():
 		#return
 		
 	hitbox.set_enable(false)
 		#MPLogger.print_info("MELEE_MOD: hitbox disabled")
 
 func enable_all_hitboxs():
-	#if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+	#if gun_parent.owner_stats["ID"] != multiplayer.get_unique_id():
 		#return
 	
 	var attack_UID = inital_attack_UID + attack_count
@@ -236,7 +236,7 @@ func enable_all_hitboxs():
 		
 func play_sound_effect(sound_effect: SoundEffect):
 	var volume_mult = 1
-	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+	if gun_parent.owner_stats["ID"] != multiplayer.get_unique_id():
 		volume_mult = non_governed_sfx_mult
 		
 	AudioParent.SFX_man.create_2d_audio_at_location($"../..".global_position, sound_effect.type, 0 , volume_mult)
@@ -257,8 +257,8 @@ func exit_loop():
 	
 # ==== MELEE ON MELEE STRATEGY MAXING ====
 
-func on_player_damaged(PID: int, damage: int, collision_key: String = ""):
-	if PID == gun_parent.owner_stats["PID"]:
+func on_player_damaged(ID: int, damage: int, collision_key: String = ""):
+	if ID == gun_parent.owner_stats["ID"]:
 		
 		if gun_parent.owner_ref.stats["TEMP_HEALTH"] <= 0 && collision_key == "MELEE" && hitbox.enabled == false:
 			on_break()
@@ -295,7 +295,7 @@ func on_clash(clash_pos: Vector2, col_stats, clasher_hitbox: GENERIC_AREA_DAMAGE
 # ==== Helper Functions For Animator To Use =====
 
 func flash_all_hitboxs_on():
-	#if gun_parent.owner_stats["PID"] == multiplayer.get_unique_id():
+	#if gun_parent.owner_stats["ID"] == multiplayer.get_unique_id():
 		#return
 		# dont want to damage self
 	enable_all_hitboxs()
@@ -305,7 +305,7 @@ func flash_all_hitboxs_on():
 	# can also use enable && and disable all hitboxs
 	
 func bounce_player():
-	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+	if gun_parent.owner_stats["ID"] != multiplayer.get_unique_id():
 		return
 	# bounces shared over net just through player velocity function 
 		
@@ -320,5 +320,5 @@ func bounce_player():
 		var remaining_time = anim_ref.current_animation_length - anim_ref.current_animation_position
 		length = remaining_time
 		
-	bounce_ref.bounce(power, direction,gun_parent.owner_stats["PID"],length )
+	bounce_ref.bounce(power, direction,gun_parent.owner_stats["ID"],length )
 	

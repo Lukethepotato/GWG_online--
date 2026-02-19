@@ -14,10 +14,10 @@ var stacks: int = 1
 var stat_mod: Dictionary
 
 var parent_ref: Node
-var owner_PID: int
+var owner_ID: int
 
-func initilize_perk(owner_PID_set: int, parent_set: Node,):
-	owner_PID = owner_PID_set
+func initilize_perk(owner_ID_set: int, parent_set: Node,):
+	owner_ID = owner_ID_set
 	parent_ref = parent_set
 
 func multiply_dict_values(dict: Dictionary, multiplier: int, ignore_list: Array[String] = []) -> Dictionary:

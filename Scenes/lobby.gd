@@ -33,10 +33,10 @@ func _ready() -> void:
 				team_with_least_players = i["KEY"]
 				#print(str(i["KEY"]) + "penis")
 				
-			var team_with_least_players_count: int =  GameAutoload.game_tree_node.teams[team_with_least_players]["TEAM_PLAYERS_PIDS"].size()
+			var team_with_least_players_count: int =  GameAutoload.game_tree_node.teams[team_with_least_players]["TEAM_PLAYERS_IDS"].size()
 			
 			#print(str(team_with_least_players_count))
-			if team_with_least_players_count > i["TEAM_PLAYERS_PIDS"].size():
+			if team_with_least_players_count > i["TEAM_PLAYERS_IDS"].size():
 				team_with_least_players = i["KEY"]
 				#print(str(i["KEY"]) + "penis")
 				

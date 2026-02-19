@@ -22,10 +22,10 @@ func _ready() -> void:
 	GameAutoload.player_fell.connect(_on_player_fell)
 	GameAutoload.player_meleed.connect(_you_meleed_player)
 
-func _you_shot_player(shot_PID: int, damage: int, speed: float, pos: Vector2):
+func _you_shot_player(shot_ID: int, damage: int, speed: float, pos: Vector2):
 	#await GameAutoload.game_tree_node.get_tree().process_frame
 	AudioParent.SFX_man.create_2d_audio_at_location(pos, SoundEffect.SOUND_EFFECT_TYPE.HIT_PLAYER)
-	var shake_await = GameAutoload.create_timer((NetworkAutoload.get_ping(shot_PID) / 1000 ) * 2 + 0.1,true)
+	var shake_await = GameAutoload.create_timer((NetworkAutoload.get_ping(shot_ID) / 1000 ) * 2 + 0.1,true)
 	await shake_await.timeout
 	if hitstop_man.is_time_effect_active():
 		await hitstop_man.slowmo_finished
@@ -36,8 +36,8 @@ func _you_shot_player(shot_PID: int, damage: int, speed: float, pos: Vector2):
 	#MPLogger.print_info("LOCAL_COOL_OPERATOR: shake baby")
 	camera.shake(pos, shake_amount)
 	
-func _you_meleed_player(victim_pid: int, persicuter_pid: int, damage: int, pos: Vector2):
-	if persicuter_pid == multiplayer.get_unique_id():
+func _you_meleed_player(victim_ID: int, persicuter_ID: int, damage: int, pos: Vector2):
+	if persicuter_ID == multiplayer.get_unique_id():
 		AudioParent.SFX_man.create_2d_audio_at_location(pos, SoundEffect.SOUND_EFFECT_TYPE.HIT_PLAYER)
 		
 		var shake_amount: float = (damage) * (melee_dam_damper)
@@ -46,12 +46,12 @@ func _you_meleed_player(victim_pid: int, persicuter_pid: int, damage: int, pos: 
 		#MPLogger.print_info("LOCAL_COOL_OPERATOR: shake baby")
 		camera.shake(pos, shake_amount)
 
-func _on_player_fell(victim_PID: int,persecutor_PID: int):
-	if persecutor_PID != multiplayer.get_unique_id():
+func _on_player_fell(victim_ID: int,persecutor_ID: int):
+	if persecutor_ID != multiplayer.get_unique_id():
 		return
 	
 	print("made player fall")
-	var your_player: PLAYER = GameAutoload.get_player_from_PID(persecutor_PID)
+	var your_player: PLAYER = GameAutoload.get_player_from_ID(persecutor_ID)
 	camera.shake(your_player.global_position, made_player_fall_shake)
 	
 func _you_healed(heal: int, old_health: int, new_health: int):

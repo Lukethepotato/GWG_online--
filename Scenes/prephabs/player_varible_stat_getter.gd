@@ -47,7 +47,7 @@ func _ready() -> void:
 	
 func get_round_start_stats() -> Dictionary:
 	var stats = get_start_stats(base_stats)
-	stats["PID"] = int(str($"..".name))
+	stats["ID"] = int(str($"..".name))
 			
 	return get_start_stats(stats, "get_stat_mod")
 			

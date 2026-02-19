@@ -12,15 +12,15 @@ var _id_counter = 0
 
 #these should be synced across network, meaing there called from rpc functions
 signal game_started(new_map: map_class)
-signal player_died(PID: int)
-signal player_really_died(PID: int) #when player die with no lives left
-signal last_player_died(PID: int)
-signal player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position: Vector2)
-signal player_meleed(PID: int, persicuter_PID: int, damage: int, pos: Vector2)
-signal explosion(owner_PID: int, damage: int, size: float, pos: Vector2)
-signal player_damaged(PID:int, damage: int, col_key: String)
-signal player_healed(PID:int, heal:int) 
-signal player_fell(PID: int, persecutor_PID: int, position: Vector2)
+signal player_died(ID: int)
+signal player_really_died(ID: int) #when player die with no lives left
+signal last_player_died(ID: int)
+signal player_shot(ID: int, shooter_ID: int, damage: int,speed: int, position: Vector2)
+signal player_meleed(ID: int, persicuter_ID: int, damage: int, pos: Vector2)
+signal explosion(owner_ID: int, damage: int, size: float, pos: Vector2)
+signal player_damaged(ID:int, damage: int, col_key: String)
+signal player_healed(ID:int, heal:int) 
+signal player_fell(ID: int, persecutor_ID: int, position: Vector2)
 signal bullet_reflected(bullet_speed: float, position: Vector2)
 #signal round_end_initiated # called before buffer on last player died
 signal round_end(winner_team: int) #emmited after win screen instantiated
@@ -97,11 +97,11 @@ func get_random_map_index() -> int:
 	var new_map_int = randf_range(0, all_maps.size() -1)
 	return new_map_int
 	
-func get_player_from_PID(search_PID: int) -> PLAYER:
+func get_player_from_ID(search_ID: int) -> PLAYER:
 	var tree = GameAutoload.game_tree_node.get_tree()
 	for i in tree.get_nodes_in_group("player_nodes"):
 		var player: PLAYER = i
-		if i.stats["PID"] == search_PID:
+		if i.stats["ID"] == search_ID:
 			return i
 				
 	return null
@@ -286,11 +286,11 @@ func find_closest_player(target_pos: Vector2, alive_only: bool = true) -> PLAYER
 # that way you can just set what ever settings you want for the 
 # text in scene than it just duplicates it and duplicates it here
 func display_teams_player_names(team_dict: Dictionary, rich_text_ref: RichTextLabel, player_names_parent: Node):
-	var player_pids = team_dict["TEAM_PLAYERS_PIDS"]
+	var player_IDs = team_dict["TEAM_PLAYERS_IDS"]
 
 	var index = 0
-	for PID: int in player_pids:
-		var player: PLAYER = GameAutoload.get_player_from_PID(PID)
+	for ID: int in player_IDs:
+		var player: PLAYER = GameAutoload.get_player_from_ID(ID)
 		
 		# Duplicate creates a copy of the node
 		var name_text: RichTextLabel

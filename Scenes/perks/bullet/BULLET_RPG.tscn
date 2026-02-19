@@ -6,6 +6,10 @@
 [node name="BULLET_RPG" type="Node2D"]
 script = ExtResource("1_2riqg")
 explo_prephab = ExtResource("2_ki5b5")
+bullet_size_div = null
+dependent_name_options = null
+dependent_names_set = null
+co_dependent = null
 spawn_stat_mod = {
 "DAMAGE": 0,
 "MAX_BOUNCES": 0,
@@ -25,3 +29,4 @@ OFA_stat_mod = {
 perk_name = "BULLET_RPG"
 OFA_type = "GUN_TYPE"
 stackable = false
+non_stackable_stats = null

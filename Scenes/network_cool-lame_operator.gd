@@ -26,8 +26,8 @@ func _ready() -> void:
 	GameAutoload.player_meleed.connect(on_player_meleed)
 
 
-func on_player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position: Vector2):
-	var player = GameAutoload.get_player_from_PID(PID)
+func on_player_shot(ID: int, shooter_ID: int, damage: int,speed: int, position: Vector2):
+	var player = GameAutoload.get_player_from_ID(ID)
 	if player.stats["DEAD"] == true:
 		return
 		#if they die will do die cool effects not both
@@ -55,8 +55,8 @@ func on_player_shot(PID: int, shooter_PID: int, damage: int,speed: int, position
 		4:
 			pass
 			
-func on_player_meleed(PID: int, persicuter_PID: int, damage: int, position: Vector2):
-	var player = GameAutoload.get_player_from_PID(PID)
+func on_player_meleed(ID: int, persicuter_ID: int, damage: int, position: Vector2):
+	var player = GameAutoload.get_player_from_ID(ID)
 	if player.stats["DEAD"] == true:
 		return
 		#if they die will do die cool effects not both
@@ -86,8 +86,8 @@ func on_player_meleed(PID: int, persicuter_PID: int, damage: int, position: Vect
 			
 	#MPLogger.print_info("NET_COOL/LAME: on player shot effects")
 	
-func on_explosion(owner_PID: int, damage: int, size: float, pos: Vector2):	
-	var player = GameAutoload.get_player_from_PID(owner_PID)
+func on_explosion(owner_ID: int, damage: int, size: float, pos: Vector2):	
+	var player = GameAutoload.get_player_from_ID(owner_ID)
 	
 	var input = damage * (size)
 	var level: int = GameAutoload.find_threshold_index(input, explo_thres)
@@ -119,14 +119,14 @@ func on_explosion(owner_PID: int, damage: int, size: float, pos: Vector2):
 			pass
 	
 
-func on_player_died(PID: int):
+func on_player_died(ID: int):
 	if GameAutoload.alive_players.size() < 2:
 		return
 		#checking that not last kill so we can do last kill effects alone
 	
 	hitstop_man.start_slowmo(.1, .001)
 	
-func on_last_player_died(PID: int):
+func on_last_player_died(ID: int):
 	MPLogger.print_important("NETWORK_OP: player died effect apply")
 	hitstop_man.critical_impact()
 		

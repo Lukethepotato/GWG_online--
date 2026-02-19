@@ -2,7 +2,7 @@ extends Area2D
 class_name GENERIC_AREA_DAMAGE_COLL
 
 @export var stats: Dictionary = {
-	"OWNER_PID": -1,
+	"OWNER_ID": -1,
 	"PUSH_BACK": 0,
 	"PUSH_BACK_LENGTH": 0,
 	"DAMAGE": 0,
@@ -61,8 +61,8 @@ func handle_bullet_reaction(bullet: Bullet):
 			pass
 			
 		bullet_reaction.DESTROY:
-			if stats["OWNER_PID"] != -1:
-				if stats["OWNER_PID"] == multiplayer.get_unique_id():
+			if stats["OWNER_ID"] != -1:
+				if stats["OWNER_ID"] == multiplayer.get_unique_id():
 					destroy_bullet.rpc(bullet.stats["UID"])
 			else:
 				if multiplayer.is_server():
@@ -71,10 +71,10 @@ func handle_bullet_reaction(bullet: Bullet):
 			# making sure only one computer sends the message
 			
 		bullet_reaction.REFLECT:
-			if stats["OWNER_PID"] != -1:
+			if stats["OWNER_ID"] != -1:
 				var life_time_req = base_life_time_reflect_req/ bullet.stats["SPEED"]
 				
-				if stats["OWNER_PID"] == multiplayer.get_unique_id() && bullet.stats["LIFE_TIME"] > life_time_req:	
+				if stats["OWNER_ID"] == multiplayer.get_unique_id() && bullet.stats["LIFE_TIME"] > life_time_req:	
 					var reflect_angle = bullet.rotation + PI
 					if gun_rotation_deflection:
 						var owner_ref: PLAYER = PersonalAutoload.governed_player

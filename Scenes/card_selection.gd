@@ -15,7 +15,7 @@ class_name CARD_SELECTION
 
 var player_order: Array
 var players_complete: int = 0
-signal player_selected_card(PID: int, card_index: int)
+signal player_selected_card(ID: int, card_index: int)
 signal player_order_set
 
 func _ready() -> void:
@@ -72,8 +72,8 @@ func initiate_set_player_order():
 	
 	var i = 0
 	while i < player_order_set.size():
-		var PID = player_order_set[i]
-		var player: PLAYER = GameAutoload.get_player_from_PID(PID)
+		var ID = player_order_set[i]
+		var player: PLAYER = GameAutoload.get_player_from_ID(ID)
 		var team_id = player.team_key_refrence
 		
 		if team_id == winning_team_index:
@@ -101,7 +101,7 @@ func summon_cards(seed: int):
 		await animation_player.animation_finished
 	var index: int = 0
 	var cards_pulled_per_player = get_cards_pulled_per_player()
-	for PID in player_order:
+	for ID in player_order:
 		for i in range(0,cards_pulled_per_player):
 			# here you would draw a rand card from their remaing deck
 			
@@ -196,27 +196,27 @@ func get_remaining_deck(main_array: Array[Card], items_to_remove: Array) -> Arra
 	
 	return result
 	
-func set_display_text(PID:int):
-	if PID != multiplayer.get_unique_id():
-		display_text.text = get_player_net_name(PID) + " is choosing"	
+func set_display_text(ID:int):
+	if ID != multiplayer.get_unique_id():
+		display_text.text = get_player_net_name(ID) + " is choosing"	
 	else:
 		display_text.text = "YOU are choosing"
 	
-func get_player_net_name(PID: int) -> String:
-	var player: PLAYER = GameAutoload.get_player_from_PID(PID)
+func get_player_net_name(ID: int) -> String:
+	var player: PLAYER = GameAutoload.get_player_from_ID(ID)
 	
 	var net_name = player.steam_stats["NAME"]
 	return net_name
 	
-func on_player_selected_card(PID: int, card_index: int):
+func on_player_selected_card(ID: int, card_index: int):
 	var card_chosen: Card = GameAutoload.all_cards[card_index]
 	var card_name: String = card_chosen.card_name
 	
-	MpLogger.print_important("CARD_SELECTION: player: "+ str(PID)+ " selected the card ("+ card_name+ ")")
+	MpLogger.print_important("CARD_SELECTION: player: "+ str(ID)+ " selected the card ("+ card_name+ ")")
 	
 	
 	if card_chosen.card_amps["FREE"]:
-		MpLogger.print_important("CARD_SELECTION: player: "+ str(PID)+ " selected a FREE card!")
+		MpLogger.print_important("CARD_SELECTION: player: "+ str(ID)+ " selected a FREE card!")
 		if cards_container.get_child_count() > 0:
 			return
 		# no need to continue player order
@@ -231,7 +231,7 @@ func on_player_selected_card(PID: int, card_index: int):
 		
 	var winning_team_index = GameAutoload.game_tree_node.team_stats["STANDINGS"][0]
 	var wining_team: Dictionary = GameAutoload.game_tree_node.teams[winning_team_index]
-	var wining_team_size: int = wining_team["TEAM_PLAYERS_PIDS"].size()
+	var wining_team_size: int = wining_team["TEAM_PLAYERS_IDS"].size()
 	
 	# the amount of players that need to select a card
 	var players_to_complete: int = get_tree().get_nodes_in_group("player_nodes").size() - wining_team_size

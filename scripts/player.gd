@@ -29,7 +29,7 @@ class_name PLAYER
 # STATS: 
 #stat getter gets the values to SET to on round start
 var stats: Dictionary = {
-	"PID" : 0,
+	"ID" : 0,
 	"TEMP_HEALTH": 0,
 	"HEALTH": 8.0, #changed from health node #eventually when make vampire bullets need make half hearts and round to .5
 	"SPEED": 300, #current speed applied to player
@@ -38,6 +38,11 @@ var stats: Dictionary = {
 	"ROLL_COOLDOWN" : .5,
 	"ROLL_SPEED_MULT": 1,
 	}
+	
+var object_id = -1
+var is_player = true
+# need to remove these from idviual modules and just
+# acsess them here
 
 var OFA_stats: Dictionary = {}
 	
@@ -102,15 +107,16 @@ var team_key_refrence: int = -1
 # misc:
 var position_tween: Tween
 var UIDS_health_effected: Array[int] #counted localy
-var in_explo: bool = false
 
 
 
 func _ready() -> void:
 	
 	set_multiplayer_authority(int(str(name)))
-	stats["PID"] = int(str(name))
-	health_node.object_id = stats["PID"]
+	stats["ID"] = int(str(name))
+	health_node.object_id = stats["ID"]
+	object_id = stats["ID"]
+	is_player = true
 	
 	add_to_group("player_nodes")
 	change_gun(get_multiplayer_authority(),preload("res://Scenes/prephabs/Gun.tscn"))
@@ -130,22 +136,22 @@ func _ready() -> void:
 	#return
 	
 		
-	if stats["PID"] == multiplayer.get_unique_id():
+	if stats["ID"] == multiplayer.get_unique_id():
 		PersonalAutoload.governed_player = self
 		NetworkAutoload.peer_connected.connect(_on_peer_connected)				
 		_set_steam_stats()
-		send_steam_stats_on_join.rpc(stats["PID"], steam_stats)		
+		send_steam_stats_on_join.rpc(stats["ID"], steam_stats)		
 		
 		animation_changed.connect(sync_remote_puppet_animation.rpc)
 	
-		MPLogger.set_multiplayer_id(stats["PID"])
+		MPLogger.set_multiplayer_id(stats["ID"])
 		MPLogger.set_multiplayer_username(steam_stats["NAME"])
 	
 		MPLogger.print_info("PLAYER: player spawned with multiplayer ID: " + name)
 		
 @rpc("call_remote", "any_peer", "reliable")
-func send_steam_stats_on_join(PID: int, _steam_stats: Dictionary):
-	if stats["PID"] == PID:
+func send_steam_stats_on_join(ID: int, _steam_stats: Dictionary):
+	if stats["ID"] == ID:
 		steam_stats = _steam_stats
 	
 func _on_peer_connected(PID):
@@ -157,37 +163,37 @@ func _on_peer_connected(PID):
 #called from all players already in the game	
 @rpc("call_remote", "any_peer", "reliable")
 func _on_player_join_sync_stats(_player_stats: Dictionary, _game_stats_dict: Dictionary, _team_key: int, _steam_dict: Dictionary):
-	if stats["PID"] == _player_stats["PID"]:
+	if stats["ID"] == _player_stats["ID"]:
 		stats = _player_stats
 		steam_stats = _steam_dict
 		game_stats = _game_stats_dict
 		team_key_refrence = _team_key
 		
 		if stats.is_empty():
-			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["PID"])
+			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["ID"])
 			return
 			
 		if steam_stats.is_empty():
-			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["PID"])
+			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["ID"])
 			return
 			
 		if game_stats.is_empty():
-			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["PID"])
+			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["ID"])
 			return
 			
 		if team_key_refrence == -1:
-			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["PID"])
+			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["ID"])
 			return
 			
 		# Jermey whats a better way to do this that still looks nice
 		
 		
-		PersonalAutoload.player_data_synced.emit(_player_stats["PID"])
+		PersonalAutoload.player_data_synced.emit(_player_stats["ID"])
 
 @rpc("call_remote","any_peer","reliable")
-func resend_player_stats_request(requester_pid: int, requested_pid: int):
-	if stats["PID"] == requested_pid:
-		_on_player_join_sync_stats.rpc_id(requester_pid, stats, game_stats, team_key_refrence, steam_stats)
+func resend_player_stats_request(requester_ID: int, requested_ID: int):
+	if stats["ID"] == requested_ID:
+		_on_player_join_sync_stats.rpc_id(requester_ID, stats, game_stats, team_key_refrence, steam_stats)
 	
 	
 #network wide cuz steam stats on multiplayeer syncronizer
@@ -198,16 +204,16 @@ func _set_steam_stats():
 			steam_stats["PROFILE"] = Steam.AVATAR_MEDIUM
 			
 		NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.ENET:
-			steam_stats["NAME"] = str(stats["PID"])
+			steam_stats["NAME"] = str(stats["ID"])
 			steam_stats["PROFILE"] = null
 			
 @rpc("any_peer","call_local","reliable")
-func _change_team(PID: int, team_changed_to: int):
-	if stats["PID"] == PID:
+func _change_team(ID: int, team_changed_to: int):
+	if stats["ID"] == ID:
 		if team_key_refrence !=-1:
-			get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].erase(stats["PID"])
+			get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_IDS"].erase(stats["ID"])
 		team_key_refrence = team_changed_to
-		get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].append(stats["PID"])
+		get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_IDS"].append(stats["ID"])
 	
 
 @rpc("any_peer")
@@ -246,13 +252,13 @@ func _update_game_state():
 
 func _physics_process(delta: float) -> void:
 	move_and_slide()
-	if stats["PID"] != multiplayer.get_unique_id():
+	if stats["ID"] != multiplayer.get_unique_id():
 		return
 	update_velocity(delta)
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
-	if stats["PID"] != multiplayer.get_unique_id():
+	if stats["ID"] != multiplayer.get_unique_id():
 		return
 		
 	update_animation_parameters()
@@ -266,12 +272,12 @@ func _detect_inputs():
 	# make inputs detect diffrently base on state
 	
 	if Input.is_action_just_pressed("roll"):
-		start_roll(stats["PID"])
+		start_roll(stats["ID"])
 		#print("m,opme")
 		#$AnimationTree.set("parameters/conditions/roll", true)	
 		#active_roll_state = GameAutoload.ROLL_STATE.SAFE_ROLL
 	if Input.is_action_just_pressed("debug but 1"):
-		_on_debug_1_pressed.rpc(stats["PID"])
+		_on_debug_1_pressed.rpc(stats["ID"])
 		
 	
 	input_vector = Vector2(
@@ -283,20 +289,20 @@ func _detect_inputs():
 #called remotly from victim PC to be run only on shooter PC
 @rpc("any_peer", "call_remote", "reliable")
 func _im_shot_request(victim_stats: Dictionary,bullet_stats: Dictionary, bullet_pos: Vector2):
-	if stats["PID"] == victim_stats["PID"]:
+	if stats["ID"] == victim_stats["ID"]:
 		#checking that this player on this device was not infact shot by this bullet yet
 		if UIDS_health_effected.find(bullet_stats["UID"]) == -1:
-			PersonalAutoload.you_shot_player.emit(stats["PID"], bullet_stats["DAMAGE"],bullet_stats["SPEED"], bullet_pos)
+			PersonalAutoload.you_shot_player.emit(stats["ID"], bullet_stats["DAMAGE"],bullet_stats["SPEED"], bullet_pos)
 
 	
 @rpc("any_peer","call_local","reliable")
-func _on_shot(victim_PID: int, bullet_stats, bullet_pos): 
-	if stats["PID"] == victim_PID:
+func _on_shot(victim_ID: int, bullet_stats, bullet_pos): 
+	if stats["ID"] == victim_ID:
 		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: "+ name + " was shot", true)
-		health_node.change_health(  bullet_stats["OWNER_PID"],  bullet_stats["DAMAGE"], "BULLET",  Health.HealType.NONE, -1 , bullet_stats["UID"])
+		health_node.change_health(  bullet_stats["OWNER_ID"],  bullet_stats["DAMAGE"], "BULLET",  Health.HealType.NONE, -1 , bullet_stats["UID"])
 		
-		GameAutoload.player_shot.emit(stats["PID"], bullet_stats["OWNER_PID"],bullet_stats["DAMAGE"], bullet_stats["SPEED"], bullet_pos)
-		if victim_PID == multiplayer.get_unique_id():
+		GameAutoload.player_shot.emit(stats["ID"], bullet_stats["OWNER_ID"],bullet_stats["DAMAGE"], bullet_stats["SPEED"], bullet_pos)
+		if victim_ID == multiplayer.get_unique_id():
 			PersonalAutoload.your_player_shot.emit(bullet_stats["DAMAGE"], bullet_pos)
 		
 	var bullet = GameAutoload.get_object_from_UID(bullet_stats["UID"])
@@ -306,13 +312,13 @@ func _on_shot(victim_PID: int, bullet_stats, bullet_pos):
 		
 #@rpc("any_peer","call_local","reliable")
 #@warning_ignore("unused_parameter")
-#func _on_exploded(victim_pid: int, explosion_stats, player_pos):	
-	#if stats["PID"] != victim_pid:
+#func _on_exploded(victim_ID: int, explosion_stats, player_pos):	
+	#if stats["ID"] != victim_ID:
 		#return
 		#
-	#var owner_pid = explosion_stats["OWNER_PID"]
+	#var owner_ID = explosion_stats["OWNER_ID"]
 	#var damage = explosion_stats["DAMAGE"]
-	#health_node.change_health(victim_pid, owner_pid, damage, "EXPLOSION", false)
+	#health_node.change_health(victim_ID, owner_ID, damage, "EXPLOSION", false)
 	
 
 	
@@ -320,8 +326,8 @@ func _on_shot(victim_PID: int, bullet_stats, bullet_pos):
 # before sending rpc
 	
 @rpc("any_peer","call_local")
-func start_roll(PID: int):
-	if stats["PID"] != PID || can_roll == false || gun_refrence.get_node("Gun Module/MELEE").in_loop:
+func start_roll(ID: int):
+	if stats["ID"] != ID || can_roll == false || gun_refrence.get_node("Gun Module/MELEE").in_loop:
 		return
 		
 	if !input_vector:
@@ -453,7 +459,7 @@ func update_velocity(delta):
 	velocity = velocity_set
 	
 	var time_stamp = NetworkAutoload.get_network_time()
-	remote_position_update.rpc(stats["PID"], global_position, velocity, time_stamp)
+	remote_position_update.rpc(stats["ID"], global_position, velocity, time_stamp)
 	
 func update_min_slide_angle():
 	
@@ -470,12 +476,12 @@ func update_min_slide_angle():
 			## Normal sliding on walls
 			#wall_min_slide_angle = deg_to_rad(original_wall_min_slide_angle)
 	#
-	if bounce_ref.in_bounce && bounce_ref.bounce_owner != stats["PID"]:
+	if bounce_ref.in_bounce && bounce_ref.bounce_owner != stats["ID"]:
 		wall_min_slide_angle = deg_to_rad(180)
 		
 @rpc("call_remote","unreliable","any_peer")
-func remote_position_update(PID: int, position: Vector2, velocity_received: Vector2, time_stamp: float):
-	if stats["PID"] != PID:
+func remote_position_update(ID: int, position: Vector2, velocity_received: Vector2, time_stamp: float):
+	if stats["ID"] != ID:
 		return
 	
 	# Calculate latency and apply rollback
@@ -555,7 +561,7 @@ func _predict_position_with_physics(start_pos: Vector2, vel: Vector2, delta_time
 		return result
 #this called on puppets as well
 func update_animation_parameters():
-	#if stats["PID"] != multiplayer.get_unique_id():
+	#if stats["ID"] != multiplayer.get_unique_id():
 		#return
 	if current_state == AnimationState.ROLLING:
 		return
@@ -580,9 +586,9 @@ func set_animation_set(set_name: String):
 
 
 #this is called on all devices becuase when you take damage its an rpc and this is a 2nd hand extension of that
-#PID recoeved from sigals paramter
-func on_player_died(died_PID: int):
-	if died_PID == stats["PID"]:
+#ID recoeved from sigals paramter
+func on_player_died(died_ID: int):
+	if died_ID == stats["ID"]:
 		
 		var player_ghost: Node2D = dead_player_ghost.instantiate()
 		player_ghost.global_position = global_position
@@ -595,24 +601,24 @@ func on_player_died(died_PID: int):
 			var current_map: map_class = get_tree().current_scene.current_map
 			stats["HEALTH"] = $round_start_stat_getter.get_max_health()
 			
-			if multiplayer.get_unique_id() == died_PID:
+			if multiplayer.get_unique_id() == died_ID:
 				position = current_map.spawn_points[randf_range(0, current_map.spawn_points.size() -1)]
 		else:
 			#data for when player actually dies
-			if multiplayer.get_unique_id() == died_PID:
+			if multiplayer.get_unique_id() == died_ID:
 				PersonalAutoload.your_player_really_died.emit()
 				
-			on_player_really_died(died_PID)
+			on_player_really_died(died_ID)
 
-#technicly the died PID check is pointless since its already filtered through
+#technicly the died ID check is pointless since its already filtered through
 # where its called but who cares
-func on_player_really_died(died_PID: int):
-	if died_PID == stats["PID"]:
-		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: player " + str(died_PID) + " has died", true)
+func on_player_really_died(died_ID: int):
+	if died_ID == stats["ID"]:
+		MPLogger.print_player_info(multiplayer.get_unique_id(), "PLAYER: player " + str(died_ID) + " has died", true)
 		GameAutoload.alive_players.erase(self)
 		GameAutoload.dead_players.append(self)
 		stats["DEAD"] = true
-		GameAutoload.player_really_died.emit(stats["PID"])
+		GameAutoload.player_really_died.emit(stats["ID"])
 		_enable_player(false, false, false)
 		
 #sets values of player to what you input
@@ -695,8 +701,8 @@ func _reset_outline_color():
 		
 
 @rpc("call_local","reliable")
-func change_gun(PID: int, new_gun_prephab: PackedScene):
-	if PID == get_multiplayer_authority():
+func change_gun(ID: int, new_gun_prephab: PackedScene):
+	if ID == get_multiplayer_authority():
 		if gun_refrence != null:
 			gun_refrence.queue_free()
 			
@@ -708,11 +714,11 @@ func change_gun(PID: int, new_gun_prephab: PackedScene):
 		gun_refrence = new_gun
 
 @rpc("authority","call_local","reliable")
-func remove_player(remove_PID: int):
-	if stats["PID"] == remove_PID:
+func remove_player(remove_ID: int):
+	if stats["ID"] == remove_ID:
 		GameAutoload.alive_players.erase(self)
 		GameAutoload.dead_players.erase(self)
-		GameAutoload.game_tree_node.teams[team_key_refrence]["TEAM_PLAYERS_PIDS"].erase(remove_PID)
+		GameAutoload.game_tree_node.teams[team_key_refrence]["TEAM_PLAYERS_IDS"].erase(remove_ID)
 		queue_free()
 	#else:
 		#print("shouldn't being destroying players should just disconect them, unless its end of game")
@@ -721,13 +727,13 @@ func remove_player(remove_PID: int):
 
 
 @rpc("call_local","reliable", "any_peer")
-func _on_debug_1_pressed(PID: int):
-	if PID == stats["PID"]:
-		health_node.change_health(stats["PID"], 1)
+func _on_debug_1_pressed(ID: int):
+	if ID == stats["ID"]:
+		health_node.change_health(stats["ID"], 1)
 		#var explo = preload("res://Scenes/prephabs/explosion_container.tscn").instantiate()
 		#GameAutoload.game_viewport.add_child(explo)
 		#explo.global_position = global_position
-		#explo.initilize(-1, second_hand_stats["EXPLOSION"], stats["PID"])
+		#explo.initilize(-1, second_hand_stats["EXPLOSION"], stats["ID"])
 		
-		#health_node.change_health(PID, 2, "", Health.HealType.BASIC)
+		#health_node.change_health(ID, 2, "", Health.HealType.BASIC)
 		#put negitive one cuz not changed by an object

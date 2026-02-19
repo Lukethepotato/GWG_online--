@@ -22,7 +22,7 @@ func add_perk( _perk: PackedScene):
 			perk.free()
 			
 	if new_perk != null:
-		new_perk.initilize_perk($"..".owner_stats["PID"],$"..")
+		new_perk.initilize_perk($"..".owner_stats["ID"],$"..")
 		add_child(new_perk)
 		
 

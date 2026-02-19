@@ -1,0 +1,232 @@
+[gd_scene load_steps=20 format=3 uid="uid://cftkw3s0kaxsc"]
+
+[ext_resource type="Script" uid="uid://damgpbf83d685" path="res://scripts/Object Scripts/Generic_Object.gd" id="1_hbx6t"]
+[ext_resource type="Texture2D" uid="uid://d3e0uc2nrn26m" path="res://art/RouletteWheel_Idle.png" id="2_0ll3k"]
+[ext_resource type="Script" uid="uid://vooe7rl712mv" path="res://scripts/animated_sprite_copy.gd" id="3_t2kel"]
+[ext_resource type="Script" uid="uid://mmleuftguf6a" path="res://bounce_control.gd" id="4_btejf"]
+[ext_resource type="Script" uid="uid://caste4yye5fn2" path="res://Scenes/prephabs/fall_control.gd" id="5_hvud8"]
+[ext_resource type="Script" uid="uid://dcsbtxga0pro8" path="res://scripts/damage_coll_detection.gd" id="6_ci4iv"]
+[ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="7_l667s"]
+[ext_resource type="PackedScene" uid="uid://bgdplb7ghmly8" path="res://Scenes/prephabs/health_change_pop_up.tscn" id="8_ocmyj"]
+
+[sub_resource type="Shader" id="Shader_qky0a"]
+code = "shader_type canvas_item;
+uniform vec4 outline_color : source_color = vec4(1.0);
+//Blinking modulates the base color.
+//Set blink_time_scale to 0 if you don't want blinking.
+uniform vec4 blink_color : source_color = vec4(1.0);
+uniform float blink_time_scale : hint_range(0.0, 20.0, 0.1) = 0.0;
+
+void fragment() {
+	vec2 pixel_size = TEXTURE_PIXEL_SIZE;
+	bool within = texture(TEXTURE, UV + pixel_size * vec2(1.0, 0.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(1.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(1.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(0.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(0.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, 0.0)).a > 0.0;
+	bool outline = within && texture(TEXTURE, UV).a == 0.0;
+	COLOR = mix(COLOR, COLOR * blink_color, 0.5 - 0.5 * cos(TIME * blink_time_scale));
+	COLOR = float(!outline) * COLOR + float(outline) * outline_color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5i4wc"]
+shader = SubResource("Shader_qky0a")
+shader_parameter/outline_color = Color(1, 0, 0, 0)
+shader_parameter/blink_color = Color(0.945098, 0, 0.156863, 1)
+shader_parameter/blink_time_scale = 0.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n4iry"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0ll3k")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Shader" id="Shader_kw4r7"]
+code = "shader_type canvas_item;
+uniform vec4 outline_color : source_color = vec4(1.0);
+//Blinking modulates the base color.
+//Set blink_time_scale to 0 if you don't want blinking.
+uniform vec4 blink_color : source_color = vec4(1.0);
+uniform float blink_time_scale : hint_range(0.0, 20.0, 0.1) = 0.0;
+
+void fragment() {
+	vec2 pixel_size = TEXTURE_PIXEL_SIZE;
+	bool within = texture(TEXTURE, UV + pixel_size * vec2(1.0, 0.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(1.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(1.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(0.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(0.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, 0.0)).a > 0.0;
+	bool outline = within && texture(TEXTURE, UV).a == 0.0;
+	COLOR = mix(COLOR, COLOR * blink_color, 0.5 - 0.5 * cos(TIME * blink_time_scale));
+	COLOR = float(!outline) * COLOR + float(outline) * outline_color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jirnv"]
+shader = SubResource("Shader_kw4r7")
+shader_parameter/outline_color = Color(1, 1, 1, 0)
+shader_parameter/blink_color = Color(0.945098, 0, 0.156863, 1)
+shader_parameter/blink_time_scale = 0.0
+
+[sub_resource type="Animation" id="Animation_0ll3k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_hbx6t"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t2kel"]
+_data = {
+&"RESET": SubResource("Animation_0ll3k"),
+&"idle": SubResource("Animation_hbx6t")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5i4wc"]
+radius = 12.9901
+height = 40.017
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5i4wc"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n4iry"]
+radius = 17.0294
+
+[node name="BASE_PROP" type="CharacterBody2D" node_paths=PackedStringArray("sprite_ref", "bounce_ref", "health_node")]
+z_index = 1
+y_sort_enabled = true
+script = ExtResource("1_hbx6t")
+sprite_ref = NodePath("AnimatedSprite2D")
+bounce_ref = NodePath("BOUNCE_CONTROLL")
+health_node = NodePath("Health")
+collision_key = "PROP"
+physics_settings = {
+"WEIGHT": 2.0
+}
+
+[node name="OutlineSprite" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("copy")]
+modulate = Color(1, 1, 1, 0.0156863)
+z_index = 3
+material = SubResource("ShaderMaterial_5i4wc")
+sprite_frames = SubResource("SpriteFrames_n4iry")
+animation = &"idle"
+offset = Vector2(0, -29.65)
+script = ExtResource("3_t2kel")
+copy = NodePath("../AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_jirnv")
+sprite_frames = SubResource("SpriteFrames_n4iry")
+animation = &"Idle"
+offset = Vector2(0, -29.65)
+
+[node name="BOUNCE_CONTROLL" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
+script = ExtResource("4_btejf")
+squash_and_stretch = true
+area_2d = NodePath("../Body Coll")
+metadata/_custom_type_script = "uid://mmleuftguf6a"
+
+[node name="FALL_CONTROL" type="Node2D" parent="." node_paths=PackedStringArray("ground_detect_ref", "health_ref", "sprite", "bounce_ref")]
+script = ExtResource("5_hvud8")
+ground_detect_ref = NodePath("../DETECT_ground coll")
+health_ref = NodePath("../Health")
+sprite = NodePath("../AnimationPlayer")
+bounce_ref = NodePath("../BOUNCE_CONTROLL")
+metadata/_custom_type_script = "uid://caste4yye5fn2"
+
+[node name="Damage Coll Detection" type="Node2D" parent="." node_paths=PackedStringArray("area_2d", "parent_ref", "bounce_con_ref", "health_node")]
+script = ExtResource("6_ci4iv")
+area_2d = NodePath("../Body Coll")
+parent_ref = NodePath("..")
+bounce_con_ref = NodePath("../BOUNCE_CONTROLL")
+health_node = NodePath("../Health")
+metadata/_custom_type_script = "uid://dcsbtxga0pro8"
+
+[node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
+script = ExtResource("7_l667s")
+parent = NodePath("..")
+sprite = NodePath("../AnimatedSprite2D")
+pop_up_prephab = ExtResource("8_ocmyj")
+pop_up_radius = 20.0
+metadata/_custom_type_script = "uid://boadybxmrpvpg"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_t2kel")
+}
+
+[node name="DETECT_ground coll" type="Area2D" parent="."]
+position = Vector2(0, -58)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DETECT_ground coll"]
+position = Vector2(-1, 49)
+rotation = -1.58017
+shape = SubResource("CapsuleShape2D_5i4wc")
+
+[node name="Body Coll" type="Area2D" parent="."]
+position = Vector2(0, -29)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body Coll"]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_5i4wc")
+
+[node name="RIGID_BodyColl" type="CollisionShape2D" parent="."]
+position = Vector2(0, -23)
+shape = SubResource("CircleShape2D_n4iry")

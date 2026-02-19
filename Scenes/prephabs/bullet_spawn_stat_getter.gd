@@ -5,7 +5,7 @@ class_name BULLET_SPAWN_STAT_GETTER
 
 
 
-#var ignore_stats: Array = ["UID", "OWNER_PID"]
+#var ignore_stats: Array = ["UID", "OWNER_ID"]
 
 # OFA = one for all
 #@export var base_OFA_stats: Dictionary = {

@@ -1,4 +1,5 @@
 extends Node2D
+class_name DamageCollDetection
 
 @export_group("Node Refs")
 @export var area_2d: Area2D
@@ -53,7 +54,7 @@ func _on_area_entered(area: Area2D):
 		
 	var collision_key = coll_node.collision_key
 	
-	var object_pid = parent_ref.stats["PID"]
+	var object_id = parent_ref.object_id
 	
 	match collision_key:
 		"BULLET":
@@ -65,19 +66,19 @@ func _on_area_entered(area: Area2D):
 			if object_is_player == false:
 				if multiplayer.is_server():
 					var bullet_uid = bullet_stats["UID"]
-					execute_genaric_collision_effects.rpc( object_pid, bullet_pos, bullet_stats, "BULLET", false)
+					execute_genaric_collision_effects.rpc( object_id, bullet_pos, bullet_stats, "BULLET", false)
 				
 			elif object_is_player: 
 				var player_stats = parent_ref.stats
-				if player_stats["PID"] == bullet_stats["OWNER_PID"]:
+				if player_stats["ID"] == bullet_stats["OWNER_ID"]:
 					if bullet.self_imune == true:
 						return
 				
-				if player_stats["PID"] != multiplayer.get_unique_id():
+				if player_stats["ID"] != multiplayer.get_unique_id():
 					
-					if bullet.stats["OWNER_PID"] == multiplayer.get_unique_id():
+					if bullet.stats["OWNER_ID"] == multiplayer.get_unique_id():
 						#MPLogger.print_info("PLAYER: shot player localy with bullet UID:" + str(bullet.stats["UID"]))
-						PersonalAutoload.you_shot_player.emit(player_stats["PID"], bullet.stats["DAMAGE"], bullet.stats["SPEED"], bullet.global_position)
+						PersonalAutoload.you_shot_player.emit(player_stats["ID"], bullet.stats["DAMAGE"], bullet.stats["SPEED"], bullet.global_position)
 
 					
 					bullet._fake_destroy_bullet("PLAYER")
@@ -96,13 +97,13 @@ func _on_area_entered(area: Area2D):
 				if bullet.stats["PUSH_BACK"] > 0:
 					var push_back = bullet.stats["PUSH_BACK"]
 					var power = push_back
-					var bounce_owner = bullet_stats["OWNER_PID"]
+					var bounce_owner = bullet_stats["OWNER_ID"]
 							
 					bounce_con_ref.bounce(power, bullet.rotation, 0.3)
 				
 				MpLogger.print_info("PLAYER: sending damaged across net")
-				parent_ref._on_shot.rpc(player_stats["PID"], bullet_stats, bullet_pos)
-				parent_ref._im_shot_request.rpc_id(bullet_stats["OWNER_PID"],  player_stats, bullet_stats, bullet_pos)
+				parent_ref._on_shot.rpc(player_stats["ID"], bullet_stats, bullet_pos)
+				parent_ref._im_shot_request.rpc_id(bullet_stats["OWNER_ID"],  player_stats, bullet_stats, bullet_pos)
 				bullet._destroy_bullet("PLAYER")
 				
 			return
@@ -116,7 +117,7 @@ func _on_area_entered(area: Area2D):
 				pass
 			elif object_is_player:
 				var player_stats = parent_ref.stats
-				if player_stats["PID"] != multiplayer.get_unique_id():
+				if player_stats["ID"] != multiplayer.get_unique_id():
 					return
 				in_explo = true
 			
@@ -150,24 +151,24 @@ func _on_area_entered(area: Area2D):
 			# Didn't roll in time, take damage
 				var explosion: EXPLOSION_CONTAINER = coll_node
 				
-				excute_collision_damage.rpc(object_pid, explosion.stats, "EXPLOSION", false)
+				excute_collision_damage.rpc(object_id, explosion.stats, "EXPLOSION", false)
 				
 			return
 		"MELEE":
-			if multiplayer.get_unique_id() == col_stats["OWNER_PID"]:
-				if col_stats["OWNER_PID"] != object_pid:
+			if multiplayer.get_unique_id() == col_stats["OWNER_ID"]:
+				if col_stats["OWNER_ID"] != object_id:
 					
 					if parent_ref.UIDS_health_effected.has(col_stats["UID"]):
 						return
 					
 					MpLogger.print_info("melee colision sending")
-					GameAutoload.network_emit_signal.rpc("player_meleed", [object_pid ,col_stats["OWNER_PID"], col_stats["DAMAGE"], parent_ref.global_position])
+					GameAutoload.network_emit_signal.rpc("player_meleed", [object_id ,col_stats["OWNER_ID"], col_stats["DAMAGE"], parent_ref.global_position])
 					var gun: GUN = PersonalAutoload.governed_player.gun_refrence
 					
-					excute_collision_damage.rpc(object_pid, col_stats, collision_key, false)
+					excute_collision_damage.rpc(object_id, col_stats, collision_key, false)
 					
 					#if object_is_player:
-						#execute_bounce.rpc_id(object_pid ,area.global_position, col_stats, gun.rotation)
+						#execute_bounce.rpc_id(object_ID ,area.global_position, col_stats, gun.rotation)
 					#else:
 						#execute_bounce.rpc(area.global_position, col_stats, gun.rotation)
 						
@@ -183,15 +184,15 @@ func _on_area_entered(area: Area2D):
 			
 	if object_is_player == false:
 		if multiplayer.is_server():
-			execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key,  false)
+			execute_genaric_collision_effects.rpc(object_id, col_pos, col_stats, collision_key,  false)
 	
 					
 	elif object_is_player:
-		if parent_ref.stats["PID"] == multiplayer.get_unique_id():
-			execute_genaric_collision_effects.rpc(object_pid, col_pos, col_stats, collision_key, false)
+		if parent_ref.stats["ID"] == multiplayer.get_unique_id():
+			execute_genaric_collision_effects.rpc(object_id, col_pos, col_stats, collision_key, false)
 		else:
 			# perdiction
-			execute_genaric_collision_effects(object_pid, col_pos, col_stats, collision_key, true)
+			execute_genaric_collision_effects(object_id, col_pos, col_stats, collision_key, true)
 				
 func _on_area_exited(area: Area2D):	
 	if !area.get("collision_key"):
@@ -201,25 +202,25 @@ func _on_area_exited(area: Area2D):
 		in_explo = false
 			
 @rpc("any_peer","call_local","reliable")
-func execute_genaric_collision_effects(victim_pid: int, col_pos: Vector2, col_stats: Dictionary, col_key: String, is_prediction = false,):
-	MpLogger.print_info("player (" + str(victim_pid) + ") collision with ("+ col_key+") and sending across net")
+func execute_genaric_collision_effects(victim_ID: int, col_pos: Vector2, col_stats: Dictionary, col_key: String, is_prediction = false,):
+	MpLogger.print_info("player (" + str(victim_ID) + ") collision with ("+ col_key+") and sending across net")
 	
-	if victim_pid != parent_ref.stats["PID"]: # if its a CPU it will be given a pid aswell
+	if victim_ID != parent_ref.stats["ID"]: # if its a CPU it will be given a ID aswell
 		return
 	
 	if object_is_player:
-		if multiplayer.get_unique_id() == victim_pid:
+		if multiplayer.get_unique_id() == victim_ID:
 			execute_bounce(col_pos,col_stats)
 	else:
-		if col_stats["OWNER_PID"] == multiplayer.get_unique_id(): # if the owner_pid is a cpu this could be a problem
+		if col_stats["OWNER_ID"] == multiplayer.get_unique_id(): # if the owner_ID is a cpu this could be a problem
 			execute_bounce.rpc(col_pos,col_stats)
 	
-	excute_collision_damage(victim_pid, col_stats, col_key, is_prediction)
+	excute_collision_damage(victim_ID, col_stats, col_key, is_prediction)
 
 @rpc("any_peer","call_local","reliable")
 func execute_bounce(col_pos: Vector2, col_stats: Dictionary, direction_overide: float = -1):
 	# need to make its so only the local system does this but if not player
-	# the "col_stats.get("OWNER_PID")"  
+	# the "col_stats.get("OWNER_ID")"  
 	
 	if bounce_con_ref != null:
 		var bounce_power = col_stats.get("PUSH_BACK")
@@ -230,7 +231,7 @@ func execute_bounce(col_pos: Vector2, col_stats: Dictionary, direction_overide: 
 			if duration == null || duration < .001:
 				duration = -1
 					
-			var bounce_owner = col_stats.get("OWNER_PID")
+			var bounce_owner = col_stats.get("OWNER_ID")
 			if bounce_owner == null:
 				bounce_owner = -1
 				
@@ -243,13 +244,13 @@ func execute_bounce(col_pos: Vector2, col_stats: Dictionary, direction_overide: 
 
 # for when you dont want need any pushback
 @rpc("any_peer","call_local","reliable")
-func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is_prediction = false): 
-	if victim_pid != parent_ref.stats["PID"]: # if its a CPU it will be given a pid aswell
+func excute_collision_damage(victim_ID: int, col_stats: Dictionary, col_key, is_prediction = false): 
+	if victim_ID != parent_ref.stats["ID"]: # if its a CPU it will be given a ID aswell
 		return
 		
-	var owner_pid = col_stats.get("OWNER_PID") 
-	if owner_pid == null:
-		owner_pid = -1
+	var owner_ID = col_stats.get("OWNER_ID") 
+	if owner_ID == null:
+		owner_ID = -1
 		
 	var damage = col_stats.get("DAMAGE")
 	var object_UID = col_stats.get("UID")
@@ -278,6 +279,6 @@ func excute_collision_damage(victim_pid: int, col_stats: Dictionary, col_key, is
 	else:
 		object_UID = -1
 		
-	health_node.change_health(owner_pid, damage, col_key, heal_type, temp_heal_length,  object_UID, display_effects, !is_prediction)
+	health_node.change_health(owner_ID, damage, col_key, heal_type, temp_heal_length,  object_UID, display_effects, !is_prediction)
 	# if this is all just a prediction the actual health wont change because "real_health_change" was set to the opistite
 	# of true (is_prediction)

@@ -7,7 +7,7 @@ extends Node2D
 func _ready() -> void:
 	PersonalAutoload.you_shot_player.connect(_on_player_shot)
 	
-func _on_player_shot(shot_PID: int, damage: int, speed: float, pos: Vector2):
+func _on_player_shot(shot_ID: int, damage: int, speed: float, pos: Vector2):
 	var shake_amount: float = (damage/bullet_damage_damper) * (speed/bullet_speed_damper)
 	shake_amount = shake_amount / player_shot_damper
 		

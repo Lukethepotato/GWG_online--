@@ -20,7 +20,7 @@ func on_break():
 	var bullet_stats = parent_ref.stats
 	var explo:EXPLOSION_CONTAINER = explo_prephab.instantiate()
 	
-	var player_owner: PLAYER = GameAutoload.get_player_from_PID(owner_PID)
+	var player_owner: PLAYER = GameAutoload.get_player_from_ID(owner_ID)
 	var explo_stats: Dictionary = player_owner.second_hand_stats["EXPLOSION"].duplicate()
 	
 	explo_stats["SIZE"] += (parent_ref.stats["SIZE"] / bullet_size_div)
@@ -35,6 +35,6 @@ func on_break():
 	#explo_stats["SIZE"] += (bullet_size_add)
 	# if just got the stats here in case i wanna do sum wit it later
 	
-	explo.initilize(owner_PID, explo_stats)
+	explo.initilize(owner_ID, explo_stats)
 	GameAutoload.game_viewport.call_deferred("add_child", explo)
 	explo.global_position = parent_ref.global_position

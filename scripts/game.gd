@@ -8,10 +8,10 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var time_left: float
 @export var current_map: map_class
 @export var teams: Array[Dictionary] = [
-	{"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_PIDS": [], "ROUNDS_WON" : -1, "KEY": 0},
-	{"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : -1, "KEY": 1},
-	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : -1, "KEY": 2},
-	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_PIDS": [],"ROUNDS_WON" : -1, "KEY": 3},
+	{"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_IDS": [], "ROUNDS_WON" : -1, "KEY": 0},
+	{"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_IDS": [],"ROUNDS_WON" : -1, "KEY": 1},
+	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_IDS": [],"ROUNDS_WON" : -1, "KEY": 2},
+	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_IDS": [],"ROUNDS_WON" : -1, "KEY": 3},
 ]
 @export var team_stats: Dictionary = {
 	"STANDINGS": [0, 1, 2, 3],
@@ -62,7 +62,7 @@ func on_party_started():
 	var lobby: LOBBY = load(lobby_path).instantiate()
 	add_child(lobby)
 
-func round_win_check(PID):
+func round_win_check(ID):
 	if !multiplayer.is_server():
 		return	
 	if active_game_sate != SYNCED_GAME_STATE.GAME:
@@ -127,8 +127,8 @@ func update_team_standings():
 		if team_a["ROUNDS_WON"] != team_b["ROUNDS_WON"]:
 			return team_a["ROUNDS_WON"] > team_b["ROUNDS_WON"]
 		
-		if team_a["TEAM_PLAYERS_PIDS"].size() != team_b["TEAM_PLAYERS_PIDS"].size():
-			return team_a["TEAM_PLAYERS_PIDS"].size() < team_b["TEAM_PLAYERS_PIDS"].size()
+		if team_a["TEAM_PLAYERS_IDS"].size() != team_b["TEAM_PLAYERS_IDS"].size():
+			return team_a["TEAM_PLAYERS_IDS"].size() < team_b["TEAM_PLAYERS_IDS"].size()
 		
 		return team_a["KEY"] < team_b["KEY"]
 	)
@@ -178,7 +178,7 @@ func reset_round_stats():
 	
 func reset_team_stats_on_new_game():
 	for i in teams:
-		if i["TEAM_PLAYERS_PIDS"].size() > 0:
+		if i["TEAM_PLAYERS_IDS"].size() > 0:
 			i["ROUNDS_WON"] = 0
 		else:
 			i["ROUNDS_WON"] = -1
@@ -380,11 +380,11 @@ func on_disconection(type: String, peer_id: int):
 					
 				SYNCED_GAME_STATE.LOBBY:
 					if multiplayer.is_server():
-						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id)
+						var disconected_player: PLAYER = GameAutoload.get_player_from_ID(peer_id)
 						disconected_player.remove_player.rpc(peer_id)
 				SYNCED_GAME_STATE.END_SCREEN:
 					if multiplayer.is_server():
-						var disconected_player: PLAYER = GameAutoload.get_player_from_PID(peer_id)
+						var disconected_player: PLAYER = GameAutoload.get_player_from_ID(peer_id)
 						disconected_player.remove_player.rpc(peer_id)
 		"SERVER":
 			PersonalAutoload.i_got_disconected.emit()
@@ -394,8 +394,8 @@ func on_disconection(type: String, peer_id: int):
 @rpc("authority","call_local","reliable")
 func remove_all_players():
 	for player in get_tree().get_nodes_in_group("player_nodes"):
-		var pid: int = player.stats["PID"]
-		player.remove_player.rpc(pid)
+		var ID: int = player.stats["ID"]
+		player.remove_player.rpc(ID)
 
 func on_you_disconected():
 	var disconect_scene: DISCONECTED_SCENE = load(disconected_path).instantiate()

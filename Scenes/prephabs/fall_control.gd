@@ -2,7 +2,6 @@ extends Node2D
 class_name FALL_CONTROL
 
 @export var ground_detect_ref: Area2D
-@export var is_player: bool = false
 @export var health_ref: Health
 @export var sprite: AnimationPlayer
 @export var bounce_ref: BOUNCE_CONTROLL
@@ -55,7 +54,7 @@ func _should_track_position() -> bool:
 		return false
 	
 	# If it's a player, check they're not rolling
-	if is_player:
+	if parent_ref.is_player:
 		var player: PLAYER = parent_ref
 		return player.current_state != PLAYER.AnimationState.ROLLING
 	
@@ -140,7 +139,7 @@ func initiate_fall(area):
 	tracking_enabled = false
 		
 	# If a player hits you with pushback bullets you don't get coyote time
-	if bounce_ref != null && bounce_ref.in_bounce == false ||  bounce_ref != null && bounce_ref.bounce_owner == parent_ref.stats["PID"]:
+	if bounce_ref != null && bounce_ref.in_bounce == false ||  bounce_ref != null && bounce_ref.bounce_owner == parent_ref.stats["ID"]:
 		var coyote_timer = GameAutoload.create_timer(coyote_time)
 		await coyote_timer.timeout
 			
@@ -161,9 +160,9 @@ func initiate_fall(area):
 	if falling: 
 		return
 			
-	if is_player:
+	if parent_ref.is_player:
 		var player_ref: PLAYER = parent_ref
-		var persecutor_PID = $"../Bounce Control".bounce_owner
+		var persecutor_ID = $"../Bounce Control".bounce_owner
 			
 		if player_ref.current_state == PLAYER.AnimationState.ROLLING:
 			await $"../AnimationPlayer".animation_finished
@@ -171,14 +170,14 @@ func initiate_fall(area):
 				tracking_enabled = true
 				return
 		
-		if multiplayer.get_unique_id() == parent_ref.stats["PID"]:
-			object_fall.rpc(true, fall_duration, fall_y_offset, fall_trans_type, fall_delay, persecutor_PID)
+		if multiplayer.get_unique_id() == parent_ref.stats["ID"]:
+			object_fall.rpc(true, fall_duration, fall_y_offset, fall_trans_type, fall_delay, persecutor_ID)
 	else:
 		if multiplayer.is_server():
 			object_fall.rpc(false, fall_duration, fall_y_offset, fall_trans_type, fall_delay)
 
 @rpc("call_local","reliable","any_peer")
-func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_trans_type, display_delay: float, persecutor_PID: int = -1):
+func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_trans_type, display_delay: float, persecutor_ID: int = -1):
 	falling = true
 	
 	# Get position from 1 second ago in history
@@ -192,7 +191,12 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 	# Little delay time
 	var timer = GameAutoload.create_timer(fall_delay)
 	await timer.timeout
-	sprite.play("fall")
+	
+	var fall_anim: String = "idle"
+	if sprite.get_animation("fall") != null:
+		fall_anim = "fall"
+		
+	sprite.play(fall_anim)
 	
 	# Shrink scale with tween and lower transform y down over time
 	var tween = create_tween()
@@ -217,21 +221,21 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 	parent_ref.scale = Vector2(1, 1)
 	parent_ref.z_index = normal_z_index
 	
-	var victim_PID
+	var victim_ID
 	var source = "FALL"
 	
 	if player:
 		var player_ref: PLAYER = parent_ref
-		GameAutoload.player_fell.emit(player_ref.stats["PID"], persecutor_PID)
-		victim_PID = player_ref.stats["PID"]
+		GameAutoload.player_fell.emit(player_ref.stats["ID"], persecutor_ID)
+		victim_ID = player_ref.stats["ID"]
 		player_ref._enable_player(true, true, true, true)
 		player_ref.current_state = PLAYER.AnimationState.IDLE
 		player_ref.input_vector = Vector2(0,0)
 	else:
-		victim_PID = parent_ref.stats["UID"]
+		victim_ID = parent_ref.stats["UID"]
 	
 	sprite.play("idle")
-	health_ref.change_health( persecutor_PID, fall_damage, source)
+	health_ref.change_health( persecutor_ID, fall_damage, source)
 	falling = false
 	in_fall_zone = false
 	

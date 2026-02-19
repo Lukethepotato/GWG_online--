@@ -37,7 +37,7 @@ func _ready() -> void:
 
 func initailize(stats: Dictionary):
 	owner_stats = stats #this will update because its adress not duplicate
-	owner_ref = GameAutoload.get_player_from_PID(owner_stats["PID"])
+	owner_ref = GameAutoload.get_player_from_ID(owner_stats["ID"])
 	
 func _process(delta: float) -> void:
 	update_weapon_size()
@@ -168,10 +168,10 @@ func update_weapon_size():
 	
 @rpc("any_peer","call_local","unreliable")
 func disable_weapon(can_see: bool):
-	var sender_PID: int = multiplayer.get_remote_sender_id()
+	var sender_ID: int = multiplayer.get_remote_sender_id()
 	
 	gun_disabled.emit()
-	#if sender_PID == multiplayer.get_unique_id():
+	#if sender_ID == multiplayer.get_unique_id():
 	if cooldown_timer && reload_timer:
 		cooldown_timer.stop()
 		reload_timer.stop()

@@ -22,7 +22,7 @@ var touched_player: bool = false
 #set by spawn stat getter and initilize
 @export var stats: Dictionary = {
 	"UID": 0,
-	"OWNER_PID": 0,
+	"OWNER_ID": 0,
 	
 	"DAMAGE": 0,
 	"SPEED": 0,
@@ -72,7 +72,7 @@ func _ready() -> void:
 	
 	
 # charge amount (from gun) would probally be a parameter here
-func initailize_bullet(PID: int, UID_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, stat_mod = {}, self_imunity_time = -1):
+func initailize_bullet(ID: int, UID_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, stat_mod = {}, self_imunity_time = -1):
 	# intial stat setting	
 	MpLogger.print_info("BULLET: inilize starting")
 	
@@ -83,7 +83,7 @@ func initailize_bullet(PID: int, UID_set: int, time_stamp: float = -1, bullet_UI
 		OFA_stats = spawn_stat_getter.get_one_for_all_stats()
 		
 		
-		stats["OWNER_PID"] = PID
+		stats["OWNER_ID"] = ID
 		stats["UID"] = UID_set
 		stats["LIFE_TIME"] = 0.0
 		
@@ -171,7 +171,7 @@ func roll_back_bullet_sync(time_stamp: float):
 		var hit_parent = hit_object.get_parent()
 		# Check if we hit a player
 		if hit_parent is PLAYER:
-			var owner_player: PLAYER = GameAutoload.get_player_from_PID(stats["OWNER_PID"])
+			var owner_player: PLAYER = GameAutoload.get_player_from_ID(stats["OWNER_ID"])
 			if hit_parent == owner_player:
 				MPLogger.print_info("BULLET: client thinks player shot themselves, they probbally wrong")
 				return
@@ -261,8 +261,8 @@ func update_bullet_scale():
 		
 		#damage_boost_fx_ref.multiply_scale_curve("ALL", size_stat
 		
-func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO, persictor_PID: int =-1):
-	var can_destroy = _can_destroy(persictor_PID)
+func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO, persictor_ID: int =-1):
+	var can_destroy = _can_destroy(persictor_ID)
 	if can_destroy == false:
 		return
 		
@@ -292,8 +292,8 @@ func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO, pers
 	
 	call_deferred("queue_free")
 	
-func _can_destroy(persicutor_PID: int) -> bool:
-	if imune_UIDs.has(persicutor_PID):
+func _can_destroy(persicutor_ID: int) -> bool:
+	if imune_UIDs.has(persicutor_ID):
 		return false
 	
 	return true
@@ -355,9 +355,9 @@ func spawn_bounce_dupes(base_direction: Vector2):
 		bullet_TEMP_con_ref.transfer_bullet_perks(dupe_bullet)
 		
 		var dupe_stat_mod = {}
-		dupe_bullet.initailize_bullet(stats["OWNER_PID"], stats["UID"], -1, [], stats.duplicate(true), OFA_stats.duplicate(true), dupe_stat_mod)
+		dupe_bullet.initailize_bullet(stats["OWNER_ID"], stats["UID"], -1, [], stats.duplicate(true), OFA_stats.duplicate(true), dupe_stat_mod)
 		dupe_bullet.object_UID_set_ref.set_object_UID(stats["UID"] + index +1)
-		dupe_bullet.set_multiplayer_authority(stats["OWNER_PID"])
+		dupe_bullet.set_multiplayer_authority(stats["OWNER_ID"])
 		
 		MPLogger.print_info("BULLET: Spawned bounce dupe " + str(i + 1))
 		index += 1

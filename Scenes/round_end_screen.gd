@@ -19,7 +19,7 @@ func _ready() -> void:
 func initailize(team_won: int):
 	var game_tree: GAME = GameAutoload.game_tree_node
 	team_dict = game_tree.teams[team_won]
-	win_team_text.text = team_dict["TEAM_NAME"] + " won round"
+	win_team_text.text = team_dict["TEAM_NAME"]
 	
 	var team_color: Color = team_dict["TEAM_COLOR"]
 	win_team_text.add_theme_color_override("font_outline_color", team_color)
@@ -42,11 +42,11 @@ func set_player_names():
 	if NetworkAutoload.peer == null:
 		return
 	
-	var player_pids = team_dict["TEAM_PLAYERS_PIDS"]
+	var player_IDs = team_dict["TEAM_PLAYERS_IDS"]
 
 	var index = 0
-	for PID: int in player_pids:
-		var player: PLAYER = GameAutoload.get_player_from_PID(PID)
+	for ID: int in player_IDs:
+		var player: PLAYER = GameAutoload.get_player_from_ID(ID)
 		
 		# Duplicate creates a copy of the node
 		var name_text: RichTextLabel

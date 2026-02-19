@@ -68,13 +68,13 @@ func initiate_fire(bullet_UID_imunitys: Array[int] = [], fire_point_overide: Vec
 		
 		var predicted_stats = $"../../Bullet Perk Container".get_bullet_stats(bullet_stat_mod)
 		
-		var raycast_result = check_raycast_for_player(fire_angle, fire_pos, gun_parent.owner_stats["PID"])
+		var raycast_result = check_raycast_for_player(fire_angle, fire_pos, gun_parent.owner_stats["ID"])
 		if raycast_result["hit"] == false:
-			raycast_result = check_raycast_for_player(fire_angle + PI, fire_pos, gun_parent.owner_stats["PID"])
+			raycast_result = check_raycast_for_player(fire_angle + PI, fire_pos, gun_parent.owner_stats["ID"])
 			# Trying to see if gun is past player pos (shotgun issue)
 			
 		# Apply deflection and position nudge to prevent self-collision
-		var deflection_result = calculate_deflection_and_nudge(fire_angle, fire_pos, gun_parent.owner_stats["PID"], predicted_stats["SPEED"], deflection_mult)
+		var deflection_result = calculate_deflection_and_nudge(fire_angle, fire_pos, gun_parent.owner_stats["ID"], predicted_stats["SPEED"], deflection_mult)
 		
 		if raycast_result["hit"]:
 			fire_pos = raycast_result["hit_position"]
@@ -93,8 +93,8 @@ func initiate_fire(bullet_UID_imunitys: Array[int] = [], fire_point_overide: Vec
 	fire.rpc(multiplayer.get_unique_id(), fire_poses, fire_angles, fire_stats, stat_overides, NetworkAutoload.get_network_time(), bullet_UID_imunitys, bullet_stat_mod,self_imunity_time, play_anim)
 		
 @rpc("call_local", "reliable", "any_peer")
-func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float], fire_stats: Dictionary, stat_overides: Array[Dictionary], time_stamp: float, bullet_UID_imunitys:Array[int] = [], bullet_stat_mod: Dictionary = {}, self_imunity_time = -1, play_anim = true):
-	if shooter_PID == $"../..".owner_stats["PID"]:
+func fire(shooter_ID: int, fire_poses: Array[Vector2], fire_angles: Array[float], fire_stats: Dictionary, stat_overides: Array[Dictionary], time_stamp: float, bullet_UID_imunitys:Array[int] = [], bullet_stat_mod: Dictionary = {}, self_imunity_time = -1, play_anim = true):
+	if shooter_ID == $"../..".owner_stats["ID"]:
 		if play_anim:
 			play_fire_anim()
 		
@@ -116,8 +116,8 @@ func fire(shooter_PID: int, fire_poses: Array[Vector2], fire_angles: Array[float
 			bullet.rotation = fire_angles[i]
 			
 			# Initialize bullet first to get its stats
-			bullet.initailize_bullet(shooter_PID, UID_set, time_stamp, bullet_UID_imunitys, {}, {}, bullet_stat_mod, self_imunity_time)
-			bullet.set_multiplayer_authority(shooter_PID)
+			bullet.initailize_bullet(shooter_ID, UID_set, time_stamp, bullet_UID_imunitys, {}, {}, bullet_stat_mod, self_imunity_time)
+			bullet.set_multiplayer_authority(shooter_ID)
 			
 			if stat_overides[i].is_empty() == false:
 				bullet.stats = GameAutoload.replace_merge_dictionaries(bullet.stats, stat_overides[i])
@@ -131,7 +131,7 @@ func play_fire_anim():
 	
 func play_fire_sfx():
 	var volume_mult = 1
-	if gun_parent.owner_stats["PID"] != multiplayer.get_unique_id():
+	if gun_parent.owner_stats["ID"] != multiplayer.get_unique_id():
 		volume_mult = non_governed_sfx_mult
 		
 	var fire_sound_effect = module_ref.one_for_all_stats["SFX_SET"]["FIRE"]
@@ -140,7 +140,7 @@ func play_fire_sfx():
 	#var idle_anim = module_ref.one_for_all_stats["ANIMATION_SET"]["IDLE"]
 	#anim_ref.play(idle_anim)
 
-func check_raycast_for_player(rotation: float, start_pos: Vector2, shooter_PID: int) -> Dictionary:
+func check_raycast_for_player(rotation: float, start_pos: Vector2, shooter_ID: int) -> Dictionary:
 	# Get the direction from rotation
 	var direction = Vector2.RIGHT.rotated(rotation)
 	var end_pos = start_pos + direction * raycast_distance
@@ -168,8 +168,8 @@ func check_raycast_for_player(rotation: float, start_pos: Vector2, shooter_PID: 
 			var hit_player = hit_object if hit_object is PLAYER else hit_object.get_parent()
 			
 			# Make sure it's not the shooter
-			if hit_player.owner_stats["PID"] != shooter_PID:
-				if shooter_PID == multiplayer.get_unique_id():
+			if hit_player.owner_stats["ID"] != shooter_ID:
+				if shooter_ID == multiplayer.get_unique_id():
 					MpLogger.print_info("RAYCAST HIT: Player detected at distance %.1f" % start_pos.distance_to(result.position))
 				
 				return {
@@ -180,9 +180,9 @@ func check_raycast_for_player(rotation: float, start_pos: Vector2, shooter_PID: 
 	
 	return {"hit": false, "hit_position": start_pos, "hit_player": null}
 
-func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, shooter_PID: int, bullet_speed: float, deflection_mult: int = 1) -> Dictionary:
+func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, shooter_ID: int, bullet_speed: float, deflection_mult: int = 1) -> Dictionary:
 	# Get the shooter player
-	var shooter: PLAYER = GameAutoload.get_player_from_PID(shooter_PID)
+	var shooter: PLAYER = GameAutoload.get_player_from_ID(shooter_ID)
 	if !shooter:
 		return {"rotation": base_rotation, "position": fire_pos, "speed": bullet_speed}
 	
@@ -270,7 +270,7 @@ func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, sho
 	
 	
 	# Debug info
-	if shooter_PID == multiplayer.get_unique_id():
+	if shooter_ID == multiplayer.get_unique_id():
 		MpLogger.print_info("BULLET_DEFLECTION: dot=%.2f, speed_ratio=%.2f, deflection=%.1f°, nudge=%.1fpx" % 
 			[dot, speed_ratio, rad_to_deg(deflection_radians * deflection_sign), nudge_distance])
 	

@@ -222,8 +222,8 @@ func on_card_selected():
 		selected_card = true
 	
 @rpc("call_local","reliable","any_peer")
-func add_card_perks(PID: int):
-	var player: PLAYER = GameAutoload.get_player_from_PID(PID)
+func add_card_perks(ID: int):
+	var player: PLAYER = GameAutoload.get_player_from_ID(ID)
 	var gun: GUN = player.gun_refrence 
 	
 	var passive_perk_container: PASSIVE_PERK_CONTAINER = player.passive_perk_container
@@ -251,7 +251,7 @@ func initiate_stadium(selector_team_id: int):
 		GameAutoload.game_tree_node.upcoming_stadium_selectors_teams.push_front(selector_team_id)
 
 @rpc("call_local", "reliable","any_peer")		
-func card_selected_network_wide(PID:int, selected_UID: int, card_index: int):
+func card_selected_network_wide(ID:int, selected_UID: int, card_index: int):
 	if UID != selected_UID:
 		return
 		
@@ -261,7 +261,7 @@ func card_selected_network_wide(PID:int, selected_UID: int, card_index: int):
 	# this is so when the player chooses a free card
 	# i can check if theres cards left in container correctly
 	
-	card_selection_ref.player_selected_card.emit(PID, card_index)
+	card_selection_ref.player_selected_card.emit(ID, card_index)
 	var tween = create_tween()
 	tween.tween_property(self, "position:y", 500, 0.35)\
 		.set_trans(Tween.TRANS_BACK)\

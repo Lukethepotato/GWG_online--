@@ -12,7 +12,7 @@ func _process(delta):
 	if not player:
 		return
 		
-	if player.stats["PID"] != multiplayer.get_unique_id():
+	if player.stats["ID"] != multiplayer.get_unique_id():
 		queue_free()
 		return
 	

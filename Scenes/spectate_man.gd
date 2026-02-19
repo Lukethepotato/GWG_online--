@@ -75,14 +75,14 @@ func _on_players_placed_at_spawn():
 	change_state(STATE.PLAYER)
 	MpLogger.print_info("SPECTATE_MAN: players placed at spawn so state changed to PLAYER")
 
-func _on_player_died(PID: int) -> void:
-	if PID == multiplayer.get_unique_id():
+func _on_player_died(ID: int) -> void:
+	if ID == multiplayer.get_unique_id():
 		change_state(STATE.SPECTATE)
 		return
 	
 	# If spectating and the player we're watching died
 	if current_spectate_state != SPECTATION_STATE.NONE:
-		if currently_spectating == null or PID == currently_spectating.stats["PID"]:
+		if currently_spectating == null or ID == currently_spectating.stats["ID"]:
 			_initiate_spectate_change()
 
 # ========== INPUT HANDLING ==========

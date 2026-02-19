@@ -17,11 +17,11 @@ class_name BOUNCE_CONTROLL
 
 @export_group("Collision Bounce Settings")
 @export var collision_bounce_enabled: bool = true
-@export var collision_velocity_retention: float = 0.7  # How much velocity to keep after collision (0-1)
-@export var min_bounce_velocity: float = 50.0  # Minimum velocity needed to bounce off collision
+@export var collision_velocity_retention: float = 0.75  # How much velocity to keep after collision (0-1)
+@export var min_bounce_velocity: float = 30.0  # Minimum velocity needed to bounce off collision
 
 @export_group("")
-@export var duration_calc_div: float = 100
+@export var duration_calc_div: float = 200
 @export var area_2d: Area2D
 @export var is_player: bool = false
 
@@ -30,7 +30,7 @@ var target_node: CharacterBody2D  # Make sure parent is CharacterBody2D
 var bounce_velocity: Vector2 = Vector2.ZERO
 
 var in_bounce = false
-var bounce_owner: int = -1 # the pid of the player that made you bounce
+var bounce_owner: int = -1 # the ID of the player that made you bounce
 
 # Collision tracking to prevent multiple bounces
 var last_collision_normal: Vector2 = Vector2.ZERO
@@ -38,7 +38,7 @@ var collision_cooldown: float = 0.0
 var collision_cooldown_time: float = 0.1  # Seconds between allowed collision bounces
 
 func _ready():
-	area_2d.area_entered.connect(on_area_entered)
+	#area_2d.area_entered.connect(on_area_entered)
 	target_node = get_parent()
 	
 	if not target_node is CharacterBody2D:
@@ -211,7 +211,7 @@ func bounce_away_from(source_pos: Vector2, max_power: float, bounce_owner = -1, 
 func bounce_away_from_explo(area: Area2D, power_div: int = 1):
 	var container: EXPLOSION_CONTAINER = area.get_parent()
 	var push_back = container.stats["PUSH_BACK"]
-	var owner = container.stats["OWNER_PID"]
+	var owner = container.stats["OWNER_ID"]
 		
 	bounce_owner = owner
 	var max_dist = explosion_base_dist 
@@ -219,6 +219,6 @@ func bounce_away_from_explo(area: Area2D, power_div: int = 1):
 		
 	bounce_away_from(container.global_position, max_power, owner, 0.5, max_dist)
 
-func on_area_entered(area: Area2D):
-	if $"..".stats["PID"] != multiplayer.get_unique_id():
-		return
+#func on_area_entered(area: Area2D):
+	#if $"..".stats["ID"] != multiplayer.get_unique_id():
+		#return

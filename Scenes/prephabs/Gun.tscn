@@ -3028,7 +3028,7 @@ visibility_layer = 3
 z_index = 2
 stats = {
 "DAMAGE": 2,
-"OWNER_PID": -1,
+"OWNER_ID": 0,
 "PUSH_BACK": 0,
 "REFLECT_POWER": 0.0
 }

@@ -25,10 +25,10 @@ func _reset_priority():
 	else:
 		camera.set_priority(0)
 		
-func _on_player_death(PID: int):
-	if player_ref.stats["PID"] == PID:
+func _on_player_death(ID: int):
+	if player_ref.stats["ID"] == ID:
 		camera.set_priority(0)
 		
-		if PID == multiplayer.get_unique_id():
+		if ID == multiplayer.get_unique_id():
 			in_spectate = true
 	
