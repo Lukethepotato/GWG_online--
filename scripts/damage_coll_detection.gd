@@ -175,7 +175,8 @@ func _on_area_entered(area: Area2D):
 					#area.set_enable(false)
 			
 			return
-				
+		"PROP":
+			return
 	# every match statment has a return at end so if the collision
 	# doesnt match any of those it can end up here
 			

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cftkw3s0kaxsc"]
+[gd_scene load_steps=19 format=3 uid="uid://cftkw3s0kaxsc"]
 
 [ext_resource type="Script" uid="uid://damgpbf83d685" path="res://scripts/Object Scripts/Generic_Object.gd" id="1_hbx6t"]
 [ext_resource type="Texture2D" uid="uid://d3e0uc2nrn26m" path="res://art/RouletteWheel_Idle.png" id="2_0ll3k"]
@@ -49,34 +49,16 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Shader" id="Shader_kw4r7"]
-code = "shader_type canvas_item;
-uniform vec4 outline_color : source_color = vec4(1.0);
-//Blinking modulates the base color.
-//Set blink_time_scale to 0 if you don't want blinking.
-uniform vec4 blink_color : source_color = vec4(1.0);
-uniform float blink_time_scale : hint_range(0.0, 20.0, 0.1) = 0.0;
-
-void fragment() {
-	vec2 pixel_size = TEXTURE_PIXEL_SIZE;
-	bool within = texture(TEXTURE, UV + pixel_size * vec2(1.0, 0.0)).a > 0.0;
-	within = within || texture(TEXTURE, UV + pixel_size * vec2(1.0, 1.0)).a > 0.0;
-	within = within || texture(TEXTURE, UV + pixel_size * vec2(1.0, -1.0)).a > 0.0;
-	within = within || texture(TEXTURE, UV + pixel_size * vec2(0.0, -1.0)).a > 0.0;
-	within = within || texture(TEXTURE, UV + pixel_size * vec2(0.0, 1.0)).a > 0.0;
-	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, 1.0)).a > 0.0;
-	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, -1.0)).a > 0.0;
-	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, 0.0)).a > 0.0;
-	bool outline = within && texture(TEXTURE, UV).a == 0.0;
-	COLOR = mix(COLOR, COLOR * blink_color, 0.5 - 0.5 * cos(TIME * blink_time_scale));
-	COLOR = float(!outline) * COLOR + float(outline) * outline_color;
-}"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jirnv"]
-shader = SubResource("Shader_kw4r7")
-shader_parameter/outline_color = Color(1, 1, 1, 0)
-shader_parameter/blink_color = Color(0.945098, 0, 0.156863, 1)
-shader_parameter/blink_time_scale = 0.0
+[sub_resource type="SpriteFrames" id="SpriteFrames_hbx6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0ll3k")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [sub_resource type="Animation" id="Animation_0ll3k"]
 length = 0.001
@@ -90,7 +72,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [&"Idle"]
+"values": [&"idle"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -117,7 +99,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [&"Idle"]
+"values": [&"idle"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -150,12 +132,18 @@ radius = 17.0294
 
 [node name="BASE_PROP" type="CharacterBody2D" node_paths=PackedStringArray("sprite_ref", "bounce_ref", "health_node")]
 z_index = 1
-y_sort_enabled = true
+z_as_relative = false
 script = ExtResource("1_hbx6t")
 sprite_ref = NodePath("AnimatedSprite2D")
 bounce_ref = NodePath("BOUNCE_CONTROLL")
 health_node = NodePath("Health")
 collision_key = "PROP"
+stats = {
+"DEAD": false,
+"HEALTH": 10,
+"ID": 0,
+"TEMP_HEALTH": 0
+}
 physics_settings = {
 "WEIGHT": 2.0
 }
@@ -172,10 +160,9 @@ copy = NodePath("../AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 y_sort_enabled = true
-material = SubResource("ShaderMaterial_jirnv")
-sprite_frames = SubResource("SpriteFrames_n4iry")
-animation = &"Idle"
-offset = Vector2(0, -29.65)
+sprite_frames = SubResource("SpriteFrames_hbx6t")
+animation = &"idle"
+offset = Vector2(0, -30.345)
 
 [node name="BOUNCE_CONTROLL" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
 script = ExtResource("4_btejf")
@@ -202,7 +189,7 @@ metadata/_custom_type_script = "uid://dcsbtxga0pro8"
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
 script = ExtResource("7_l667s")
 parent = NodePath("..")
-sprite = NodePath("../AnimatedSprite2D")
+sprite = NodePath("")
 pop_up_prephab = ExtResource("8_ocmyj")
 pop_up_radius = 20.0
 metadata/_custom_type_script = "uid://boadybxmrpvpg"

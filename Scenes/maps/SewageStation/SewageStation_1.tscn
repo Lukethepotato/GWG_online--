@@ -134,4 +134,4 @@ shape = SubResource("RectangleShape2D_tyxok")
 position = Vector2(541, 268)
 
 [node name="BASE_PROP" parent="." instance=ExtResource("6_fn80t")]
-position = Vector2(332, 279)
+position = Vector2(336, 312)
