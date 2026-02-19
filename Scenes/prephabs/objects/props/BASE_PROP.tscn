@@ -132,7 +132,10 @@ radius = 17.0294
 
 [node name="BASE_PROP" type="CharacterBody2D" node_paths=PackedStringArray("sprite_ref", "bounce_ref", "health_node")]
 z_index = 1
-z_as_relative = false
+y_sort_enabled = true
+collision_layer = 3
+collision_mask = 3
+motion_mode = 1
 script = ExtResource("1_hbx6t")
 sprite_ref = NodePath("AnimatedSprite2D")
 bounce_ref = NodePath("BOUNCE_CONTROLL")
@@ -189,7 +192,7 @@ metadata/_custom_type_script = "uid://dcsbtxga0pro8"
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
 script = ExtResource("7_l667s")
 parent = NodePath("..")
-sprite = NodePath("")
+sprite = NodePath("../AnimatedSprite2D")
 pop_up_prephab = ExtResource("8_ocmyj")
 pop_up_radius = 20.0
 metadata/_custom_type_script = "uid://boadybxmrpvpg"
@@ -215,5 +218,6 @@ position = Vector2(0, 6)
 shape = SubResource("CircleShape2D_5i4wc")
 
 [node name="RIGID_BodyColl" type="CollisionShape2D" parent="."]
+z_index = 1
 position = Vector2(0, -23)
 shape = SubResource("CircleShape2D_n4iry")
