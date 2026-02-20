@@ -157,7 +157,8 @@ func _detect_and_play_idle():
 	var idle_name = anim_lib + "/idle"
 	
 	if anim_ref.is_playing() == false && anim_ref.current_animation != idle_name:
-		anim_ref.play(idle_name)
+		if anim_ref.has_animation(idle_name):
+			anim_ref.play(idle_name)
 		
 func update_weapon_size():
 	var vector_size = Vector2(module_refrence.stats["SIZE"], module_refrence.stats["SIZE"])

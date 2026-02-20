@@ -27,9 +27,9 @@ var stats : Dictionary = {
 	"UID": -1
 	}
 
-func initilize(owner_PID :int, _explo_stats: Dictionary = {},  _explo_delay: float = -1, time_stamp: float = -1):
+func initilize(owner_ID :int, _explo_stats: Dictionary = {},  _explo_delay: float = -1, time_stamp: float = -1):
 	# Wait for the node to be fully ready
-	var owner_player: PLAYER = GameAutoload.get_player_from_PID(owner_PID)
+	var owner_player: PLAYER = GameAutoload.get_player_from_ID(owner_ID)
 	
 	var explo_stats:Dictionary = _explo_stats
 	
@@ -61,7 +61,7 @@ func initilize(owner_PID :int, _explo_stats: Dictionary = {},  _explo_delay: flo
 		explo_delay -= time_to_recieve
 		
 	stats = explo_stats.duplicate()
-	stats["OWNER_PID"] = owner_PID  # Fixed: was missing =
+	stats["OWNER_ID"] = owner_ID  # Fixed: was missing =
 	stats["UID"] = GameAutoload.generate_unique_id(time_stamp)
 	
 	if (stats["DAMAGE"] * stats["SIZE"]) >= explo_2_thres:
@@ -99,7 +99,7 @@ func initilize(owner_PID :int, _explo_stats: Dictionary = {},  _explo_delay: flo
 
 func enable_explosion():
 	AudioParent.SFX_man.create_2d_audio_at_location(global_position, SoundEffect.SOUND_EFFECT_TYPE.EXPLOSION)
-	GameAutoload.explosion.emit(stats["OWNER_PID"], stats["DAMAGE"], stats["SIZE"], global_position)
+	GameAutoload.explosion.emit(stats["OWNER_ID"], stats["DAMAGE"], stats["SIZE"], global_position)
 	collider.disabled = false
 	turn_on_all_particles()
 	
@@ -112,7 +112,7 @@ func enable_explosion():
 		explo_dupe.global_position = global_position
 		
 		# Call deferred to ensure the node is fully in the tree
-		explo_dupe.initilize(stats["OWNER_PID"], stats)
+		explo_dupe.initilize(stats["OWNER_ID"], stats)
 		
 	var coll_hold_timer = GameAutoload.create_timer(coll_hold, true)
 	await coll_hold_timer.timeout

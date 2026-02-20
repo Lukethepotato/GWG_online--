@@ -3,16 +3,36 @@ class_name GenericObject
 
 @export_group("Refrences")
 @export var sprite_ref: AnimatedSprite2D
+@export var anim_ref: AnimationPlayer
 @export var bounce_ref: BOUNCE_CONTROLL
 @export var health_node: Health
+
+@export_group("Prephabs")
+@export var death_puppet: PackedScene
 
 @export_group("Object Crucial Vars")
 @export var collision_key: String = ""
 @export var stats: Dictionary = {
-	"UID": -1,
+	"ID": 5,
 	"TEMP_HEALTH": 0,
 	"HEALTH": 10,
 	"DEAD": false,
+}
+
+@export var second_hand_stats: Dictionary = {
+	"ELECTRICITY": null,
+	"EXPLOS": {"DAMAGE": 3, "DELAY": .5, "DUPLICATION": 1, "PUSH_BACK": 275, "PUSH_BACK_LENGTH": .75, "SIZE": 1.15},
+	"FIRE": null,
+	"HEALING": {"MULT": 1},
+	"WATER": null,
+}
+@export var defense: Dictionary = {
+	"EXPLOSION": 0,
+	"MELEE": 0,
+	"BULLET": 0,
+	"WATER": 0,
+	"ELECTRICITY": 0,
+	"FIRE": 0,
 }
 
 @export var physics_settings: Dictionary = {
@@ -20,6 +40,21 @@ class_name GenericObject
 }
 
 var UIDS_health_effected: Array[int]
-var object_id = -1
 var is_player = false
-signal died
+
+func ready():
+	GameAutoload.new_round.connect(on_new_round)
+	
+func on_new_round():
+	health_node.object_died.connect(on_death)
+	health_node.can_damage = true
+	
+func on_death():
+	if death_puppet != null:
+		death_puppet.instantiate()		
+	elif anim_ref.has_animation("death"):
+		anim_ref.play("death")
+		await anim_ref.animation_finished
+		
+	call_deferred("queue_free")
+	

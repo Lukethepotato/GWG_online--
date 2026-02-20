@@ -54,7 +54,7 @@ func _on_area_entered(area: Area2D):
 		
 	var collision_key = coll_node.collision_key
 	
-	var object_id = parent_ref.object_id
+	var object_id = parent_ref.stats["ID"]
 	
 	match collision_key:
 		"BULLET":
@@ -67,6 +67,7 @@ func _on_area_entered(area: Area2D):
 				if multiplayer.is_server():
 					var bullet_uid = bullet_stats["UID"]
 					execute_genaric_collision_effects.rpc( object_id, bullet_pos, bullet_stats, "BULLET", false)
+					return
 				
 			elif object_is_player: 
 				var player_stats = parent_ref.stats
@@ -114,7 +115,11 @@ func _on_area_entered(area: Area2D):
 			var explo_stats: Dictionary = explo_script.stats
 			
 			if object_is_player == false:
-				pass
+				if multiplayer.is_server():
+					var explo_uid = explo_stats["UID"]
+					execute_genaric_collision_effects.rpc(object_id, col_pos, explo_stats, "EXPLOSION", false)
+					return
+					
 			elif object_is_player:
 				var player_stats = parent_ref.stats
 				if player_stats["ID"] != multiplayer.get_unique_id():
@@ -162,10 +167,14 @@ func _on_area_entered(area: Area2D):
 						return
 					
 					MpLogger.print_info("melee colision sending")
-					GameAutoload.network_emit_signal.rpc("player_meleed", [object_id ,col_stats["OWNER_ID"], col_stats["DAMAGE"], parent_ref.global_position])
+					
 					var gun: GUN = PersonalAutoload.governed_player.gun_refrence
 					
 					excute_collision_damage.rpc(object_id, col_stats, collision_key, false)
+					
+					if parent_ref.is_player:
+						GameAutoload.network_emit_signal.rpc("player_meleed", [object_id ,col_stats["OWNER_ID"], col_stats["DAMAGE"], parent_ref.global_position])
+					
 					
 					#if object_is_player:
 						#execute_bounce.rpc_id(object_ID ,area.global_position, col_stats, gun.rotation)
@@ -204,7 +213,7 @@ func _on_area_exited(area: Area2D):
 			
 @rpc("any_peer","call_local","reliable")
 func execute_genaric_collision_effects(victim_ID: int, col_pos: Vector2, col_stats: Dictionary, col_key: String, is_prediction = false,):
-	MpLogger.print_info("player (" + str(victim_ID) + ") collision with ("+ col_key+") and sending across net")
+	MpLogger.print_info("object: (" + str(victim_ID) + ") collision with ("+ col_key+") and sending across net")
 	
 	if victim_ID != parent_ref.stats["ID"]: # if its a CPU it will be given a ID aswell
 		return

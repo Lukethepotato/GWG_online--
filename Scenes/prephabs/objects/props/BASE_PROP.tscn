@@ -1,8 +1,9 @@
-[gd_scene load_steps=19 format=3 uid="uid://cftkw3s0kaxsc"]
+[gd_scene load_steps=20 format=3 uid="uid://cftkw3s0kaxsc"]
 
 [ext_resource type="Script" uid="uid://damgpbf83d685" path="res://scripts/Object Scripts/Generic_Object.gd" id="1_hbx6t"]
 [ext_resource type="Texture2D" uid="uid://d3e0uc2nrn26m" path="res://art/RouletteWheel_Idle.png" id="2_0ll3k"]
 [ext_resource type="Script" uid="uid://vooe7rl712mv" path="res://scripts/animated_sprite_copy.gd" id="3_t2kel"]
+[ext_resource type="Material" uid="uid://c7ibvvmba14n6" path="res://materials/pixel_outline_shader.tres" id="4_0ll3k"]
 [ext_resource type="Script" uid="uid://mmleuftguf6a" path="res://bounce_control.gd" id="4_btejf"]
 [ext_resource type="Script" uid="uid://caste4yye5fn2" path="res://Scenes/prephabs/fall_control.gd" id="5_hvud8"]
 [ext_resource type="Script" uid="uid://dcsbtxga0pro8" path="res://scripts/damage_coll_detection.gd" id="6_ci4iv"]
@@ -130,21 +131,23 @@ radius = 20.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_n4iry"]
 radius = 17.0294
 
-[node name="BASE_PROP" type="CharacterBody2D" node_paths=PackedStringArray("sprite_ref", "bounce_ref", "health_node")]
+[node name="BASE_PROP" type="CharacterBody2D" node_paths=PackedStringArray("sprite_ref", "anim_ref", "bounce_ref", "health_node")]
 z_index = 1
+z_as_relative = false
 y_sort_enabled = true
 collision_layer = 3
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_hbx6t")
 sprite_ref = NodePath("AnimatedSprite2D")
+anim_ref = NodePath("AnimationPlayer")
 bounce_ref = NodePath("BOUNCE_CONTROLL")
 health_node = NodePath("Health")
 collision_key = "PROP"
 stats = {
 "DEAD": false,
-"HEALTH": 10,
-"ID": 0,
+"HEALTH": 6,
+"ID": 5,
 "TEMP_HEALTH": 0
 }
 physics_settings = {
@@ -163,13 +166,17 @@ copy = NodePath("../AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 y_sort_enabled = true
+material = ExtResource("4_0ll3k")
 sprite_frames = SubResource("SpriteFrames_hbx6t")
 animation = &"idle"
 offset = Vector2(0, -30.345)
 
-[node name="BOUNCE_CONTROLL" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
+[node name="BOUNCE_CONTROLL" type="Node2D" parent="." node_paths=PackedStringArray("parent", "area_2d")]
 script = ExtResource("4_btejf")
+parent = NodePath("..")
 squash_and_stretch = true
+explosion_base_power = 600.0
+explosion_base_dist = 120.0
 area_2d = NodePath("../Body Coll")
 metadata/_custom_type_script = "uid://mmleuftguf6a"
 
@@ -190,6 +197,7 @@ health_node = NodePath("../Health")
 metadata/_custom_type_script = "uid://dcsbtxga0pro8"
 
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
+position = Vector2(0, -23)
 script = ExtResource("7_l667s")
 parent = NodePath("..")
 sprite = NodePath("../AnimatedSprite2D")

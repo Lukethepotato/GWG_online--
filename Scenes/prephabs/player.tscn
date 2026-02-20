@@ -1221,6 +1221,7 @@ light_mode = 1
 
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("phantom_cam_ref", "bounce_ref", "passive_perk_container", "health_node") groups=["bullet_ignore", "player_nodes"]]
 z_index = 1
+z_as_relative = false
 y_sort_enabled = true
 collision_layer = 2
 collision_mask = 2
@@ -1263,7 +1264,6 @@ pop_up_radius = 20.0
 damage_blink_color = Color(0.978287, 0, 0.24679, 1)
 heal_blink_color = Color(0, 0.74559, 0.228649, 1)
 count_for_stats = true
-object_is_player = true
 self_dam_ignore_sources = Array[String](["MELEE"])
 
 [node name="Damage Coll Detection" type="Node2D" parent="." node_paths=PackedStringArray("area_2d", "parent_ref", "bounce_con_ref", "health_node")]
@@ -1276,14 +1276,14 @@ explo_wait_time = 0.1
 explo_push_div = 2.0
 object_is_player = true
 
-[node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("area_2d")]
+[node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("parent", "area_2d")]
 position = Vector2(0, -14)
 script = ExtResource("6_scv7n")
+parent = NodePath("..")
 squash_and_stretch = true
 explosion_base_power = 600.0
 explosion_base_dist = 120.0
 area_2d = NodePath("../Body Coll")
-is_player = true
 
 [node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("3_bh5jt")

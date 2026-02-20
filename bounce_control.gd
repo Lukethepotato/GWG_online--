@@ -1,6 +1,9 @@
 extends Node2D
 class_name BOUNCE_CONTROLL
 
+@export_group("Refrences")
+@export var parent: Node
+
 @export_group("Tween Settings")
 @export var trans_type: Tween.TransitionType = Tween.TRANS_CUBIC
 @export var ease_type: Tween.EaseType = Tween.EASE_OUT
@@ -23,7 +26,6 @@ class_name BOUNCE_CONTROLL
 @export_group("")
 @export var duration_calc_div: float = 200
 @export var area_2d: Area2D
-@export var is_player: bool = false
 
 var active_tween: Tween
 var target_node: CharacterBody2D  # Make sure parent is CharacterBody2D
@@ -153,7 +155,7 @@ func bounce(power: float, direction: float, _bounce_owner = -1, duration: float 
 	if squash_and_stretch:
 		apply_squash_stretch(direction_vector, duration)
 	
-	MPLogger.print_info("BOUNCE_CONTROL: bounced yeah")
+	MPLogger.print_info("BOUNCE_CONTROL: bounce")
 	
 	# Tween bounce_velocity from impulse to zero
 	bounce_velocity = target_impulse

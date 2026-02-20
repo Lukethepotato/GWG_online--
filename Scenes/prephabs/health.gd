@@ -29,7 +29,6 @@ class_name Health
 @export_group("")
 @export var max_temp_health = 6
 @export var count_for_stats: bool = false
-@export var object_is_player: bool = false
 @export var self_dam_ignore_sources: Array[String] #sources of damage to igore if come from self
 
 enum HealType {
@@ -39,7 +38,7 @@ enum HealType {
 }
 
 var object_id = -1
-var can_damage: bool
+var can_damage: bool = true
 
 signal object_died
 
@@ -74,7 +73,7 @@ func change_health(persecutor_ID: int, damage: int, source: String = "", heal_ty
 			
 			if ((parent.stats["HEALTH"] + parent.stats["TEMP_HEALTH"])- damage) <= 0: 
 				
-				if object_is_player:
+				if parent.is_player:
 					if object_id == multiplayer.get_unique_id():
 						_on_death.rpc(object_id, persecutor_ID, damage)
 						
@@ -149,7 +148,7 @@ func inflict_damage( persecutor_ID: int, source: String, damage: int, play_effec
 	var new_health = parent.stats["HEALTH"]
 	var new_temp_health = parent.stats["TEMP_HEALTH"]
 	
-	if object_is_player:
+	if parent.is_player:
 		
 		if play_effects:
 			GameAutoload.player_damaged.emit(object_id, damage, source)
@@ -178,7 +177,7 @@ func inflict_heal(persecutor_ID: int, heal: int):
 	var new_health = parent.stats["HEALTH"]
 	
 	
-	if object_is_player	&& old_health != new_health:
+	if parent.is_player	&& old_health != new_health:
 		GameAutoload.player_healed.emit(object_id, heal)
 		
 		if object_id == multiplayer.get_unique_id():
@@ -197,7 +196,7 @@ func inflict_temp_heal(persecutor_ID: int, heal: int, length: float = -1):
 	
 	
 	var new_temp_health = parent.stats["TEMP_HEALTH"]
-	if object_is_player:
+	if parent.is_player:
 		if object_id == multiplayer.get_unique_id():
 			PersonalAutoload.your_player_temp_healed.emit(heal, old_temp_health, new_temp_health)
 			
@@ -212,10 +211,10 @@ func _on_death(_object_id: int, persecutor_ID: int, damage: int):
 	if object_id != _object_id:
 		return
 		
-	if object_is_player:
 		parent.stats["HEALTH"] = 0
 		parent.stats["TEMP_HEALTH"] = 0
 		
+	if parent.is_player:
 		GameAutoload.player_died.emit(object_id)
 		
 		var round_index = GameAutoload.game_tree_node.round_stats.size() -1
@@ -231,10 +230,16 @@ func _on_death(_object_id: int, persecutor_ID: int, damage: int):
 		# done in game script
 	var killer: PLAYER = GameAutoload.get_player_from_ID(persecutor_ID)
 	if killer != null:
-		MpLogger.print_important("HEALTH: player: " + parent.steam_stats["NAME"] + " was killed by: " + killer.steam_stats["NAME"])
+		if parent.is_player:
+			MpLogger.print_important("HEALTH: player: " + parent.steam_stats["NAME"] + " was killed by: " + killer.steam_stats["NAME"])
+		else:
+			MpLogger.print_info("HEALTH: object: " + str(parent.stats["ID"]) + ", Name: " + parent.name + ", was killed by player: " + killer.steam_stats["NAME"])
 	else:
-		MpLogger.print_important("HEALTH: player: " + parent.steam_stats["NAME"] + " was killed by NON PLAYER")
-		
+		if parent.is_player:
+			MpLogger.print_important("HEALTH: player: " + parent.steam_stats["NAME"] + " was killed by OBJECT")
+		else:
+			MpLogger.print_info("HEALTH: object: " + str(parent.stats["ID"]) + ", Name: " + parent.name + ", was killed by OBJECT")
+			
 	_count_stats(persecutor_ID,"KILL", damage)
 	object_died.emit()
 	
@@ -275,7 +280,7 @@ func _damage_shader( damage: int):
 		var cool_timer = GameAutoload.create_timer(.1,true)
 		await cool_timer.timeout
 		sprite.material  = outline_mat.duplicate()
-		if object_is_player:
+		if parent.is_player:
 			parent._reset_outline_color()
 		
 		var blink_time_scale = damage * damage_blink_mult
@@ -296,7 +301,7 @@ func _heal_shader( heal: int):
 		return
 		
 	sprite.material  =outline_mat.duplicate()
-	if object_is_player:
+	if parent.is_player:
 		parent._reset_outline_color()
 				
 	sprite.material.set_shader_parameter("blink_color", heal_blink_color)
