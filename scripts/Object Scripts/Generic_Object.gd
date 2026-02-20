@@ -42,13 +42,23 @@ class_name GenericObject
 var UIDS_health_effected: Array[int]
 var is_player = false
 
-func ready():
-	GameAutoload.new_round.connect(on_new_round)
-	
-func on_new_round():
+func _ready():
 	health_node.object_died.connect(on_death)
-	health_node.can_damage = true
+	#health_node.can_damage = true
 	
+func _physics_process(delta: float) -> void:
+	# need to put any other direction and movent here
+	update_velocity(delta)
+	move_and_slide()
+	
+func update_velocity(delta: float):
+	# need to put any other direction and movent here
+	var velocity_set: Vector2 = Vector2.ZERO
+	if bounce_ref != null:
+		velocity_set += bounce_ref.bounce_velocity
+		
+	velocity = velocity_set
+
 func on_death():
 	if death_puppet != null:
 		death_puppet.instantiate()		
@@ -57,4 +67,6 @@ func on_death():
 		await anim_ref.animation_finished
 		
 	call_deferred("queue_free")
+	
+
 	

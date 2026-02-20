@@ -126,18 +126,19 @@ radius = 12.9901
 height = 40.017
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5i4wc"]
-radius = 20.0
+radius = 21.4876
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n4iry"]
-radius = 17.0294
+radius = 23.0
 
 [node name="BASE_PROP" type="CharacterBody2D" node_paths=PackedStringArray("sprite_ref", "anim_ref", "bounce_ref", "health_node")]
 z_index = 1
 z_as_relative = false
 y_sort_enabled = true
-collision_layer = 3
-collision_mask = 3
+collision_layer = 2
+collision_mask = 2
 motion_mode = 1
+platform_wall_layers = 1
 script = ExtResource("1_hbx6t")
 sprite_ref = NodePath("AnimatedSprite2D")
 anim_ref = NodePath("AnimationPlayer")
@@ -146,7 +147,7 @@ health_node = NodePath("Health")
 collision_key = "PROP"
 stats = {
 "DEAD": false,
-"HEALTH": 6,
+"HEALTH": 50,
 "ID": 5,
 "TEMP_HEALTH": 0
 }
@@ -219,10 +220,12 @@ rotation = -1.58017
 shape = SubResource("CapsuleShape2D_5i4wc")
 
 [node name="Body Coll" type="Area2D" parent="."]
+z_index = 1
 position = Vector2(0, -29)
+scale = Vector2(1.21, 1.21)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body Coll"]
-position = Vector2(0, 6)
+position = Vector2(0, 4.95868)
 shape = SubResource("CircleShape2D_5i4wc")
 
 [node name="RIGID_BodyColl" type="CollisionShape2D" parent="."]
