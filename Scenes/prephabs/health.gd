@@ -211,9 +211,6 @@ func _on_death(_object_id: int, persecutor_ID: int, damage: int):
 	if object_id != _object_id:
 		return
 		
-		parent.stats["HEALTH"] = 0
-		parent.stats["TEMP_HEALTH"] = 0
-		
 	if parent.is_player:
 		GameAutoload.player_died.emit(object_id)
 		

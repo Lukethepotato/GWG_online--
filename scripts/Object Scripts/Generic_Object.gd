@@ -12,12 +12,11 @@ class_name GenericObject
 
 @export_group("Object Crucial Vars")
 @export var collision_key: String = ""
-@export var stats: Dictionary = {
-	"ID": 5,
-	"TEMP_HEALTH": 0,
-	"HEALTH": 50,
-	"DEAD": false,
-}
+@export var stats: Dictionary = {}
+	#"ID": 5,
+	#"TEMP_HEALTH": 0,
+	#"HEALTH": 50,
+	#"DEAD": false,
 
 @export var second_hand_stats: Dictionary = {
 	"ELECTRICITY": null,
@@ -43,6 +42,11 @@ var UIDS_health_effected: Array[int]
 var is_player = false
 
 func _ready():
+	stats = stats.duplicate(true)
+	second_hand_stats = second_hand_stats.duplicate(true)
+	defense = defense.duplicate(true)
+	physics_settings = physics_settings.duplicate(true)
+	
 	health_node.object_died.connect(on_death)
 	print(str(stats["HEALTH"]))
 	#health_node.can_damage = true

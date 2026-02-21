@@ -144,6 +144,13 @@ anim_ref = NodePath("AnimationPlayer")
 bounce_ref = NodePath("BOUNCE_CONTROLL")
 health_node = NodePath("Health")
 collision_key = "PROP"
+stats = {
+"DEAD": false,
+"HEALTH": 50,
+"ID": 5,
+"MAX_HEALTH": 50,
+"TEMP_HEALTH": 0
+}
 physics_settings = {
 "WEIGHT": 1.25
 }
