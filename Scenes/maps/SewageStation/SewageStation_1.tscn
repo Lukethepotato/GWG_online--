@@ -35,6 +35,7 @@ resource_local_to_scene = true
 size = Vector2(179, 641)
 
 [node name="SewageStation3" type="Node2D"]
+y_sort_enabled = true
 
 [node name="spawn points" type="Node2D" parent="."]
 
@@ -135,3 +136,12 @@ position = Vector2(541, 268)
 
 [node name="BASE_PROP" parent="." instance=ExtResource("6_fn80t")]
 position = Vector2(336, 312)
+collision_layer = 3
+collision_mask = 3
+platform_wall_layers = 0
+stats = {
+"DEAD": false,
+"HEALTH": 6,
+"ID": 5,
+"TEMP_HEALTH": 0
+}

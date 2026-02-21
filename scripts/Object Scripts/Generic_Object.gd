@@ -15,7 +15,7 @@ class_name GenericObject
 @export var stats: Dictionary = {
 	"ID": 5,
 	"TEMP_HEALTH": 0,
-	"HEALTH": 10,
+	"HEALTH": 50,
 	"DEAD": false,
 }
 
@@ -23,7 +23,7 @@ class_name GenericObject
 	"ELECTRICITY": null,
 	"EXPLOS": {"DAMAGE": 3, "DELAY": .5, "DUPLICATION": 1, "PUSH_BACK": 275, "PUSH_BACK_LENGTH": .75, "SIZE": 1.15},
 	"FIRE": null,
-	"HEALING": {"MULT": 1},
+	"HEALING": {"MULT": 1}, 
 	"WATER": null,
 }
 @export var defense: Dictionary = {
@@ -44,6 +44,7 @@ var is_player = false
 
 func _ready():
 	health_node.object_died.connect(on_death)
+	print(str(stats["HEALTH"]))
 	#health_node.can_damage = true
 	
 func _physics_process(delta: float) -> void:

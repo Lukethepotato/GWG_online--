@@ -16,7 +16,6 @@ class_name DamageCollDetection
 
 
 @export_group("")
-@export var object_is_player = false
 
 var in_explo = false
 func _ready() -> void:
@@ -42,7 +41,7 @@ func _on_area_entered(area: Area2D):
 		MpLogger.print_error("DAM COLL DETECT: tried to detect area with (" + area.name + ") but no collison_key found")
 		return
 	
-	if object_is_player:
+	if parent_ref.is_player:
 		if parent_ref.active_roll_state ==  PLAYER.ROLL_STATE.SAFE_ROLL:
 			return
 			
@@ -63,13 +62,14 @@ func _on_area_entered(area: Area2D):
 			var bullet_stats = col_stats
 			var bullet_pos = col_pos
 			
-			if object_is_player == false:
+			if parent_ref.is_player == false:
 				if multiplayer.is_server():
 					var bullet_uid = bullet_stats["UID"]
 					execute_genaric_collision_effects.rpc( object_id, bullet_pos, bullet_stats, "BULLET", false)
+					bullet._destroy_bullet("")
 					return
 				
-			elif object_is_player: 
+			elif parent_ref.is_player: 
 				var player_stats = parent_ref.stats
 				if player_stats["ID"] == bullet_stats["OWNER_ID"]:
 					if bullet.self_imune == true:
@@ -114,13 +114,13 @@ func _on_area_entered(area: Area2D):
 			var explo_script: EXPLOSION_CONTAINER = area.get_parent()
 			var explo_stats: Dictionary = explo_script.stats
 			
-			if object_is_player == false:
+			if parent_ref.is_player == false:
 				if multiplayer.is_server():
 					var explo_uid = explo_stats["UID"]
 					execute_genaric_collision_effects.rpc(object_id, col_pos, explo_stats, "EXPLOSION", false)
 					return
 					
-			elif object_is_player:
+			elif parent_ref.is_player:
 				var player_stats = parent_ref.stats
 				if player_stats["ID"] != multiplayer.get_unique_id():
 					return
@@ -192,12 +192,12 @@ func _on_area_entered(area: Area2D):
 			
 			
 			
-	if object_is_player == false:
+	if parent_ref.is_player == false:
 		if multiplayer.is_server():
 			execute_genaric_collision_effects.rpc(object_id, col_pos, col_stats, collision_key,  false)
 	
 					
-	elif object_is_player:
+	elif parent_ref.is_player:
 		if parent_ref.stats["ID"] == multiplayer.get_unique_id():
 			execute_genaric_collision_effects.rpc(object_id, col_pos, col_stats, collision_key, false)
 		else:
@@ -218,7 +218,7 @@ func execute_genaric_collision_effects(victim_ID: int, col_pos: Vector2, col_sta
 	if victim_ID != parent_ref.stats["ID"]: # if its a CPU it will be given a ID aswell
 		return
 	
-	if object_is_player:
+	if parent_ref.is_player:
 		if multiplayer.get_unique_id() == victim_ID:
 			execute_bounce(col_pos,col_stats)
 	else:

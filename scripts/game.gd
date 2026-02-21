@@ -327,7 +327,10 @@ func change_map(_new_map: int):
 	var pre_load_cover = GameAutoload.create_timer(1)
 	await pre_load_cover.timeout
 	
+	
 	load_screen.remote_instant_part(new_map.map_prephap)
+	_reparent_players_to_new_map(load_screen.last_parts_loaded)
+	
 	
 	if multiplayer.is_server():
 		var success = await CheckpointAutoload.wait_for_all_players("MAP_SPAWNED", 3.0)
@@ -347,6 +350,10 @@ func change_map(_new_map: int):
 	RenderingServer.set_default_clear_color(Color(new_map.background_color))
 	
 	current_map = new_map
+	
+func _reparent_players_to_new_map(map_node: Node):
+	for player: PLAYER in get_tree().get_nodes_in_group("player_nodes"):
+		player.reparent(map_node, true)
 
 func _destroy_all_bullets():
 	var bullets = get_tree().get_nodes_in_group("BULLET")

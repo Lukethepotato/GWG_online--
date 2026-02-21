@@ -99,6 +99,8 @@ func remote_instant_part(to_instan: PackedScene):
 	GameAutoload.game_viewport.add_child(part)
 	
 	last_parts_loaded = part
+	
+	return part
 
 @rpc("authority","call_local","reliable")
 func remote_load_end(time_stamp: float = -1, delay: float = -1):
