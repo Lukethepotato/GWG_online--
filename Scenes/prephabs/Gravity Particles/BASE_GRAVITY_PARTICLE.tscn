@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://74h0rpvlrorq"]
+
+[ext_resource type="Script" uid="uid://blmistjqcj67d" path="res://scripts/gravity_particle.gd" id="1_2cp28"]
+[ext_resource type="Texture2D" uid="uid://b3w2dbqt3abww" path="res://art/white_circle_human.png" id="2_cvlf8"]
+
+[node name="BASE_GRAVITY_PARTICLE" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_2cp28")
+spin = 0.0
+
+[node name="Shadow" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 0.356863)
+scale = Vector2(0.013, 0.008)
+texture = ExtResource("2_cvlf8")
+offset = Vector2(0, -503.265)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+scale = Vector2(0.013, 0.013)
+texture = ExtResource("2_cvlf8")
+offset = Vector2(0, -500.175)

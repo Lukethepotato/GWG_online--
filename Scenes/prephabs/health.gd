@@ -27,6 +27,7 @@ class_name Health
 @export var color_mask_mat: Material = preload("res://materials/color_mask_mat.tres")
 
 @export_group("")
+@export var hurt_sfx: SoundEffect = preload("res://Resources/sound_effects/1_damaged.tres")
 @export var max_temp_health = 6
 @export var count_for_stats: bool = false
 @export var self_dam_ignore_sources: Array[String] #sources of damage to igore if come from self
@@ -152,7 +153,7 @@ func inflict_damage( persecutor_ID: int, source: String, damage: int, play_effec
 		
 		if play_effects:
 			GameAutoload.player_damaged.emit(object_id, damage, source)
-			AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.DAMAGED)
+			AudioParent.SFX_man.create_2d_audio_at_location(global_position,hurt_sfx.type)
 			
 		if object_id == multiplayer.get_unique_id():	
 			PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health, old_temp_health, new_temp_health)

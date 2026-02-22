@@ -14,8 +14,10 @@ class_name FALL_CONTROL
 @export var fall_ease_type: Tween.EaseType = Tween.EASE_IN
 @export var fall_z_index: int = 0
 @export var normal_z_index: int = 1
-@export var fall_damage: float = 5
 
+@export_group("Settings")
+@export var fall_damage: float = 5
+@export var fall_respawn = false
 # Position tracking
 @export var position_history_duration: float = .5  # How far back to track
 var position_history: Array[Dictionary] = []  # Stores {time: float, pos: Vector2}
@@ -215,24 +217,27 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 	position_locked = false
 	
 	# Set parent global pos to the position from 1 second ago
-	parent_ref.global_position = fall_respawn_pos
 	
 	# Reset scale and z_index
-	parent_ref.scale = Vector2(1, 1)
-	parent_ref.z_index = normal_z_index
 	
-	var victim_ID
 	var source = "FALL"
 	
 	if player:
 		var player_ref: PLAYER = parent_ref
 		GameAutoload.player_fell.emit(player_ref.stats["ID"], persecutor_ID)
-		victim_ID = player_ref.stats["ID"]
 		player_ref._enable_player(true, true, true, true)
 		player_ref.current_state = PLAYER.AnimationState.IDLE
 		player_ref.input_vector = Vector2(0,0)
 	else:
-		victim_ID = parent_ref.stats["UID"]
+		pass
+	
+	if !fall_respawn:
+		health_ref.change_health(persecutor_ID, parent_ref.stats["HEALTH"], source)
+		return
+		
+	parent_ref.global_position = fall_respawn_pos
+	parent_ref.scale = Vector2(1, 1)
+	parent_ref.z_index = normal_z_index
 	
 	sprite.play("idle")
 	health_ref.change_health( persecutor_ID, fall_damage, source)

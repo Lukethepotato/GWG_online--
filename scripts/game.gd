@@ -330,6 +330,7 @@ func change_map(_new_map: int):
 	
 	load_screen.remote_instant_part(new_map.map_prephap)
 	_reparent_players_to_new_map(load_screen.last_parts_loaded)
+	active_map_node = load_screen.last_parts_loaded
 	
 	
 	if multiplayer.is_server():

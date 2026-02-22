@@ -9,6 +9,14 @@ class_name GenericObject
 
 @export_group("Prephabs")
 @export var death_puppet: PackedScene
+@export var death_gravity_particles: Array = [ 
+	{
+		"SCENE": preload("res://Scenes/prephabs/Gravity Particles/BASE_GRAVITY_PARTICLE.tscn"),
+		"VELOCITY": Vector2(0, 0),
+		"VELOC_SPREAD": Vector2(40, 30),
+		"AMOUNT": 5,
+	}
+]
 
 @export_group("Object Crucial Vars")
 @export var collision_key: String = ""
@@ -67,9 +75,16 @@ func update_velocity(delta: float):
 func on_death():
 	if death_puppet != null:
 		death_puppet.instantiate()		
+		
 	elif anim_ref.has_animation("death"):
 		anim_ref.play("death")
 		await anim_ref.animation_finished
+		
+	if death_gravity_particles.is_empty() == false:
+		for particle_dict in death_gravity_particles:
+			# need to modify particle velocity and settings based on last attack power and knowback and what not, if the source and collision key are the same
+			# also need to make "obj_center" var vector 2 so this is instantiate at the obj center
+			GameAutoload.emmit_gravity_particles(particle_dict["SCENE"], particle_dict["AMOUNT"], global_position, particle_dict["VELOCITY"], particle_dict["VELOC_SPREAD"])
 		
 	call_deferred("queue_free")
 	

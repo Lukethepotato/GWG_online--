@@ -1252,6 +1252,7 @@ ground_detect_ref = NodePath("../DETECT_GroundColl")
 health_ref = NodePath("../Health")
 sprite = NodePath("../AnimationPlayer")
 bounce_ref = NodePath("../Bounce Control")
+fall_respawn = true
 
 [node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
 position = Vector2(0, -14)

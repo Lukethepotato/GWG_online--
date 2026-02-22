@@ -362,6 +362,23 @@ func get_random_position_in_radius(parent_position: Vector2, radius: float) -> V
 func is_in_range(value, min_val, max_val) -> bool:
 	return value >= min_val and value <= max_val
 	
+func emmit_gravity_particles(particle_scene: PackedScene, amount: float, starting_pos: Vector2, velocity: Vector2, velocity_spread: Vector2 = Vector2.ZERO, seed_set: float = -1):
+	if seed_set != -1:
+		seed(seed_set)
+		
+	for i in range(0, amount):
+		var particle = particle_scene.instantiate()
+		particle.position = starting_pos
+		
+		var x_vel = velocity.x + randf_range(-velocity_spread.x, velocity_spread.x)
+		var y_vel = velocity.y + randf_range(-velocity_spread.y, velocity_spread.y)
+		
+		particle.velocity = Vector2(x_vel, y_vel)  # eject to the left
+		
+		game_tree_node.active_map_node.add_child(particle)
+		
+	seed(randi())
+	
 @rpc("any_peer", "call_local", "reliable")
 func network_emit_signal(signal_name: String, args: Array = []) -> void:
 	# Emit the signal locally with the provided arguments
