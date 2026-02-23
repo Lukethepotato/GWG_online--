@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://wjnu6y6kmqru"]
+[gd_scene load_steps=10 format=3 uid="uid://wjnu6y6kmqru"]
 
 [ext_resource type="Script" uid="uid://cs2twna8lsibf" path="res://scripts/multiplayer_spawner.gd" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://bjr8s8tgifoh7" path="res://scripts/game.gd" id="1_wrm1d"]
@@ -9,8 +9,6 @@
 [ext_resource type="Script" uid="uid://c0oskvvekjka3" path="res://Scenes/hitstop_man.gd" id="12_nnt18"]
 [ext_resource type="Script" uid="uid://43gnmoaev2av" path="res://Scenes/local_lame_operator.gd" id="13_nb51f"]
 [ext_resource type="Script" uid="uid://dwlog4c3x0c3k" path="res://Scenes/network_cool-lame_operator.gd" id="14_ewbju"]
-
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wrm1d"]
 
 [node name="Game" type="Node2D" groups=["game_tree"]]
 script = ExtResource("1_wrm1d")
@@ -49,10 +47,6 @@ render_target_update_mode = 4
 _spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")
 spawn_path = NodePath("..")
 script = ExtResource("1_qxrlw")
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="CanvasLayer/SubViewportContainer/SubViewport"]
-root_path = NodePath("../../../..")
-replication_config = SubResource("SceneReplicationConfig_wrm1d")
 
 [node name="local cool operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("camera", "hitstop_man")]
 script = ExtResource("12_1phco")

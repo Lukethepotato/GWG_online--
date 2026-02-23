@@ -20,7 +20,7 @@ card_amps = {
 badges = Array[Texture]([])
 negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
-&"Explosion Size": "x 1.5"
+&"Explosion Size": "x 1.75"
 }])
 general_desc = "Increase the scale of your explosions"
 bullet_perks = Array[PackedScene]([])

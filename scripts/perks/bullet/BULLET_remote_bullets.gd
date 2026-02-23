@@ -24,7 +24,7 @@ func send_mouse_pos(_mouse_pos: Vector2):
 	
 func _process(delta: float) -> void:
 	if parent_ref:
-		if parent_ref.stats["OWNER_PID"] == multiplayer.get_unique_id():
+		if parent_ref.stats["OWNER_ID"] == multiplayer.get_unique_id():
 			mouse_pos= parent_ref.get_global_mouse_position()
 			send_mouse_pos.rpc(mouse_pos)
 		

@@ -1,11 +1,10 @@
-[gd_scene load_steps=12 format=4 uid="uid://box1girhalnb4"]
+[gd_scene load_steps=11 format=4 uid="uid://box1girhalnb4"]
 
 [ext_resource type="TileSet" uid="uid://c1ruoeo5xe32v" path="res://art/tile_sets_and_data/SewageStation/SewageStation_floor1.tres" id="1_ck5yl"]
 [ext_resource type="TileSet" uid="uid://x7vylutxdbn3" path="res://art/tile_sets_and_data/SewageStation/SewageStation_walls1.tres" id="2_626u8"]
 [ext_resource type="TileSet" uid="uid://bni140ie5nm0r" path="res://art/tile_sets_and_data/SewageStation/SewageStation_Ceiling1.tres" id="3_1cyp7"]
 [ext_resource type="Shader" uid="uid://dbapk0dtj85oy" path="res://addons/Materials and Shaders/ColorCorrection_Mini.tres" id="4_626u8"]
 [ext_resource type="Environment" uid="uid://csc5mppo680it" path="res://World Environments/SewageStation.tres" id="5_1cyp7"]
-[ext_resource type="PackedScene" uid="uid://cftkw3s0kaxsc" path="res://Scenes/prephabs/objects/props/BASE_PROP.tscn" id="6_fn80t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
 resource_local_to_scene = true
@@ -133,6 +132,3 @@ shape = SubResource("RectangleShape2D_tyxok")
 
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(541, 268)
-
-[node name="BASE_PROP" parent="." instance=ExtResource("6_fn80t")]
-position = Vector2(331, 299)
