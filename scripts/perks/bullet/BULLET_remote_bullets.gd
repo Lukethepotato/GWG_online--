@@ -31,6 +31,7 @@ func _process(delta: float) -> void:
 		# Update original speed to account for SPEED_CHANGE over time
 		original_speed += (parent_ref.stats["SPEED_CHANGE"] * delta)
 		
+		
 		# Get mouse position in world space (accounts for camera movement)
 		var pos: Vector2 = parent_ref.global_position
 		var mouse_dis: Vector2 = mouse_pos - pos
