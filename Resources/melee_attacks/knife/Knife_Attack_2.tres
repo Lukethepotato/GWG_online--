@@ -6,7 +6,7 @@
 script = ExtResource("1_n2f6i")
 animation_name = "attack_2"
 stats = {
-"ATTACK_SPEED": 0.4,
+"ATTACK_SPEED": 0.35,
 "BOUNCE_LENGTH": 0.65,
 "BOUNCE_POWER": 250.0,
 "DAMAGE": 1,
