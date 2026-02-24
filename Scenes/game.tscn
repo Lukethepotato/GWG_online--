@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://dwlog4c3x0c3k" path="res://Scenes/network_cool-lame_operator.gd" id="14_ewbju"]
 
 [node name="Game" type="Node2D" groups=["game_tree"]]
+y_sort_enabled = true
 script = ExtResource("1_wrm1d")
 round_end_buffer = 3.0
 
@@ -24,6 +25,7 @@ script = ExtResource("9_rfjv2")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer"]
+y_sort_enabled = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -45,7 +47,7 @@ render_target_update_mode = 4
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="CanvasLayer/SubViewportContainer/SubViewport"]
 _spawnable_scenes = PackedStringArray("uid://dmpirx8k17sy2")
-spawn_path = NodePath("..")
+spawn_path = NodePath("../YSortRoot")
 script = ExtResource("1_qxrlw")
 
 [node name="local cool operator" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("camera", "hitstop_man")]
@@ -97,3 +99,6 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="AudioListener2D" type="AudioListener2D" parent="CanvasLayer/SubViewportContainer/SubViewport/Camera2D"]
 current = true
+
+[node name="YSortRoot" type="Node2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
+y_sort_enabled = true

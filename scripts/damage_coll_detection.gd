@@ -65,8 +65,8 @@ func _on_area_entered(area: Area2D):
 			if parent_ref.is_player == false:
 				if multiplayer.is_server():
 					var bullet_uid = bullet_stats["UID"]
-					execute_genaric_collision_effects.rpc( object_id, bullet_pos, bullet_stats, "BULLET", false)
-					bullet._destroy_bullet("")
+					execute_genaric_collision_effects.rpc(object_id, bullet_pos, bullet_stats, "BULLET", false)
+					bullet._destroy_bullet.rpc("")
 					return
 				
 			elif parent_ref.is_player: 
@@ -168,7 +168,7 @@ func _on_area_entered(area: Area2D):
 					
 					MpLogger.print_info("melee colision sending")
 					
-					var gun: GUN = PersonalAutoload.governed_player.gun_refrence
+					#var gun: GUN = PersonalAutoload.governed_player.gun_refrence
 					
 					excute_collision_damage.rpc(object_id, col_stats, collision_key, false)
 					

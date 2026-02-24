@@ -41,6 +41,7 @@ var discard_pile: Array[Card] = []
 func _ready() -> void:
 	GameAutoload.game_tree_node = self
 	GameAutoload.game_viewport = $CanvasLayer/SubViewportContainer/SubViewport
+	GameAutoload.y_sort_root = $CanvasLayer/SubViewportContainer/SubViewport/YSortRoot
 	GameAutoload.spectate_man = $spectate_man
 	GameAutoload.game_started.connect(on_game_started)
 	GameAutoload.rematch_initiated.connect(initiate_rematch.rpc)
@@ -330,6 +331,7 @@ func change_map(_new_map: int):
 	
 	load_screen.remote_instant_part(new_map.map_prephap)
 	active_map_node = load_screen.last_parts_loaded
+	active_map_node.reparent(GameAutoload.y_sort_root, true)
 	# need to figure this out for y sorting
 	#_reparent_players_to_new_map()
 	
@@ -353,9 +355,10 @@ func change_map(_new_map: int):
 	current_map = new_map
 	
 func _reparent_players_to_new_map():
-	MpLogger.print_important("GAME: players reparented to map node-")
+	MpLogger.print_important("GAME: players reparented to map node: " + active_map_node.name)
 	for player: PLAYER in get_tree().get_nodes_in_group("player_nodes"):
 		player.reparent(active_map_node, true)
+	
 
 func _destroy_all_bullets():
 	var bullets = get_tree().get_nodes_in_group("BULLET")

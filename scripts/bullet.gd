@@ -260,7 +260,7 @@ func update_bullet_scale():
 		stats["SIZE"] = max_bullet_size
 		
 		#damage_boost_fx_ref.multiply_scale_curve("ALL", size_stat
-		
+@rpc("any_peer","call_local","reliable")
 func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO, persictor_ID: int =-1):
 	var can_destroy = _can_destroy(persictor_ID)
 	if can_destroy == false:

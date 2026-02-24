@@ -5,6 +5,7 @@ var game_tree_node: GAME
 var hitstop_man: HITSTOP_MAN
 var player_UI_node: PLAYER_UI
 var game_viewport: SubViewport
+var y_sort_root: Node2D
 var spectate_man: SPECTATE_MAN
 
 

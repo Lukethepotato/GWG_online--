@@ -1,3 +1,4 @@
+Node2D
 MultiMeshInstance2D
 Sprite2D
 AnimatedSprite2D
@@ -12,4 +13,3 @@ Health
 GENERIC_AREA_DAMAGE_COLL
 BOUNCE_CONTROLL
 RichTextLabel
-TextureRect

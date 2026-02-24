@@ -43,7 +43,7 @@ func _ready() -> void:
 		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), team_with_least_players)	
 		team_options.select(team_with_least_players)
 		
-		update_team_name_UI(true)
+		update_team_name_UI()
 		
 	else:
 		#print("dokwowd")
@@ -54,7 +54,7 @@ func _ready() -> void:
 		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.LOBBY)
 		PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(), 0)	
 		team_options.select(0)	
-		update_team_name_UI(true)
+		update_team_name_UI()
 
 func _on_option_button_item_selected(index: int) -> void:
 	PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(),index)
@@ -73,14 +73,20 @@ func set_team_name(new_team_name: String, team_index: int):
 	var update_text_edit = true
 	if multiplayer.get_unique_id() == multiplayer.get_remote_sender_id():
 		update_text_edit = false
-	update_team_name_UI(update_text_edit)
+	update_team_name_UI()
 
-func update_team_name_UI(update_text_edit: bool = true):
+func update_team_name_UI():
 	var governed_team_id = PersonalAutoload.governed_player.team_key_refrence
-	var	team_name: String = GameAutoload.game_tree_node.teams[governed_team_id]["TEAM_NAME"]
-	if update_text_edit:
-		team_text_edit.text = team_name
-	team_options.set_item_text(governed_team_id, team_name)
+
+	for i in range(0, team_options.item_count):
+		var team_dict: Dictionary = GameAutoload.game_tree_node.teams[i]
+		var team_name: String = team_dict["TEAM_NAME"]
+		team_options.set_item_text(i, team_name)
+		
+		if i == governed_team_id:
+			if team_text_edit.text != team_name:
+				team_text_edit.text = team_name
+				
 	
 func _on_ready_up_pressed():
 	is_readied_up = true

@@ -51,3 +51,4 @@ all_cards = Array[ExtResource("2_gnkst")]([ExtResource("9_7op4w"), ExtResource("
 debug_cards_overide = Array[ExtResource("2_gnkst")]([ExtResource("34_fipwp"), ExtResource("32_nwdwh"), ExtResource("22_exn5t")])
 all_maps = Array[ExtResource("4_thdwg")]([ExtResource("27_7ocfa"), ExtResource("25_bt70d"), ExtResource("18_jqair"), ExtResource("13_by7oe"), ExtResource("12_snf24"), ExtResource("15_by7oe"), ExtResource("16_jqair"), ExtResource("17_410i8")])
 playlist_exluded = Array[int]([0, 1, 2])
+debug_maps = Array[int]([7])
