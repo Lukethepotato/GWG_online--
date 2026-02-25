@@ -1,3 +1,10 @@
+ColorRect
+CanvasLayer
+RichTextLabel
+ScrollContainer
+HBoxContainer
+TextureRect
+Control
 Node2D
 MultiMeshInstance2D
 Sprite2D
@@ -5,11 +12,3 @@ AnimatedSprite2D
 CharacterBody2D
 AnimationPlayer
 FALL_CONTROL
-DamageCollDetection
-CollisionShape2D
-Area2D
-RigidBody2D
-Health
-GENERIC_AREA_DAMAGE_COLL
-BOUNCE_CONTROLL
-RichTextLabel

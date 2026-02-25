@@ -1,0 +1,8 @@
+[gd_resource type="GradientTexture2D" load_steps=2 format=3 uid="uid://bypr7hmynak7v"]
+
+[sub_resource type="Gradient" id="Gradient_but3d"]
+offsets = PackedFloat32Array(0, 0.501587, 1)
+colors = PackedColorArray(4.33177e-07, 0.382786, 0.234375, 1, 0.174908, 0.443475, 1, 1, 1, 1, 1, 1)
+
+[resource]
+gradient = SubResource("Gradient_but3d")

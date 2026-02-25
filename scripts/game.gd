@@ -8,10 +8,10 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var time_left: float
 @export var current_map: map_class
 @export var teams: Array[Dictionary] = [
-	{"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_IDS": [], "ROUNDS_WON" : -1, "KEY": 0},
-	{"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_IDS": [],"ROUNDS_WON" : -1, "KEY": 1},
-	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_IDS": [],"ROUNDS_WON" : -1, "KEY": 2},
-	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_IDS": [],"ROUNDS_WON" : -1, "KEY": 3},
+	{"TEAM_NAME": "red team", "TEAM_COLOR": Color.RED, "TEAM_PLAYERS_IDS": [], "ROUNDS_WON" : -1, "COLOR_KEY": "RED", "KEY": 0},
+	{"TEAM_NAME": "blue team", "TEAM_COLOR": Color.BLUE, "TEAM_PLAYERS_IDS": [],"ROUNDS_WON" : -1, "COLOR_KEY": "BLUE", "KEY": 1},
+	{"TEAM_NAME": "green team", "TEAM_COLOR": Color.GREEN, "TEAM_PLAYERS_IDS": [],"ROUNDS_WON" : -1, "COLOR_KEY": "GREEN", "KEY": 2},
+	{"TEAM_NAME": "yellow team", "TEAM_COLOR": Color.YELLOW, "TEAM_PLAYERS_IDS": [],"ROUNDS_WON" : -1, "COLOR_KEY": "YELLOW", "KEY": 3},
 ]
 @export var team_stats: Dictionary = {
 	"STANDINGS": [0, 1, 2, 3],

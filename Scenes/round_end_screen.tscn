@@ -1,46 +1,132 @@
-[gd_scene load_steps=8 format=3 uid="uid://biwbqm2bp8ktf"]
+[gd_scene load_steps=24 format=3 uid="uid://biwbqm2bp8ktf"]
 
 [ext_resource type="Shader" uid="uid://cxu10c0j53ksg" path="res://scripts/shaders/diamond_pixel_fade_in_shader.gdshader" id="1_cayjh"]
 [ext_resource type="Script" uid="uid://d36tftnpk2oq3" path="res://Scenes/round_end_screen.gd" id="1_jocha"]
+[ext_resource type="Script" uid="uid://bg2hcmc5pist2" path="res://scripts/round_win_screen_generic.gd" id="2_5ldut"]
+[ext_resource type="Script" uid="uid://bld00qjymfbpp" path="res://scripts/slide_bar_round_win_screen.gd" id="2_kyna6"]
+[ext_resource type="Texture2D" uid="uid://bdag5mjj82wem" path="res://art/round end screen/slide bar screen/background (1).png" id="2_nfqh3"]
+[ext_resource type="Texture2D" uid="uid://bodu522f1ttks" path="res://art/round end screen/slide bar screen/goblijnsd.png" id="3_3baih"]
 [ext_resource type="Texture2D" uid="uid://wh5tvr6v8jm8" path="res://art/images (2).jpg" id="3_ie5go"]
+[ext_resource type="Texture2D" uid="uid://pweo701ojkyd" path="res://Color Maps/Round_End_Screen_(YELLOW).tres" id="3_qafs0"]
+[ext_resource type="Texture2D" uid="uid://dphkprwrmgo33" path="res://art/round end screen/slide bar screen/NGC.png" id="4_75jlb"]
+[ext_resource type="Shader" uid="uid://dxeqb55scx62k" path="res://Shaders/fractial_trans.gdshader" id="5_enhra"]
+[ext_resource type="Texture2D" uid="uid://deli28qakev36" path="res://art/round end screen/slide bar screen/bars.png" id="5_qafs0"]
+[ext_resource type="Script" uid="uid://jaq1r64o20w" path="res://scripts/scrolling_text.gd" id="6_5ldut"]
+[ext_resource type="Shader" uid="uid://ddru0uxfdrcky" path="res://Shaders/dissolve_shader.gdshader" id="6_mevcu"]
+[ext_resource type="FontFile" uid="uid://dhh8ndy7pc58v" path="res://Fonts/built-titling/built titling bd it.otf" id="7_3baih"]
+[ext_resource type="Texture2D" uid="uid://bhmonwxjjb00a" path="res://art/round end screen/slide bar screen/top_bar.png" id="13_s1atk"]
+
+[sub_resource type="Shader" id="Shader_16ggv"]
+code = "shader_type canvas_item;
+
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D lut : hint_default_white;
+uniform float strength : hint_range(0.0, 1.0) = 1.0;
+
+void fragment() {
+    vec4 original = texture(screen_texture, SCREEN_UV);
+    
+    if (original.a < 0.01) {
+        COLOR = original;
+    } else {
+        float lum = dot(original.rgb, vec3(0.299, 0.587, 0.114));
+        vec3 grade = texture(lut, vec2(lum, 0.5)).rgb;
+        vec3 col = mix(original.rgb, original.rgb * grade * 2.0, strength);
+        COLOR = vec4(col, original.a);
+    }
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kyna6"]
+resource_local_to_scene = true
+shader = SubResource("Shader_16ggv")
+shader_parameter/lut = ExtResource("3_qafs0")
+shader_parameter/strength = 1.0
 
 [sub_resource type="Animation" id="Animation_mwodi"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/diamond_trans:material:shader_parameter/height")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/background:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [-1.0]
+"values": [Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Team Name:position")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/bottom bar:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 106)]
+"values": [Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control2:position")
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/top bar:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 201.835)]
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/goblins:size")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(480, 270)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/NGC logo:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/goblins:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 213)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Color Grading:material:shader_parameter/strength")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
 }
 
 [sub_resource type="Animation" id="Animation_sm2jh"]
@@ -49,38 +135,86 @@ length = 8.9235
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/diamond_trans:material:shader_parameter/height")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/background:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.933333, 8.96667, 9.23333),
-"transitions": PackedFloat32Array(0.812253, 0.34151, 0.420449, 0.170755),
+"times": PackedFloat32Array(0, 3.13196),
+"transitions": PackedFloat32Array(0.052556, 0.148651),
 "update": 0,
-"values": [-1.0, 0.76, 0.76, -1.455]
+"values": [Vector2(-510, 0), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Team Name:position")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/bottom bar:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.633333, 1.03333),
-"transitions": PackedFloat32Array(9.18959, 0.329877, 0.329877),
+"times": PackedFloat32Array(0, 3.13196),
+"transitions": PackedFloat32Array(0.148651, 0.148651),
 "update": 0,
-"values": [Vector2(0, 260), Vector2(0, 260), Vector2(0, -8.33)]
+"values": [Vector2(0, 50), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control2:position")
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/top bar:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.633333, 1.53333),
-"transitions": PackedFloat32Array(4.28709, 0.210224, 0.210224),
+"times": PackedFloat32Array(0, 3.13196),
+"transitions": PackedFloat32Array(0.148651, 0.148651),
 "update": 0,
-"values": [Vector2(0, 201.834), Vector2(0, 201.834), Vector2(0, 7.36)]
+"values": [Vector2(0, -50), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/goblins:size")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/NGC logo:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.13196),
+"transitions": PackedFloat32Array(0.148651, 0.148651),
+"update": 0,
+"values": [Vector2(0, 117.75), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewportContainer/SubViewport/Slide Bar Screen/goblins:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.15878),
+"transitions": PackedFloat32Array(0.148651, 0.148651),
+"update": 0,
+"values": [Vector2(0, 213), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Color Grading:material:shader_parameter/strength")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.00915076, 1.75793),
+"transitions": PackedFloat32Array(0.101532, 0.101532),
+"update": 0,
+"values": [0.041, 1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4lys4"]
@@ -88,6 +222,21 @@ _data = {
 &"RESET": SubResource("Animation_mwodi"),
 &"round_end_animation": SubResource("Animation_sm2jh")
 }
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_236e4"]
+shader = ExtResource("5_enhra")
+shader_parameter/progress = -0.15
+shader_parameter/speed = 0.1
+shader_parameter/pixelation = Vector2(2, 2)
+shader_parameter/zoom = -1.84
+shader_parameter/background_threshold = -0.11
+shader_parameter/color_threshold = 0.185
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/seed = 0.21
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m5kvq"]
+shader = ExtResource("6_mevcu")
+shader_parameter/dissolve_value = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u1nei"]
 shader = ExtResource("1_cayjh")
@@ -97,17 +246,21 @@ shader_parameter/pixel_size = 0.08
 shader_parameter/height = -1.0
 shader_parameter/disable_pixel = false
 
-[node name="round_end_screen" type="CanvasLayer" node_paths=PackedStringArray("win_team_text", "orgin_player_text", "player_names_parent")]
+[node name="round_end_screen" type="CanvasLayer" node_paths=PackedStringArray("screen_options")]
 layer = 2
 script = ExtResource("1_jocha")
-win_team_text = NodePath("SubViewportContainer/SubViewport/Control/Team Name")
-orgin_player_text = NodePath("SubViewportContainer/SubViewport/Control2/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/Player Name")
-player_names_parent = NodePath("SubViewportContainer/SubViewport/Control2/MarginContainer/PanelContainer/MarginContainer/HFlowContainer")
+screen_options = [NodePath("SubViewportContainer/SubViewport/Slide Bar Screen")]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_4lys4")
-}
+[node name="Color Grading" type="ColorRect" parent="."]
+z_index = 4
+material = SubResource("ShaderMaterial_kyna6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+metadata/_edit_use_anchors_ = true
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 anchors_preset = 15
@@ -128,7 +281,155 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
+[node name="Slide Bar Screen" type="Control" parent="SubViewportContainer/SubViewport" node_paths=PackedStringArray("color_rect", "looping_texts")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_kyna6")
+color_rect = NodePath("../../../Color Grading")
+looping_texts = [NodePath("bottom bar/Bottom Sliding Text/RichTextLabel"), NodePath("top bar/Top Sliding Text/RichTextLabel")]
+card_select_timer = 5.0
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport/Slide Bar Screen"]
+root_node = NodePath("../../../..")
+libraries = {
+&"": SubResource("AnimationLibrary_4lys4")
+}
+
+[node name="Transition" type="ColorRect" parent="SubViewportContainer/SubViewport/Slide Bar Screen"]
+z_index = 2
+material = SubResource("ShaderMaterial_236e4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="background" type="TextureRect" parent="SubViewportContainer/SubViewport/Slide Bar Screen"]
+material = SubResource("ShaderMaterial_m5kvq")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.0625
+anchor_right = -0.0625
+anchor_bottom = 1.0
+offset_left = 510.0
+offset_right = 510.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_nfqh3")
+metadata/_edit_use_anchors_ = true
+
+[node name="goblins" type="TextureRect" parent="SubViewportContainer/SubViewport/Slide Bar Screen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.788889
+anchor_right = 1.0
+anchor_bottom = 1.78889
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_3baih")
+metadata/_edit_use_anchors_ = true
+
+[node name="NGC logo" type="TextureRect" parent="SubViewportContainer/SubViewport/Slide Bar Screen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.436111
+anchor_right = 1.0
+anchor_bottom = 1.43611
+offset_top = -117.75
+offset_bottom = -117.75
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_75jlb")
+metadata/_edit_use_anchors_ = true
+
+[node name="bottom bar" type="TextureRect" parent="SubViewportContainer/SubViewport/Slide Bar Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_qafs0")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bottom Sliding Text" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Slide Bar Screen/bottom bar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.012
+anchor_top = 0.001
+anchor_right = 1.0
+anchor_bottom = 0.148
+offset_left = -0.24
+offset_top = 245.98
+offset_right = 324.0
+offset_bottom = 249.29
+rotation = -0.0305974
+script = ExtResource("6_5ldut")
+scroll_speed = 65.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Slide Bar Screen/bottom bar/Bottom Sliding Text"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.298039, 0.298039, 0.298039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("7_3baih")
+theme_override_font_sizes/normal_font_size = 35
+theme_override_font_sizes/bold_font_size = 27
+bbcode_enabled = true
+text = "      RED TEAM      RED TEAM      RED TEAM      RED TEAM      RED TEAM"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="top bar" type="TextureRect" parent="SubViewportContainer/SubViewport/Slide Bar Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_s1atk")
+metadata/_edit_use_anchors_ = true
+
+[node name="Top Sliding Text" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Slide Bar Screen/top bar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.012
+anchor_top = 0.001
+anchor_right = 1.0
+anchor_bottom = 0.148
+offset_left = -0.24
+offset_top = -0.27
+offset_right = 324.0
+offset_bottom = 3.04
+rotation = -0.0305974
+script = ExtResource("6_5ldut")
+scroll_speed = 65.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Slide Bar Screen/top bar/Top Sliding Text"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.298039, 0.298039, 0.298039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("7_3baih")
+theme_override_font_sizes/normal_font_size = 35
+theme_override_font_sizes/bold_font_size = 27
+bbcode_enabled = true
+text = "      RED TEAM      RED TEAM      RED TEAM      RED TEAM      RED TEAM"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="Kanye Screen" type="Control" parent="SubViewportContainer/SubViewport" node_paths=PackedStringArray("win_team_text", "orgin_player_text", "player_names_parent")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -136,9 +437,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
+script = ExtResource("2_5ldut")
+win_team_text = NodePath("Team Name")
+orgin_player_text = NodePath("Control2/MarginContainer/PanelContainer/MarginContainer/HFlowContainer/Player Name")
+player_names_parent = NodePath("Control2/MarginContainer/PanelContainer/MarginContainer/HFlowContainer")
 metadata/_edit_use_anchors_ = true
 
-[node name="diamond_trans" type="TextureRect" parent="SubViewportContainer/SubViewport/Control"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport/Kanye Screen"]
+root_node = NodePath("../../../..")
+libraries = {
+&"": SubResource("AnimationLibrary_4lys4")
+}
+
+[node name="diamond_trans" type="TextureRect" parent="SubViewportContainer/SubViewport/Kanye Screen"]
 material = SubResource("ShaderMaterial_u1nei")
 layout_mode = 1
 anchors_preset = -1
@@ -149,7 +460,7 @@ grow_vertical = 2
 texture = ExtResource("3_ie5go")
 metadata/_edit_use_anchors_ = true
 
-[node name="Team Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control"]
+[node name="Team Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Kanye Screen"]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -172,18 +483,18 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Control2" type="Control" parent="SubViewportContainer/SubViewport"]
-layout_mode = 3
+[node name="Control2" type="Control" parent="SubViewportContainer/SubViewport/Kanye Screen"]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 201.835
-offset_bottom = 201.835
+offset_top = 201.834
+offset_bottom = 201.834
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control2"]
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Kanye Screen/Control2"]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.63
@@ -198,23 +509,23 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 60
 theme_override_constants/margin_bottom = 10
 
-[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control2/MarginContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Kanye Screen/Control2/MarginContainer"]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control2/MarginContainer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Kanye Screen/Control2/MarginContainer/PanelContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="HFlowContainer" type="HFlowContainer" parent="SubViewportContainer/SubViewport/Control2/MarginContainer/PanelContainer/MarginContainer"]
+[node name="HFlowContainer" type="HFlowContainer" parent="SubViewportContainer/SubViewport/Kanye Screen/Control2/MarginContainer/PanelContainer/MarginContainer"]
 layout_mode = 2
 alignment = 1
 last_wrap_alignment = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Player Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control2/MarginContainer/PanelContainer/MarginContainer/HFlowContainer"]
+[node name="Player Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Kanye Screen/Control2/MarginContainer/PanelContainer/MarginContainer/HFlowContainer"]
 custom_minimum_size = Vector2(125, 25)
 layout_mode = 2
 size_flags_horizontal = 6
@@ -230,3 +541,9 @@ text = "crazy dog"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../../../..")
+libraries = {
+&"": SubResource("AnimationLibrary_4lys4")
+}

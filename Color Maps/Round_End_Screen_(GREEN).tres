@@ -1,0 +1,6 @@
+[gd_resource type="GradientTexture2D" load_steps=2 format=3 uid="uid://bi4u6ac3ns1wv"]
+
+[sub_resource type="Gradient" id="Gradient_a77yf"]
+
+[resource]
+gradient = SubResource("Gradient_a77yf")
