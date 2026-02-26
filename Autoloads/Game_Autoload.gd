@@ -273,6 +273,8 @@ func find_closest_player(target_pos: Vector2, alive_only: bool = true) -> PLAYER
 	var players_to_check = alive_players if alive_only else game_tree_node.get_tree().get_nodes_in_group("player_nodes")
 	
 	for player in players_to_check:
+		if player == null:
+			return
 		var distance = target_pos.distance_to(player.global_position)
 		
 		if distance < closest_distance:

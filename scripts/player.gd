@@ -155,14 +155,15 @@ func send_steam_stats_on_join(ID: int, _steam_stats: Dictionary):
 		steam_stats = _steam_stats
 	
 func _on_peer_connected(PID):
-	_on_player_join_sync_stats.rpc_id(PID, stats, game_stats, team_key_refrence, steam_stats)
+	if multiplayer.get_unique_id() == stats["ID"] && multiplayer.get_unique_id() != PID:
+		_on_player_join_sync_stats.rpc_id(PID, stats, game_stats, team_key_refrence, steam_stats)
 		
 		
 
 #called when player joined on new players device
 #called from all players already in the game	
 @rpc("call_remote", "any_peer", "reliable")
-func _on_player_join_sync_stats(_player_stats: Dictionary, _game_stats_dict: Dictionary, _team_key: int, _steam_dict: Dictionary):
+func _on_player_join_sync_stats(_player_stats: Dictionary = {}, _game_stats_dict: Dictionary ={}, _team_key: int =-1, _steam_dict: Dictionary= {}):
 	if stats["ID"] == _player_stats["ID"]:
 		stats = _player_stats
 		steam_stats = _steam_dict
@@ -719,6 +720,7 @@ func remove_player(remove_ID: int):
 		GameAutoload.alive_players.erase(self)
 		GameAutoload.dead_players.erase(self)
 		GameAutoload.game_tree_node.teams[team_key_refrence]["TEAM_PLAYERS_IDS"].erase(remove_ID)
+		remove_from_group("player_nodes")
 		queue_free()
 	#else:
 		#print("shouldn't being destroying players should just disconect them, unless its end of game")

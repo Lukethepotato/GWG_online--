@@ -26,6 +26,12 @@ var rpc_queue: Array = []
 var is_processing: bool = false
 var queue_delay: float = 0.05  # Delay between RPC calls
 
+# Heartbeat
+var heartbeat_timer: Timer
+var client_last_heartbeat: Dictionary = {}  # {peer_id: timestamp}
+const HEARTBEAT_INTERVAL = 1.5
+const HEARTBEAT_TIMEOUT = 5.0  # If no heartbeat in 5s, consider dead
+
 signal party_initiated
 signal party_started
 signal peer_connected(peer_id: int)
@@ -128,6 +134,8 @@ func unlock_lobby():
 func _on_peer_connected(PID: int):
 	print("[ALL] Peer " + str(PID) + " joined")
 	if multiplayer.is_server():
+		client_last_heartbeat[PID] = Time.get_ticks_msec()
+		
 		var active_game_state = GameAutoload.game_tree_node.active_game_sate
 		var teams = GameAutoload.game_tree_node.teams
 		
@@ -141,6 +149,7 @@ func _on_peer_connected(PID: int):
 	peer_connected.emit(PID)
 
 func _on_peer_disconected(peer_id: int):
+	client_last_heartbeat.erase(peer_id)
 	disconection.emit("PEER", peer_id)
 	if multiplayer.is_server():
 		MPLogger.print_important("  -> I'm the server, client " + str(peer_id) + " disconnected")
@@ -214,6 +223,12 @@ func cleanup_network():
 	time_offset = 0
 	sync_samples.clear()
 	
+	# Reset heartbeat
+	client_last_heartbeat.clear()
+	if heartbeat_timer:
+		heartbeat_timer.stop()
+		heartbeat_timer = null
+	
 	peer = null
 	lobby_locked = false
 
@@ -273,6 +288,7 @@ func _on_party_started():
 	multiplayer.peer_disconnected.connect(_on_peer_disconected)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	start_connection_monitoring()
+	start_heartbeat()
 
 func _open_lobby_list():
 	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)
@@ -386,6 +402,39 @@ func _on_ping_timer_timeout():
 			measure_ping(peer_id)
 	else:
 		ping_timer.stop()
+
+# ============================================
+# HEARTBEAT
+# ============================================
+
+func start_heartbeat():
+	heartbeat_timer = GameAutoload.create_timer(HEARTBEAT_INTERVAL, false)
+	heartbeat_timer.timeout.connect(_on_heartbeat_tick)
+
+func _on_heartbeat_tick():
+	if not multiplayer.has_multiplayer_peer():
+		return
+	if not multiplayer.is_server():
+		# Clients send heartbeat to server
+		send_heartbeat.rpc_id(1)
+	else:
+		# Server checks all clients for timeout
+		_check_client_heartbeats()
+
+@rpc("any_peer", "reliable")
+func send_heartbeat():
+	var sender = multiplayer.get_remote_sender_id()
+	client_last_heartbeat[sender] = Time.get_ticks_msec()
+
+func _check_client_heartbeats():
+	var now = Time.get_ticks_msec()
+	for peer_id in client_last_heartbeat.keys():
+		var elapsed = (now - client_last_heartbeat[peer_id]) / 1000.0
+		if elapsed > HEARTBEAT_TIMEOUT:
+			push_warning("Peer %d timed out (no heartbeat for %.1fs)" % [peer_id, elapsed])
+			client_last_heartbeat.erase(peer_id)
+			multiplayer.multiplayer_peer.disconnect_peer(peer_id)
+			# _on_peer_disconected will fire naturally from here
 
 # ============================================
 # RPC QUEUE
