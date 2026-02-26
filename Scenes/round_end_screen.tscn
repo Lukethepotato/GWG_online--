@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://bdag5mjj82wem" path="res://art/round end screen/slide bar screen/background (1).png" id="2_nfqh3"]
 [ext_resource type="Texture2D" uid="uid://bodu522f1ttks" path="res://art/round end screen/slide bar screen/goblijnsd.png" id="3_3baih"]
 [ext_resource type="Texture2D" uid="uid://wh5tvr6v8jm8" path="res://art/images (2).jpg" id="3_ie5go"]
-[ext_resource type="Texture2D" uid="uid://pweo701ojkyd" path="res://Color Maps/Round_End_Screen_(YELLOW).tres" id="3_qafs0"]
 [ext_resource type="Texture2D" uid="uid://dphkprwrmgo33" path="res://art/round end screen/slide bar screen/NGC.png" id="4_75jlb"]
+[ext_resource type="Texture2D" uid="uid://bypr7hmynak7v" path="res://Color Maps/Round_End_Screen_(BLUE).tres" id="4_236e4"]
 [ext_resource type="Shader" uid="uid://dxeqb55scx62k" path="res://Shaders/fractial_trans.gdshader" id="5_enhra"]
 [ext_resource type="Texture2D" uid="uid://deli28qakev36" path="res://art/round end screen/slide bar screen/bars.png" id="5_qafs0"]
 [ext_resource type="Script" uid="uid://jaq1r64o20w" path="res://scripts/scrolling_text.gd" id="6_5ldut"]
@@ -25,7 +25,7 @@ uniform float strength : hint_range(0.0, 1.0) = 1.0;
 
 void fragment() {
     vec4 original = texture(screen_texture, SCREEN_UV);
-    
+
     if (original.a < 0.01) {
         COLOR = original;
     } else {
@@ -39,7 +39,7 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kyna6"]
 resource_local_to_scene = true
 shader = SubResource("Shader_16ggv")
-shader_parameter/lut = ExtResource("3_qafs0")
+shader_parameter/lut = ExtResource("4_236e4")
 shader_parameter/strength = 1.0
 
 [sub_resource type="Animation" id="Animation_mwodi"]
@@ -331,6 +331,8 @@ anchors_preset = -1
 anchor_top = 0.788889
 anchor_right = 1.0
 anchor_bottom = 1.78889
+offset_top = -3.05176e-05
+offset_bottom = -3.05176e-05
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_3baih")
