@@ -103,6 +103,9 @@ func broadcast_team_name(new_team_name: String, team_index: int):
 	update_team_name_UI()
 	
 func update_team_name_UI():
+	if PersonalAutoload.governed_player.team_key_refrence == null:
+		await PersonalAutoload.team_data_refreshed
+		
 	var governed_team_id = PersonalAutoload.governed_player.team_key_refrence
 
 	for i in range(0, team_options.item_count):
