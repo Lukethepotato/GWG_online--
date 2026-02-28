@@ -69,10 +69,10 @@ func request_team_sync():
 	var sender = multiplayer.get_remote_sender_id()
 	receive_team_sync.rpc_id(sender, GameAutoload.game_tree_node.teams)
 
-@rpc("authority", "call_remote", "reliable")  
+@rpc("authority", "call_local", "reliable")  
 func receive_team_sync(teams: Array):
 	GameAutoload.game_tree_node.teams = teams
-	update_team_name_UI()
+	#update_team_name_UI() # commented out cuz will happen at correct time in ready
 	PersonalAutoload.team_data_refreshed.emit()
 
 
@@ -103,9 +103,6 @@ func broadcast_team_name(new_team_name: String, team_index: int):
 	update_team_name_UI()
 	
 func update_team_name_UI():
-	while PersonalAutoload.governed_player.get("team_key_refrence") == null:
-		await GameAutoload.create_timer(.15)
-		
 	var governed_team_id = PersonalAutoload.governed_player.team_key_refrence
 
 	for i in range(0, team_options.item_count):
