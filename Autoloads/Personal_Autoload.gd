@@ -12,6 +12,7 @@ signal your_player_spawned()
 signal network_data_synced() #emmits when data sync rpc in network manager happens
 signal player_data_synced(PID:int) #emmited when player data synced an the PID of the player who was synced
 signal all_data_synced()
+signal team_data_refreshed()
 signal i_got_disconected
 
 

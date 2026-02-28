@@ -24,7 +24,12 @@ func _ready() -> void:
 		server_control.queue_free()
 		
 		#this for loop is to find the team with the least players
-		
+			# Steam relay may have dropped or reordered the initial sync
+		if NetworkAutoload.active_network_type == NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
+			await get_tree().create_timer(0.3).timeout
+			request_team_sync.rpc_id(1)
+			await PersonalAutoload.team_data_refreshed
+			
 		await PersonalAutoload.all_data_synced
 		print("GOOGLY GOOO")
 		var team_with_least_players: int = -1
@@ -56,25 +61,47 @@ func _ready() -> void:
 		team_options.select(0)	
 		update_team_name_UI()
 
+@rpc("any_peer", "call_remote", "reliable")
+func request_team_sync():
+	# Only server handles this
+	if !multiplayer.is_server():
+		return
+	var sender = multiplayer.get_remote_sender_id()
+	receive_team_sync.rpc_id(sender, GameAutoload.game_tree_node.teams)
+
+@rpc("authority", "call_remote", "reliable")  
+func receive_team_sync(teams: Array):
+	GameAutoload.game_tree_node.teams = teams
+	update_team_name_UI()
+	PersonalAutoload.team_data_refreshed.emit()
+
+
 func _on_option_button_item_selected(index: int) -> void:
 	PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(),index)
 	update_team_name_UI()
 	
 func _on_team_text_changed():
-	var team_index: int =  PersonalAutoload.governed_player.team_key_refrence
-	set_team_name.rpc(team_text_edit.text, team_index)
+	var team_index: int = PersonalAutoload.governed_player.team_key_refrence
+	# Route through server so all peers get it reliably
+	if NetworkAutoload.active_network_type == NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
+		set_team_name.rpc_id(1, team_text_edit.text, team_index)
+	else:
+		set_team_name.rpc(team_text_edit.text, team_index)
 	
 	
 @rpc("call_local","any_peer","reliable")
 func set_team_name(new_team_name: String, team_index: int):
-	var governed_team_id = PersonalAutoload.governed_player.team_key_refrence
 	GameAutoload.game_tree_node.teams[team_index]["TEAM_NAME"] = new_team_name
-	
-	var update_text_edit = true
-	if multiplayer.get_unique_id() == multiplayer.get_remote_sender_id():
-		update_text_edit = false
+	# If server, rebroadcast to all (star topology instead of mesh)
+	if multiplayer.is_server() and NetworkAutoload.active_network_type == NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
+		broadcast_team_name.rpc(new_team_name, team_index)
 	update_team_name_UI()
-
+	
+@rpc("authority", "call_remote", "reliable")
+func broadcast_team_name(new_team_name: String, team_index: int):
+	GameAutoload.game_tree_node.teams[team_index]["TEAM_NAME"] = new_team_name
+	update_team_name_UI()
+	
 func update_team_name_UI():
 	var governed_team_id = PersonalAutoload.governed_player.team_key_refrence
 
