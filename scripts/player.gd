@@ -6,9 +6,11 @@ class_name PLAYER
 @export var bounce_ref: BOUNCE_CONTROLL
 @export var passive_perk_container: PASSIVE_PERK_CONTAINER
 @export var health_node: Health
+var emote_wheel_ref: RadialMenu = null
 
 @export_group("Packed Scenes")
 @export var dead_player_ghost: PackedScene
+@export var emote_wheel: PackedScene
 
 @export_group("Settings")
 #difrent speed values
@@ -22,6 +24,8 @@ class_name PLAYER
 @export var strafe_multiplier: float = 0.85  # Slightly slower diagonal movement for balance
 @export var explo_wait_time = .1
 @export var original_wall_min_slide_angle = 15.0  # Or whatever your default is
+
+@export var emote_wheel_offset: Vector2
 
 @export var physics_settings: Dictionary = {
 	"WEIGHT": 0.0
@@ -79,7 +83,7 @@ enum AnimationState {
 	RUNNING,
 	ROLLING,
 	FALLING,
-	
+	EMOTE,
 }
 
 var current_state: AnimationState = AnimationState.IDLE
@@ -98,6 +102,7 @@ var roll_tween: Tween
 var can_roll = true
 
 # signals:
+signal emote_ended
 signal animation_changed
 signal died
 
@@ -258,7 +263,6 @@ func _physics_process(delta: float) -> void:
 		return
 	update_velocity(delta)
 
-@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	if stats["ID"] != multiplayer.get_unique_id():
 		return
@@ -271,7 +275,13 @@ func _detect_inputs():
 	if input_enabled == false:
 		return
 		
-	# make inputs detect diffrently base on state
+	# might wanna make this a match statment
+	if current_state == AnimationState.EMOTE:
+		if input_vector.length() > 0 or Input.is_action_just_pressed("roll"):
+			emote_ended.emit()
+			return
+
+	
 	
 	if Input.is_action_just_pressed("roll"):
 		start_roll(stats["ID"])
@@ -281,12 +291,28 @@ func _detect_inputs():
 	if Input.is_action_just_pressed("debug but 1"):
 		_on_debug_1_pressed.rpc(stats["ID"])
 		
+	if Input.is_action_just_pressed("emote"):
+		if emote_wheel_ref == null:
+			emote_wheel_ref = emote_wheel.instantiate()
+			add_child(emote_wheel_ref)
+			emote_wheel_ref.position += emote_wheel_offset
+		
+		emote_wheel_ref.pointer = gun_refrence
+		emote_wheel_ref.open_menu()
+		
+	if Input.is_action_just_released("emote"):
+		if emote_wheel_ref != null && current_state == AnimationState.IDLE:
+			play_emote.rpc(multiplayer.get_unique_id(),emote_wheel_ref.get_hovered_key())
+			emote_wheel_ref.close_menu()
+			
+		elif current_state != AnimationState.IDLE:
+			emote_wheel_ref.close_menu()
+				
 	
 	input_vector = Vector2(
 		Input.get_axis("left", "right"),
 		Input.get_axis("up", "down")
 	).normalized()
-
 
 #called remotly from victim PC to be run only on shooter PC
 @rpc("any_peer", "call_remote", "reliable")
@@ -401,9 +427,9 @@ func end_roll():
 		roll_tween.kill()
 	
 	if input_vector.length() > 0:
-		current_state = AnimationState.RUNNING
+		change_anim_state(AnimationState.RUNNING)
 	else:
-		current_state = AnimationState.IDLE
+		change_anim_state(AnimationState.IDLE)
 	
 	gun_refrence.enable_gun.rpc()
 	var roll_cooldown = GameAutoload.create_timer(stats["ROLL_COOLDOWN"],true)
@@ -427,7 +453,7 @@ func update_velocity(delta):
 		AnimationState.RUNNING:	
 			
 			if input_vector.length() == 0:
-				current_state = AnimationState.IDLE
+				change_anim_state(AnimationState.IDLE)
 					
 			
 				
@@ -449,7 +475,7 @@ func update_velocity(delta):
 		
 			z_index = base_z_index
 			if input_vector.length() > 0:
-				current_state = AnimationState.RUNNING
+				change_anim_state(AnimationState.RUNNING)
 			
 			# IMPROVED: Friction for smooth stopping
 			velocity_set = velocity.move_toward(Vector2.ZERO, friction * delta)
@@ -565,21 +591,53 @@ func _predict_position_with_physics(start_pos: Vector2, vel: Vector2, delta_time
 func update_animation_parameters():
 	#if stats["ID"] != multiplayer.get_unique_id():
 		#return
-	if current_state == AnimationState.ROLLING:
-		return
+	match current_state:
+		AnimationState.ROLLING:
+			return
 		
-	if current_state == AnimationState.FALLING:
-		return
+		AnimationState.FALLING:
+			return
+		
+		AnimationState.EMOTE:
+			return
 		
 	# Determine which direction to use
-	var direction_key = GameAutoload.get_direction_key(input_vector)
-	var animation_sets = OFA_stats["ANIMATION_SETS"]
-	var anim_name = animation_sets[current_animation_set].get(direction_key)
-	if anim_name != null and anim_name != current_animation:
+		AnimationState.RUNNING:
+			var direction_key = GameAutoload.get_direction_key(input_vector)
+			var animation_sets = OFA_stats["ANIMATION_SETS"]
+			var anim_name = animation_sets[current_animation_set].get(direction_key)
+			if anim_name != null and anim_name != current_animation:
+				$AnimationPlayer.play(anim_name)
+				current_animation = anim_name
+				
+		AnimationState.IDLE:
+			# might need to change this to somthing more configurable
+			$AnimationPlayer.play("idle")
+
+func change_anim_state(new_state: AnimationState):
+	var old_state: AnimationState = current_state
+	if emote_wheel_ref != null && emote_wheel_ref._is_open:
+		emote_wheel_ref.close_menu()
 		
-		$AnimationPlayer.play(anim_name)
-		current_animation = anim_name
-	
+	match new_state:
+		AnimationState.IDLE:
+			if input_vector.length() > 0:
+				change_anim_state(AnimationState.RUNNING)
+				return
+			else:
+				input_vector = Vector2(0,0)
+				
+		AnimationState.RUNNING:		
+			if input_vector.length() == 0:
+				change_anim_state(AnimationState.IDLE)
+				return
+		
+		AnimationState.EMOTE:
+			pass
+			#input_vector = Vector2.ZERO
+				
+		
+	current_state = new_state
 
 # Function to switch animation sets (normal, powered up, etc.)
 @warning_ignore("shadowed_variable_base_class")
@@ -622,6 +680,7 @@ func on_player_really_died(died_ID: int):
 		stats["DEAD"] = true
 		GameAutoload.player_really_died.emit(stats["ID"])
 		_enable_player(false, false, false)
+
 		
 #sets values of player to what you input
 func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bool = true, enable_gun: bool = true, enable_coll: bool = true, enable_ground_detect: bool = true, move_dis = false):
@@ -647,6 +706,8 @@ func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bo
 	$RIGID_GroundColl.set_disabled(!enable_coll)
 	$DETECT_GroundColl.set_monitoring(enable_ground_detect)
 	$"Body Coll".set_monitoring(enable_coll)
+	if emote_wheel_ref != null && emote_wheel_ref._is_open:
+		emote_wheel_ref.close_menu()
 
 # need to reset stats here
 # because follow target only updates 
@@ -726,7 +787,23 @@ func remove_player(remove_ID: int):
 	#else:
 		#print("shouldn't being destroying players should just disconect them, unless its end of game")
 
-
+@rpc("any_peer","call_local", "reliable")
+func play_emote(sender_id: int, animation_name: String):
+	gun_refrence.disable_weapon(false)
+	if sender_id != multiplayer.get_unique_id():
+		MpLogger.print_important("remote emote play")
+		return
+	$AnimationPlayer.play(animation_name)
+		
+	change_anim_state(AnimationState.EMOTE)	
+	# Connect animation_finished to our local signal (one-shot)
+	var callable = func(): emote_ended.emit()
+	$AnimationPlayer.animation_finished.connect(callable, CONNECT_ONE_SHOT)
+	
+	await emote_ended
+	
+	change_anim_state(AnimationState.IDLE)
+	gun_refrence.enable_gun.rpc()
 
 
 @rpc("call_local","reliable", "any_peer")

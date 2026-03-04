@@ -188,7 +188,7 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 	if player:
 		var player_ref: PLAYER = parent_ref
 		player_ref._enable_player(false, true, true, false, false)
-		player_ref.current_state = PLAYER.AnimationState.FALLING
+		player_ref.change_anim_state(PLAYER.AnimationState.FALLING)
 	
 	# Little delay time
 	var timer = GameAutoload.create_timer(fall_delay)
@@ -226,7 +226,7 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 		var player_ref: PLAYER = parent_ref
 		GameAutoload.player_fell.emit(player_ref.stats["ID"], persecutor_ID)
 		player_ref._enable_player(true, true, true, true)
-		player_ref.current_state = PLAYER.AnimationState.IDLE
+		player_ref.change_anim_state(PLAYER.AnimationState.IDLE)
 		player_ref.input_vector = Vector2(0,0)
 	else:
 		pass

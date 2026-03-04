@@ -13,7 +13,7 @@ func initailize(team_won: int):
 	var game_tree: GAME = GameAutoload.game_tree_node
 	team_dict = game_tree.teams[team_won]
 	
-	var before_bump: String = "     "
+	var before_bump: String = ""
 	var loop: String =  team_dict["TEAM_NAME"] + "     "
 	loop = loop.repeat(10)
 	

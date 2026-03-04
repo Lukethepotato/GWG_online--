@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://cs21akrfk8h80"]
+
+[ext_resource type="Script" uid="uid://cod5wxkioorm2" path="res://scripts/radial_menu.gd" id="1_xigvk"]
+[ext_resource type="Texture2D" uid="uid://mpvb3gixfjcq" path="res://art/UI/Green.png" id="2_vjq3m"]
+
+[node name="Emote Wheel" type="Control"]
+z_index = 5
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xigvk")
+options = {
+"homer_shake": ExtResource("2_vjq3m")
+}
+outer_radius = 50.0
+inner_radius = 25.0
+slice_color = Color(0.16, 0.16, 0.16, 0.843137)
+hovered_color = Color(9.8668e-07, 0.278355, 0.459868, 0.631373)
+border_color = Color(1, 1, 1, 0.4)
+border_width = 0.0
+icon_size = 15.0
+icon_size_hovered = 20.0
+pointer_angle_offset = 5.0

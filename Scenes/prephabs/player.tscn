@@ -1,4 +1,4 @@
-[gd_scene load_steps=127 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=134 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dqg0rbusw5eie" path="res://art/Goblin/roll/goblin_right_Roll-Sheet-Sheet.png" id="3_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://c6qceugiywaeb" path="res://art/Goblin/Run-idle/Goblin_Forward_Run-Sheet.png" id="3_qpnc7"]
 [ext_resource type="Texture2D" uid="uid://kbbtnj837omf" path="res://art/Goblin/Run-idle/Goblin_Back_Run-Sheet.png" id="3_t5eye"]
+[ext_resource type="PackedScene" uid="uid://cs21akrfk8h80" path="res://Scenes/prephabs/Radial Menus/Emote Wheel.tscn" id="3_ucgnq"]
 [ext_resource type="Texture2D" uid="uid://1cw5nj411v4n" path="res://art/Goblin/roll/goblin_Left_Roll-Sheet.png" id="4_cdmlv"]
 [ext_resource type="Texture2D" uid="uid://dpj4lpmh8c1dv" path="res://art/Goblin/Run-idle/Goblin_BackLeft_Run-Sheet.png" id="4_ml3jg"]
 [ext_resource type="Texture2D" uid="uid://bt7r38vj26aj1" path="res://art/Goblin/roll/Goblin_Forward_Roll-Sheet.png" id="4_xtrvg"]
@@ -19,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://dsuqogqnkgcee" path="res://art/Goblin/Run-idle/Goblin_LefT_Run-Sheet.png" id="7_hgbg4"]
 [ext_resource type="Texture2D" uid="uid://dmrvrru74uc20" path="res://art/Goblin/Run-idle/Goblin_Right_Run_Sheet.png" id="8_hxkcl"]
 [ext_resource type="Texture2D" uid="uid://tnl6mkrcaswg" path="res://art/Goblin/GoGoblin_Falling_Sheet.png" id="12_8ip73"]
+[ext_resource type="Texture2D" uid="uid://bbc8710l1pw21" path="res://art/Goblin/Emotes/Homer_Shake.png" id="14_7no2y"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="16_iwa1n"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_0kyhe"]
 [ext_resource type="Script" uid="uid://ci4odl5u0ku3x" path="res://Scenes/prephabs/ground_collider.gd" id="18_qqp0i"]
@@ -99,6 +101,22 @@ region = Rect2(123, 0, 41, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_pnuu3"]
 atlas = ExtResource("12_8ip73")
 region = Rect2(164, 0, 41, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwhsa"]
+atlas = ExtResource("14_7no2y")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbegn"]
+atlas = ExtResource("14_7no2y")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_melw7"]
+atlas = ExtResource("14_7no2y")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3rod"]
+atlas = ExtResource("14_7no2y")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uvnks"]
 atlas = ExtResource("3_fbdvk")
@@ -401,6 +419,23 @@ animations = [{
 "loop": false,
 "name": &"fall",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwhsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbegn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_melw7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3rod")
+}],
+"loop": true,
+"name": &"homer_shake",
+"speed": 7.5
 }, {
 "frames": [{
 "duration": 1.0,
@@ -788,6 +823,35 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [0, 1, 2, 4, 3]
+}
+
+[sub_resource type="Animation" id="Animation_7tcx3"]
+length = 0.266673
+loop_mode = 1
+step = 0.0666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [&"homer_shake"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.133333, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3]
 }
 
 [sub_resource type="Animation" id="Animation_cdmlv"]
@@ -1203,6 +1267,7 @@ _data = {
 &"RESET": SubResource("Animation_hxkcl"),
 &"default": SubResource("Animation_4p618"),
 &"fall": SubResource("Animation_5ty8p"),
+&"homer_shake": SubResource("Animation_7tcx3"),
 &"idle": SubResource("Animation_cdmlv"),
 &"roll_back": SubResource("Animation_0k41p"),
 &"roll_forward": SubResource("Animation_2r5jx"),
@@ -1238,12 +1303,14 @@ bounce_ref = NodePath("Bounce Control")
 passive_perk_container = NodePath("Passive Perk Container")
 health_node = NodePath("Health")
 dead_player_ghost = ExtResource("2_scv7n")
+emote_wheel = ExtResource("3_ucgnq")
 roll_speed = 550.0
 ROLL_ACCELERATION_TIME = 0.0
 ROLL_DECELERATION_TIME = 0.5
 acceleration = 10000.0
 friction = 10000.0
 original_wall_min_slide_angle = 5.0
+emote_wheel_offset = Vector2(0, -20)
 physics_settings = {
 "WEIGHT": 1.0
 }
@@ -1375,15 +1442,11 @@ script = ExtResource("19_qqp0i")
 material = SubResource("CanvasItemMaterial_ubfwx")
 use_parent_material = true
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -92.0
-offset_top = -5.0
-offset_right = 70.0
-offset_bottom = 44.0
+anchors_preset = -1
+anchor_left = -1.8
+anchor_top = 0.375
+anchor_right = 2.25
+anchor_bottom = 1.6
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/outline_size = 7
@@ -1392,6 +1455,7 @@ text = "JESUS"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Passive Perk Container" type="Node2D" parent="."]
 script = ExtResource("24_fuq8d")
