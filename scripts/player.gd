@@ -26,6 +26,7 @@ var emote_wheel_ref: RadialMenu = null
 @export var original_wall_min_slide_angle = 15.0  # Or whatever your default is
 
 @export var emote_wheel_offset: Vector2
+@export var can_emote_states: Array[AnimationState]
 
 @export var physics_settings: Dictionary = {
 	"WEIGHT": 0.0
@@ -292,21 +293,10 @@ func _detect_inputs():
 		_on_debug_1_pressed.rpc(stats["ID"])
 		
 	if Input.is_action_just_pressed("emote"):
-		if emote_wheel_ref == null:
-			emote_wheel_ref = emote_wheel.instantiate()
-			add_child(emote_wheel_ref)
-			emote_wheel_ref.position += emote_wheel_offset
-		
-		emote_wheel_ref.pointer = gun_refrence
-		emote_wheel_ref.open_menu()
+		open_emote_menu()
 		
 	if Input.is_action_just_released("emote"):
-		if emote_wheel_ref != null && current_state == AnimationState.IDLE:
-			play_emote.rpc(multiplayer.get_unique_id(),emote_wheel_ref.get_hovered_key())
-			emote_wheel_ref.close_menu()
-			
-		elif current_state != AnimationState.IDLE:
-			emote_wheel_ref.close_menu()
+		close_emote_menu()
 				
 	
 	input_vector = Vector2(
@@ -786,6 +776,30 @@ func remove_player(remove_ID: int):
 		queue_free()
 	#else:
 		#print("shouldn't being destroying players should just disconect them, unless its end of game")
+
+
+func open_emote_menu():
+	if !can_emote_states.has(current_state):
+		return
+	
+	if emote_wheel_ref == null:
+		emote_wheel_ref = emote_wheel.instantiate()
+		add_child(emote_wheel_ref)
+		emote_wheel_ref.position += emote_wheel_offset
+			
+	emote_wheel_ref.pointer = gun_refrence
+	emote_wheel_ref.open_menu()
+	
+func close_emote_menu():
+	if emote_wheel_ref == null:
+		return
+	
+	if emote_wheel_ref != null && current_state == AnimationState.IDLE:
+		play_emote.rpc(multiplayer.get_unique_id(),emote_wheel_ref.get_hovered_key())
+		emote_wheel_ref.close_menu()
+			
+	elif current_state != AnimationState.IDLE:
+		emote_wheel_ref.close_menu()
 
 @rpc("any_peer","call_local", "reliable")
 func play_emote(sender_id: int, animation_name: String):

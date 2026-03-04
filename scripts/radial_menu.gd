@@ -14,8 +14,8 @@ signal menu_closed(hovered_key: String)
 @export var hovered_color: Color = Color(0.35, 0.55, 0.85, 0.95)
 @export var border_color: Color = Color(1.0, 1.0, 1.0, 0.3)
 @export var border_width: float = 2.0
-@export var icon_size: float = 48.0
-@export var icon_size_hovered: float = 64.0
+#@export var icon_size: float = 48.0
+@export var icon_hover_scale: float = 2.0
 
 # ---------------------------------------------------------------------------
 # Behaviour
@@ -273,6 +273,5 @@ func _draw_slice_icon(center: Vector2, index: int, start_angle: float,
 	var mid_angle: float   = start_angle + slice_angle * 0.5
 	var icon_radius: float = (inner_radius + outer_radius) * 0.5
 	var icon_pos: Vector2  = center + Vector2(cos(mid_angle), sin(mid_angle)) * icon_radius
-	var this_size: float   = icon_size_hovered if is_hovered else icon_size
-	var half: float        = this_size * 0.5
-	draw_texture_rect(tex, Rect2(icon_pos - Vector2(half, half), Vector2(this_size, this_size)), false)
+	var this_size: Vector2 = tex.get_size() * icon_hover_scale if is_hovered else tex.get_size()
+	draw_texture_rect(tex, Rect2(icon_pos - this_size / 2.0, this_size), false, Color.WHITE)
