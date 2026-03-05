@@ -1,4 +1,4 @@
-[gd_scene load_steps=221 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=222 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_onukf"]
@@ -37,6 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://b471hndp5c3tv" path="res://art/Melee/Sword_idle.png" id="19_oxmio"]
 [ext_resource type="Texture2D" uid="uid://chl3b2c3f5sr8" path="res://art/Melee/sword_attack_2-Sheet.png" id="19_pkir5"]
 [ext_resource type="Resource" uid="uid://crmehldnbuxvl" path="res://Resources/sound_effects/punch.tres" id="21_oxmio"]
+[ext_resource type="Resource" uid="uid://xxpqux6vhkt7" path="res://Resources/sound_effects/Sword_Swing.tres" id="25_hbhb6"]
 [ext_resource type="Resource" uid="uid://0fed4vn0siu3" path="res://Resources/melee_attacks/Punch.tres" id="32_8iefi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_opcp5"]
@@ -2594,7 +2595,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0.59899),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [ExtResource("16_8iefi")],
+"args": [ExtResource("25_hbhb6")],
 "method": &"play_sound_effect"
 }]
 }
@@ -2752,7 +2753,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0.448788),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [ExtResource("16_8iefi")],
+"args": [ExtResource("25_hbhb6")],
 "method": &"play_sound_effect"
 }]
 }

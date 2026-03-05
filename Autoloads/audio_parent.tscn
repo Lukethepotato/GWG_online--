@@ -13,8 +13,6 @@
 [ext_resource type="Script" uid="uid://bbsuh3at7nyvw" path="res://Autoloads/music_man.gd" id="8_mh16a"]
 [ext_resource type="Resource" uid="uid://bna20ptsvcl7s" path="res://Resources/sound_effects/UI/UI_Big_Click.tres" id="8_why78"]
 [ext_resource type="Resource" uid="uid://d3alnko34i3pj" path="res://Resources/sound_effects/UI/UI_Click.tres" id="9_4pvf1"]
-[ext_resource type="AudioStream" uid="uid://cvfc0jnhwfiuh" path="res://Sound/music/gwg sewage station.mp3" id="9_mu5r2"]
-[ext_resource type="AudioStream" uid="uid://dh3gg0a2sha76" path="res://Sound/music/gwg jazzy.mp3" id="10_bfrub"]
 [ext_resource type="Resource" uid="uid://c7b0s7lysai0d" path="res://Resources/sound_effects/UI/UI_Question_Click.tres" id="10_enh4n"]
 [ext_resource type="AudioStream" uid="uid://cpcpy363vjcvk" path="res://Sound/music/gwg library.mp3" id="11_lwrai"]
 [ext_resource type="Resource" uid="uid://dvl1glhqtpu1m" path="res://Resources/sound_effects/UI/UI_Reverse_Click.tres" id="11_r0gpy"]
@@ -27,13 +25,14 @@
 [ext_resource type="Resource" uid="uid://b3dlqcp3845ve" path="res://Resources/sound_effects/Knife_Swing.tres" id="17_jwf7d"]
 [ext_resource type="Resource" uid="uid://onc4gfcoumow" path="res://Resources/sound_effects/Knife_Jab.tres" id="18_jwf7d"]
 [ext_resource type="Resource" uid="uid://crmehldnbuxvl" path="res://Resources/sound_effects/punch.tres" id="19_xcr54"]
+[ext_resource type="Resource" uid="uid://xxpqux6vhkt7" path="res://Resources/sound_effects/Sword_Swing.tres" id="20_1181v"]
+[ext_resource type="AudioStream" uid="uid://b5kh6u3eknivq" path="res://Sound/music/GWG chuddin it on tha dance floor.mp3" id="22_xcr54"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_15dwl"]
 fade_time = 0.0
-stream_count = 3
-stream_0 = ExtResource("9_mu5r2")
-stream_1 = ExtResource("10_bfrub")
-stream_2 = ExtResource("11_lwrai")
+stream_count = 2
+stream_0 = ExtResource("22_xcr54")
+stream_1 = ExtResource("11_lwrai")
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_6jeyj"]
 clip_count = 5
@@ -102,7 +101,7 @@ SFX_man = NodePath("SFX Man")
 music_man = NodePath("Music Man")
 
 [node name="SFX Man" parent="." instance=ExtResource("2_4yhf0")]
-sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResource("5_mu5r2"), ExtResource("6_bfrub"), ExtResource("7_gmidb"), ExtResource("8_why78"), ExtResource("9_4pvf1"), ExtResource("12_fauqe"), ExtResource("14_enh4n"), ExtResource("10_enh4n"), ExtResource("11_r0gpy"), ExtResource("13_4pvf1"), ExtResource("15_r0gpy"), ExtResource("16_p8ton"), ExtResource("17_jwf7d"), ExtResource("18_jwf7d"), ExtResource("19_xcr54")])
+sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResource("5_mu5r2"), ExtResource("6_bfrub"), ExtResource("7_gmidb"), ExtResource("8_why78"), ExtResource("9_4pvf1"), ExtResource("12_fauqe"), ExtResource("14_enh4n"), ExtResource("10_enh4n"), ExtResource("11_r0gpy"), ExtResource("13_4pvf1"), ExtResource("15_r0gpy"), ExtResource("16_p8ton"), ExtResource("17_jwf7d"), ExtResource("18_jwf7d"), ExtResource("19_xcr54"), ExtResource("20_1181v")])
 
 [node name="Music Man" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamInteractive_6jeyj")

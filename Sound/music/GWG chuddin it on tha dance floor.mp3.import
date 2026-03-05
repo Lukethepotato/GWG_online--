@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b5kh6u3eknivq"
+path="res://.godot/imported/GWG chuddin it on tha dance floor.mp3-ccd66fb03e5d49b19fcce375f1cd28e7.mp3str"
+
+[deps]
+
+source_file="res://Sound/music/GWG chuddin it on tha dance floor.mp3"
+dest_files=["res://.godot/imported/GWG chuddin it on tha dance floor.mp3-ccd66fb03e5d49b19fcce375f1cd28e7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
