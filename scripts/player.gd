@@ -794,11 +794,11 @@ func close_emote_menu():
 	if emote_wheel_ref == null:
 		return
 	
-	if emote_wheel_ref != null && current_state == AnimationState.IDLE:
+	if emote_wheel_ref != null && can_emote_states.has(current_state):
 		play_emote.rpc(multiplayer.get_unique_id(),emote_wheel_ref.get_hovered_key())
 		emote_wheel_ref.close_menu()
 			
-	elif current_state != AnimationState.IDLE:
+	elif !can_emote_states.has(current_state):
 		emote_wheel_ref.close_menu()
 
 @rpc("any_peer","call_local", "reliable")
@@ -807,15 +807,16 @@ func play_emote(sender_id: int, animation_name: String):
 	if sender_id != multiplayer.get_unique_id():
 		MpLogger.print_important("remote emote play")
 		return
+
 	$AnimationPlayer.play(animation_name)
-		
-	change_anim_state(AnimationState.EMOTE)	
-	# Connect animation_finished to our local signal (one-shot)
-	var callable = func(): emote_ended.emit()
+	change_anim_state(AnimationState.EMOTE)
+
+	# Accept the anim_name param that animation_finished passes
+	var callable = func(_anim_name: String): emote_ended.emit()
 	$AnimationPlayer.animation_finished.connect(callable, CONNECT_ONE_SHOT)
-	
+
 	await emote_ended
-	
+
 	change_anim_state(AnimationState.IDLE)
 	gun_refrence.enable_gun.rpc()
 
