@@ -167,7 +167,7 @@ func send_steam_stats_on_join(ID: int, _steam_stats: Dictionary):
 	
 func _on_peer_connected(PID):
 	if multiplayer.get_unique_id() == stats["ID"] && PID != multiplayer.get_unique_id():
-		MpLogger.print_info("PLAYER: server sending player: " + str(stats["ID"]) + "'s stats, to player: " + str(PID))
+		MpLogger.print_info("PLAYER: sending personal player: " + str(stats["ID"]) + "'s stats, to player: " + str(PID))
 		NetworkAutoload.queue_rpc_id(PID, self, "_on_player_join_sync_stats", [stats, game_stats, team_key_refrence, steam_stats])
 		
 		
