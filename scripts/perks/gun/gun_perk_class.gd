@@ -93,7 +93,7 @@ func check_dependecys():
 		set_stats()
 
 func set_stats():
-	MpLogger.print_important("GUN: Co Dependecny stats set")
+	#MpLogger.print_important("GUN: Co Dependecny stats set")
 	stat_mod = base_stat_mods.duplicate(true) 
 	OFA_stat_mod = base_ofa_mod.duplicate(true) 
 	

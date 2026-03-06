@@ -382,6 +382,7 @@ func emmit_gravity_particles(particle_scene: PackedScene, amount: float, startin
 		
 	seed(randi())
 	
+	
 @rpc("any_peer", "call_local", "reliable")
 func network_emit_signal(signal_name: String, args: Array = []) -> void:
 	# Emit the signal locally with the provided arguments

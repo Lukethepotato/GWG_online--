@@ -193,7 +193,7 @@ func display_desc(_UID: int,display: bool):
 	if UID == _UID:
 		control_ref.visible = display
 
-func on_card_selected():
+func on_card_selected():	
 	if card_selection_ref.player_order.is_empty():
 		return
 		
@@ -206,6 +206,8 @@ func on_card_selected():
 	if card_selection_ref.player_order[0] != multiplayer.get_unique_id():
 		return
 	# should disable all button stuff if its not your turn to select cards
+	MpLogger.print_important("CARD_PREPHAB: local card selected, sending to network, card_name: " + card_resource.card_name + "Stadium?: " + str(card_resource.stadium == null) + ", Card Amps: " + str(card_resource.card_amps))
+	
 	display_desc.rpc(UID,false)
 	
 	if card_resource.stadium == null:
@@ -218,13 +220,16 @@ func on_card_selected():
 	
 	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID, get_card_index())
 	
-	if card_resource.card_amps["FREE"] == false:
+	var free: bool = card_resource.card_amps.get("FREE", false)
+	if free == false:
 		selected_card = true
+		
 	
 @rpc("call_local","reliable","any_peer")
 func add_card_perks(ID: int):
 	var player: PLAYER = GameAutoload.get_player_from_ID(ID)
 	var gun: GUN = player.gun_refrence 
+	MpLogger.print_important("CARD_PREPHAB: Adding perks from Card" + card_resource.card_name +" To player: " + player.steam_stats["NAME"])
 	
 	var passive_perk_container: PASSIVE_PERK_CONTAINER = player.passive_perk_container
 	var gun_perk_container: GUN_PERK_CONTAINER = gun.gun_perk_container
@@ -247,6 +252,7 @@ func initiate_stadium(selector_team_id: int):
 		MpLogger.print_error("CARD_PREPHAB: stadium map resource not found in all maps array")
 		return
 	if multiplayer.is_server():
+		MpLogger.print_important("CARD_PREPHAB: Pushing stadium: " + card_resource.card_name + " to front of map queue")
 		GameAutoload.game_tree_node.upcoming_maps_indices.push_front(stadium_index)
 		GameAutoload.game_tree_node.upcoming_stadium_selectors_teams.push_front(selector_team_id)
 
@@ -254,7 +260,8 @@ func initiate_stadium(selector_team_id: int):
 func card_selected_network_wide(ID:int, selected_UID: int, card_index: int):
 	if UID != selected_UID:
 		return
-		
+	
+	MpLogger.print_important("CARD_PREPHAB: Card: " + card_resource.card_name+ ", selected network wide by player: " + GameAutoload.get_player_from_ID(ID).steam_stats["NAME"])
 	#var card_selected: Card = GameAutoload.all_cardsp[card_index]
 	
 	reparent(card_selection_ref.outside_container, true)

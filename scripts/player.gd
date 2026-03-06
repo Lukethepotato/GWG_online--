@@ -140,7 +140,7 @@ func _ready() -> void:
 	GameAutoload.rematch_initiated.connect(on_rematch_initiated)
 	GameAutoload.spawn_points_set.connect(on_player_placed_at_spawn)
 	#return
-	
+	MPLogger.print_info("PLAYER: player: " + name + ", _ready() settings confingured")
 		
 	if stats["ID"] == multiplayer.get_unique_id():
 		PersonalAutoload.governed_player = self
@@ -157,11 +157,12 @@ func _ready() -> void:
 		
 @rpc("call_remote", "any_peer", "reliable")
 func send_steam_stats_on_join(ID: int, _steam_stats: Dictionary):
-	if stats["ID"] == ID:
-		steam_stats = _steam_stats
+	MpLogger.print_info("PLAYER: received steam data from: " + _steam_stats["NAME"])
+	steam_stats = _steam_stats
 	
 func _on_peer_connected(PID):
 	if multiplayer.get_unique_id() == stats["ID"] && multiplayer.get_unique_id() != PID:
+		MpLogger.print_info("PLAYER: server sending player: " + steam_stats["NAME"] + " stats, to player: " + GameAutoload.get_player_from_ID(PID).steam_stats["NAME"])
 		_on_player_join_sync_stats.rpc_id(PID, stats, game_stats, team_key_refrence, steam_stats)
 		
 		
@@ -805,7 +806,7 @@ func close_emote_menu():
 func play_emote(sender_id: int, animation_name: String):
 	gun_refrence.disable_weapon(false)
 	if sender_id != multiplayer.get_unique_id():
-		MpLogger.print_important("remote emote play")
+		MpLogger.print_info("PLAYER: remote emote play")
 		return
 
 	$AnimationPlayer.play(animation_name)

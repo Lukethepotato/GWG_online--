@@ -28,7 +28,7 @@ func _ready() -> void:
 	
 func on_player_data_synced(PID):
 	player_amount_synced += 1
-	#MPLogger.print_info("PERSONAL: 1 player  has been synced")
+	MpLogger.print_info("PERSONAL: 1 player  has been synced")
 	check_if_all_data_synced()
 	
 func on_network_data_synced():
@@ -43,9 +43,22 @@ func check_if_all_data_synced():
 		MPLogger.print_info("PERSONAL: emmit all data synced")
 		
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("copy_log"):  # change to whatever key you want
+		copy_log_to_clipboard()
+			
 	if event is InputEventMouseMotion:
 		return
 	non_mouse_input.emit()
+	
+func copy_log_to_clipboard():
+	var file = FileAccess.open("user://logs/godot.log", FileAccess.READ)
+	if file:
+		MpLogger.print_info("PERSONAL: copied log file to clipboard")
+		var content = file.get_as_text()
+		file.close()
+		DisplayServer.clipboard_set(content)
+	else:
+		MpLogger.print_info("PERSONAL: Could not open log file")
 
 func gracefull_disconect():
 	var loading_screen:LOAD_SCREEN = preload("res://Scenes/loading_screen.tscn").instantiate()

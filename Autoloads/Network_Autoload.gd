@@ -97,9 +97,9 @@ func change_lobby_type(new_type: Steam.LobbyType) -> void:
 	var success = Steam.setLobbyType(steam_lobby_id, new_type)
 	
 	if success:
-		MpLogger.print_important("Lobby type changed successfully")
+		MpLogger.print_important("NETWORK: Lobby type changed successfully")
 	else:
-		MpLogger.print_error("Failed to change lobby type")
+		MpLogger.print_error("NETWORK: Failed to change lobby type")
 		
 
 @rpc("authority", "call_local", "reliable")
@@ -132,7 +132,7 @@ func unlock_lobby():
 	print("Lobby is now open")
 
 func _on_peer_connected(PID: int):
-	print("[ALL] Peer " + str(PID) + " joined")
+	MpLogger.print_important("NETWORK: Peer " + str(PID) + " connected")
 	if multiplayer.is_server():
 		client_last_heartbeat[PID] = Time.get_ticks_msec()
 		
@@ -142,6 +142,8 @@ func _on_peer_connected(PID: int):
 		
 		var active_game_state = GameAutoload.game_tree_node.active_game_sate
 		var teams = GameAutoload.game_tree_node.teams
+		
+		MpLogger.print_important("NETWORK: server sending on join data to player: " + str(PID) + ", lobby_locked: " + str(lobby_locked) + ", current_state: " + str(active_game_state) + ", teams: "+ str(teams))
 		sync_data_on_join.rpc_id(PID, lobby_locked, active_game_state, teams)
 	
 	if lobby_locked:
@@ -154,12 +156,12 @@ func _on_peer_disconected(peer_id: int):
 	client_last_heartbeat.erase(peer_id)
 	disconection.emit("PEER", peer_id)
 	if multiplayer.is_server():
-		MPLogger.print_important("  -> I'm the server, client " + str(peer_id) + " disconnected")
+		MPLogger.print_important("NETWORK:  -> I'm the server, client " + str(peer_id) + " disconnected")
 	else:
-		MPLogger.print_important("  -> I'm a client, another client " + str(peer_id) + " left")
+		MPLogger.print_important("NETWORK:  -> I'm a client, another client " + str(peer_id) + " left")
 
 func _on_server_disconected():
-	MPLogger.print_important("Server disconnected (crash/close/network)")
+	MPLogger.print_important("NETWORK: Server disconnected (crash/close/network)")
 	disconection.emit("SERVER")
 	
 func start_connection_monitoring():
@@ -185,7 +187,6 @@ func stop_connection_monitoring():
 
 func _check_my_connection():
 	if not multiplayer.has_multiplayer_peer():
-		print("No multiplayer peer - I disconnected")
 		disconection.emit("SELF")
 		return
 	
@@ -193,11 +194,11 @@ func _check_my_connection():
 	
 	match peer_state:
 		MultiplayerPeer.CONNECTION_DISCONNECTED:
-			MPLogger.print_important("Connection status: DISCONNECTED - I lost connection")
+			MPLogger.print_important("NETWORK: Connection status: DISCONNECTED - I lost connection")
 			disconection.emit("SELF", null)
 			
 		MultiplayerPeer.CONNECTION_CONNECTING:
-			print("Still connecting...")
+			print("NETWORK: Still connecting...")
 			
 		MultiplayerPeer.CONNECTION_CONNECTED:
 			pass
@@ -236,6 +237,7 @@ func cleanup_network():
 
 @rpc("authority", "reliable", "call_remote")
 func sync_data_on_join(_lobby_lock: bool, _current_state, _teams):
+	MpLogger.print_important("NETWORK: client received on join data from server, _lobby_lock: " + str(_lobby_lock) + ", _current_state: " + str(_current_state) + ", _teams: " + str(_teams))
 	lobby_locked = _lobby_lock
 	GameAutoload.game_tree_node.change_game_state(_current_state)
 	GameAutoload.game_tree_node.teams = _teams
@@ -269,7 +271,7 @@ func _join_lobby(id: int):
 			Steam.lobby_joined.connect(_on_lobby_joined)
 			steam_lobby_id = id
 	
-	MPLogger.print_important("NETWORK_AUT: lobby joined 1")
+	MPLogger.print_important("NETWORK: lobby joined 1")
 	party_initiated.emit()
 	if active_network_type == MULTIPLAYER_NETWORK_TYPE.ENET:
 		multiplayer.multiplayer_peer = peer
@@ -277,7 +279,7 @@ func _join_lobby(id: int):
 		party_started.emit()
 
 func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
-	MPLogger.print_important("NETWORK_AUT: lobby joined 2")
+	MPLogger.print_important("NETWORK: lobby joined 2")
 	match active_network_type:
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			peer.connect_to_lobby(lobby_id)
