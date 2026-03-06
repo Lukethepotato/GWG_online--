@@ -14,6 +14,7 @@ func _on_peer_connected(PID):
 func _add_player(PID):
 	var player = player_prephab.instantiate()
 	player.name = str(PID)
+	set_multiplayer_authority(int(str(name)))
 	#push_warning("player spawned" + str(PID))
 	#player.position = _get_random_respawn_pos()
 	

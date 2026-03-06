@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://cba8enscbxhaw"]
+[gd_scene load_steps=31 format=3 uid="uid://cba8enscbxhaw"]
 
 [ext_resource type="Script" uid="uid://bnimlv6r26ur6" path="res://audio_parent.gd" id="1_nufvj"]
 [ext_resource type="PackedScene" uid="uid://vkrvu71tgl1a" path="res://Scenes/audio_manager.tscn" id="2_4yhf0"]
@@ -27,12 +27,14 @@
 [ext_resource type="Resource" uid="uid://crmehldnbuxvl" path="res://Resources/sound_effects/punch.tres" id="19_xcr54"]
 [ext_resource type="Resource" uid="uid://xxpqux6vhkt7" path="res://Resources/sound_effects/Sword_Swing.tres" id="20_1181v"]
 [ext_resource type="AudioStream" uid="uid://b5kh6u3eknivq" path="res://Sound/music/GWG chuddin it on tha dance floor.mp3" id="22_xcr54"]
+[ext_resource type="AudioStream" uid="uid://c5vusxwyr06b6" path="res://Sound/music/GWG welcome to the stump bump.mp3" id="24_1181v"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_15dwl"]
 fade_time = 0.0
-stream_count = 2
+stream_count = 3
 stream_0 = ExtResource("22_xcr54")
 stream_1 = ExtResource("11_lwrai")
+stream_2 = ExtResource("24_1181v")
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_6jeyj"]
 clip_count = 5

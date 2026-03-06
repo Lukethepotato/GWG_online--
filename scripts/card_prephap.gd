@@ -225,6 +225,8 @@ func on_card_selected():
 		selected_card = true
 		
 	
+		
+	
 @rpc("call_local","reliable","any_peer")
 func add_card_perks(ID: int):
 	var player: PLAYER = GameAutoload.get_player_from_ID(ID)

@@ -32,6 +32,10 @@ var client_last_heartbeat: Dictionary = {}  # {peer_id: timestamp}
 const HEARTBEAT_INTERVAL = 1.5
 const HEARTBEAT_TIMEOUT = 5.0  # If no heartbeat in 5s, consider dead
 
+# Stable Connection Checking
+const MAX_PING_TO_SEND: int = 300       # ms - above this, wait
+const UNSTABLE_CHECK_INTERVAL: float = 0.5  # how often to recheck when waiting
+
 signal party_initiated
 signal party_started
 signal peer_connected(peer_id: int)
@@ -52,9 +56,11 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 			username = str(multiplayer.get_unique_id())
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			peer = SteamMultiplayerPeer.new()
-			Steam.initRelayNetworkAccess()
-			print(Steam.steamInitEx(app_id, true))
+			print(Steam.steamInitEx(app_id, true))  # 1. Init Steam first
+			await get_tree().process_frame          # 2. Wait a frame for it to settle
+			await get_tree().process_frame
+			Steam.initRelayNetworkAccess()          # 3. Now relay is safe to call
+			peer = SteamMultiplayerPeer.new()       # 4. Then create the peer
 				
 			steam_id = Steam.getSteamID()
 			username = Steam.getPersonaName()
@@ -471,6 +477,10 @@ func process_queue():
 		return
 	
 	is_processing = true
+
+	# Wait until connection is stable before sending
+	await _wait_for_stable_connection()
+
 	var rpc_data = rpc_queue.pop_front()
 	
 	if not is_instance_valid(rpc_data.target):
@@ -478,12 +488,38 @@ func process_queue():
 		return
 	
 	if "peer_id" in rpc_data:
-		rpc_data.target.rpc_id(rpc_data.peer_id, rpc_data.method, rpc_data.args)
+		var full_args = [rpc_data.peer_id, rpc_data.method] + rpc_data.args
+		rpc_data.target.callv("rpc_id", full_args)
 	else:
-		rpc_data.target.rpc(rpc_data.method, rpc_data.args)
+		var full_args = [rpc_data.method] + rpc_data.args
+		rpc_data.target.callv("rpc", full_args)
 	
 	await get_tree().create_timer(queue_delay).timeout
 	process_queue()
+	
+func _wait_for_stable_connection() -> void:
+	while true:
+		# Check basic connection exists
+		if not multiplayer.has_multiplayer_peer():
+			MPLogger.print_info("NETWORK: No peer, waiting...")
+			await get_tree().create_timer(UNSTABLE_CHECK_INTERVAL).timeout
+			continue
+		
+		var status = multiplayer.multiplayer_peer.get_connection_status()
+		if status != MultiplayerPeer.CONNECTION_CONNECTED:
+			MPLogger.print_info("NETWORK: Not connected yet, waiting...")
+			await get_tree().create_timer(UNSTABLE_CHECK_INTERVAL).timeout
+			continue
+		
+		# If we have ping data, check it's not spiking
+		var highest = get_highest_ping()
+		if highest != -1 and highest > MAX_PING_TO_SEND:
+			MPLogger.print_info("NETWORK: Ping too high (%d ms), waiting..." % highest)
+			await get_tree().create_timer(UNSTABLE_CHECK_INTERVAL).timeout
+			continue
+		
+		# All checks passed
+		break
 
 func clear_queue():
 	rpc_queue.clear()

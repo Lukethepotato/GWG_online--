@@ -117,8 +117,6 @@ var UIDS_health_effected: Array[int] #counted localy
 
 
 func _ready() -> void:
-	
-	set_multiplayer_authority(int(str(name)))
 	stats["ID"] = int(str(name))
 	health_node.object_id = stats["ID"]
 	object_id = stats["ID"]
@@ -146,7 +144,7 @@ func _ready() -> void:
 		PersonalAutoload.governed_player = self
 		NetworkAutoload.peer_connected.connect(_on_peer_connected)				
 		_set_steam_stats()
-		send_steam_stats_on_join.rpc(stats["ID"], steam_stats)		
+		send_steam_stats_on_join.rpc_id(1, stats["ID"], steam_stats)		
 		
 		animation_changed.connect(sync_remote_puppet_animation.rpc)
 	
@@ -157,13 +155,20 @@ func _ready() -> void:
 		
 @rpc("call_remote", "any_peer", "reliable")
 func send_steam_stats_on_join(ID: int, _steam_stats: Dictionary):
-	MpLogger.print_info("PLAYER: received steam data from: " + _steam_stats["NAME"])
+	if stats["ID"] != ID: 
+		return
+		
+	if multiplayer.is_server():
+		MpLogger.print_important("PLAYER: Server recieved player: " + _steam_stats["NAME"]+ "'s, steam stats, sending network wide")
+		send_steam_stats_on_join.rpc(ID, _steam_stats)
+	else:
+		MpLogger.print_info("PLAYER: received steam data from: " + _steam_stats["NAME"])
 	steam_stats = _steam_stats
 	
 func _on_peer_connected(PID):
-	if multiplayer.get_unique_id() == stats["ID"] && multiplayer.get_unique_id() != PID:
-		MpLogger.print_info("PLAYER: server sending player: " + steam_stats["NAME"] + " stats, to player: " + GameAutoload.get_player_from_ID(PID).steam_stats["NAME"])
-		_on_player_join_sync_stats.rpc_id(PID, stats, game_stats, team_key_refrence, steam_stats)
+	if multiplayer.get_unique_id() == stats["ID"] && PID != multiplayer.get_unique_id():
+		MpLogger.print_info("PLAYER: server sending player: " + str(stats["ID"]) + "'s stats, to player: " + str(PID))
+		NetworkAutoload.queue_rpc_id(PID, self, "_on_player_join_sync_stats", [stats, game_stats, team_key_refrence, steam_stats])
 		
 		
 
@@ -761,10 +766,10 @@ func change_gun(ID: int, new_gun_prephab: PackedScene):
 			gun_refrence.queue_free()
 			
 		var new_gun: GUN = new_gun_prephab.instantiate()
+		new_gun.set_multiplayer_authority(int(str(name)))
 		new_gun.initailize(stats)
 		add_child(new_gun)
 		
-		new_gun.set_multiplayer_authority(int(str(name)))
 		gun_refrence = new_gun
 
 @rpc("authority","call_local","reliable")

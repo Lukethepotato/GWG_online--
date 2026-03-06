@@ -162,7 +162,7 @@ func get_random_card(seed: int) -> Card:
 	if roll > keep_chance:
 		var card_name = card_resource.card_name
 		
-		MpLogger.print_info("CARD_SELECTION: card: ("+ card_name+ ") failed keep roll" )
+		MpLogger.print_important("CARD_SELECTION: card: ("+ card_name+ ") failed keep roll" )
 		return get_random_card(seed +1)
 		
 	discard_pile.append(card_resource)
