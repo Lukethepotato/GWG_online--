@@ -56,12 +56,16 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 			username = str(multiplayer.get_unique_id())
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			var init_result = Steam.steamInitEx(app_id, true)
-			print(init_result)
+			Steam.steamInitEx()
+	# Wait a frame or two for Steam to fully init before touching networking
+			await get_tree().process_frame
+			await get_tree().process_frame
+			peer = SteamMultiplayerPeer.new()
+			Steam.initRelayNetworkAccess()
+			print(Steam.steamInitEx(app_id, true))
+				
 			steam_id = Steam.getSteamID()
 			username = Steam.getPersonaName()
-			peer = SteamMultiplayerPeer.new()
-
 
 func _host():
 	match active_network_type:
@@ -70,7 +74,6 @@ func _host():
 			multiplayer.multiplayer_peer = peer
 			
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			Steam.initRelayNetworkAccess()  # Steam is ready here, safe to call
 			Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_INVISIBLE, 8)
 			Steam.lobby_created.connect(_on_lobby_created)
 	
@@ -272,7 +275,6 @@ func _join_lobby(id: int):
 			peer.create_client("localHost", 25565)
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			Steam.initRelayNetworkAccess()  # Steam is ready here, safe to call
 			Steam.joinLobby(id)
 			Steam.lobby_joined.connect(_on_lobby_joined)
 			steam_lobby_id = id
