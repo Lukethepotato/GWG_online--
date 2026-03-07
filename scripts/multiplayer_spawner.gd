@@ -25,8 +25,8 @@ func _on_peer_connected(pid):
 	# Small defer to let Godot finish registering the peer
 	spawn(pid)
 
-func _deferred_spawn(pid):
-	spawn(pid)
+#func _deferred_spawn(pid):
+	#spawn(pid)
 
 func _add_player(pid):
 	var player = player_prefab.instantiate()
@@ -37,4 +37,5 @@ func _add_player(pid):
 		PersonalAutoload.governed_player = player
 		PersonalAutoload.your_player_spawned.emit()
 	
+	PersonalAutoload.call_deferred("on_player_spawned")
 	return player

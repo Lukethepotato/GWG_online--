@@ -20,16 +20,21 @@ signal i_got_disconected
 signal non_mouse_input()
 
 var player_amount_synced: int = 0
+var players_spawned: int = 0
 var is_network_data_synced: bool = false
 var is_all_data_synced:bool = false
 
 func _ready() -> void:
 	network_data_synced.connect(on_network_data_synced)
-	player_data_synced.connect(on_player_data_synced)
+	player_data_synced.connect(on_player_data_synced)	
 	
 func on_player_data_synced(PID):
 	player_amount_synced += 1
-	MpLogger.print_info("PERSONAL: 1 player  has been synced")
+	MpLogger.print_info("PERSONAL: player: " +str(PID) +", has been synced")
+	check_if_all_data_synced()
+	
+func on_player_spawned():
+	players_spawned += 1
 	check_if_all_data_synced()
 	
 func on_network_data_synced():
@@ -39,7 +44,9 @@ func on_network_data_synced():
 	
 func check_if_all_data_synced():
 	#MPLogger.print_info("PERSONAL: checking if everything synced?")
-	if player_amount_synced == multiplayer.get_peers().size() && is_network_data_synced:
+	var all_players_synced: bool = player_amount_synced == players_spawned and players_spawned == multiplayer.get_peers().size()
+	
+	if all_players_synced && is_network_data_synced:
 		all_data_synced.emit()
 		is_all_data_synced = true
 		MPLogger.print_info("PERSONAL: emmit all data synced")
