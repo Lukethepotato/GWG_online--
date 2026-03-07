@@ -49,7 +49,6 @@ func _ready() -> void:
 		team_options.select(team_with_least_players)
 		
 		update_team_name_UI()
-		
 	else:
 		#print("dokwowd")
 		
