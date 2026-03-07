@@ -23,14 +23,16 @@ func _ready() -> void:
 	if !multiplayer.is_server():
 		server_control.queue_free()
 		
-		#this for loop is to find the team with the least players
-			# Steam relay may have dropped or reordered the initial sync
-		if NetworkAutoload.active_network_type == NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
-			await get_tree().create_timer(0.3).timeout
-			request_team_sync.rpc_id(1)
-			await PersonalAutoload.team_data_refreshed
+		##this for loop is to find the team with the least players
+			## Steam relay may have dropped or reordered the initial sync
+		#if NetworkAutoload.active_network_type == NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
+			#await get_tree().create_timer(0.3).timeout
+			#request_team_sync.rpc_id(1)
+			#await PersonalAutoload.team_data_refreshed
+		
+		if PersonalAutoload.is_all_data_synced == false:
+			await PersonalAutoload.network_data_synced
 			
-		await PersonalAutoload.all_data_synced
 		print("GOOGLY GOOO")
 		var team_with_least_players: int = -1
 		for i in GameAutoload.game_tree_node.teams:
@@ -60,19 +62,19 @@ func _ready() -> void:
 		team_options.select(0)	
 		update_team_name_UI()
 
-@rpc("any_peer", "call_remote", "reliable")
-func request_team_sync():
-	# Only server handles this
-	if !multiplayer.is_server():
-		return
-	var sender = multiplayer.get_remote_sender_id()
-	receive_team_sync.rpc_id(sender, GameAutoload.game_tree_node.teams)
-
-@rpc("authority", "call_local", "reliable")  
-func receive_team_sync(teams: Array):
-	GameAutoload.game_tree_node.teams = teams
-	#update_team_name_UI() # commented out cuz will happen at correct time in ready
-	PersonalAutoload.team_data_refreshed.emit()
+#@rpc("any_peer", "call_remote", "reliable")
+#func request_team_sync():
+	## Only server handles this
+	#if !multiplayer.is_server():
+		#return
+	#var sender = multiplayer.get_remote_sender_id()
+	#receive_team_sync.rpc_id(sender, GameAutoload.game_tree_node.teams)
+#
+#@rpc("authority", "call_local", "reliable")  
+#func receive_team_sync(teams: Array):
+	#GameAutoload.game_tree_node.teams = teams
+	##update_team_name_UI() # commented out cuz will happen at correct time in ready
+	#PersonalAutoload.team_data_refreshed.emit()
 
 
 func _on_option_button_item_selected(index: int) -> void:

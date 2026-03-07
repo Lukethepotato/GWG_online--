@@ -21,6 +21,7 @@ signal non_mouse_input()
 
 var player_amount_synced: int = 0
 var is_network_data_synced: bool = false
+var is_all_data_synced:bool = false
 
 func _ready() -> void:
 	network_data_synced.connect(on_network_data_synced)
@@ -40,6 +41,7 @@ func check_if_all_data_synced():
 	#MPLogger.print_info("PERSONAL: checking if everything synced?")
 	if player_amount_synced == multiplayer.get_peers().size() && is_network_data_synced:
 		all_data_synced.emit()
+		is_all_data_synced = true
 		MPLogger.print_info("PERSONAL: emmit all data synced")
 		
 func _input(event: InputEvent) -> void:

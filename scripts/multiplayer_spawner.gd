@@ -23,7 +23,7 @@ func _on_peer_connected(pid):
 	if not multiplayer.is_server():
 		return
 	# Small defer to let Godot finish registering the peer
-	call_deferred("_deferred_spawn", pid)
+	spawn(pid)
 
 func _deferred_spawn(pid):
 	spawn(pid)
