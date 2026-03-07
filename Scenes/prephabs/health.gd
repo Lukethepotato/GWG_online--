@@ -52,7 +52,7 @@ func _ready() -> void:
 
 	GameAutoload.game_started.connect(on_new_round)
 	GameAutoload.new_round.connect(on_new_round)
-	GameAutoload.last_player_died.connect(on_round_end_initiated)
+	#GameAutoload.last_player_died.connect(on_round_end_initiated)
 	GameAutoload.game_state_changed.connect(on_game_state_change)
 	
 func change_health(persecutor_ID: int, damage: int, source: String = "", heal_type: HealType = HealType.NONE, temp_heal_length = -1,  object_UID: int = -1, display_effects = true, real_health_change = true):
@@ -329,8 +329,8 @@ func on_new_round(map):
 	
 	can_damage = true
 	
-func on_round_end_initiated():
-	can_damage = false
+#func on_round_end_initiated():
+	#can_damage = false
 
 func on_game_state_change(new_game_state: int, old_game_state: int):
 	match new_game_state:

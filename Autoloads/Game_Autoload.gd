@@ -100,6 +100,7 @@ func get_random_map_index() -> int:
 	
 func get_player_from_ID(search_ID: int) -> PLAYER:
 	var tree = GameAutoload.game_tree_node.get_tree()
+	
 	for i in tree.get_nodes_in_group("player_nodes"):
 		var player: PLAYER = i
 		if i.stats["ID"] == search_ID:

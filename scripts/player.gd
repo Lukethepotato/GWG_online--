@@ -106,24 +106,31 @@ var can_roll = true
 signal emote_ended
 signal animation_changed
 signal died
+signal ready_to_sync_signal(whos_ready_to_sync: int)
+
+# data syncing
+var peers_ready_for_sync: Array[int]
 
 # team related: 
 var team_key_refrence: int = -1
 
+
+
 # misc:
 var position_tween: Tween
 var UIDS_health_effected: Array[int] #counted localy
-
+var ready_to_sync: bool = false
 
 
 func _ready() -> void:
+	$MultiplayerSynchronizer.set_process_mode(Node.PROCESS_MODE_DISABLED)
+	push_warning("player: " + name + "spawned")
 	stats["ID"] = int(str(name))
 	health_node.object_id = stats["ID"]
 	object_id = stats["ID"]
 	is_player = true
 	
 	add_to_group("player_nodes")
-	change_gun(get_multiplayer_authority(),preload("res://Scenes/prephabs/Gun.tscn"))
 	#animation_tree.animation_started.connect(sync_remote_puppet_animation.rpc)
 	#state_machine.changed
 	#if !is_multiplayer_authority()s:
@@ -137,14 +144,25 @@ func _ready() -> void:
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
 	GameAutoload.rematch_initiated.connect(on_rematch_initiated)
 	GameAutoload.spawn_points_set.connect(on_player_placed_at_spawn)
+	
+	change_gun(get_multiplayer_authority(),preload("res://Scenes/prephabs/Gun.tscn"))
 	#return
 	MPLogger.print_info("PLAYER: player: " + name + ", _ready() settings confingured")
+	
+	# confirms that is a puppet player
+	if stats["ID"] != multiplayer.get_unique_id():
+		# then sends to the actual local owner of the player thats its ready for
+		# the stats to be sent
+		await get_tree().process_frame
+		await get_tree().process_frame  # two frames to be safe
+		puppet_ready_to_sync_confirmation.rpc_id(stats["ID"])
+		MpLogger.print_important("PLAYER: puppet player of: " + name + ", sent ready to sync")
 		
-	if stats["ID"] == multiplayer.get_unique_id():
+	elif stats["ID"] == multiplayer.get_unique_id():
 		PersonalAutoload.governed_player = self
-		NetworkAutoload.peer_connected.connect(_on_peer_connected)				
-		_set_steam_stats()
-		send_steam_stats_on_join.rpc_id(1, stats["ID"], steam_stats)		
+		ready_to_sync_signal.connect(_on_remote_puppet_ready_to_sync)
+		NetworkAutoload.peer_connected.connect(_on_remote_puppet_ready_to_sync)
+		_set_steam_stats()	
 		
 		animation_changed.connect(sync_remote_puppet_animation.rpc)
 	
@@ -153,23 +171,43 @@ func _ready() -> void:
 	
 		MPLogger.print_info("PLAYER: player spawned with multiplayer ID: " + name)
 		
+		# waiting for this players counterpart to be spawned on all the others
+		# devices before you send the data
+		await GameAutoload.create_timer(.5).timeout
+				
+		send_steam_stats_on_join.rpc(stats["ID"], steam_stats)	
+		
+		
 @rpc("call_remote", "any_peer", "reliable")
 func send_steam_stats_on_join(ID: int, _steam_stats: Dictionary):
 	if stats["ID"] != ID: 
 		return
-		
-	if multiplayer.is_server():
-		MpLogger.print_important("PLAYER: Server recieved player: " + _steam_stats["NAME"]+ "'s, steam stats, sending network wide")
-		send_steam_stats_on_join.rpc(ID, _steam_stats)
-	else:
-		MpLogger.print_info("PLAYER: received steam data from: " + _steam_stats["NAME"])
+	MpLogger.print_info("PLAYER: received steam data from: " + _steam_stats["NAME"])
 	steam_stats = _steam_stats
+
+
+@rpc("call_remote", "any_peer", "reliable")		
+func puppet_ready_to_sync_confirmation():
+	await get_tree().process_frame
+	await get_tree().process_frame
+	$MultiplayerSynchronizer.set_process_mode(Node.PROCESS_MODE_INHERIT)
+	MpLogger.print_important("PLAYER: puppet player of: " + name + ", sent ready to sync")
+	ready_to_sync_signal.emit(multiplayer.get_remote_sender_id())
+	peers_ready_for_sync.append(multiplayer.get_remote_sender_id())
+	# This runs on the local owner of the player, it receives this and emits this signal
+	# which connects to _on_remote_puppet_ready_to_sync(PID),
 	
-func _on_peer_connected(PID):
-	if multiplayer.get_unique_id() == stats["ID"] && PID != multiplayer.get_unique_id():
-		MpLogger.print_info("PLAYER: sending personal player: " + str(stats["ID"]) + "'s stats, to player: " + str(PID))
-		NetworkAutoload.queue_rpc_id(PID, self, "_on_player_join_sync_stats", [stats, game_stats, team_key_refrence, steam_stats])
+func _on_remote_puppet_ready_to_sync(PID):
+	if !peers_ready_for_sync.has(PID):
+		await ready_to_sync_signal
 		
+	peers_ready_for_sync.erase(PID)
+	
+	if multiplayer.get_unique_id() == stats["ID"] && PID != multiplayer.get_unique_id():
+		MpLogger.print_important("PLAYER: sending local player: " + str(stats["ID"]) + "'s stats, to player: " + str(PID) + "'s puppet")
+		NetworkAutoload.queue_rpc_id(PID, self, "_on_player_join_sync_stats", [stats, game_stats, team_key_refrence, steam_stats])
+	# This runs when ready_to_sync_signal emmits and the PID is of the computer whos
+	# ready to sync your player	
 		
 
 #called when player joined on new players device
@@ -675,7 +713,7 @@ func on_player_really_died(died_ID: int):
 		GameAutoload.dead_players.append(self)
 		stats["DEAD"] = true
 		GameAutoload.player_really_died.emit(stats["ID"])
-		_enable_player(false, false, false)
+		call_deferred("_enable_player", false, false, false)
 
 		
 #sets values of player to what you input

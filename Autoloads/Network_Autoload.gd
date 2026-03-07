@@ -57,9 +57,17 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			peer = SteamMultiplayerPeer.new()
+	
+			# steamInitEx FIRST
+			var init_result = Steam.steamInitEx(app_id, true)
+			print(init_result)
+				 
+			# Give Steam a moment to fully boot its interfaces
+			await GameAutoload.create_timer(.5).timeout
+	
+			# NOW networking utils exists
 			Steam.initRelayNetworkAccess()
-			print(Steam.steamInitEx(app_id, true))
-				
+	
 			steam_id = Steam.getSteamID()
 			username = Steam.getPersonaName()
 
