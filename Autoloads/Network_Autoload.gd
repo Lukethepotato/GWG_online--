@@ -141,8 +141,8 @@ func _on_peer_connected(PID: int):
 		client_last_heartbeat[PID] = Time.get_ticks_msec()
 		
 		# Warm up relay to this peer before sending data
-		if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
-			await get_tree().create_timer(0.5).timeout
+		#if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
+			#await get_tree().create_timer(0.5).timeout
 		
 		var active_game_state = GameAutoload.game_tree_node.active_game_sate
 		var teams = GameAutoload.game_tree_node.teams

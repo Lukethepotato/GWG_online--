@@ -219,7 +219,7 @@ func _on_player_join_sync_stats(_player_stats: Dictionary = {}, _game_stats_dict
 		steam_stats = _steam_dict
 		game_stats = _game_stats_dict
 		team_key_refrence = _team_key
-		MpLogger.print_info("PLAYER: remote player stats set")
+		MpLogger.print_important("PLAYER: puppet player: " + stats["ID"]+", stats set to: "+ str(_player_stats))
 		
 		if stats.is_empty():
 			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["ID"])
