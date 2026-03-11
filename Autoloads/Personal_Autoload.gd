@@ -50,6 +50,8 @@ func check_if_all_data_synced():
 		all_data_synced.emit()
 		is_all_data_synced = true
 		MPLogger.print_info("PERSONAL: emmit all data synced")
+	else:
+		MpLogger.print_info("Checked if all data synced, failed, player_amount_synced: " + str(player_amount_synced) + ", players_spawned: " + str(players_spawned) + ", peers connected: " + str(multiplayer.get_peers().size()) + ", network data synced?: "+ str(is_network_data_synced))
 		
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("copy_log"):  # change to whatever key you want
