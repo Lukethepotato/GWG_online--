@@ -106,7 +106,6 @@ var can_roll = true
 signal emote_ended
 signal animation_changed
 signal died
-signal ready_to_sync_signal(whos_ready_to_sync: int)
 
 # data syncing
 var peers_ready_for_sync: Array[int]
@@ -160,8 +159,7 @@ func _ready() -> void:
 		
 	elif stats["ID"] == multiplayer.get_unique_id():
 		PersonalAutoload.governed_player = self
-		ready_to_sync_signal.connect(_on_remote_puppet_ready_to_sync)
-		NetworkAutoload.peer_connected.connect(_on_remote_puppet_ready_to_sync)
+		#NetworkAutoload.peer_connected.connect(_on_remote_puppet_ready_to_sync)
 		_set_steam_stats()	
 		
 		animation_changed.connect(sync_remote_puppet_animation.rpc)
@@ -191,16 +189,12 @@ func puppet_ready_to_sync_confirmation():
 	await get_tree().process_frame
 	await get_tree().process_frame
 	$MultiplayerSynchronizer.set_process_mode(Node.PROCESS_MODE_INHERIT)
-	MpLogger.print_important("PLAYER: puppet player of: " + name + ", sent ready to sync")
-	ready_to_sync_signal.emit(multiplayer.get_remote_sender_id())
-	peers_ready_for_sync.append(multiplayer.get_remote_sender_id())
+	MpLogger.print_important("PLAYER: local owner recieved sync go ahead from peer: " +str(multiplayer.get_remote_sender_id())+ ", sending player data now...")
+	send_player_data_to_remote_puppet(multiplayer.get_remote_sender_id())
 	# This runs on the local owner of the player, it receives this and emits this signal
 	# which connects to _on_remote_puppet_ready_to_sync(PID),
 	
-func _on_remote_puppet_ready_to_sync(PID):
-	if !peers_ready_for_sync.has(PID):
-		await ready_to_sync_signal
-		
+func send_player_data_to_remote_puppet(PID):
 	peers_ready_for_sync.erase(PID)
 	
 	if multiplayer.get_unique_id() == stats["ID"] && PID != multiplayer.get_unique_id():
@@ -220,34 +214,9 @@ func _on_player_join_sync_stats(_player_stats: Dictionary = {}, _game_stats_dict
 		game_stats = _game_stats_dict
 		team_key_refrence = _team_key
 		MpLogger.print_important("PLAYER: puppet player: " + str(stats["ID"]) +", stats set to: "+ str(_player_stats))
-		
-		if stats.is_empty():
-			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["ID"])
-			return
-			
-		if steam_stats.is_empty():
-			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["ID"])
-			return
-			
-		if game_stats.is_empty():
-			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["ID"])
-			return
-			
-		if team_key_refrence == -1:
-			resend_player_stats_request.rpc(multiplayer.get_unique_id(), stats["ID"])
-			return
-			
-		# Jermey whats a better way to do this that still looks nice
-		
-		
-		PersonalAutoload.player_data_synced.emit(_player_stats["ID"])
 
-@rpc("call_remote","any_peer","reliable")
-func resend_player_stats_request(requester_ID: int, requested_ID: int):
-	if stats["ID"] == requested_ID:
-		_on_player_join_sync_stats.rpc_id(requester_ID, stats, game_stats, team_key_refrence, steam_stats)
-	
-	
+		PersonalAutoload.player_data_synced.emit(_player_stats["ID"])
+		
 #network wide cuz steam stats on multiplayeer syncronizer
 func _set_steam_stats():
 	match  NetworkAutoload.active_network_type:

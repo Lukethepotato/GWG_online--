@@ -33,7 +33,8 @@ const HEARTBEAT_INTERVAL = 1.5
 const HEARTBEAT_TIMEOUT = 5.0  # If no heartbeat in 5s, consider dead
 
 # Stable Connection Checking
-const MAX_PING_TO_SEND: int = 300       # ms - above this, wait
+const MAX_WAIT_FOR_STABLE: float = 5.0  # seconds before just sending anyway
+const MAX_PING_TO_SEND: int = 500       # ms - above this, wait
 const UNSTABLE_CHECK_INTERVAL: float = 0.5  # how often to recheck when waiting
 
 signal party_initiated
@@ -504,8 +505,15 @@ func process_queue():
 	process_queue()
 	
 func _wait_for_stable_connection() -> void:
+	var wait_start = Time.get_ticks_msec()
+	
 	while true:
-		# Check basic connection exists
+		# Check if we've waited too long, just send it
+		var elapsed = (Time.get_ticks_msec() - wait_start) / 1000.0
+		if elapsed >= MAX_WAIT_FOR_STABLE:
+			MPLogger.print_info("NETWORK: Max wait time reached, sending anyway...")
+			break
+		
 		if not multiplayer.has_multiplayer_peer():
 			MPLogger.print_info("NETWORK: No peer, waiting...")
 			await get_tree().create_timer(UNSTABLE_CHECK_INTERVAL).timeout
@@ -517,14 +525,12 @@ func _wait_for_stable_connection() -> void:
 			await get_tree().create_timer(UNSTABLE_CHECK_INTERVAL).timeout
 			continue
 		
-		# If we have ping data, check it's not spiking
 		var highest = get_highest_ping()
 		if highest != -1 and highest > MAX_PING_TO_SEND:
 			MPLogger.print_info("NETWORK: Ping too high (%d ms), waiting..." % highest)
 			await get_tree().create_timer(UNSTABLE_CHECK_INTERVAL).timeout
 			continue
 		
-		# All checks passed
 		break
 
 func clear_queue():

@@ -43,15 +43,22 @@ func on_network_data_synced():
 	check_if_all_data_synced()
 	
 func check_if_all_data_synced():
-	#MPLogger.print_info("PERSONAL: checking if everything synced?")
-	var all_players_synced: bool = player_amount_synced == players_spawned and players_spawned == multiplayer.get_peers().size()
+	if is_all_data_synced:
+		return
+	
+	if multiplayer.is_server():
+		is_network_data_synced = true
+		# if your the server (first in the server) than the data is synced
+	
+	# +1 on the players synced because we dont need to sync the governed player
+	var all_players_synced: bool = (player_amount_synced +1) == players_spawned and players_spawned == get_peer_count()
 	
 	if all_players_synced && is_network_data_synced:
 		all_data_synced.emit()
 		is_all_data_synced = true
-		MPLogger.print_info("PERSONAL: emmit all data synced")
+		MpLogger.print_info("All data SYNCED!! EMIT, player_amount_synced: " + str(player_amount_synced) + ", players_spawned: " + str(players_spawned) + ", peers connected: " + str(get_peer_count()) + ", network data synced?: "+ str(is_network_data_synced))
 	else:
-		MpLogger.print_info("Checked if all data synced, failed, player_amount_synced: " + str(player_amount_synced) + ", players_spawned: " + str(players_spawned) + ", peers connected: " + str(multiplayer.get_peers().size()) + ", network data synced?: "+ str(is_network_data_synced))
+		MpLogger.print_info("Checked if all data synced, failed, player_amount_synced: " + str(player_amount_synced) + ", players_spawned: " + str(players_spawned) + ", peers connected: " + str(get_peer_count()) + ", network data synced?: "+ str(is_network_data_synced))
 		
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("copy_log"):  # change to whatever key you want
@@ -70,6 +77,14 @@ func copy_log_to_clipboard():
 		DisplayServer.clipboard_set(content)
 	else:
 		MpLogger.print_info("PERSONAL: Could not open log file")
+	
+# including yourself
+func get_peer_count() -> int:
+	if multiplayer.is_server():
+		return multiplayer.get_peers().size() + 1
+	else:
+		return multiplayer.get_peers().size() + 1
+	
 
 func gracefull_disconect():
 	var loading_screen:LOAD_SCREEN = preload("res://Scenes/loading_screen.tscn").instantiate()
