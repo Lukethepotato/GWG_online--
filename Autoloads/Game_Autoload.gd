@@ -62,7 +62,7 @@ func create_timer(duration: float, one_shot: bool = true) -> Timer:
 	add_child(timer)
 	timer.start()
 	
-	if one_shot == false:
+	if one_shot:
 		timer.timeout.connect(timer.queue_free)
 	return timer
 	
