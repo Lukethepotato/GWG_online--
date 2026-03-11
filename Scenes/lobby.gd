@@ -31,9 +31,10 @@ func _ready() -> void:
 			#await PersonalAutoload.team_data_refreshed
 		
 		if PersonalAutoload.is_all_data_synced == false:
-			await PersonalAutoload.network_data_synced
+			print("all data sync wait...")
+			await PersonalAutoload.all_data_synced
+			print("all data synced!")
 			
-		print("GOOGLY GOOO")
 		var team_with_least_players: int = -1
 		for i in GameAutoload.game_tree_node.teams:
 			if team_with_least_players == -1:
