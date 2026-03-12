@@ -13,6 +13,7 @@ var _id_counter = 0
 
 #these should be synced across network, meaing there called from rpc functions
 signal game_started(new_map: map_class)
+signal player_changed_team()
 signal player_died(ID: int)
 signal player_really_died(ID: int) #when player die with no lives left
 signal last_player_died(ID: int)
@@ -382,7 +383,19 @@ func emmit_gravity_particles(particle_scene: PackedScene, amount: float, startin
 		game_tree_node.active_map_node.add_child(particle)
 		
 	seed(randi())
+
+func set_content(text: RichTextLabel, image: Texture2D, message: String, image_size: float = 32) -> void:
+	var rtl: RichTextLabel = text
+	rtl.bbcode_enabled = true
+	rtl.clear()
 	
+	# Add image
+	var texture = image
+	if texture:
+		rtl.add_image(texture, image_size, image_size)  # width, height optional
+	
+	# Add a space then text
+	rtl.add_text("  " + message)			
 	
 @rpc("any_peer", "call_local", "reliable")
 func network_emit_signal(signal_name: String, args: Array = []) -> void:

@@ -15,6 +15,7 @@ var game_started:bool = false
 #network wide stuff
 var players_readied_up: int
 
+
 func _ready() -> void:
 	ready_up_but.pressed.connect(_on_ready_up_pressed)
 	start_game_but.pressed.connect(_on_start_game_pressed)
@@ -95,8 +96,11 @@ func _on_team_text_changed():
 func set_team_name(new_team_name: String, team_index: int):
 	GameAutoload.game_tree_node.teams[team_index]["TEAM_NAME"] = new_team_name
 	# If server, rebroadcast to all (star topology instead of mesh)
-	if multiplayer.is_server() and NetworkAutoload.active_network_type == NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
-		broadcast_team_name.rpc(new_team_name, team_index)
+	if NetworkAutoload.active_network_type == NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
+		if multiplayer.is_server():
+			broadcast_team_name.rpc(new_team_name, team_index)
+		return
+		
 	update_team_name_UI()
 	
 @rpc("authority", "call_remote", "reliable")

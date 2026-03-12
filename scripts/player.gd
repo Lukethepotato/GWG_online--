@@ -235,7 +235,7 @@ func _change_team(ID: int, team_changed_to: int):
 			get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_IDS"].erase(stats["ID"])
 		team_key_refrence = team_changed_to
 		get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_IDS"].append(stats["ID"])
-	
+		GameAutoload.player_changed_team.emit()
 
 @rpc("any_peer")
 func sync_remote_puppet_animation():

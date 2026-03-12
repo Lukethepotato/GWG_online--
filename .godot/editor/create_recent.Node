@@ -1,6 +1,10 @@
+MarginContainer
+RichTextLabel
+VBoxContainer
+Panel
+Tree
 ColorRect
 CanvasLayer
-RichTextLabel
 ScrollContainer
 HBoxContainer
 TextureRect
@@ -9,6 +13,3 @@ Node2D
 MultiMeshInstance2D
 Sprite2D
 AnimatedSprite2D
-CharacterBody2D
-AnimationPlayer
-FALL_CONTROL

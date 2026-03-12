@@ -1,0 +1,45 @@
+extends VBoxContainer
+@export var color_images: Array[Texture2D]
+@export var player_template: Panel
+@export var image_size: float = 26
+
+var firstTiem = true
+
+func _ready() -> void:
+	update_UI()
+	GameAutoload.player_changed_team.connect(update_UI)
+	
+func update_UI():
+	if firstTiem == false:
+		for i in get_children():
+			i.queue_free()
+	else:
+		firstTiem = true
+	
+	var player_index: int = 0
+	
+	var last_pannel: Panel 
+	var game_tree: GAME = GameAutoload.game_tree_node
+	
+	for team: Dictionary in game_tree.teams:
+		var team_index = team["KEY"]
+		var player_ids: Array = team["TEAM_PLAYERS_IDS"]
+		var color_key: String = team["COLOR_KEY"]
+		var team_color_image: Texture2D = color_images[team_index]
+		
+		for ID in player_ids:
+			var pannel: Panel
+			var player: PLAYER = GameAutoload.get_player_from_ID(ID)
+			var player_name: String = player.steam_stats["NAME"]
+			if player_index == 0:
+				pannel = player_template
+			else:
+				pannel = last_pannel.duplicate()
+				add_child(pannel)
+				
+			var text: RichTextLabel = pannel.get_child(0).get_child(0)
+			
+			GameAutoload.set_content(text, team_color_image, player_name, image_size)
+			last_pannel = pannel
+			player_index += 1	
+				

@@ -1,11 +1,13 @@
-[gd_scene load_steps=7 format=3 uid="uid://bwloxrqtynucp"]
+[gd_scene load_steps=9 format=3 uid="uid://bwloxrqtynucp"]
 
 [ext_resource type="Texture2D" uid="uid://drlviqh38vkch" path="res://art/UI/red.png" id="1_avk8s"]
 [ext_resource type="Script" uid="uid://dvv82hdf87p76" path="res://Scenes/lobby.gd" id="1_ruji2"]
+[ext_resource type="Script" uid="uid://df0qssimu1kkd" path="res://scripts/team_text_edit.gd" id="2_4233d"]
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="2_jigxi"]
 [ext_resource type="Texture2D" uid="uid://ytdc4on3y1c6" path="res://art/UI/blue.png" id="2_ruji2"]
 [ext_resource type="Texture2D" uid="uid://mpvb3gixfjcq" path="res://art/UI/Green.png" id="3_jigxi"]
 [ext_resource type="Texture2D" uid="uid://qlshn15ojn7h" path="res://art/UI/yellow.png" id="4_4233d"]
+[ext_resource type="Script" uid="uid://cssqytrebwfut" path="res://scripts/lobby_player_name_container.gd" id="8_bvheq"]
 
 [node name="Lobby" type="CanvasLayer" node_paths=PackedStringArray("client_control", "server_control", "team_options", "team_text_edit", "ready_up_but", "start_game_but")]
 script = ExtResource("1_ruji2")
@@ -53,6 +55,7 @@ offset_top = -0.186451
 offset_right = -0.546844
 offset_bottom = -0.186455
 placeholder_text = "input team name"
+script = ExtResource("2_4233d")
 metadata/_edit_use_anchors_ = true
 
 [node name="ready_up" type="Button" parent="SubViewportContainer/SubViewport/all_visible"]
@@ -91,6 +94,49 @@ popup/item_2/id = 2
 popup/item_3/text = "Yellow Team"
 popup/item_3/icon = ExtResource("4_4233d")
 popup/item_3/id = 3
+
+[node name="Player Name Container" type="VBoxContainer" parent="SubViewportContainer/SubViewport/all_visible" node_paths=PackedStringArray("player_template")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.033058
+anchor_top = 0.396363
+anchor_right = 0.262398
+anchor_bottom = 0.494545
+grow_horizontal = 2
+script = ExtResource("8_bvheq")
+color_images = Array[Texture2D]([ExtResource("1_avk8s"), ExtResource("2_ruji2"), ExtResource("3_jigxi"), ExtResource("4_4233d")])
+player_template = NodePath("Player Name Template")
+metadata/_edit_use_anchors_ = true
+
+[node name="Player Name Template" type="Panel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container"]
+custom_minimum_size = Vector2(0, 26.805)
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 0.12
+
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "ffffe"
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="only_server" type="Control" parent="SubViewportContainer/SubViewport"]
 layout_mode = 3
