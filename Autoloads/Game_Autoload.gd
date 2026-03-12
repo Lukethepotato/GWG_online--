@@ -14,6 +14,7 @@ var _id_counter = 0
 #these should be synced across network, meaing there called from rpc functions
 signal game_started(new_map: map_class)
 signal player_changed_team()
+signal player_removed()
 signal player_died(ID: int)
 signal player_really_died(ID: int) #when player die with no lives left
 signal last_player_died(ID: int)

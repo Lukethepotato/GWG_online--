@@ -6,16 +6,18 @@ extends VBoxContainer
 var firstTiem = true
 
 func _ready() -> void:
-	update_UI()
+	#update_UI()
 	GameAutoload.player_changed_team.connect(update_UI)
+	GameAutoload.player_removed.connect(update_UI)
 	
 func update_UI():
-	if firstTiem == false:
-		for i in get_children():
-			i.queue_free()
-	else:
-		firstTiem = true
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
+	var children = get_children()
+	for i in range(1, children.size()):  # Start at index 1 to skip first
+		children[i].queue_free()
+		
 	var player_index: int = 0
 	
 	var last_pannel: Panel 

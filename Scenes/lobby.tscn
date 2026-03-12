@@ -65,10 +65,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 91.0
-offset_top = -48.0
-offset_right = 221.0
-offset_bottom = -12.0
+offset_left = 87.7508
+offset_top = -49.0004
+offset_right = 217.751
+offset_bottom = -13.0004
 grow_horizontal = 2
 grow_vertical = 0
 text = "ready up"
@@ -76,10 +76,10 @@ script = ExtResource("2_jigxi")
 
 [node name="OptionButton" type="OptionButton" parent="SubViewportContainer/SubViewport/all_visible"]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 6.0
-offset_right = 163.0
-offset_bottom = 37.0
+offset_left = 20.5
+offset_top = 5.5
+offset_right = 184.5
+offset_bottom = 43.5
 selected = 0
 item_count = 4
 popup/item_0/text = "Red team"
@@ -98,10 +98,10 @@ popup/item_3/id = 3
 [node name="Player Name Container" type="VBoxContainer" parent="SubViewportContainer/SubViewport/all_visible" node_paths=PackedStringArray("player_template")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.033058
-anchor_top = 0.396363
-anchor_right = 0.262398
-anchor_bottom = 0.494545
+anchor_left = 0.0273761
+anchor_top = 0.186363
+anchor_right = 0.256716
+anchor_bottom = 0.284545
 grow_horizontal = 2
 script = ExtResource("8_bvheq")
 color_images = Array[Texture2D]([ExtResource("1_avk8s"), ExtResource("2_ruji2"), ExtResource("3_jigxi"), ExtResource("4_4233d")])
@@ -161,16 +161,6 @@ grow_vertical = 0
 text = "start game"
 script = ExtResource("2_jigxi")
 click_sfx = 18
-
-[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/only_server"]
-layout_mode = 0
-offset_left = 11.0
-offset_top = 49.0
-offset_right = 122.0
-offset_bottom = 100.0
-text = "team name :"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [connection signal="pressed" from="SubViewportContainer/SubViewport/all_visible/ready_up" to="." method="_on_button_pressed"]
 [connection signal="item_selected" from="SubViewportContainer/SubViewport/all_visible/OptionButton" to="." method="_on_option_button_item_selected"]

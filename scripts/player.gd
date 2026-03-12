@@ -231,11 +231,29 @@ func _set_steam_stats():
 @rpc("any_peer","call_local","reliable")
 func _change_team(ID: int, team_changed_to: int):
 	if stats["ID"] == ID:
+		team_key_refrence = get_team_key_ref_manual()
 		if team_key_refrence !=-1:
 			get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_IDS"].erase(stats["ID"])
 		team_key_refrence = team_changed_to
 		get_tree().current_scene.teams[team_key_refrence]["TEAM_PLAYERS_IDS"].append(stats["ID"])
 		GameAutoload.player_changed_team.emit()
+		
+
+# if theirs multiple it will return last one	
+func get_team_key_ref_manual() -> int:
+	var bsf = -1
+	var team_index: int = 0
+	for team in GameAutoload.game_tree_node.teams:
+		team_index = GameAutoload.game_tree_node.teams.find(team)
+		
+		var player_ids: Array = team["TEAM_PLAYERS_IDS"]
+		
+		for ID in player_ids:
+			if ID == stats["ID"]:
+				bsf = team_index
+				
+	return bsf
+		
 
 @rpc("any_peer")
 func sync_remote_puppet_animation():
@@ -784,8 +802,14 @@ func remove_player(remove_ID: int):
 	if stats["ID"] == remove_ID:
 		GameAutoload.alive_players.erase(self)
 		GameAutoload.dead_players.erase(self)
+		
+		team_key_refrence = get_team_key_ref_manual()
+		
 		GameAutoload.game_tree_node.teams[team_key_refrence]["TEAM_PLAYERS_IDS"].erase(remove_ID)
 		remove_from_group("player_nodes")
+		
+		GameAutoload.player_removed.emit()
+		MpLogger.print_important("PLAYER: player: " + steam_stats["NAME"] +", removed")
 		queue_free()
 	#else:
 		#print("shouldn't being destroying players should just disconect them, unless its end of game")

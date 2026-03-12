@@ -229,8 +229,10 @@ func cleanup_network():
 		multiplayer.multiplayer_peer = null
 		
 	stop_connection_monitoring()
+	PersonalAutoload.is_all_data_synced = false
 	PersonalAutoload.is_network_data_synced = false
 	PersonalAutoload.player_amount_synced = 0
+	PersonalAutoload.players_spawned = 0
 	GameAutoload.dead_players.clear()
 	GameAutoload.alive_players.clear()
 	

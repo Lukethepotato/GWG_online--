@@ -122,8 +122,9 @@ func update_team_name_UI():
 				
 	
 func _on_ready_up_pressed():
-	is_readied_up = true
-	player_readied_up.rpc()
+	if PersonalAutoload.is_all_data_synced: 
+		is_readied_up = true
+		player_readied_up.rpc()
 	
 @rpc("any_peer","call_local")
 func player_readied_up():
