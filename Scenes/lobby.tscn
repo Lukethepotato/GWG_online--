@@ -106,6 +106,7 @@ grow_horizontal = 2
 script = ExtResource("8_bvheq")
 color_images = Array[Texture2D]([ExtResource("1_avk8s"), ExtResource("2_ruji2"), ExtResource("3_jigxi"), ExtResource("4_4233d")])
 player_template = NodePath("Player Name Template")
+image_size = 17.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Player Name Template" type="Panel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container"]
