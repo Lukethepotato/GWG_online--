@@ -29,6 +29,7 @@ MpLogger="*res://Autoloads/mp_logger.gd"
 AudioParent="*res://Autoloads/audio_parent.tscn"
 GameAutoload="*res://Autoloads/game_autoload.tscn"
 CheckpointAutoload="*res://Autoloads/Checkpoint_Autoload.gd"
+RpcNodeGuard="*res://scripts/Rpc_Node_Guard.gd"
 
 [debug]
 

@@ -122,6 +122,8 @@ var ready_to_sync: bool = false
 
 
 func _ready() -> void:
+	RpcNodeGuard.notify_node_ready(self)
+	
 	$MultiplayerSynchronizer.set_process_mode(Node.PROCESS_MODE_DISABLED)
 	push_warning("player: " + name + "spawned")
 	stats["ID"] = int(str(name))
@@ -154,7 +156,7 @@ func _ready() -> void:
 		# the stats to be sent
 		await get_tree().process_frame
 		await get_tree().process_frame  # two frames to be safe
-		puppet_ready_to_sync_confirmation.rpc_id(stats["ID"])
+		puppet_ready_to_sync_confirmation.rpc_id(stats["ID"], multiplayer.get_unique_id())
 		MpLogger.print_important("PLAYER: puppet player of: " + name + ", sent ready to sync")
 		
 	elif stats["ID"] == multiplayer.get_unique_id():
@@ -171,10 +173,22 @@ func _ready() -> void:
 		
 		# waiting for this players counterpart to be spawned on all the others
 		# devices before you send the data
-		await GameAutoload.create_timer(.5).timeout
-				
-		send_steam_stats_on_join.rpc(stats["ID"], steam_stats)	
 		
+		MpLogger.print_info("PLAYER: Sending local steam stats..., steam_stats: " + str(steam_stats))
+		
+		var rpc_sent = false
+		
+		while rpc_sent == false:
+			MpLogger.print_info("PLAYER: Sending local steam stats..., steam_stats: " + str(steam_stats))
+			
+			RpcNodeGuard.safe_rpc_all(self, "send_steam_stats_on_join", [stats["ID"], steam_stats], 5)
+			rpc_sent = await RpcNodeGuard.safe_rpc_all_async(self, "send_steam_stats_on_join", [stats["ID"], steam_stats])
+		
+			if rpc_sent:
+				MpLogger.print_info("PLAYER: SUCCSEFULLY sent steam stats! puppet player found!")
+			
+			else:
+				MpLogger.print_info("PLAYER: Steam stats FAILED to send, puppet player not found, retrying")
 		
 @rpc("call_remote", "any_peer", "reliable")
 func send_steam_stats_on_join(ID: int, _steam_stats: Dictionary):
@@ -182,21 +196,20 @@ func send_steam_stats_on_join(ID: int, _steam_stats: Dictionary):
 		return
 	MpLogger.print_info("PLAYER: received steam data from: " + _steam_stats["NAME"])
 	steam_stats = _steam_stats
-
+	
+	
 
 @rpc("call_remote", "any_peer", "reliable")		
-func puppet_ready_to_sync_confirmation():
+func puppet_ready_to_sync_confirmation(sender_pid: int):
 	await get_tree().process_frame
 	await get_tree().process_frame
 	$MultiplayerSynchronizer.set_process_mode(Node.PROCESS_MODE_INHERIT)
 	MpLogger.print_important("PLAYER: local owner recieved sync go ahead from peer: " +str(multiplayer.get_remote_sender_id())+ ", sending player data now...")
-	send_player_data_to_remote_puppet(multiplayer.get_remote_sender_id())
+	send_player_data_to_remote_puppet(sender_pid)
 	# This runs on the local owner of the player, it receives this and emits this signal
 	# which connects to _on_remote_puppet_ready_to_sync(PID),
 	
 func send_player_data_to_remote_puppet(PID):
-	peers_ready_for_sync.erase(PID)
-	
 	if multiplayer.get_unique_id() == stats["ID"] && PID != multiplayer.get_unique_id():
 		MpLogger.print_important("PLAYER: sending local player: " + str(stats["ID"]) + "'s stats, to player: " + str(PID) + "'s puppet")
 		NetworkAutoload.queue_rpc_id(PID, self, "_on_player_join_sync_stats", [stats, game_stats, team_key_refrence, steam_stats])
@@ -810,10 +823,10 @@ func remove_player(remove_ID: int):
 		
 		GameAutoload.player_removed.emit()
 		MpLogger.print_important("PLAYER: player: " + steam_stats["NAME"] +", removed")
+		
 		queue_free()
 	#else:
 		#print("shouldn't being destroying players should just disconect them, unless its end of game")
-
 
 func open_emote_menu():
 	if !can_emote_states.has(current_state):
@@ -857,6 +870,8 @@ func play_emote(sender_id: int, animation_name: String):
 	change_anim_state(AnimationState.IDLE)
 	gun_refrence.enable_gun.rpc()
 
+func _exit_tree() -> void:	
+	RpcNodeGuard.notify_node_removed(self)
 
 @rpc("call_local","reliable", "any_peer")
 func _on_debug_1_pressed(ID: int):
