@@ -16,6 +16,9 @@ var ping_requests: Dictionary = {}  # Tracks outgoing ping requests: {peer_id: t
 
 var ping_timer: Timer
 
+# Data syncronization
+var player_data_bank: Dictionary = {} # Holds all the already joined players data for the newly joined peers
+
 # Time synchronization
 var time_offset = 0  # Difference between local and server time
 var is_time_synced = false
@@ -155,15 +158,46 @@ func _on_peer_connected(PID: int):
 		
 		var active_game_state = GameAutoload.game_tree_node.active_game_sate
 		var teams = GameAutoload.game_tree_node.teams
+		var all_player_data = server_get_all_player_data()
 		
 		MpLogger.print_important("NETWORK: server sending on join data to player: " + str(PID) + ", lobby_locked: " + str(lobby_locked) + ", current_state: " + str(active_game_state) + ", teams: "+ str(teams))
-		sync_data_on_join.rpc_id(PID, lobby_locked, active_game_state, teams)
+		MpLogger.print_important("NETWORK: server also sending all player data: " + str(all_player_data))
+		
+		sync_data_on_join.rpc_id(PID, lobby_locked, active_game_state, teams, all_player_data)
 	
 	if lobby_locked:
 		multiplayer.multiplayer_peer.disconnect_peer(PID)
 		return
 	
 	peer_connected.emit(PID)
+	
+func server_get_all_player_data() -> Dictionary:
+	if !multiplayer.is_server():
+		return {}
+	
+	var all_player_data: Dictionary = {}
+	
+	var tree = GameAutoload.game_tree_node.get_tree()
+	
+	for player: PLAYER in tree.get_nodes_in_group("player_nodes"):
+		# Establishing PLAYER dictionary within all_player_data dict (intial key as ID/PID of player)
+		var player_id:int = player.stats["ID"]
+		
+		all_player_data[str(player_id)] = {}
+		
+		# Puting Stats && Steam_Stats dictionary's inside PLAYER dictionary
+		# And just inputing any other data nescary
+		var player_stats: Dictionary = player.stats
+		var steam_stats: Dictionary = player.steam_stats
+		var team_key_ref: int = player.team_key_refrence
+		
+		all_player_data[str(player_id)]["STATS"] = player_stats
+		all_player_data[str(player_id)]["STEAM_STATS"] = steam_stats
+		all_player_data[str(player_id)]["TEAM_KEY"] = team_key_ref
+		
+		
+	return all_player_data
+		
 
 func _on_peer_disconected(peer_id: int):
 	client_last_heartbeat.erase(peer_id)
@@ -251,11 +285,14 @@ func cleanup_network():
 	lobby_locked = false
 
 @rpc("authority", "reliable", "call_remote")
-func sync_data_on_join(_lobby_lock: bool, _current_state, _teams):
+func sync_data_on_join(_lobby_lock: bool, _current_state, _teams, all_player_data: Dictionary):
 	MpLogger.print_important("NETWORK: client received on join data from server, _lobby_lock: " + str(_lobby_lock) + ", _current_state: " + str(_current_state) + ", _teams: " + str(_teams))
+	MpLogger.print_important("NETWORK: and recieved all_player_data: " + str(all_player_data))
 	lobby_locked = _lobby_lock
 	GameAutoload.game_tree_node.change_game_state(_current_state)
 	GameAutoload.game_tree_node.teams = _teams
+	player_data_bank = all_player_data
+	
 	PersonalAutoload.network_data_synced.emit()
 	
 	# Start time synchronization after initial data sync

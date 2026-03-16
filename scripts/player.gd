@@ -33,7 +33,7 @@ var emote_wheel_ref: RadialMenu = null
 }
 # STATS: 
 #stat getter gets the values to SET to on round start
-var stats: Dictionary = {
+@export var stats: Dictionary = {
 	"ID" : 0,
 	"TEMP_HEALTH": 0,
 	"HEALTH": 8.0, #changed from health node #eventually when make vampire bullets need make half hearts and round to .5
@@ -55,7 +55,7 @@ var second_hand_stats: Dictionary = {}
 
 var defense: Dictionary = {}
 	
-var steam_stats: Dictionary = {
+@export var steam_stats: Dictionary = {
 	"NAME": "",
 	"PROFILE": null
 }
@@ -152,12 +152,11 @@ func _ready() -> void:
 	
 	# confirms that is a puppet player
 	if stats["ID"] != multiplayer.get_unique_id():
-		# then sends to the actual local owner of the player thats its ready for
-		# the stats to be sent
-		await get_tree().process_frame
-		await get_tree().process_frame  # two frames to be safe
-		puppet_ready_to_sync_confirmation.rpc_id(stats["ID"], multiplayer.get_unique_id())
-		MpLogger.print_important("PLAYER: puppet player of: " + name + ", sent ready to sync")
+		if PersonalAutoload.is_network_data_synced == false:
+			await PersonalAutoload.network_data_synced
+		
+		_sync_puppet_data()
+		
 		
 	elif stats["ID"] == multiplayer.get_unique_id():
 		PersonalAutoload.governed_player = self
@@ -177,18 +176,23 @@ func _ready() -> void:
 		MpLogger.print_info("PLAYER: Sending local steam stats..., steam_stats: " + str(steam_stats))
 		
 		var rpc_sent = false
+		NetworkAutoload.queue_rpc(self, "send_steam_stats_on_join", [stats["ID"], steam_stats])
+		#
+		#if multiplayer.is_server():
+			#PersonalAutoload.network_data_synced.emit()
+			#PersonalAutoload.is_network_data_synced = true
 		
-		while rpc_sent == false:
-			MpLogger.print_info("PLAYER: Sending local steam stats..., steam_stats: " + str(steam_stats))
-			
-			RpcNodeGuard.safe_rpc_all(self, "send_steam_stats_on_join", [stats["ID"], steam_stats], 5)
-			rpc_sent = await RpcNodeGuard.safe_rpc_all_async(self, "send_steam_stats_on_join", [stats["ID"], steam_stats])
-		
-			if rpc_sent:
-				MpLogger.print_info("PLAYER: SUCCSEFULLY sent steam stats! puppet player found!")
-			
-			else:
-				MpLogger.print_info("PLAYER: Steam stats FAILED to send, puppet player not found, retrying")
+		#while rpc_sent == false:
+			#MpLogger.print_info("PLAYER: Sending local steam stats..., steam_stats: " + str(steam_stats))
+			#
+			#RpcNodeGuard.safe_rpc_all_async(self, "send_steam_stats_on_join", [stats["ID"], steam_stats], 5)
+			#rpc_sent = await RpcNodeGuard.safe_rpc_all_async(self, "send_steam_stats_on_join", [stats["ID"], steam_stats])
+		#
+			#if rpc_sent:
+				#MpLogger.print_info("PLAYER: SUCCSEFULLY sent steam stats! puppet player found!")
+			#
+			#else:
+				#MpLogger.print_info("PLAYER: Steam stats FAILED to send, puppet player not found, retrying")
 		
 @rpc("call_remote", "any_peer", "reliable")
 func send_steam_stats_on_join(ID: int, _steam_stats: Dictionary):
@@ -197,38 +201,22 @@ func send_steam_stats_on_join(ID: int, _steam_stats: Dictionary):
 	MpLogger.print_info("PLAYER: received steam data from: " + _steam_stats["NAME"])
 	steam_stats = _steam_stats
 	
+# Called after network data synced on this computers PUPPET players
+func _sync_puppet_data():
+	MpLogger.print_info("PLAYER: Attempting to sync puppet of peer: " + str(stats["ID"]) +"...")
+	var player_data = NetworkAutoload.player_data_bank.get(str(stats["ID"]))
+	if player_data == null:
+		# if peer just joined and their puppet spawned this will flag
+		# need to stop this from being called in that case since they have no data to sync
+		# since they make their data up after joining
+		MpLogger.print_error("PLAYER: Data for puppet of peer: " + str(stats["ID"]) +", not found in player_data_bank")
+		return
 	
+	stats = player_data["STATS"]
+	steam_stats = player_data["STEAM_STATS"]
+	team_key_refrence = player_data["TEAM_KEY"]
 
-@rpc("call_remote", "any_peer", "reliable")		
-func puppet_ready_to_sync_confirmation(sender_pid: int):
-	await get_tree().process_frame
-	await get_tree().process_frame
-	$MultiplayerSynchronizer.set_process_mode(Node.PROCESS_MODE_INHERIT)
-	MpLogger.print_important("PLAYER: local owner recieved sync go ahead from peer: " +str(multiplayer.get_remote_sender_id())+ ", sending player data now...")
-	send_player_data_to_remote_puppet(sender_pid)
-	# This runs on the local owner of the player, it receives this and emits this signal
-	# which connects to _on_remote_puppet_ready_to_sync(PID),
-	
-func send_player_data_to_remote_puppet(PID):
-	if multiplayer.get_unique_id() == stats["ID"] && PID != multiplayer.get_unique_id():
-		MpLogger.print_important("PLAYER: sending local player: " + str(stats["ID"]) + "'s stats, to player: " + str(PID) + "'s puppet")
-		NetworkAutoload.queue_rpc_id(PID, self, "_on_player_join_sync_stats", [stats, game_stats, team_key_refrence, steam_stats])
-	# This runs when ready_to_sync_signal emmits and the PID is of the computer whos
-	# ready to sync your player	
-		
-
-#called when player joined on new players device
-#called from all players already in the game	
-@rpc("call_remote", "any_peer", "reliable")
-func _on_player_join_sync_stats(_player_stats: Dictionary = {}, _game_stats_dict: Dictionary ={}, _team_key: int =-1, _steam_dict: Dictionary= {}):
-	if stats["ID"] == _player_stats["ID"]:
-		stats = _player_stats
-		steam_stats = _steam_dict
-		game_stats = _game_stats_dict
-		team_key_refrence = _team_key
-		MpLogger.print_important("PLAYER: puppet player: " + str(stats["ID"]) +", stats set to: "+ str(_player_stats))
-
-		PersonalAutoload.player_data_synced.emit(_player_stats["ID"])
+	PersonalAutoload.player_data_synced.emit(stats["ID"])
 		
 #network wide cuz steam stats on multiplayeer syncronizer
 func _set_steam_stats():

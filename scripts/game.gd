@@ -243,15 +243,18 @@ func _server_set_spawn_points():
 	var gen_spawn_nodes = get_tree().get_nodes_in_group("spawn_point")
 	var gen_spawn_points: Array[Vector2] = GameAutoload.get_global_positions(gen_spawn_nodes)
 	
+	if gen_spawn_points.is_empty():
+		MPLogger.print_error("GAME: No spawn points found on map!")
+		return
+	
 	var selector_spawn_nodes= get_tree().get_nodes_in_group("selector_spawn_point")
 	var selector_spawn_points : Array[Vector2] = GameAutoload.get_global_positions(selector_spawn_nodes)
 	
 	var shuffled_gen_spawn_points: Array[Vector2] = GameAutoload.shuffle_array(gen_spawn_points)
 	var shuffled_selector_spawn_points: Array[Vector2] = GameAutoload.shuffle_array(selector_spawn_points)
 	
-	var selector_team = upcoming_stadium_selectors_teams.get(0)
-	if selector_team == null:
-		selector_team = -1
+	var selector_team = upcoming_stadium_selectors_teams[0] if !upcoming_stadium_selectors_teams.is_empty() else -1
+	
 	place_players_at_spawn_points.rpc(shuffled_gen_spawn_points, selector_team, shuffled_selector_spawn_points)
 	
 	if selector_team != -1:
