@@ -1,6 +1,7 @@
-[gd_scene load_steps=222 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=223 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
+[ext_resource type="Script" uid="uid://c22g4ynb4cxwp" path="res://scripts/spread_indicator.gd" id="2_auaqj"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="2_onukf"]
 [ext_resource type="Texture2D" uid="uid://drjvvus3wyiy6" path="res://art/gun/idle/Goblin_Pistal_Idle (1).png" id="3_8cgkc"]
 [ext_resource type="Texture2D" uid="uid://bdhfi2fy7sh1c" path="res://art/gun/automatic/Goblin_SMG-Sheet.png" id="3_bhs8a"]
@@ -3121,6 +3122,13 @@ gun_perk_container = NodePath("Gun Perk Container")
 bullet_perk_container = NodePath("Bullet Perk Container")
 anim_ref = NodePath("AnimationPlayer")
 max_weapon_size = 20.0
+
+[node name="Spread Indicator" type="Node2D" parent="." node_paths=PackedStringArray("gun", "gun_module")]
+script = ExtResource("2_auaqj")
+gun = NodePath("..")
+gun_module = NodePath("../Gun Module")
+alpha = 0.4
+arc_thickness = 3.0
 
 [node name="Fire_point" type="Marker2D" parent="."]
 position = Vector2(27, 1)

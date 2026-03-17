@@ -269,7 +269,7 @@ func cleanup_network():
 	PersonalAutoload.players_spawned = 0
 	GameAutoload.dead_players.clear()
 	GameAutoload.alive_players.clear()
-	
+	player_data_bank.clear()
 	# Reset time sync
 	is_time_synced = false
 	time_offset = 0

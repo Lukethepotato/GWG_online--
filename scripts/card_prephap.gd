@@ -261,6 +261,7 @@ func initiate_stadium(selector_team_id: int):
 @rpc("call_local", "reliable","any_peer")		
 func card_selected_network_wide(ID:int, selected_UID: int, card_index: int):
 	if UID != selected_UID:
+		MpLogger.print_error("CARD_PREPHAB (EROR): Card UID and network recieved UID diffrent so return")
 		return
 	
 	MpLogger.print_important("CARD_PREPHAB: Card: " + card_resource.card_name+ ", selected network wide by player: " + GameAutoload.get_player_from_ID(ID).steam_stats["NAME"])
