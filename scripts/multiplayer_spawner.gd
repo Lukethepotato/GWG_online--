@@ -23,10 +23,17 @@ func _on_peer_connected(pid):
 	if not multiplayer.is_server():
 		return
 	# Small defer to let Godot finish registering the peer
-	spawn(pid)
+	call_deferred("_deferred_spawn", pid)
 
-#func _deferred_spawn(pid):
-	#spawn(pid)
+func _deferred_spawn(pid):
+	# Guard: make sure spawner is still valid and in the tree
+	if not is_inside_tree():
+		MpLogger.print_error("SPAWNER (ERROR): Spawner not in tree, skipping spawn for: " + str(pid))
+		return
+	if not multiplayer.has_multiplayer_peer():
+		MpLogger.print_error("SPAWNER (ERROR): No multiplayer peer, skipping spawn for: " + str(pid))
+		return
+	spawn(pid)
 
 func _add_player(pid):
 	var player = player_prefab.instantiate()
