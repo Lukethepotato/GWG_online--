@@ -1,4 +1,4 @@
-[gd_scene load_steps=223 format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene load_steps=224 format=3 uid="uid://b2m2utg3t1uml"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Script" uid="uid://c22g4ynb4cxwp" path="res://scripts/spread_indicator.gd" id="2_auaqj"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://drjvvus3wyiy6" path="res://art/gun/idle/Goblin_Pistal_Idle (1).png" id="3_8cgkc"]
 [ext_resource type="Texture2D" uid="uid://bdhfi2fy7sh1c" path="res://art/gun/automatic/Goblin_SMG-Sheet.png" id="3_bhs8a"]
 [ext_resource type="Texture2D" uid="uid://rsajh422m758" path="res://art/gun/idle/Goblin_SMG_Idle.png" id="3_i4rwe"]
+[ext_resource type="PackedScene" uid="uid://bn4nwjl4ya8ef" path="res://Scenes/prephabs/Ammo_Indicator.tscn" id="3_nfbqx"]
 [ext_resource type="Texture2D" uid="uid://cnoqyotv2iceb" path="res://art/Melee/knife_attack_1t.png" id="3_uval7"]
 [ext_resource type="Texture2D" uid="uid://bcb63rg3u3brq" path="res://art/gun/fire/Goblin_Pistal-Sheet.png" id="4_pilxa"]
 [ext_resource type="Texture2D" uid="uid://cmgig5jbhgxre" path="res://art/gun/fire/Goblin_Bazook.png" id="4_yqcmb"]
@@ -3123,12 +3124,16 @@ bullet_perk_container = NodePath("Bullet Perk Container")
 anim_ref = NodePath("AnimationPlayer")
 max_weapon_size = 20.0
 
-[node name="Spread Indicator" type="Node2D" parent="." node_paths=PackedStringArray("gun", "gun_module")]
+[node name="Spread Indicator" type="Node2D" parent="." node_paths=PackedStringArray("gun", "gun_module", "ammo_indic_parent")]
 script = ExtResource("2_auaqj")
 gun = NodePath("..")
 gun_module = NodePath("../Gun Module")
+ammo_indic_prephab = ExtResource("3_nfbqx")
+ammo_indic_parent = NodePath("Ammo Indicator Parent")
 alpha = 0.4
 arc_thickness = 3.0
+
+[node name="Ammo Indicator Parent" type="Node" parent="Spread Indicator"]
 
 [node name="Fire_point" type="Marker2D" parent="."]
 position = Vector2(27, 1)

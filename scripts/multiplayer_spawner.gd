@@ -21,7 +21,7 @@ func _on_party_ready():
 
 func _on_peer_connected(pid):
 	if not multiplayer.is_server():
-		return
+		return"motion_mode"
 	# Small defer to let Godot finish registering the peer
 	call_deferred("_deferred_spawn", pid)
 
