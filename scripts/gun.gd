@@ -20,6 +20,7 @@ signal cooldown_over
 signal started_reload
 signal reloaded
 signal gun_disabled
+signal gun_fire
 
 @export_group("Refrences")
 @export var module_refrence: GUN_MODULE
@@ -113,6 +114,7 @@ func _fire(fire_module: Node):
 		var fire_pos = $Fire_point.global_position
 		var time_stamp = NetworkAutoload.get_network_time() # passed onto bullet and do roll back their
 		fire_module.initiate_fire()
+		gun_fire.emit()
 		#current_gun.fire.rpc($Animated_gun_sprite, $Fire_point)
 		
 		can_fire = false

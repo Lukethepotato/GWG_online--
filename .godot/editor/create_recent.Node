@@ -1,6 +1,6 @@
+Node2D
 Node
 Sprite2D
-Node2D
 MarginContainer
 RichTextLabel
 VBoxContainer
@@ -12,4 +12,3 @@ ScrollContainer
 HBoxContainer
 TextureRect
 Control
-MultiMeshInstance2D

@@ -30,18 +30,50 @@ var ammo_indicators
 var old_chamber_size = 0
 var old_bullets_loaded = 0
 
+var visible_draw = false
+
+func _ready() -> void:
+	if gun.owner_stats["ID"] != multiplayer.get_unique_id():
+		return
+	
+	$"..".gun_fire.connect(update_ammo_indicators)
+	$"..".reloaded.connect(update_ammo_indicators)
+	GameAutoload.game_state_changed.connect(update_ammo_indicators.unbind(2))
+	GameAutoload.game_state_changed.connect(on_game_state_changed)
+
 func _process(_delta):
 	if gun.owner_stats["ID"] == multiplayer.get_unique_id():
 		var aim_dist = global_position.distance_to(get_global_mouse_position())
 		cone_length = clamp(aim_dist, 40.0, 300.0)
 		queue_redraw()
 		
+		if $"../Animated_gun_sprite".flip_v:
+			ammo_indic_parent.scale.y = 1
+		else:
+			ammo_indic_parent.scale.y = -1
 		# Keep ammo indicator parent centered on the arc midpoint
 		ammo_indic_parent.global_position = global_position + Vector2.RIGHT.rotated(global_rotation) * cone_length
+		
+func on_game_state_changed(new_state , old_state):
+	match new_state:
+		GAME.SYNCED_GAME_STATE.GAME:
+			if $"../Gun Module".one_for_all_stats["GUN_TYPE"] == $"../Gun Module".TYPES_OF_GUNS.MELEE:
+				visible_draw = false
+				for child in $"Ammo Indicator Parent".get_children():
+					child.queue_free()
+			else:
+				visible_draw = true
+				# might wanna change this to an enum so it can switch to a melee version instead of disabling it
 
 func _draw():
+	if !visible_draw:
+		return
+	
 	if gun.owner_stats["ID"] != multiplayer.get_unique_id():
 		return
+	
+	var parent_scale = get_parent().global_scale
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE / parent_scale)	
 		
 	var team_key = gun.owner_ref.team_key_refrence
 	var base_color: Color = GameAutoload.game_tree_node.teams[team_key]["TEAM_COLOR"]
@@ -64,8 +96,12 @@ func _draw():
 	draw_line(right_inner, right_outer, tick_color, tick_thickness)
 
 func update_ammo_indicators():
-	for child in get_children():
+	for child in $"Ammo Indicator Parent".get_children():
 		child.queue_free()
+		
+	if !visible_draw:
+		return
+		# this is all the more reason to use an enum cuz this is stupid
 	
 	var chamber_size: int = gun_module.stats["CHAMBER_SIZE"]
 	var bullets_loaded: int = $"..".bullets_loaded
@@ -74,13 +110,15 @@ func update_ammo_indicators():
 		var ammo_indic: Node2D = ammo_indic_prephab.instantiate()
 		ammo_indic_parent.add_child(ammo_indic)
 		
-		# Alternates the offset sign so indicators spread symmetrically around index 0.
-		# i=0 -> 0, i=1 -> +1, i=2 -> -1, i=3 -> +2, i=4 -> -2, ...
-		var sign = 1 if (i % 2 == 1) else -1
-		var step = (i + 1) / 2  # integer division: 0->0, 1->1, 2->1, 3->2, 4->2
-		var _pos_offset = pos_offset * sign * step
+		## Alternates the offset sign so indicators spread symmetrically around index 0.
+		## i=0 -> 0, i=1 -> +1, i=2 -> -1, i=3 -> +2, i=4 -> -2, ...
+		#var sign = 1 if (i % 2 == 1) else -1
+		#var step = (i + 1) / 2  # integer division: 0->0, 1->1, 2->1, 3->2, 4->2
+		#var _pos_offset = pos_offset * sign * step
+		var _init_offset = init_offset + pos_offset * -(chamber_size - 1) / 2.0
+		var _pos_offset = i * pos_offset
 		
-		ammo_indic.global_position = global_position + init_offset + _pos_offset
+		ammo_indic.position = _init_offset + _pos_offset
 		
 		if i < bullets_loaded:
 			if i >= old_bullets_loaded:
@@ -109,15 +147,15 @@ func gain_ammo(ammo_indic: Node2D):
 	icon.show()
 	
 	var rand_duration = tween_duration + randf_range(-tween_randomness, tween_randomness)
-	var rand_overshoot = Vector2.ONE + Vector2(
-		randf_range(-tween_randomness, tween_randomness),
-		randf_range(-tween_randomness, tween_randomness)
-	)
+	#var rand_overshoot = Vector2.ONE + Vector2(
+		#randf_range(-tween_randomness, tween_randomness),
+		#randf_range(-tween_randomness, tween_randomness)
+	#)
 	
 	var tween = create_tween()
 	tween.set_ease(tween_ease)
 	tween.set_trans(tween_trans)
-	tween.tween_property(icon, "scale", rand_overshoot, rand_duration)
+	tween.tween_property(icon, "scale", Vector2.ONE, rand_duration)
 	
 func release_ammo(ammo_indic: Node2D):
 	var icon: Sprite2D = ammo_indic.get_child(1)
@@ -125,13 +163,13 @@ func release_ammo(ammo_indic: Node2D):
 	icon.show()
 	
 	var rand_duration = tween_duration + randf_range(-tween_randomness, tween_randomness)
-	var rand_target = Vector2(
-		randf_range(-tween_randomness, tween_randomness),
-		randf_range(-tween_randomness, tween_randomness)
-	)
+	#var rand_target = Vector2(
+		#randf_range(-tween_randomness, tween_randomness),
+		#randf_range(-tween_randomness, tween_randomness)
+	#)
 	
 	var tween = create_tween()
 	tween.set_ease(tween_ease)
 	tween.set_trans(tween_trans)
-	tween.tween_property(icon, "scale", rand_target, rand_duration)
+	tween.tween_property(icon, "scale", Vector2.ZERO, rand_duration)
 	tween.tween_callback(icon.hide)
