@@ -43,6 +43,7 @@ const UNSTABLE_CHECK_INTERVAL: float = 0.5  # how often to recheck when waiting
 signal party_initiated
 signal party_started
 signal peer_connected(peer_id: int)
+signal final_data_sync(all_player_data: Dictionary)
 signal time_synced  # New signal for when time sync completes
 
 signal disconection(type: String, peer_id: int)

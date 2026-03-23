@@ -145,6 +145,7 @@ func _ready() -> void:
 	GameAutoload.game_state_changed.connect(on_synced_game_state_change)
 	GameAutoload.rematch_initiated.connect(on_rematch_initiated)
 	GameAutoload.spawn_points_set.connect(on_player_placed_at_spawn)
+	NetworkAutoload.final_data_sync.connect(final_data_sync)
 	
 	change_gun(get_multiplayer_authority(),preload("res://Scenes/prephabs/Gun.tscn"))
 	#return
@@ -176,29 +177,19 @@ func _ready() -> void:
 		MpLogger.print_info("PLAYER: Sending local steam stats..., steam_stats: " + str(steam_stats))
 		
 		var rpc_sent = false
-		NetworkAutoload.queue_rpc(self, "send_steam_stats_on_join", [stats["ID"], steam_stats])
-		#
-		#if multiplayer.is_server():
-			#PersonalAutoload.network_data_synced.emit()
-			#PersonalAutoload.is_network_data_synced = true
-		
-		#while rpc_sent == false:
-			#MpLogger.print_info("PLAYER: Sending local steam stats..., steam_stats: " + str(steam_stats))
-			#
-			#RpcNodeGuard.safe_rpc_all_async(self, "send_steam_stats_on_join", [stats["ID"], steam_stats], 5)
-			#rpc_sent = await RpcNodeGuard.safe_rpc_all_async(self, "send_steam_stats_on_join", [stats["ID"], steam_stats])
-		#
-			#if rpc_sent:
-				#MpLogger.print_info("PLAYER: SUCCSEFULLY sent steam stats! puppet player found!")
-			#
-			#else:
-				#MpLogger.print_info("PLAYER: Steam stats FAILED to send, puppet player not found, retrying")
-		
+		NetworkAutoload.queue_rpc(self, "send_stats_on_join", [stats["ID"], steam_stats, stats, team_key_refrence])
+	
+# Due to their often being problems with players joining after you not seeing their correct team
+# this sends their data to the prexisting peers puppets
 @rpc("call_remote", "any_peer", "reliable")
-func send_steam_stats_on_join(ID: int, _steam_stats: Dictionary):
+func send_stats_on_join(ID: int, _steam_stats: Dictionary, _stats: Dictionary, _team_key: int):
 	if stats["ID"] != ID: 
 		return
-	MpLogger.print_info("PLAYER: received steam data from: " + _steam_stats["NAME"])
+	MpLogger.print_info("PLAYER: received data from: " + _steam_stats["NAME"])
+	MpLogger.print_info("PLAYER: data = steam_stats: " + str(_steam_stats) + ", stats: " + str(_stats) + ", team_key: "+ str(_team_key))
+	
+	team_key_refrence = _team_key
+	stats = _stats
 	steam_stats = _steam_stats
 	
 # Called after network data synced on this computers PUPPET players
@@ -217,6 +208,20 @@ func _sync_puppet_data():
 	team_key_refrence = player_data["TEAM_KEY"]
 
 	PersonalAutoload.player_data_synced.emit(stats["ID"])
+	
+# for when right before game starts, sever sends all players data to make sure their all sync to one another
+func final_data_sync(all_player_data: Dictionary):
+	var PID: int = stats["ID"]
+	var player_data: Dictionary = all_player_data.get(str(PID))
+	
+	if player_data == null:
+		MpLogger.print_error("PLAYER (ERROR): Final data sync failed to find peer: " + str(PID)+ "'s data, in all_player_data")
+		return
+	
+	steam_stats = player_data["STEAM_STATS"]
+	stats = player_data["STATS"]
+	team_key_refrence = player_data["TEAM_KEY"]
+	
 		
 #network wide cuz steam stats on multiplayeer syncronizer
 func _set_steam_stats():

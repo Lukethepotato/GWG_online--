@@ -32,8 +32,14 @@ func update_UI():
 		for ID in player_ids:
 			var pannel: Panel
 			var player: PLAYER = GameAutoload.get_player_from_ID(ID)
+			var steam_stats = player.get("steam_stats")
+			if steam_stats == null:
+				MpLogger.print_error("LOBBY_TEAM_DISPLAY (ERROR): player: "+ str(ID) + ", failed to get steam_stats")
+				player_index += 1
+				continue
+				
 			var player_name: String = player.steam_stats["NAME"]
-			if player_index == 0:
+			if last_pannel == null:
 				pannel = player_template
 			else:
 				pannel = last_pannel.duplicate()

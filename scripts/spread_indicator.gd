@@ -24,7 +24,8 @@ extends Node2D
 @export var tween_duration: float = 0.2
 @export var tween_randomness: float = 0.05
 @export var tween_ease: Tween.EaseType = Tween.EASE_OUT
-@export var tween_trans: Tween.TransitionType = Tween.TRANS_BACK
+@export var gain_tween_trans: Tween.TransitionType = Tween.TRANS_ELASTIC
+@export var release_tween_trans: Tween.TransitionType = Tween.TRANS_BACK
 
 var ammo_indicators
 var old_chamber_size = 0
@@ -97,6 +98,10 @@ func _draw():
 
 func update_ammo_indicators():
 	for child in $"Ammo Indicator Parent".get_children():
+		# Kill any in-flight tween before freeing
+		var icon: Sprite2D = child.get_child(1)
+		if icon.has_meta("tween"):
+			icon.get_meta("tween").kill()
 		child.queue_free()
 		
 	if !visible_draw:
@@ -109,6 +114,8 @@ func update_ammo_indicators():
 	for i in range(0, chamber_size):
 		var ammo_indic: Node2D = ammo_indic_prephab.instantiate()
 		ammo_indic_parent.add_child(ammo_indic)
+		
+		
 		
 		## Alternates the offset sign so indicators spread symmetrically around index 0.
 		## i=0 -> 0, i=1 -> +1, i=2 -> -1, i=3 -> +2, i=4 -> -2, ...
@@ -130,6 +137,8 @@ func update_ammo_indicators():
 				release_ammo(ammo_indic)
 			else:
 				ammo_empty_idle(ammo_indic)
+				
+	old_bullets_loaded = bullets_loaded
 
 func ammo_full_idle(ammo_indic: Node2D):
 	var icon: Sprite2D = ammo_indic.get_child(1)
@@ -146,7 +155,7 @@ func gain_ammo(ammo_indic: Node2D):
 	icon.scale = Vector2.ZERO
 	icon.show()
 	
-	var rand_duration = tween_duration + randf_range(-tween_randomness, tween_randomness)
+	var rand_duration = tween_duration + (randf_range(-tween_randomness, tween_randomness) / 2)
 	#var rand_overshoot = Vector2.ONE + Vector2(
 		#randf_range(-tween_randomness, tween_randomness),
 		#randf_range(-tween_randomness, tween_randomness)
@@ -154,7 +163,7 @@ func gain_ammo(ammo_indic: Node2D):
 	
 	var tween = create_tween()
 	tween.set_ease(tween_ease)
-	tween.set_trans(tween_trans)
+	tween.set_trans(Tween.TRANS_BOUNCE)
 	tween.tween_property(icon, "scale", Vector2.ONE, rand_duration)
 	
 func release_ammo(ammo_indic: Node2D):
@@ -170,6 +179,6 @@ func release_ammo(ammo_indic: Node2D):
 	
 	var tween = create_tween()
 	tween.set_ease(tween_ease)
-	tween.set_trans(tween_trans)
+	tween.set_trans(release_tween_trans)
 	tween.tween_property(icon, "scale", Vector2.ZERO, rand_duration)
 	tween.tween_callback(icon.hide)
