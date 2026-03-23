@@ -210,7 +210,8 @@ func _sync_puppet_data():
 	PersonalAutoload.player_data_synced.emit(stats["ID"])
 	
 # for when right before game starts, sever sends all players data to make sure their all sync to one another
-func final_data_sync(all_player_data: Dictionary):
+# team stats not neccary here, (maybe usfull for mid game joiners)
+func final_data_sync(all_player_data: Dictionary, team_stats: Dictionary):
 	var PID: int = stats["ID"]
 	var player_data: Dictionary = all_player_data.get(str(PID))
 	

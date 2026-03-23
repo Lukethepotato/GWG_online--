@@ -139,12 +139,13 @@ func _on_start_game_pressed():
 		
 	if players_readied_up >= get_tree().get_nodes_in_group("player_nodes").size() && game_started == false:
 		server_started_game.rpc(GameAutoload.get_random_map_index())
-		send_final_player_data.rpc(NetworkAutoload.server_get_all_player_data())
+		send_final_player_data.rpc(NetworkAutoload.server_get_all_player_data(), GameAutoload.game_tree_node.team_stats)
 		game_started = true
 
 @rpc("authority", "call_local", "reliable")
-func send_final_player_data(all_player_data: Dictionary):
-	NetworkAutoload.final_data_sync.emit(all_player_data)
+func send_final_player_data(all_player_data: Dictionary, team_stats: Dictionary):
+	NetworkAutoload.final_data_sync.emit(all_player_data, team_stats)
+	GameAutoload.game_tree_node.team_stats = team_stats
 	
 @rpc("authority","call_local")
 func server_started_game(random_map_index: int):

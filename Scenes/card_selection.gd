@@ -209,6 +209,8 @@ func get_player_net_name(ID: int) -> String:
 	return net_name
 	
 func on_player_selected_card(ID: int, card_index: int):
+	await get_tree().process_frame
+	
 	var card_chosen: Card = GameAutoload.all_cards[card_index]
 	var card_name: String = card_chosen.card_name
 	
@@ -235,7 +237,7 @@ func on_player_selected_card(ID: int, card_index: int):
 	
 	# the amount of players that need to select a card
 	var players_to_complete: int = get_tree().get_nodes_in_group("player_nodes").size() - wining_team_size
-	if players_complete == players_to_complete:
+	if players_complete == players_to_complete || cards_container.get_child_count() <= 0:
 		if multiplayer.is_server():
 			exit_selection.rpc(NetworkAutoload.get_network_time())
 		
