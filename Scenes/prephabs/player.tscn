@@ -1,4 +1,4 @@
-[gd_scene load_steps=170 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene load_steps=171 format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -687,6 +687,14 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0fe5s")
+}],
+"loop": true,
+"name": &"ninja_roll",
 "speed": 5.0
 }, {
 "frames": [{
@@ -1713,6 +1721,47 @@ tracks/2/keys = {
 "values": [0.5]
 }
 
+[sub_resource type="Animation" id="Animation_jua7m"]
+resource_name = "ninja_roll"
+length = 0.06
+step = 0.0666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [&"ninja_roll"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0515516),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:active_roll_state")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0573843),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ufgu4"]
 _data = {
 &"RESET": SubResource("Animation_hxkcl"),
@@ -1721,6 +1770,7 @@ _data = {
 &"homer_shake": SubResource("Animation_7tcx3"),
 &"hump": SubResource("Animation_7no2y"),
 &"idle": SubResource("Animation_cdmlv"),
+&"ninja_roll": SubResource("Animation_jua7m"),
 &"roll_back": SubResource("Animation_0k41p"),
 &"roll_forward": SubResource("Animation_2r5jx"),
 &"roll_left": SubResource("Animation_n0ljf"),
@@ -1756,9 +1806,9 @@ passive_perk_container = NodePath("Passive Perk Container")
 health_node = NodePath("Health")
 dead_player_ghost = ExtResource("2_scv7n")
 emote_wheel = ExtResource("3_ucgnq")
-roll_speed = 550.0
+roll_speed = 800.0
 ROLL_ACCELERATION_TIME = 0.0
-ROLL_DECELERATION_TIME = 0.5
+ROLL_DECELERATION_TIME = 0.4
 acceleration = 10000.0
 friction = 10000.0
 original_wall_min_slide_angle = 5.0
@@ -1766,6 +1816,17 @@ emote_wheel_offset = Vector2(0, -17)
 can_emote_states = Array[int]([0, 4])
 physics_settings = {
 "WEIGHT": 1.0
+}
+stats = {
+"DEAD": false,
+"HEALTH": 8.0,
+"ID": 0,
+"LIVES": 1,
+"ROLL_ANIM_SPD": 1.0,
+"ROLL_COOLDOWN": 0.5,
+"ROLL_SPEED_MULT": 1,
+"SPEED": 300,
+"TEMP_HEALTH": 0
 }
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
@@ -1935,6 +1996,7 @@ perk_container = NodePath("../Passive Perk Container")
 base_stats = {
 "MAX_HEALTH": 8,
 "MAX_LIVES": 1,
+"ROLL_ANIM_SPD": 1.3,
 "ROLL_COOLDOWN": 0.5,
 "ROLL_SPEED_MULT": 1.0,
 "SPEED": 300.0,
@@ -1969,6 +2031,7 @@ base_OFA_stats = {
 min_overides = {
 "DAMAGE": 1,
 "MAX_HEALTH": 1,
+"ROLL_ANIM_SPD": 0.1,
 "ROLL_SPEED_MULT": 0.005,
 "SIZE": 0.5,
 "SPEED": 1.0,

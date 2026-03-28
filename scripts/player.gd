@@ -97,7 +97,7 @@ var roll_z_index = 5
 
 # roll_stuff:
 enum ROLL_STATE {NOT_IN_ROLL, SAFE_ROLL, UNSAFE_ROLL}
-var active_roll_state: ROLL_STATE = ROLL_STATE.NOT_IN_ROLL
+@export var active_roll_state: ROLL_STATE = ROLL_STATE.NOT_IN_ROLL # needs to be export for anim man
 var current_roll_speed: float = 0.0
 var roll_tween: Tween
 var can_roll = true
@@ -413,7 +413,7 @@ func start_roll(ID: int):
 		
 	
 	if roll_anim:
-		$AnimationPlayer.play(roll_anim)
+		$AnimationPlayer.play(roll_anim, -1, stats["ROLL_ANIM_SPD"])
 		current_animation = roll_anim
 		
 		# Get animation length for timing

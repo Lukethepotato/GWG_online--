@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d306vf3itmnhs" path="res://Scenes/perks/passive/passive_perk_class.gd" id="1_rsf71"]
 
-[node name="PASSIVE_BetterRoll" type="Node2D"]
+[node name="PASSIVE_NinjaRoll" type="Node2D"]
 script = ExtResource("1_rsf71")
 round_start_stat_mod = {
 "LIVES": 0,

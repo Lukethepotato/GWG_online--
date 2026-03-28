@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://cba8enscbxhaw"]
+[gd_scene load_steps=32 format=3 uid="uid://cba8enscbxhaw"]
 
 [ext_resource type="Script" uid="uid://bnimlv6r26ur6" path="res://audio_parent.gd" id="1_nufvj"]
 [ext_resource type="PackedScene" uid="uid://vkrvu71tgl1a" path="res://Scenes/audio_manager.tscn" id="2_4yhf0"]
@@ -28,6 +28,7 @@
 [ext_resource type="Resource" uid="uid://xxpqux6vhkt7" path="res://Resources/sound_effects/Sword_Swing.tres" id="20_1181v"]
 [ext_resource type="AudioStream" uid="uid://b5kh6u3eknivq" path="res://Sound/music/GWG chuddin it on tha dance floor.mp3" id="22_xcr54"]
 [ext_resource type="AudioStream" uid="uid://c5vusxwyr06b6" path="res://Sound/music/GWG welcome to the stump bump.mp3" id="24_1181v"]
+[ext_resource type="Script" uid="uid://ct3shlgyq7ehm" path="res://scripts/anouncer_man.gd" id="29_bv1l3"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_15dwl"]
 fade_time = 0.0
@@ -115,3 +116,10 @@ script = ExtResource("8_mh16a")
 
 [node name="runtime audio man" type="Node2D" parent="."]
 script = ExtResource("15_mu5r2")
+
+[node name="Anouncer Man" type="AudioStreamPlayer2D" parent="." node_paths=PackedStringArray("cooldown_timer")]
+bus = &"Anouncers"
+script = ExtResource("29_bv1l3")
+cooldown_timer = NodePath("Cooldown Timer")
+
+[node name="Cooldown Timer" type="Timer" parent="Anouncer Man"]

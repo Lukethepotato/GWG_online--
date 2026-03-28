@@ -1,0 +1,54 @@
+[gd_scene load_steps=2 format=3 uid="uid://b2cdlkcwsn06m"]
+
+[ext_resource type="Script" uid="uid://d306vf3itmnhs" path="res://Scenes/perks/passive/passive_perk_class.gd" id="1_5w1je"]
+
+[node name="PASSIVE_NinjaRoll" type="Node2D"]
+script = ExtResource("1_5w1je")
+round_start_stat_mod = {
+"LIVES": 0,
+"MAX_HEALTH": 0,
+"ROLL_ANIM_SPD": 0.0,
+"ROLL_COOLDOWN": 0.0,
+"ROLL_SPEED_MULT": 0.4,
+"SPEED": 0.0,
+"VIEW_RANGE": 0.0
+}
+sencond_hand_stat_mod = {
+"ELECTRICITY": null,
+"EXPLOSION": {
+"DAMAGE": 0,
+"DELAY": 0.0,
+"DUPLICATIONS": 0,
+"PUSH_BACK": 0.0,
+"SIZE": 0.0
+},
+"FIRE": null,
+"HEALING": {
+"MULT": 0
+},
+"WATER": null
+}
+OFA_stat_mod = {
+"ANIMATION_SETS": {
+"BASIC": {
+"USE?": false
+},
+"ROLL": {
+"DOWN": "ninja_roll",
+"FIRE": null,
+"LEFT": "ninja_roll",
+"L_DOWN": "ninja_roll",
+"L_UP": "ninja_roll",
+"RIGHT": "ninja_roll",
+"R_DOWN": "ninja_roll",
+"R_UP": "ninja_roll",
+"UP": "ninja_roll",
+"USE?": true
+},
+"USE?": true
+},
+"USE?": true
+}
+perk_name = "PASSIVE_NinjaRoll"
+OFA_type = "ROLL"
+stackable = false
