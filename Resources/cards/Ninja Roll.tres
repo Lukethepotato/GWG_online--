@@ -27,7 +27,7 @@ stat_mods = Array[Dictionary]([{
 "Speed": "",
 "Spread": ""
 }])
-general_desc = "this is a card preset "
+general_desc = "Turn your roll into a super quick ninja roll"
 bullet_perks = Array[PackedScene]([])
 gun_perks = Array[PackedScene]([])
 passive_perks = Array[PackedScene]([ExtResource("2_jrbji")])

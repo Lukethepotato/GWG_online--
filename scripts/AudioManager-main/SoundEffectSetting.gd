@@ -3,7 +3,9 @@ extends Resource
 
 enum SOUND_EFFECT_TYPE {
 	
-	FIRE, AUTOMATIC, CHARGE, RELEASE, RELOAD,
+	PISTOL_FIRE, SHOTGUN_FIRE, SNIPER_FIRE, SMG_FIRE, RPG_FIRE,
+	
+	AUTOMATIC, CHARGE, RELEASE, RELOAD,
 	
 	BULLET_DAMAGE_BOOST, BULLET_DAMAGE_BOUNCE, BULLET_BOUNCE,
 	
@@ -35,7 +37,7 @@ enum AUDIO_BUS {
 	
 }
 
-@export_range(0, 10) var limit: int = 5
+@export_range(0, 30) var limit: int = 5
 @export var type: SOUND_EFFECT_TYPE
 @export var sound_effect: AudioStream
 

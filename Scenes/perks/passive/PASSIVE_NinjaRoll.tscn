@@ -9,7 +9,8 @@ round_start_stat_mod = {
 "MAX_HEALTH": 0,
 "ROLL_ANIM_SPD": 0.0,
 "ROLL_COOLDOWN": 0.0,
-"ROLL_SPEED_MULT": 0.4,
+"ROLL_DECEL_MULT": 10.0,
+"ROLL_SPEED_MULT": 0.2,
 "SPEED": 0.0,
 "VIEW_RANGE": 0.0
 }

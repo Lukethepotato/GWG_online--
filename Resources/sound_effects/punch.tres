@@ -21,7 +21,7 @@ stream_5/stream = ExtResource("7_mpuhc")
 [resource]
 script = ExtResource("1_aqj07")
 limit = 10
-type = 23
+type = 27
 sound_effect = SubResource("AudioStreamRandomizer_a3js2")
 audio_bus = 6
 volume = 1.0

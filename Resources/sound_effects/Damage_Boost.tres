@@ -17,9 +17,9 @@ stream_2/stream = ExtResource("4_parea")
 [resource]
 script = ExtResource("1_3xlc3")
 limit = 10
-type = 5
+type = 10
 sound_effect = SubResource("AudioStreamRandomizer_3xlc3")
-audio_bus = 6
+audio_bus = 5
 volume = 1.0
 pitch_scale = 1.0
 pitch_randomness = 0.05

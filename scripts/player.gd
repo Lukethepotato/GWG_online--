@@ -305,7 +305,8 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	if stats["ID"] != multiplayer.get_unique_id():
 		return
-		
+	
+	sync_update_anim.rpc($AnimationPlayer.current_animation)
 	update_animation_parameters()
 	_detect_inputs()
 	_update_game_state()
@@ -383,7 +384,7 @@ func _on_shot(victim_ID: int, bullet_stats, bullet_pos):
 	
 @rpc("any_peer","call_local")
 func start_roll(ID: int):
-	if stats["ID"] != ID || can_roll == false || gun_refrence.get_node("Gun Module/MELEE").in_loop:
+	if stats["ID"] != ID || can_roll == false || gun_refrence.get_node("Gun Module/MELEE").in_attack:
 		return
 		
 	if !input_vector:
@@ -419,17 +420,18 @@ func start_roll(ID: int):
 		# Get animation length for timing
 		var anim_length = $AnimationPlayer.get_animation(roll_anim).length
 		
+		var decel_time = ROLL_DECELERATION_TIME * stats["ROLL_DECEL_MULT"]
 		# Tween speed up
 		roll_tween.tween_property(self, "current_roll_speed", target_speed, ROLL_ACCELERATION_TIME)
 		
 		# Hold at max speed
-		var hold_time = max(0, anim_length - ROLL_ACCELERATION_TIME - ROLL_DECELERATION_TIME)
+		var hold_time = max(0, anim_length - ROLL_ACCELERATION_TIME - decel_time)
 		if hold_time > 0:
 			roll_tween.tween_interval(hold_time)
 		
 		
 		# Tween speed down
-		roll_tween.tween_property(self, "current_roll_speed", 0.0, ROLL_DECELERATION_TIME)
+		roll_tween.tween_property(self, "current_roll_speed", 0.0, decel_time)
 	else:
 		return
 	
@@ -641,6 +643,10 @@ func update_animation_parameters():
 		AnimationState.IDLE:
 			# might need to change this to somthing more configurable
 			$AnimationPlayer.play("idle")
+			
+@rpc("any_peer","call_remote","unreliable")
+func sync_update_anim(anim_name: String):
+	$AnimationPlayer.play(anim_name)
 
 func change_anim_state(new_state: AnimationState):
 	var old_state: AnimationState = current_state

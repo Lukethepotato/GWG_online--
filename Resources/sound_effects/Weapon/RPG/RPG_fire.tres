@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=6 format=3 uid="uid://rkcicpknaygc"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_nj0l4"]
+[ext_resource type="AudioStream" uid="uid://cmgeqwq1n3i4t" path="res://Sound/sound_effects/Gun/RPG/1_fire.mp3" id="2_t0w3s"]
+[ext_resource type="AudioStream" uid="uid://cpo2sa3unhd3j" path="res://Sound/sound_effects/Gun/RPG/2_Fire.mp3" id="3_obl1h"]
+[ext_resource type="AudioStream" uid="uid://cij0jfrq61nrq" path="res://Sound/sound_effects/Gun/RPG/3_Fire.mp3" id="4_jy0pm"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nj0l4"]
+playback_mode = 1
+streams_count = 3
+stream_0/stream = ExtResource("2_t0w3s")
+stream_1/stream = ExtResource("3_obl1h")
+stream_2/stream = ExtResource("4_jy0pm")
+
+[resource]
+script = ExtResource("1_nj0l4")
+limit = 5
+type = 4
+sound_effect = SubResource("AudioStreamRandomizer_nj0l4")
+audio_bus = 6
+volume = 0.75
+pitch_scale = 1.0
+pitch_randomness = 0.1
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

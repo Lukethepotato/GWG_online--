@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://dllgewkwawf8n"]
+[gd_scene load_steps=3 format=3 uid="uid://dllgewkwawf8n"]
 
 [ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_rneq4"]
+[ext_resource type="Resource" uid="uid://cgiyj5xgmvpbs" path="res://Resources/sound_effects/Weapon/Shotgun/shotgun_fire.tres" id="2_r1x5h"]
 
 [node name="GUN_ShotgunStyle" type="Node2D"]
 script = ExtResource("1_rneq4")
@@ -17,12 +18,8 @@ OFA_stat_mod = {
 "GUN_NAME": "Shotgun",
 "GUN_TYPE": 0,
 "SFX_SET": {
-"AUTOMATIC": 1,
-"CHARGE": 2,
-"FIRE": 0,
-"RELEASE": 3,
-"RELOAD": 4,
-"USE?": false
+"FIRE": ExtResource("2_r1x5h"),
+"USE?": true
 },
 "USE?": true
 }

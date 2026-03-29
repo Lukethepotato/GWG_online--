@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=6 format=3 uid="uid://b3dlqcp3845ve"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_b8aom"]
+[ext_resource type="AudioStream" uid="uid://cendtr73ptnng" path="res://Sound/sound_effects/melee/knife/Unedited_Swing_1.mp3" id="2_v33yp"]
+[ext_resource type="AudioStream" uid="uid://bxhdielsef0iw" path="res://Sound/sound_effects/melee/knife/Unedited_Swing_2.mp3" id="3_snchn"]
+[ext_resource type="AudioStream" uid="uid://coec5y70bxtjo" path="res://Sound/sound_effects/melee/knife/knife_swing.mp3" id="4_mymee"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a3js2"]
+playback_mode = 1
+streams_count = 3
+stream_0/stream = ExtResource("2_v33yp")
+stream_1/stream = ExtResource("3_snchn")
+stream_2/stream = ExtResource("4_mymee")
+
+[resource]
+script = ExtResource("1_b8aom")
+limit = 10
+type = 25
+sound_effect = SubResource("AudioStreamRandomizer_a3js2")
+audio_bus = 6
+volume = 1.0
+pitch_scale = 1.0
+pitch_randomness = 0.1
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

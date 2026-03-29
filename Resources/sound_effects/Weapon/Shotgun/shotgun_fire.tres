@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=6 format=3 uid="uid://cgiyj5xgmvpbs"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_myw50"]
+[ext_resource type="AudioStream" uid="uid://dsudw2d0jgcgy" path="res://Sound/sound_effects/Gun/Shotgun/1_fire.mp3" id="2_tgmkl"]
+[ext_resource type="AudioStream" uid="uid://ddc23ec2lrw51" path="res://Sound/sound_effects/Gun/Shotgun/2_fire.mp3" id="3_bixid"]
+[ext_resource type="AudioStream" uid="uid://b0noftpg3sm77" path="res://Sound/sound_effects/Gun/Shotgun/3_fire.mp3" id="4_vv30a"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8vowm"]
+random_volume_offset_db = 0.2
+streams_count = 3
+stream_0/stream = ExtResource("2_tgmkl")
+stream_1/stream = ExtResource("3_bixid")
+stream_2/stream = ExtResource("4_vv30a")
+
+[resource]
+script = ExtResource("1_myw50")
+limit = 10
+type = 1
+sound_effect = SubResource("AudioStreamRandomizer_8vowm")
+audio_bus = 6
+volume = 0.75
+pitch_scale = 1.0
+pitch_randomness = 0.15
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

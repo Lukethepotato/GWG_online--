@@ -39,7 +39,7 @@ var base_ofa_mod: Dictionary
 	
 	"SFX_SET": {
 		"USE?": false,  # if false everything in the dict will be ignore
-		"FIRE": SoundEffect.SOUND_EFFECT_TYPE.FIRE,
+		"FIRE": SoundEffect.SOUND_EFFECT_TYPE.PISTOL_FIRE,
 		"RELOAD": SoundEffect.SOUND_EFFECT_TYPE.RELOAD,
 		"CHARGE": SoundEffect.SOUND_EFFECT_TYPE.CHARGE,
 		"RELEASE": SoundEffect.SOUND_EFFECT_TYPE.RELEASE,

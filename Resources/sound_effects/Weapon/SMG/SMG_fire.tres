@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=8 format=3 uid="uid://oldgl5dxyxxd"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_g8d4g"]
+[ext_resource type="AudioStream" uid="uid://ckhkyexa7wa12" path="res://Sound/sound_effects/Gun/SMG/1_Fire.mp3" id="2_i1ubr"]
+[ext_resource type="AudioStream" uid="uid://bsghkjdthwfhj" path="res://Sound/sound_effects/Gun/SMG/2_Fire.mp3" id="3_lm1qr"]
+[ext_resource type="AudioStream" uid="uid://c7tryxqosc0hw" path="res://Sound/sound_effects/Gun/SMG/3_Fire.mp3" id="4_uducv"]
+[ext_resource type="AudioStream" uid="uid://dceyns5ax7mp7" path="res://Sound/sound_effects/Gun/SMG/4_Fire.mp3" id="5_ajdkm"]
+[ext_resource type="AudioStream" uid="uid://cvw3yr0yfx3t1" path="res://Sound/sound_effects/Gun/SMG/5_Fire.mp3" id="6_40ewu"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_g8d4g"]
+playback_mode = 1
+streams_count = 5
+stream_0/stream = ExtResource("2_i1ubr")
+stream_1/stream = ExtResource("3_lm1qr")
+stream_2/stream = ExtResource("4_uducv")
+stream_3/stream = ExtResource("5_ajdkm")
+stream_4/stream = ExtResource("6_40ewu")
+
+[resource]
+script = ExtResource("1_g8d4g")
+limit = 15
+type = 3
+sound_effect = SubResource("AudioStreamRandomizer_g8d4g")
+audio_bus = 6
+volume = 0.75
+pitch_scale = 1.1
+pitch_randomness = 0.3
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

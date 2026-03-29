@@ -6,10 +6,10 @@
 [resource]
 script = ExtResource("1_cj878")
 limit = 1
-type = 18
+type = 22
 sound_effect = ExtResource("2_ow4bg")
 audio_bus = 3
 volume = 1.0
 pitch_scale = 1.0
-pitch_randomness = 0.0
+pitch_randomness = 0.1
 metadata/_custom_type_script = "uid://2jv0wppn8ci3"

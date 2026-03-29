@@ -35,7 +35,7 @@ enum TYPES_OF_GUNS {SINGLE_SHOT, MELEE, LAZER}
 	"GUN_NAME": "PISTOL", # curently just used for animation libary
 	
 	"SFX_SET": {
-		"FIRE": SoundEffect.SOUND_EFFECT_TYPE.FIRE,
+		"FIRE": SoundEffect.SOUND_EFFECT_TYPE.PISTOL_FIRE,
 		"RELOAD": SoundEffect.SOUND_EFFECT_TYPE.RELOAD,
 		"CHARGE": SoundEffect.SOUND_EFFECT_TYPE.CHARGE,
 		"RELEASE": SoundEffect.SOUND_EFFECT_TYPE.RELEASE,

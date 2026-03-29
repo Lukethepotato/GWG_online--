@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://ctogsfkemnjhn" path="res://Resources/melee_attacks/knife/Knife_Attack_0.tres" id="2_f42vm"]
 [ext_resource type="Resource" uid="uid://def8xak2a0vqx" path="res://Resources/melee_attacks/knife/Knife_Attack_1.tres" id="3_w80br"]
 [ext_resource type="Resource" uid="uid://djxf7rr16t48m" path="res://Resources/melee_attacks/knife/Knife_Attack_2.tres" id="4_vx50x"]
-[ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/COOL_1 fire.tres" id="5_nqcwm"]
+[ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/Weapon/Pistol/pistol_fire.tres" id="5_nqcwm"]
 
 [node name="gun perk preset" type="Node2D"]
 script = ExtResource("1_tnxef")

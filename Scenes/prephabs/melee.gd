@@ -27,6 +27,7 @@ class_name FIRE_MODULE_MELEE
 signal hitboxs_enabled(hitbox_dam: int, hitbox_UID: int)
 
 var in_loop = false
+var in_attack = false
 var current_attack_stats: Dictionary = {}
 var next_attack_pressed = false # if pressed at right time to continue combo
 
@@ -77,7 +78,7 @@ func attack():
 		
 		remote_attack_set_up.rpc(combined_stats, anim_name, time_stamp)
 		
-		
+		in_attack = true
 		play_anim(anim_name, combined_stats)
 		set_up_timers()
 		disable_all_hitboxs()
@@ -86,6 +87,7 @@ func attack():
 		
 		
 		await anim_ref.animation_finished
+		in_attack = false
 		# might have problem here cuz current attack is not null here
 		if next_attack_pressed == false && combo_timer.is_stopped() == false:
 			await combo_timer.timeout # this emmited early when input for combo
@@ -254,6 +256,7 @@ func exit_loop():
 	cooldown_timer.stop()
 	combo_timer.stop()
 	in_loop = false
+	in_attack = false
 	
 # ==== MELEE ON MELEE STRATEGY MAXING ====
 

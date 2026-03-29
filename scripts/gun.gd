@@ -46,7 +46,7 @@ func _process(delta: float) -> void:
 	if !is_multiplayer_authority():
 		return
 	_handling_inputs()
-	_gun_handling()
+	_initiate_gun_handling()
 	
 	
 func on_stats_reset():
@@ -54,7 +54,7 @@ func on_stats_reset():
 	
 func set_fire_point_pos():
 	$Fire_point.position = module_refrence.one_for_all_stats["FIRE_POINT_POS"]
-	
+
 	
 func _handling_inputs():
 	if !owner_ref.input_enabled:
@@ -97,15 +97,21 @@ func _handling_inputs():
 			reload()
 		
 
-func _gun_handling():
+func _initiate_gun_handling():
 	var mouse_pos = get_global_mouse_position()
+	global_gun_handling.rpc(mouse_pos)
+	
+@rpc("call_local","unreliable","any_peer")	
+func global_gun_handling(mouse_pos):
 	look_at(mouse_pos)
 	
 	if mouse_pos.x < global_position.x:
 		$Animated_gun_sprite.flip_v = true
 	else:
 		$Animated_gun_sprite.flip_v =false
-
+		
+	
+@rpc("call_local","unreliable","any_peer")	
 func _fire(fire_module: Node):
 	
 	if can_fire && bullets_loaded > 0:
