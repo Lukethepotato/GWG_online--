@@ -12,7 +12,7 @@ script = ExtResource("2_k5br7")
 card_name = "Sniper Style"
 card_art = ExtResource("1_tvltn")
 card_type = "PASSIVE"
-internal_rarity = 1.0
+internal_rarity = 0.9
 card_amps = {
 "FREE": false,
 "GRAIL": {
