@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://cftkw3s0kaxsc"]
+[gd_scene load_steps=22 format=3 uid="uid://cftkw3s0kaxsc"]
 
 [ext_resource type="Script" uid="uid://damgpbf83d685" path="res://scripts/Object Scripts/Generic_Object.gd" id="1_hbx6t"]
 [ext_resource type="Texture2D" uid="uid://d3e0uc2nrn26m" path="res://art/RouletteWheel_Idle.png" id="2_0ll3k"]
@@ -7,6 +7,7 @@
 [ext_resource type="Material" uid="uid://c7ibvvmba14n6" path="res://materials/pixel_outline_shader.tres" id="4_0ll3k"]
 [ext_resource type="Script" uid="uid://mmleuftguf6a" path="res://bounce_control.gd" id="4_btejf"]
 [ext_resource type="Script" uid="uid://caste4yye5fn2" path="res://Scenes/prephabs/fall_control.gd" id="5_hvud8"]
+[ext_resource type="Texture2D" uid="uid://cy44c0lt5a0l8" path="res://art/props/barrel.png" id="6_btejf"]
 [ext_resource type="Script" uid="uid://dcsbtxga0pro8" path="res://scripts/damage_coll_detection.gd" id="6_ci4iv"]
 [ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="7_l667s"]
 [ext_resource type="PackedScene" uid="uid://bgdplb7ghmly8" path="res://Scenes/prephabs/health_change_pop_up.tscn" id="8_ocmyj"]
@@ -55,7 +56,7 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_0ll3k")
+"texture": ExtResource("6_btejf")
 }],
 "loop": true,
 "name": &"idle",
@@ -123,14 +124,14 @@ _data = {
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5i4wc"]
-radius = 12.9901
-height = 40.017
+radius = 8.9996
+height = 25.9801
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5i4wc"]
-radius = 21.4876
+radius = 14.899
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0ll3k"]
-height = 38.0
+height = 28.0
 
 [node name="BASE_PROP" type="CharacterBody2D" node_paths=PackedStringArray("sprite_ref", "anim_ref", "bounce_ref", "health_node")]
 z_index = 1
@@ -177,7 +178,7 @@ y_sort_enabled = true
 material = ExtResource("4_0ll3k")
 sprite_frames = SubResource("SpriteFrames_hbx6t")
 animation = &"idle"
-offset = Vector2(0, -30.345)
+offset = Vector2(0, -17.12)
 
 [node name="BOUNCE_CONTROLL" type="Node2D" parent="." node_paths=PackedStringArray("parent", "area_2d")]
 position = Vector2(0, -27)
@@ -220,7 +221,7 @@ libraries = {
 }
 
 [node name="DETECT_ground coll" type="Area2D" parent="."]
-position = Vector2(0, -58)
+position = Vector2(1, -57)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DETECT_ground coll"]
 position = Vector2(-1, 49)
@@ -233,11 +234,11 @@ position = Vector2(0, -29)
 scale = Vector2(1.21, 1.21)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body Coll"]
-position = Vector2(0, 4.95868)
+position = Vector2(0, 9.91735)
 shape = SubResource("CircleShape2D_5i4wc")
 
 [node name="RIGID_BodyColl" type="CollisionShape2D" parent="."]
 z_index = 1
-position = Vector2(0, -25)
+position = Vector2(0, -15)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_0ll3k")
