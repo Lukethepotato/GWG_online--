@@ -7,9 +7,9 @@
 script = ExtResource("1_rneq4")
 round_start_stat_mod = {
 "CHAMBER_SIZE": -4,
-"FIRE_COOLDOWN": 0.3,
+"FIRE_COOLDOWN": 0.25,
 "FIRE_POINT_NUM": 3,
-"RELOAD_TIME": 0.6,
+"RELOAD_TIME": 0.4,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
 "SPREAD": 12

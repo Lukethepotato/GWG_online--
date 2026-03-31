@@ -1,7 +1,6 @@
-[gd_scene load_steps=22 format=3 uid="uid://cftkw3s0kaxsc"]
+[gd_scene load_steps=21 format=3 uid="uid://cftkw3s0kaxsc"]
 
 [ext_resource type="Script" uid="uid://damgpbf83d685" path="res://scripts/Object Scripts/Generic_Object.gd" id="1_hbx6t"]
-[ext_resource type="Texture2D" uid="uid://d3e0uc2nrn26m" path="res://art/RouletteWheel_Idle.png" id="2_0ll3k"]
 [ext_resource type="PackedScene" uid="uid://74h0rpvlrorq" path="res://Scenes/prephabs/Gravity Particles/BASE_GRAVITY_PARTICLE.tscn" id="2_t2kel"]
 [ext_resource type="Script" uid="uid://vooe7rl712mv" path="res://scripts/animated_sprite_copy.gd" id="3_t2kel"]
 [ext_resource type="Material" uid="uid://c7ibvvmba14n6" path="res://materials/pixel_outline_shader.tres" id="4_0ll3k"]
@@ -45,7 +44,7 @@ shader_parameter/blink_time_scale = 0.0
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_0ll3k")
+"texture": ExtResource("6_btejf")
 }],
 "loop": true,
 "name": &"idle",
@@ -146,7 +145,7 @@ anim_ref = NodePath("AnimationPlayer")
 bounce_ref = NodePath("BOUNCE_CONTROLL")
 health_node = NodePath("Health")
 death_gravity_particles = [{
-"AMOUNT": 7,
+"AMOUNT": 4,
 "SCENE": ExtResource("2_t2kel"),
 "VELOCITY": Vector2(0, 20),
 "VELOC_SPREAD": Vector2(100, 40)

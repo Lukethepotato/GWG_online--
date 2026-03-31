@@ -1,27 +1,39 @@
-[gd_scene load_steps=3 format=3 uid="uid://bwnef2na7yl07"]
+[gd_scene load_steps=3 format=3 uid="uid://ceie2a2sw0e8r"]
 
 [ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_pudxj"]
-[ext_resource type="Resource" uid="uid://dgv8cptggtf67" path="res://Resources/cards/Weapon Cards/Sniper_Style.tres" id="2_xgh82"]
+[ext_resource type="Resource" uid="uid://cf0c1emolq031" path="res://Resources/sound_effects/Weapon/Sniper/sniper_fire.tres" id="2_xgh82"]
 
 [node name="GUN_SniperStyle" type="Node2D"]
 script = ExtResource("1_pudxj")
 round_start_stat_mod = {
+"ATTACK_SPEED": 0.0,
+"BOUNCE_LENGTH": 0.0,
+"BOUNCE_POWER": 0.0,
 "CHAMBER_SIZE": -5,
-"FIRE_COOLDOWN": 0.2,
+"DAMAGE": 0,
+"FIRE_COOLDOWN": 0.3,
 "FIRE_POINT_NUM": 0,
-"RELOAD_TIME": 0.5,
+"MELEE_TEMP_HEALTH": 0,
+"PUSH_BACK": 0.0,
+"RELOAD_TIME": 0.3,
 "SPAWN_BULLET_DAMAGE": 0,
 "SPAWN_BULLET_SPEED": 0.0,
-"SPREAD": -30
+"SPREAD": -180,
+"WEAPON_SIZE": 0.0
 }
 OFA_stat_mod = {
 "GUN_NAME": "Sniper",
 "GUN_TYPE": 0,
 "SFX_SET": {
+"AUTOMATIC": null,
+"CHARGE": null,
 "FIRE": ExtResource("2_xgh82"),
+"RELEASE": null,
+"RELOAD": null,
 "USE?": true
 },
 "USE?": true
 }
 perk_name = "GUN_SniperStyle"
 OFA_type = "GUN_TYPE"
+stackable = false

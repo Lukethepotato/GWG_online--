@@ -491,7 +491,6 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "back"
 script = ExtResource("5_nqnrp")
-click_sfx = 19
 
 [node name="Lobbies" type="ScrollContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam"]
 layout_mode = 2
@@ -552,7 +551,6 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "back"
 script = ExtResource("5_nqnrp")
-click_sfx = 19
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
 visible = false

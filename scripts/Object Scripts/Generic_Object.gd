@@ -73,6 +73,9 @@ func update_velocity(delta: float):
 	velocity = velocity_set
 
 func on_death():
+	if stats["DEAD"]:
+		return
+		
 	if death_puppet != null:
 		death_puppet.instantiate()		
 		
