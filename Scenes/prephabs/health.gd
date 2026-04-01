@@ -39,9 +39,10 @@ enum HealType {
 }
 
 var object_id = -1
+var last_dam_source_pos: Vector2
 var can_damage: bool = true
 
-signal object_died
+signal object_died(damage: int)
 
 
 
@@ -100,8 +101,11 @@ func change_health(persecutor_ID: int, damage: int, source: String = "", heal_ty
 
 		if object_UID > 0:
 			parent.UIDS_health_effected.append(object_UID)
+			last_dam_source_pos = GameAutoload.get_object_from_UID(object_UID).global_position
 			#put -1 when health effected by non object
 			#example: player used active to heal them selfs
+		else:
+			last_dam_source_pos = Vector2.ZERO
 
 func _display_effects(damage: int, heal_type: HealType = HealType.NONE):
 	if display_pop_ups:
@@ -211,7 +215,6 @@ func inflict_temp_heal(persecutor_ID: int, heal: int, length: float = -1):
 func _on_death(_object_id: int, persecutor_ID: int, damage: int):
 	if object_id != _object_id:
 		return
-	
 	parent.stats["HEALTH"] = 0
 	parent.stats["TEMP_HEALTH"] = 0
 		
@@ -242,7 +245,8 @@ func _on_death(_object_id: int, persecutor_ID: int, damage: int):
 			MpLogger.print_info("HEALTH: object: " + str(parent.stats["ID"]) + ", Name: " + parent.name + ", was killed by OBJECT")
 			
 	_count_stats(persecutor_ID,"KILL", damage)
-	object_died.emit()
+	object_died.emit(damage)
+	parent.stats["DEAD"] = true
 	
 func _count_stats(reciver_ID: int, type: String, damage: int):
 	if !count_for_stats:
@@ -322,6 +326,12 @@ func _pop_up_display(damage: int, heal_type: HealType):
 	pop_up.global_position = pos + offset
 	
 	pop_up.initlize(damage, heal_type)
+	
+func get_last_damage_source_dir() -> Vector2:
+	if last_dam_source_pos == Vector2.ZERO:
+		return Vector2.ZERO
+		
+	return (global_position - last_dam_source_pos).normalized()
 
 func on_new_round(map):
 	if sprite.material.get_shader_parameter("blink_time_scale") != null:

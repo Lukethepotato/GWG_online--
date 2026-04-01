@@ -32,7 +32,7 @@
 [ext_resource type="AudioStream" uid="uid://b5kh6u3eknivq" path="res://Sound/music/GWG chuddin it on tha dance floor.mp3" id="22_xcr54"]
 [ext_resource type="Resource" uid="uid://rkcicpknaygc" path="res://Resources/sound_effects/Weapon/RPG/RPG_fire.tres" id="24_1tqma"]
 [ext_resource type="AudioStream" uid="uid://c5vusxwyr06b6" path="res://Sound/music/GWG welcome to the stump bump.mp3" id="24_1181v"]
-[ext_resource type="Script" path="res://scripts/anouncer_man.gd" id="29_bv1l3"]
+[ext_resource type="Script" uid="uid://ct3shlgyq7ehm" path="res://scripts/anouncer_man.gd" id="29_bv1l3"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_15dwl"]
 fade_time = 0.0

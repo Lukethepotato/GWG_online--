@@ -373,7 +373,9 @@ func emmit_gravity_particles(particle_scene: PackedScene, amount: float, startin
 		seed(seed_set)
 		
 	for i in range(0, amount):
-		var particle = particle_scene.instantiate()
+		var particle: GravityParticle = particle_scene.instantiate()
+		particle.intiate_particle(i)
+
 		particle.position = starting_pos
 		
 		var x_vel = velocity.x + randf_range(-velocity_spread.x, velocity_spread.x)

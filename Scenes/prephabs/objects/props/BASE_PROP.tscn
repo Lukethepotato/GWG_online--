@@ -159,8 +159,10 @@ stats = {
 "TEMP_HEALTH": 0
 }
 physics_settings = {
-"WEIGHT": 1.25
+"WEIGHT": 0.75
 }
+dam_particle_veloc_mult = 5.0
+dam_particle_spread_mult = 0.25
 
 [node name="OutlineSprite" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("copy")]
 modulate = Color(1, 1, 1, 0.0156863)

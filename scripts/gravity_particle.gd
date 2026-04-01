@@ -8,16 +8,19 @@ class_name GravityParticle
 @export var spin := 10.0
 @export var shrink_per_bounce := 0.8
 @export var lifetime := 2.0  # seconds until fully faded
+@export_group("Refrences")
+@export var sprite: Sprite2D
+@export var shadow: Sprite2D
 
 var z := 0.0
 var sprite_scale := Vector2.ONE
 var life := 0.0  # counts up
 
-@onready var sprite = $Sprite2D
-@onready var shadow = $Shadow
 var shadow_base_scale := Vector2.ONE
+var particle_index
 
-func _ready():
+func intiate_particle(_particle_index: int):
+	particle_index = _particle_index
 	shadow_base_scale = shadow.scale
 	sprite_scale = sprite.scale
 

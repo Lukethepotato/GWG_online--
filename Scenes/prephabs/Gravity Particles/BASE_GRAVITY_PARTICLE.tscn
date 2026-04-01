@@ -8,20 +8,23 @@
 [ext_resource type="Texture2D" uid="uid://d1ahrqij83yun" path="res://art/props/Break Particles/Barrel/3_breakparticles.png" id="6_3ufr3"]
 [ext_resource type="Texture2D" uid="uid://bi5u8ayjg42lt" path="res://art/props/Break Particles/Barrel/4_breakparticles.png" id="7_efajx"]
 
-[node name="BASE_GRAVITY_PARTICLE" type="Node2D"]
+[node name="BASE_GRAVITY_PARTICLE" type="Node2D" node_paths=PackedStringArray("sprite", "shadow")]
 y_sort_enabled = true
 script = ExtResource("1_2cp28")
 spin = 0.0
+sprite = NodePath("Sprite2D")
+shadow = NodePath("Shadow")
 
 [node name="Shadow" type="Sprite2D" parent="."]
 modulate = Color(0, 0, 0, 0.356863)
-scale = Vector2(0.0161437, 0.0103082)
+scale = Vector2(0.015, 0.009)
 texture = ExtResource("2_cvlf8")
 offset = Vector2(0, -503.265)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." node_paths=PackedStringArray("parent")]
 z_index = 1
-texture = ExtResource("4_yqmq2")
-offset = Vector2(3.1, -9.25)
+texture = ExtResource("7_efajx")
+offset = Vector2(0, -12.515)
 script = ExtResource("3_cvlf8")
+parent = NodePath("..")
 possible_textures = Array[Texture2D]([ExtResource("4_yqmq2"), ExtResource("5_nfjtw"), ExtResource("6_3ufr3"), ExtResource("7_efajx")])

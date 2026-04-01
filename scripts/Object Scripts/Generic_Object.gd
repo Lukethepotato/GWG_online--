@@ -46,6 +46,11 @@ class_name GenericObject
 	"WEIGHT": 1.0
 }
 
+@export_group("Settings")
+@export var particle_spawn_offset: Vector2 = Vector2(0, -16)
+@export var dam_particle_veloc_mult: float = .5 # how much the damage of kill was converts to the particles velocity
+@export var dam_particle_spread_mult: float = .5
+
 var UIDS_health_effected: Array[int]
 var is_player = false
 
@@ -72,7 +77,7 @@ func update_velocity(delta: float):
 		
 	velocity = velocity_set
 
-func on_death():
+func on_death(damage: int):
 	if stats["DEAD"]:
 		return
 		
@@ -85,11 +90,20 @@ func on_death():
 		
 	if death_gravity_particles.is_empty() == false:
 		for particle_dict in death_gravity_particles:
-			# need to modify particle velocity and settings based on last attack power and knowback and what not, if the source and collision key are the same
+			
+			var mod_dict = get_modified_particle_dict(particle_dict, damage).duplicate(true)
 			# also need to make "obj_center" var vector 2 so this is instantiate at the obj center
-			GameAutoload.emmit_gravity_particles(particle_dict["SCENE"], particle_dict["AMOUNT"], global_position, particle_dict["VELOCITY"], particle_dict["VELOC_SPREAD"])
-		
+			GameAutoload.emmit_gravity_particles(mod_dict["SCENE"], mod_dict["AMOUNT"], global_position + particle_spawn_offset, mod_dict["VELOCITY"], mod_dict["VELOC_SPREAD"])
+			
+			
 	call_deferred("queue_free")
 	
+	
+func get_modified_particle_dict(particle_dict: Dictionary, damage: int) -> Dictionary:
+	var mod_dict = particle_dict.duplicate(true)
+	
+	mod_dict["VELOCITY"] = mod_dict["VELOCITY"] + (health_node.get_last_damage_source_dir() * (damage * dam_particle_veloc_mult))
+	mod_dict["VELOC_SPREAD"] = mod_dict["VELOC_SPREAD"] / max(damage * dam_particle_veloc_mult, 1)
 
+	return mod_dict
 	
