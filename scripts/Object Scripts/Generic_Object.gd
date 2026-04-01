@@ -9,6 +9,7 @@ class_name GenericObject
 
 @export_group("Prephabs")
 @export var death_puppet: PackedScene
+@export var death_explo_particle: PackedScene = preload("res://Scenes/prephabs/Object Death Explo Particles/BASE_OBJECT_DEATH_PARTICLE_EXPLO.tscn")
 @export var death_gravity_particles: Array = [ 
 	{
 		"SCENE": preload("res://Scenes/prephabs/Gravity Particles/BASE_GRAVITY_PARTICLE.tscn"),
@@ -79,7 +80,7 @@ func update_velocity(delta: float):
 
 func on_death(damage: int):
 	if stats["DEAD"]:
-		return
+		return	
 		
 	if death_puppet != null:
 		death_puppet.instantiate()		
@@ -87,6 +88,13 @@ func on_death(damage: int):
 	elif anim_ref.has_animation("death"):
 		anim_ref.play("death")
 		await anim_ref.animation_finished
+		
+	if death_explo_particle != null:
+		var particle: PARTICLE_CLASS = death_explo_particle.instantiate()
+		particle.global_position = global_position + particle_spawn_offset
+		GameAutoload.y_sort_root.add_child(particle)
+		
+		particle.turn_on_all_particles()
 		
 	if death_gravity_particles.is_empty() == false:
 		for particle_dict in death_gravity_particles:

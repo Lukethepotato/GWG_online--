@@ -400,6 +400,15 @@ func set_content(text: RichTextLabel, image: Texture2D, message: String, image_s
 	# Add a space then text
 	rtl.add_text("  " + message)			
 	
+func get_random_color_from_gradient(tex: GradientTexture2D) -> Color:
+	var img: Image = tex.get_image()
+	var x := randi() % img.get_width()
+	var y := randi() % img.get_height()
+	return img.get_pixel(x, y)
+	
+func pick_random_num(numbers: Array) -> int:
+	return numbers[randi() % numbers.size()]
+	
 @rpc("any_peer", "call_local", "reliable")
 func network_emit_signal(signal_name: String, args: Array = []) -> void:
 	# Emit the signal locally with the provided arguments

@@ -1,5 +1,8 @@
-res://Scenes/perks/gun
+res://Resources/sound_effects/Death Sounds
+res://Resources/sound_effects/Hurt Sounds
 res://scripts
+res://Shaders
+res://Scenes/perks/gun
 res://Resources/sound_effects/Weapon/RPG
 res://Resources/sound_effects/Weapon/SMG
 res://Resources/sound_effects/Weapon/Sniper
@@ -12,14 +15,11 @@ C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/L
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_28
 res://Resources/sound_effects
 res://art/Goblin/Emotes
-res://Shaders
 res://Color Maps
 res://
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_24
 res://scripts/Object Scripts
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_23
-res://art/Melee
-res://Resources/melee_attacks/sword
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_22
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports
 C:/Users/pearc/Documents/GodotGames/Games/gwg_online!/GWG_online/.godot/editor/Lukes_godot/GWG_online-exports/export_21

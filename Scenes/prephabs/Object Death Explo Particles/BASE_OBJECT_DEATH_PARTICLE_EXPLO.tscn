@@ -1,0 +1,108 @@
+[gd_scene load_steps=10 format=3 uid="uid://bw87pkhsvg1fj"]
+
+[ext_resource type="Script" uid="uid://bh57uy851broj" path="res://scripts/Particle.gd" id="1_y6kfx"]
+[ext_resource type="Texture2D" uid="uid://b3w2dbqt3abww" path="res://art/white_circle_human.png" id="2_vahlg"]
+[ext_resource type="Texture2D" uid="uid://bxsg4xl1xx7jl" path="res://art/Sprite-0001.png" id="4_edfai"]
+
+[sub_resource type="Curve" id="Curve_wv20t"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.979405, 0), -3.2528, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_wlwqs"]
+offsets = PackedFloat32Array(0.00486618, 0.216545)
+colors = PackedColorArray(1, 1, 1, 1, 0.533037, 0.533037, 0.533037, 1)
+
+[sub_resource type="Curve" id="Curve_1wbe0"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, -0.390435), 0.0, 0.0, 0, 0, Vector2(0.118993, 0.875652), 0.0, 0.0, 0, 0, Vector2(1, 0.55913), -2.38483, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_mwno5"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.688787, 0.0108696), -3.12805, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_sb1fi"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 0.378261), 0.0, -1.51106, 0, 0, Vector2(0.249428, 0.0278261), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_y6kfx"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.116788, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0.597176, 0.597176, 0.597176, 1)
+
+[node name="BASE_OBJECT_DEATH_PARTICLE_EXPLO" type="Node2D" node_paths=PackedStringArray("all_CPU_particles")]
+z_index = 2
+scale = Vector2(0.85, 0.85)
+script = ExtResource("1_y6kfx")
+all_CPU_particles = [NodePath("dust"), NodePath("arrows"), NodePath("dust2")]
+
+[node name="dust" type="CPUParticles2D" parent="."]
+emitting = false
+texture = ExtResource("2_vahlg")
+lifetime = 0.9
+one_shot = true
+speed_scale = 2.5
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 122.28
+initial_velocity_max = 167.33
+linear_accel_min = -100.0
+linear_accel_max = -93.46
+damping_min = 82.096
+damping_max = 100.0
+scale_amount_min = 0.01
+scale_amount_max = 0.02
+scale_amount_curve = SubResource("Curve_wv20t")
+color_initial_ramp = SubResource("Gradient_wlwqs")
+hue_variation_min = -0.05
+hue_variation_max = 0.1
+hue_variation_curve = SubResource("Curve_1wbe0")
+
+[node name="arrows" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 12
+texture = ExtResource("4_edfai")
+lifetime = 0.9
+one_shot = true
+speed_scale = 2.5
+explosiveness = 1.0
+randomness = 1.0
+particle_flag_align_y = true
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 124.76
+initial_velocity_max = 244.24
+linear_accel_min = -100.0
+linear_accel_max = -100.0
+damping_min = 100.0
+damping_max = 100.0
+scale_amount_min = 0.07
+scale_amount_max = 0.4
+scale_amount_curve = SubResource("Curve_mwno5")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_sb1fi")
+
+[node name="dust2" type="CPUParticles2D" parent="."]
+emitting = false
+texture = ExtResource("2_vahlg")
+lifetime = 0.9
+one_shot = true
+speed_scale = 2.5
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 79.43
+initial_velocity_max = 79.43
+linear_accel_min = -100.0
+linear_accel_max = -86.47
+scale_amount_min = 0.01
+scale_amount_max = 0.03
+scale_amount_curve = SubResource("Curve_wv20t")
+color_ramp = SubResource("Gradient_y6kfx")
+hue_variation_curve = SubResource("Curve_1wbe0")

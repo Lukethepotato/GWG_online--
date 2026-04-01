@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://cftkw3s0kaxsc"]
+[gd_scene load_steps=23 format=3 uid="uid://cftkw3s0kaxsc"]
 
 [ext_resource type="Script" uid="uid://damgpbf83d685" path="res://scripts/Object Scripts/Generic_Object.gd" id="1_hbx6t"]
 [ext_resource type="PackedScene" uid="uid://74h0rpvlrorq" path="res://Scenes/prephabs/Gravity Particles/BASE_GRAVITY_PARTICLE.tscn" id="2_t2kel"]
@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://dcsbtxga0pro8" path="res://scripts/damage_coll_detection.gd" id="6_ci4iv"]
 [ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="7_l667s"]
 [ext_resource type="PackedScene" uid="uid://bgdplb7ghmly8" path="res://Scenes/prephabs/health_change_pop_up.tscn" id="8_ocmyj"]
+[ext_resource type="Resource" uid="uid://615wyumxas7o" path="res://Resources/sound_effects/Hurt Sounds/wood_hurt.tres" id="11_btejf"]
+[ext_resource type="Resource" uid="uid://blgiwdrekacdw" path="res://Resources/sound_effects/Death Sounds/wood_death.tres" id="12_hvud8"]
 
 [sub_resource type="Shader" id="Shader_qky0a"]
 code = "shader_type canvas_item;
@@ -130,7 +132,8 @@ height = 25.9801
 radius = 14.899
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0ll3k"]
-height = 28.0
+radius = 5.0
+height = 20.0
 
 [node name="BASE_PROP" type="CharacterBody2D" node_paths=PackedStringArray("sprite_ref", "anim_ref", "bounce_ref", "health_node")]
 z_index = 1
@@ -162,7 +165,7 @@ physics_settings = {
 "WEIGHT": 0.75
 }
 dam_particle_veloc_mult = 5.0
-dam_particle_spread_mult = 0.25
+dam_particle_spread_mult = 0.15
 
 [node name="OutlineSprite" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("copy")]
 modulate = Color(1, 1, 1, 0.0156863)
@@ -214,6 +217,8 @@ parent = NodePath("..")
 sprite = NodePath("../AnimatedSprite2D")
 pop_up_prephab = ExtResource("8_ocmyj")
 pop_up_radius = 20.0
+hurt_sfx = ExtResource("11_btejf")
+death_sfx = ExtResource("12_hvud8")
 metadata/_custom_type_script = "uid://boadybxmrpvpg"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
@@ -240,6 +245,6 @@ shape = SubResource("CircleShape2D_5i4wc")
 
 [node name="RIGID_BodyColl" type="CollisionShape2D" parent="."]
 z_index = 1
-position = Vector2(0, -15)
+position = Vector2(0, -14)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_0ll3k")

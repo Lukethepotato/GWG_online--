@@ -28,6 +28,7 @@ class_name Health
 
 @export_group("")
 @export var hurt_sfx: SoundEffect = preload("res://Resources/sound_effects/1_damaged.tres")
+@export var death_sfx: SoundEffect
 @export var max_temp_health = 6
 @export var count_for_stats: bool = false
 @export var self_dam_ignore_sources: Array[String] #sources of damage to igore if come from self
@@ -153,14 +154,17 @@ func inflict_damage( persecutor_ID: int, source: String, damage: int, play_effec
 	var new_health = parent.stats["HEALTH"]
 	var new_temp_health = parent.stats["TEMP_HEALTH"]
 	
-	if parent.is_player:
 		
-		if play_effects:
-			GameAutoload.player_damaged.emit(object_id, damage, source)
+	if play_effects:
+		if hurt_sfx != null:
 			AudioParent.SFX_man.create_2d_audio_at_location(global_position,hurt_sfx.type)
+	
+		if parent.is_player:
+			GameAutoload.player_damaged.emit(object_id, damage, source)
 			
-		if object_id == multiplayer.get_unique_id():	
-			PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health, old_temp_health, new_temp_health)
+			
+	if object_id == multiplayer.get_unique_id() && parent.is_player:	
+		PersonalAutoload.your_player_damaged.emit(damage, old_health, new_health, old_temp_health, new_temp_health)
 			#if play_effects:
 				#AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.DAMAGED)
 		
@@ -227,6 +231,8 @@ func _on_death(_object_id: int, persecutor_ID: int, damage: int):
 		if multiplayer.get_unique_id() == persecutor_ID:
 			var player = GameAutoload.get_player_from_ID(object_id)
 			AudioParent.SFX_man.create_2d_audio_at_location(player.global_position, SoundEffect.SOUND_EFFECT_TYPE.KILL)
+	else:
+		AudioParent.SFX_man.create_2d_audio_at_location(global_position, death_sfx.type)
 			
 		#if GameAutoload.alive_players.size() == 2:
 			#GameAutoload.last_player_died.emit()

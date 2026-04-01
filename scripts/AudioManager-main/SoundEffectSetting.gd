@@ -22,6 +22,10 @@ enum SOUND_EFFECT_TYPE {
 	PUNCH,
 	
 	SWORD_CHARGE, SWORD_SWING,
+	
+	WOOD_HURT,
+	
+	WOOD_DEATH,
 }
 
 # Add bus enum for dropdown selection

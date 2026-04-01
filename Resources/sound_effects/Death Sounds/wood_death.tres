@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=5 format=3 uid="uid://blgiwdrekacdw"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_rboj0"]
+[ext_resource type="AudioStream" uid="uid://dmd1h5f07qc75" path="res://Sound/sound_effects/props/Wood/Death/1_Death.mp3" id="2_6sj6m"]
+[ext_resource type="AudioStream" uid="uid://v1x1fycwhhrw" path="res://Sound/sound_effects/props/Wood/Death/2_Death.mp3" id="3_hpp84"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cv0eg"]
+streams_count = 2
+stream_0/stream = ExtResource("2_6sj6m")
+stream_1/stream = ExtResource("3_hpp84")
+
+[resource]
+script = ExtResource("1_rboj0")
+limit = 5
+type = 31
+sound_effect = SubResource("AudioStreamRandomizer_cv0eg")
+audio_bus = 6
+volume = 1.0
+pitch_scale = 1.0
+pitch_randomness = 0.2
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

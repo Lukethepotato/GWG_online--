@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=7 format=3 uid="uid://615wyumxas7o"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_kh332"]
+[ext_resource type="AudioStream" uid="uid://bk5eiquqa5tij" path="res://Sound/sound_effects/props/Wood/Hurt/1_Hurt.mp3" id="2_5vhkc"]
+[ext_resource type="AudioStream" uid="uid://dlkmenbpqnv6x" path="res://Sound/sound_effects/props/Wood/Hurt/2_Hurt.mp3" id="3_8075a"]
+[ext_resource type="AudioStream" uid="uid://dff3jrmi2pldf" path="res://Sound/sound_effects/props/Wood/Hurt/3_Hurt.mp3" id="4_nb15n"]
+[ext_resource type="AudioStream" uid="uid://b7jhn726b6jii" path="res://Sound/sound_effects/props/Wood/Hurt/4_Hurt.mp3" id="5_rd3h7"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_88ece"]
+streams_count = 4
+stream_0/stream = ExtResource("2_5vhkc")
+stream_1/stream = ExtResource("3_8075a")
+stream_2/stream = ExtResource("4_nb15n")
+stream_3/stream = ExtResource("5_rd3h7")
+
+[resource]
+script = ExtResource("1_kh332")
+limit = 5
+type = 30
+sound_effect = SubResource("AudioStreamRandomizer_88ece")
+audio_bus = 6
+volume = 1.0
+pitch_scale = 1.0
+pitch_randomness = 0.2
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

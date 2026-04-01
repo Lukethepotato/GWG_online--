@@ -1,30 +1,48 @@
-[gd_scene load_steps=8 format=3 uid="uid://74h0rpvlrorq"]
+[gd_scene load_steps=12 format=3 uid="uid://74h0rpvlrorq"]
 
 [ext_resource type="Script" uid="uid://blmistjqcj67d" path="res://scripts/gravity_particle.gd" id="1_2cp28"]
-[ext_resource type="Texture2D" uid="uid://b3w2dbqt3abww" path="res://art/white_circle_human.png" id="2_cvlf8"]
+[ext_resource type="Texture2D" uid="uid://dwpq43buwxngq" path="res://art/props/Break Particles/Wood/6_wood.png" id="3_3ufr3"]
 [ext_resource type="Script" uid="uid://djkth2ofevcw2" path="res://scripts/gravity_particle_sprite_script.gd" id="3_cvlf8"]
-[ext_resource type="Texture2D" uid="uid://qcadu14hjhb5" path="res://art/props/Break Particles/Barrel/1_breakparticles.png" id="4_yqmq2"]
-[ext_resource type="Texture2D" uid="uid://ck5kvihlhgxry" path="res://art/props/Break Particles/Barrel/2_breakparticles.png" id="5_nfjtw"]
-[ext_resource type="Texture2D" uid="uid://d1ahrqij83yun" path="res://art/props/Break Particles/Barrel/3_breakparticles.png" id="6_3ufr3"]
-[ext_resource type="Texture2D" uid="uid://bi5u8ayjg42lt" path="res://art/props/Break Particles/Barrel/4_breakparticles.png" id="7_efajx"]
+[ext_resource type="Texture2D" uid="uid://bhq3rnx5ajfgl" path="res://art/props/Break Particles/Wood/1_wood.png" id="5_efajx"]
+[ext_resource type="Texture2D" uid="uid://drlohevok0854" path="res://art/props/Break Particles/Wood/2_wood.png" id="6_dbspy"]
+[ext_resource type="Texture2D" uid="uid://h5hlh1i6ov64" path="res://art/props/Break Particles/Wood/3_wood.png" id="7_24ppc"]
+[ext_resource type="Texture2D" uid="uid://efcsil3n322b" path="res://art/props/Break Particles/Wood/4_wood.png" id="8_1sch0"]
+[ext_resource type="Texture2D" uid="uid://bbheardi2ejuh" path="res://art/props/Break Particles/Wood/5_wood.png" id="9_x5uxi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kbhrp"]
+
+[sub_resource type="Gradient" id="Gradient_efajx"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.779156)
+colors = PackedColorArray(0.419608, 0.2, 0.00392157, 1, 0.490196, 0.278431, 0.027451, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dbspy"]
+gradient = SubResource("Gradient_efajx")
 
 [node name="BASE_GRAVITY_PARTICLE" type="Node2D" node_paths=PackedStringArray("sprite", "shadow")]
 y_sort_enabled = true
 script = ExtResource("1_2cp28")
-spin = 0.0
+z_vel = 350.0
+gravity = 900.0
+spin = -2.0
+shrink_per_bounce = 0.95
+lifetime = 3.0
 sprite = NodePath("Sprite2D")
 shadow = NodePath("Shadow")
 
 [node name="Shadow" type="Sprite2D" parent="."]
 modulate = Color(0, 0, 0, 0.356863)
-scale = Vector2(0.015, 0.009)
-texture = ExtResource("2_cvlf8")
-offset = Vector2(0, -503.265)
+texture = ExtResource("3_3ufr3")
+offset = Vector2(0, -4.66)
 
-[node name="Sprite2D" type="Sprite2D" parent="." node_paths=PackedStringArray("parent")]
+[node name="Sprite2D" type="Sprite2D" parent="." node_paths=PackedStringArray("parent", "shadow")]
 z_index = 1
-texture = ExtResource("7_efajx")
-offset = Vector2(0, -12.515)
+material = SubResource("ShaderMaterial_kbhrp")
+texture = ExtResource("3_3ufr3")
+offset = Vector2(0, -8.45)
 script = ExtResource("3_cvlf8")
 parent = NodePath("..")
-possible_textures = Array[Texture2D]([ExtResource("4_yqmq2"), ExtResource("5_nfjtw"), ExtResource("6_3ufr3"), ExtResource("7_efajx")])
+shadow = NodePath("../Shadow")
+indexed_texture = false
+possible_textures = Array[Texture2D]([ExtResource("5_efajx"), ExtResource("6_dbspy"), ExtResource("7_24ppc"), ExtResource("8_1sch0"), ExtResource("9_x5uxi"), ExtResource("3_3ufr3")])
+possible_colors = SubResource("GradientTexture2D_dbspy")

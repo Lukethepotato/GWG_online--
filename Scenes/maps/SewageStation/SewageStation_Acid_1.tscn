@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=4 uid="uid://4i0go0d54kqv"]
+[gd_scene load_steps=37 format=4 uid="uid://4i0go0d54kqv"]
 
 [ext_resource type="Script" uid="uid://v0u206hnuka8" path="res://scripts/fall_coll_script.gd" id="1_t8bco"]
 [ext_resource type="TileSet" uid="uid://c1ruoeo5xe32v" path="res://art/tile_sets_and_data/SewageStation/SewageStation_floor1.tres" id="1_u52f1"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://ta5ghafoiraa" path="res://scripts/fucky_texture_alpha_set.gd" id="10_p2g1i"]
 [ext_resource type="Texture2D" uid="uid://de2f454pnugf2" path="res://art/tile_sets_and_data/danger_zone_tiles/danger_tiles1.png" id="11_u3d73"]
 [ext_resource type="PackedScene" uid="uid://cftkw3s0kaxsc" path="res://Scenes/prephabs/objects/props/BASE_PROP.tscn" id="15_ybfgg"]
+[ext_resource type="PackedScene" uid="uid://74h0rpvlrorq" path="res://Scenes/prephabs/Gravity Particles/BASE_GRAVITY_PARTICLE.tscn" id="16_ppvll"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_626u8"]
 resource_local_to_scene = true
@@ -1046,3 +1047,14 @@ position = Vector2(1043, 560)
 
 [node name="BASE_PROP" parent="." instance=ExtResource("15_ybfgg")]
 position = Vector2(736, 563)
+death_gravity_particles = [{
+"AMOUNT": 10,
+"SCENE": ExtResource("16_ppvll"),
+"VELOCITY": Vector2(0, 20),
+"VELOC_SPREAD": Vector2(100, 40)
+}]
+physics_settings = {
+"WEIGHT": 1.25
+}
+dam_particle_veloc_mult = 0.5
+dam_particle_spread_mult = 0.5
