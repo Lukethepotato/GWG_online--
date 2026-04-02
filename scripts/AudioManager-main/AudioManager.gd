@@ -87,4 +87,4 @@ func create_audio(type: SoundEffect.SOUND_EFFECT_TYPE, pitch_offset: float = 0.0
 		else:
 			MPLogger.print_info("AUDIO_MAN: try to play sound but past limit")
 	else:
-		push_error("Audio Manager failed to find setting for type ", type)
+		MpLogger.print_error("Audio Manager: failed to find setting for type "+ str(type))

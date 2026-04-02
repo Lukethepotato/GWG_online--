@@ -257,7 +257,6 @@ theme_override_constants/outline_size = 15
 text = "                 "
 script = ExtResource("5_nqnrp")
 hover_scale = 1.2
-click_sfx = 17
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM"]
 layout_mode = 1
@@ -289,7 +288,6 @@ theme_override_constants/outline_size = 15
 text = "                 "
 script = ExtResource("5_nqnrp")
 hover_scale = 1.2
-click_sfx = 17
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET"]
 layout_mode = 1
@@ -476,7 +474,7 @@ size_flags_vertical = 0
 text = "Host
 "
 script = ExtResource("5_nqnrp")
-click_sfx = 18
+click_sfx = 22
 
 [node name="Refresh_lobbys" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice"]
 layout_mode = 2
@@ -491,6 +489,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "back"
 script = ExtResource("5_nqnrp")
+click_sfx = 23
 
 [node name="Lobbies" type="ScrollContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam"]
 layout_mode = 2
@@ -536,14 +535,14 @@ layout_mode = 2
 text = "Host
 "
 script = ExtResource("5_nqnrp")
-click_sfx = 18
+click_sfx = 22
 
 [node name="local_Client" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
 layout_mode = 2
 text = "Client
 "
 script = ExtResource("5_nqnrp")
-click_sfx = 18
+click_sfx = 22
 
 [node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
 layout_mode = 2
@@ -551,6 +550,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "back"
 script = ExtResource("5_nqnrp")
+click_sfx = 23
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
 visible = false

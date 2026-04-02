@@ -161,7 +161,7 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "start game"
 script = ExtResource("2_jigxi")
-click_sfx = 18
+click_sfx = 22
 
 [connection signal="pressed" from="SubViewportContainer/SubViewport/all_visible/ready_up" to="." method="_on_button_pressed"]
 [connection signal="item_selected" from="SubViewportContainer/SubViewport/all_visible/OptionButton" to="." method="_on_option_button_item_selected"]

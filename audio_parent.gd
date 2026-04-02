@@ -1,4 +1,6 @@
 extends Node2D
+# NOTE: if reanrange sound effect types must also update types chosen for button presses in the inspector
+
 
 @export var SFX_man: SFX_MAN
 @export var music_man: AudioStreamPlayer

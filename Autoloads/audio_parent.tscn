@@ -110,7 +110,7 @@ SFX_man = NodePath("SFX Man")
 music_man = NodePath("Music Man")
 
 [node name="SFX Man" parent="." instance=ExtResource("2_4yhf0")]
-sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResource("21_vjmaw"), ExtResource("6_6wag8"), ExtResource("7_4g2vj"), ExtResource("5_mu5r2"), ExtResource("6_bfrub"), ExtResource("7_gmidb"), ExtResource("12_fauqe"), ExtResource("14_enh4n"), ExtResource("10_enh4n"), ExtResource("11_r0gpy"), ExtResource("15_r0gpy"), ExtResource("16_p8ton"), ExtResource("17_jwf7d"), ExtResource("18_jwf7d"), ExtResource("19_xcr54"), ExtResource("20_1181v"), ExtResource("24_1tqma"), ExtResource("8_why78"), ExtResource("9_4pvf1"), ExtResource("24_q4kpd"), ExtResource("13_4pvf1"), ExtResource("26_woegt")])
+sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResource("21_vjmaw"), ExtResource("6_6wag8"), ExtResource("7_4g2vj"), ExtResource("5_mu5r2"), ExtResource("6_bfrub"), ExtResource("7_gmidb"), ExtResource("12_fauqe"), ExtResource("14_enh4n"), ExtResource("10_enh4n"), ExtResource("11_r0gpy"), ExtResource("15_r0gpy"), ExtResource("16_p8ton"), ExtResource("17_jwf7d"), ExtResource("18_jwf7d"), ExtResource("19_xcr54"), ExtResource("20_1181v"), ExtResource("24_1tqma"), ExtResource("9_4pvf1"), ExtResource("24_q4kpd"), ExtResource("26_woegt"), ExtResource("13_4pvf1"), ExtResource("8_why78")])
 
 [node name="Music Man" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamInteractive_6jeyj")

@@ -1,6 +1,8 @@
 class_name SoundEffect 
 extends Resource
 
+# NOTE: if reanrange sound effect types must also update types chosen for button presses in the inspector
+
 enum SOUND_EFFECT_TYPE {
 	
 	PISTOL_FIRE, SHOTGUN_FIRE, SNIPER_FIRE, SMG_FIRE, RPG_FIRE,
