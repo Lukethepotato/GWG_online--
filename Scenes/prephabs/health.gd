@@ -102,7 +102,8 @@ func change_health(persecutor_ID: int, damage: int, source: String = "", heal_ty
 
 		if object_UID > 0:
 			parent.UIDS_health_effected.append(object_UID)
-			last_dam_source_pos = GameAutoload.get_object_from_UID(object_UID).global_position
+			if GameAutoload.get_object_from_UID(object_UID) != null:
+				last_dam_source_pos = GameAutoload.get_object_from_UID(object_UID).global_position
 			#put -1 when health effected by non object
 			#example: player used active to heal them selfs
 		else:

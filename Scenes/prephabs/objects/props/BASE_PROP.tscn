@@ -151,7 +151,8 @@ death_gravity_particles = [{
 "AMOUNT": 4,
 "SCENE": ExtResource("2_t2kel"),
 "VELOCITY": Vector2(0, 20),
-"VELOC_SPREAD": Vector2(100, 40)
+"VELOC_SPREAD": Vector2(100, 40),
+"Z_VELOC_SPREAD": 45.0
 }]
 collision_key = "PROP"
 stats = {

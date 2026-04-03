@@ -101,7 +101,7 @@ func on_death(damage: int):
 			
 			var mod_dict = get_modified_particle_dict(particle_dict, damage).duplicate(true)
 			# also need to make "obj_center" var vector 2 so this is instantiate at the obj center
-			GameAutoload.emmit_gravity_particles(mod_dict["SCENE"], mod_dict["AMOUNT"], global_position + particle_spawn_offset, mod_dict["VELOCITY"], mod_dict["VELOC_SPREAD"])
+			GameAutoload.emmit_gravity_particles(mod_dict["SCENE"], mod_dict["AMOUNT"], global_position + particle_spawn_offset, mod_dict["VELOCITY"], mod_dict["VELOC_SPREAD"], mod_dict["Z_VELOC_SPREAD"])
 			
 			
 	call_deferred("queue_free")

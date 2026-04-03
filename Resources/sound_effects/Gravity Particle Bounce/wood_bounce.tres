@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SoundEffect" load_steps=6 format=3 uid="uid://dltyhhps0mttd"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_use7l"]
+[ext_resource type="AudioStream" uid="uid://baxm74m8gnjvc" path="res://Sound/sound_effects/props/Wood/bounce/1_bounce.mp3" id="2_j1ji0"]
+[ext_resource type="AudioStream" uid="uid://bdrcej45ayjbl" path="res://Sound/sound_effects/props/Wood/bounce/2_bounce.mp3" id="3_sylcg"]
+[ext_resource type="AudioStream" uid="uid://csuod3ppdg7ft" path="res://Sound/sound_effects/props/Wood/bounce/3_bounce.mp3" id="4_7bj7i"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ygpm5"]
+playback_mode = 1
+random_volume_offset_db = 0.2
+streams_count = 3
+stream_0/stream = ExtResource("2_j1ji0")
+stream_1/stream = ExtResource("3_sylcg")
+stream_2/stream = ExtResource("4_7bj7i")
+
+[resource]
+script = ExtResource("1_use7l")
+limit = 10
+type = 32
+sound_effect = SubResource("AudioStreamRandomizer_ygpm5")
+audio_bus = 6
+volume = 0.6
+pitch_scale = 1.4
+pitch_randomness = 0.6
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"

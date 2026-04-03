@@ -13,6 +13,7 @@ class_name GravityParticle
 @export_group("Refrences")
 @export var sprite: Sprite2D
 @export var shadow: Sprite2D
+@export var bounce_sound: SoundEffect
 
 var z := 0.0
 var sprite_scale := Vector2.ONE
@@ -49,6 +50,9 @@ func _physics_process(delta):
 		spin *= -spin_bounce_damp
 		velocity *= 0.7
 		sprite_scale *= shrink_per_bounce
+		
+		if bounce_sound != null && z_vel > 10:
+			AudioParent.SFX_man.create_2d_audio_at_location(global_position, bounce_sound.type)
 		
 		if abs(z_vel) < 10:
 			z_vel = 0

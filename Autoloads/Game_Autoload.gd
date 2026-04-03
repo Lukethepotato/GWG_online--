@@ -368,20 +368,22 @@ func get_random_position_in_radius(parent_position: Vector2, radius: float) -> V
 func is_in_range(value, min_val, max_val) -> bool:
 	return value >= min_val and value <= max_val
 	
-func emmit_gravity_particles(particle_scene: PackedScene, amount: float, starting_pos: Vector2, velocity: Vector2, velocity_spread: Vector2 = Vector2.ZERO, seed_set: float = -1):
+func emmit_gravity_particles(particle_scene: PackedScene, amount: float, starting_pos: Vector2, velocity: Vector2, velocity_spread: Vector2 = Vector2.ZERO, z_veloc_spread: float = 0, seed_set: float = -1):
 	if seed_set != -1:
 		seed(seed_set)
 		
 	for i in range(0, amount):
 		var particle: GravityParticle = particle_scene.instantiate()
 		particle.intiate_particle(i)
-
+		
 		particle.position = starting_pos
 		
 		var x_vel = velocity.x + randf_range(-velocity_spread.x, velocity_spread.x)
 		var y_vel = velocity.y + randf_range(-velocity_spread.y, velocity_spread.y)
+		var z_vel = particle.z_vel + randf_range(-z_veloc_spread, z_veloc_spread)
 		
 		particle.velocity = Vector2(x_vel, y_vel)  # eject to the left
+		particle.z_vel = z_vel
 		
 		game_tree_node.active_map_node.add_child(particle)
 		
