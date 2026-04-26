@@ -182,14 +182,12 @@ _data = {
 
 [node name="Card Selection" type="CanvasLayer" node_paths=PackedStringArray("animation_player", "display_text", "cards_container", "outside_container")]
 layer = 3
-visible = false
 script = ExtResource("1_fitbn")
 card_prephab = ExtResource("2_mmoc0")
 animation_player = NodePath("AnimationPlayer")
 display_text = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel")
 cards_container = NodePath("SubViewportContainer/SubViewport/cards container")
 outside_container = NodePath("SubViewportContainer/SubViewport/Control")
-start_pos = Vector2(0, 20)
 x_sep = 500.0
 based_pulled_per_player = 8
 
@@ -209,7 +207,7 @@ transparent_bg = true
 handle_input_locally = false
 snap_2d_transforms_to_pixel = true
 size = Vector2i(640, 360)
-render_target_update_mode = 0
+render_target_update_mode = 4
 
 [node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
 layout_mode = 3
@@ -250,7 +248,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2(-32, 325)
+position = Vector2(922, 312)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

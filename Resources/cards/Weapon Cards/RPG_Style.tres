@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://durrjjnh7xk1f"]
 
-[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_0fhrr"]
 [ext_resource type="PackedScene" uid="uid://dtf8v6ghxy8va" path="res://Scenes/perks/bullet/BULLET_RPG.tscn" id="1_8qiy6"]
+[ext_resource type="Texture2D" uid="uid://yavy6x3eah8t" path="res://art/Cards/Bases/weapon/RPG.png" id="2_8qiy6"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_dduoi"]
 [ext_resource type="PackedScene" uid="uid://b5hwy7bh65yyb" path="res://Scenes/perks/gun/GUN_RPG.tscn" id="3_m4hld"]
 
@@ -9,7 +9,7 @@
 resource_local_to_scene = true
 script = ExtResource("2_dduoi")
 card_name = "RPG Style"
-card_art = ExtResource("1_0fhrr")
+card_art = ExtResource("2_8qiy6")
 card_type = "PASSIVE"
 internal_rarity = 1.0
 card_amps = {

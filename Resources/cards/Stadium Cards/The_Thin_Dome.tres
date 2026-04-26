@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://7trjxxcb3fyd"]
 
-[ext_resource type="Texture2D" uid="uid://chharm26l1i0s" path="res://art/stadium card.png" id="1_wm7ug"]
+[ext_resource type="Texture2D" uid="uid://c54ip57jc0fd6" path="res://art/Cards/Bases/stadium/generic_Stadium.png" id="1_pfy31"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_tpblu"]
 [ext_resource type="Resource" uid="uid://chrj3gnj6ti" path="res://Resources/maps/stadiums/Stadium_TheThinDome.tres" id="3_wm7ug"]
 
@@ -8,7 +8,7 @@
 resource_local_to_scene = true
 script = ExtResource("2_tpblu")
 card_name = "The Thin Dome"
-card_art = ExtResource("1_wm7ug")
+card_art = ExtResource("1_pfy31")
 card_type = "STADIUM"
 internal_rarity = 0.5
 card_amps = {

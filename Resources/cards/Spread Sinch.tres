@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://duhdx26hkuuwp"]
 
-[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_gydnf"]
+[ext_resource type="Texture2D" uid="uid://d63uy0s00yrt" path="res://art/Cards/Bases/passive/generic_5.png" id="1_704tn"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_704tn"]
 [ext_resource type="PackedScene" uid="uid://5gfw4vu6s4k1" path="res://Scenes/perks/gun/GUN_SpreadSinch.tscn" id="2_cqyhi"]
 
@@ -8,7 +8,7 @@
 resource_local_to_scene = true
 script = ExtResource("2_704tn")
 card_name = "Spread Sinch"
-card_art = ExtResource("1_gydnf")
+card_art = ExtResource("1_704tn")
 card_type = "PASSIVE"
 internal_rarity = 1.0
 card_amps = {

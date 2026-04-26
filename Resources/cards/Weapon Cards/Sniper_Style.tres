@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Card" load_steps=6 format=3 uid="uid://dgv8cptggtf67"]
 
-[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_tvltn"]
 [ext_resource type="PackedScene" uid="uid://4ts4pvr5wkqx" path="res://Scenes/perks/bullet/BULLET_SniperStyle.tscn" id="1_wg8uu"]
+[ext_resource type="Texture2D" uid="uid://b4ayjfkegudjo" path="res://art/Cards/Bases/weapon/sniper.png" id="2_0om6r"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_k5br7"]
 [ext_resource type="PackedScene" uid="uid://bwnef2na7yl07" path="res://Scenes/perks/gun/GUN_SniperStyle.tscn" id="3_0om6r"]
 [ext_resource type="PackedScene" uid="uid://b53nn1306w0w0" path="res://Scenes/perks/passive/PASSIVE_SniperStyle.tscn" id="4_jtoua"]
@@ -10,7 +10,7 @@
 resource_local_to_scene = true
 script = ExtResource("2_k5br7")
 card_name = "Sniper Style"
-card_art = ExtResource("1_tvltn")
+card_art = ExtResource("2_0om6r")
 card_type = "PASSIVE"
 internal_rarity = 0.9
 card_amps = {

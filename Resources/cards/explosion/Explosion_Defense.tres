@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://catqdooe0q16k"]
 
-[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_uad8u"]
+[ext_resource type="Texture2D" uid="uid://babvg3bdmtujw" path="res://art/Cards/Bases/passive/generic_4.png" id="1_uad8u"]
 [ext_resource type="PackedScene" uid="uid://bkd0t7s2cj4o2" path="res://Scenes/perks/passive/PASSIVE_ExploDefense.tscn" id="2_uad8u"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="3_25xbg"]
 

@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://bkrgtkk0iv56x"]
 
 [ext_resource type="PackedScene" uid="uid://ca8pbi5x8vxy3" path="res://Scenes/perks/bullet/BULLET_BounceDamageIncrease.tscn" id="1_bnvbn"]
-[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_y55tu"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_bnvbn"]
+[ext_resource type="Texture2D" uid="uid://babvg3bdmtujw" path="res://art/Cards/Bases/passive/generic_4.png" id="2_s1pmv"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_bnvbn")
 card_name = "Bounce Damage Increase"
-card_art = ExtResource("1_y55tu")
+card_art = ExtResource("2_s1pmv")
 card_type = "PASSIVE"
 internal_rarity = 1.0
 card_amps = {

@@ -7,6 +7,8 @@ class_name CARD_PREPHAB
 @export var free_particles: PackedScene
 
 @export var intial_amp_delay: float = .75
+@export var selected_z_index: int = 10
+var base_z_index = 1
 
 @export_group("Badge Settings")
 @export var badge_orgin_pos: Vector2
@@ -192,6 +194,11 @@ func on_hover_card_exit():
 func display_desc(_UID: int,display: bool):
 	if UID == _UID:
 		control_ref.visible = display
+		
+	if display:
+		z_index = selected_z_index
+	else:
+		z_index = base_z_index
 
 func on_card_selected():	
 	if card_selection_ref.player_order.is_empty():

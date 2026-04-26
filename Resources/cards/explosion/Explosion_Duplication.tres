@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://dd2pewwe27bix"]
 
-[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_88pw4"]
+[ext_resource type="Texture2D" uid="uid://d63uy0s00yrt" path="res://art/Cards/Bases/passive/generic_5.png" id="1_r8plg"]
 [ext_resource type="PackedScene" uid="uid://deinp7f0aiufi" path="res://Scenes/perks/passive/PASSIVE_ExploDuplication.tscn" id="2_88pw4"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="3_qfoov"]
 
@@ -8,7 +8,7 @@
 resource_local_to_scene = true
 script = ExtResource("3_qfoov")
 card_name = "Explosion Duplication"
-card_art = ExtResource("1_88pw4")
+card_art = ExtResource("1_r8plg")
 card_type = "PASSIVE"
 internal_rarity = 1.0
 card_amps = {

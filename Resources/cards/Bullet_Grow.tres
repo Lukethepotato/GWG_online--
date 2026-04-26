@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://c417the5uwq2p"]
 
 [ext_resource type="PackedScene" uid="uid://b3ki0mq6ktaim" path="res://Scenes/perks/bullet/BULLET_BulletGrow.tscn" id="1_7dwkn"]
-[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_ykpu0"]
+[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Bases/passive/generic_3.png" id="2_2bo6a"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_7dwkn"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_7dwkn")
 card_name = "Bullet Grow"
-card_art = ExtResource("1_ykpu0")
+card_art = ExtResource("2_2bo6a")
 card_type = "PASSIVE"
 internal_rarity = 1.0
 card_amps = {

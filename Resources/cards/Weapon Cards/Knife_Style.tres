@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://cj30gngd5mh0h"]
 
 [ext_resource type="PackedScene" uid="uid://cuuxdu7okwrbi" path="res://Scenes/perks/bullet/BULLET_KnifeStyle.tscn" id="1_gv4oi"]
-[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_mgi3u"]
+[ext_resource type="Texture2D" uid="uid://df7tqo47e8ovh" path="res://art/Cards/Bases/weapon/Knife.png" id="2_gv4oi"]
 [ext_resource type="PackedScene" uid="uid://boxlm5mgwv8v0" path="res://Scenes/perks/gun/GUN_KnifeStyle.tscn" id="2_lhrda"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_sqy3u"]
 
@@ -9,7 +9,7 @@
 resource_local_to_scene = true
 script = ExtResource("2_sqy3u")
 card_name = "Knife Style"
-card_art = ExtResource("1_mgi3u")
+card_art = ExtResource("2_gv4oi")
 card_type = "PASSIVE"
 internal_rarity = 1.0
 card_amps = {

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://c67h6ud06ec85"]
 
-[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_aa74h"]
+[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Bases/passive/generic_3.png" id="1_aa74h"]
 [ext_resource type="PackedScene" uid="uid://cp01fl8ggegv5" path="res://Scenes/perks/gun/GUN_PseudoShotty.tscn" id="2_ku50i"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="3_onvsf"]
 
