@@ -165,6 +165,7 @@ stats = {
 physics_settings = {
 "WEIGHT": 0.75
 }
+no_effects_death_sources = Array[String](["FALL"])
 dam_particle_veloc_mult = 5.0
 dam_particle_spread_mult = 0.15
 
@@ -218,6 +219,8 @@ parent = NodePath("..")
 sprite = NodePath("../AnimatedSprite2D")
 pop_up_prephab = ExtResource("8_ocmyj")
 pop_up_radius = 20.0
+use_damage_blink = false
+use_heal_blink = false
 hurt_sfx = ExtResource("11_btejf")
 death_sfx = ExtResource("12_hvud8")
 metadata/_custom_type_script = "uid://boadybxmrpvpg"

@@ -14,6 +14,8 @@ class_name Health
 @export var offset: Vector2 = Vector2(0, 5)
 
 @export_group("Damage Blink:")
+@export var use_damage_blink: bool = true
+@export var use_heal_blink: bool = true
 @export var damage_blink_length: float = 1.0
 @export var damage_blink_mult: int = 7
 
@@ -43,7 +45,7 @@ var object_id = -1
 var last_dam_source_pos: Vector2
 var can_damage: bool = true
 
-signal object_died(damage: int)
+signal object_died(damage: int, source: String)
 
 
 
@@ -78,10 +80,10 @@ func change_health(persecutor_ID: int, damage: int, source: String = "", heal_ty
 				
 				if parent.is_player:
 					if object_id == multiplayer.get_unique_id():
-						_on_death.rpc(object_id, persecutor_ID, damage)
+						_on_death.rpc(object_id, persecutor_ID, damage, source)
 						
 				else:
-					_on_death(object_id ,persecutor_ID,damage)
+					_on_death(object_id ,persecutor_ID,damage, source)
 					
 				return
 			
@@ -217,7 +219,7 @@ func inflict_temp_heal(persecutor_ID: int, heal: int, length: float = -1):
 			
 			
 @rpc("call_local","any_peer","reliable")			
-func _on_death(_object_id: int, persecutor_ID: int, damage: int):
+func _on_death(_object_id: int, persecutor_ID: int, damage: int, source: String):
 	if object_id != _object_id:
 		return
 	parent.stats["HEALTH"] = 0
@@ -252,7 +254,7 @@ func _on_death(_object_id: int, persecutor_ID: int, damage: int):
 			MpLogger.print_info("HEALTH: object: " + str(parent.stats["ID"]) + ", Name: " + parent.name + ", was killed by OBJECT")
 			
 	_count_stats(persecutor_ID,"KILL", damage)
-	object_died.emit(damage)
+	object_died.emit(damage, source)
 	parent.stats["DEAD"] = true
 	
 func _count_stats(reciver_ID: int, type: String, damage: int):
@@ -295,18 +297,19 @@ func _damage_shader( damage: int):
 		if parent.is_player:
 			parent._reset_outline_color()
 		
-		var blink_time_scale = damage * damage_blink_mult
-		sprite.material.set_shader_parameter("blink_color", damage_blink_color)
-		sprite.material.set_shader_parameter("blink_time_scale", blink_time_scale)
-				
-		var timer = GameAutoload.create_timer(1,true)
-		await timer.timeout
-		if (parent.stats["HEALTH"] - damage) > low_health_blink_gate:
-			var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
-			await cooldown_timer.timeout
-			sprite.material.set_shader_parameter("blink_time_scale", 0.0)
-		else:
-			sprite.material.set_shader_parameter("blink_time_scale", 0.0)
+		if use_damage_blink:
+			var blink_time_scale = damage * damage_blink_mult
+			sprite.material.set_shader_parameter("blink_color", damage_blink_color)
+			sprite.material.set_shader_parameter("blink_time_scale", blink_time_scale)
+					
+			var timer = GameAutoload.create_timer(1,true)
+			await timer.timeout
+			if (parent.stats["HEALTH"] - damage) > low_health_blink_gate:
+				var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
+				await cooldown_timer.timeout
+				sprite.material.set_shader_parameter("blink_time_scale", 0.0)
+			else:
+				sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 
 func _heal_shader( heal: int):
 	if sprite == null:
@@ -316,12 +319,13 @@ func _heal_shader( heal: int):
 	if parent.is_player:
 		parent._reset_outline_color()
 				
-	sprite.material.set_shader_parameter("blink_color", heal_blink_color)
-	sprite.material.set_shader_parameter("blink_time_scale", 20.0)
-			
-	var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
-	await cooldown_timer.timeout
-	sprite.material.set_shader_parameter("blink_time_scale", 0.0)
+	if use_heal_blink:
+		sprite.material.set_shader_parameter("blink_color", heal_blink_color)
+		sprite.material.set_shader_parameter("blink_time_scale", 20.0)
+				
+		var cooldown_timer = GameAutoload.create_timer(damage_blink_length,true)
+		await cooldown_timer.timeout
+		sprite.material.set_shader_parameter("blink_time_scale", 0.0)
 
 func _pop_up_display(damage: int, heal_type: HealType):
 	# need to make sure THIS NODE is in the center of the object

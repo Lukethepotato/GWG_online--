@@ -1,0 +1,250 @@
+[gd_scene load_steps=23 format=3 uid="uid://c6tf8uvjnsulm"]
+
+[ext_resource type="Script" uid="uid://damgpbf83d685" path="res://scripts/Object Scripts/Generic_Object.gd" id="1_d20j5"]
+[ext_resource type="PackedScene" uid="uid://74h0rpvlrorq" path="res://Scenes/prephabs/Gravity Particles/BASE_GRAVITY_PARTICLE.tscn" id="2_pltmy"]
+[ext_resource type="Texture2D" uid="uid://d3m1n52ft8pi7" path="res://art/props/crate.png" id="3_d20j5"]
+[ext_resource type="Script" uid="uid://vooe7rl712mv" path="res://scripts/animated_sprite_copy.gd" id="4_wbwjm"]
+[ext_resource type="Material" uid="uid://c7ibvvmba14n6" path="res://materials/pixel_outline_shader.tres" id="5_pkrhx"]
+[ext_resource type="Script" uid="uid://mmleuftguf6a" path="res://bounce_control.gd" id="6_518l8"]
+[ext_resource type="Script" uid="uid://caste4yye5fn2" path="res://Scenes/prephabs/fall_control.gd" id="7_rukph"]
+[ext_resource type="Script" uid="uid://dcsbtxga0pro8" path="res://scripts/damage_coll_detection.gd" id="8_caqpj"]
+[ext_resource type="Script" uid="uid://boadybxmrpvpg" path="res://Scenes/prephabs/health.gd" id="9_adwaj"]
+[ext_resource type="PackedScene" uid="uid://bgdplb7ghmly8" path="res://Scenes/prephabs/health_change_pop_up.tscn" id="10_ktlli"]
+[ext_resource type="Resource" uid="uid://615wyumxas7o" path="res://Resources/sound_effects/Hurt Sounds/wood_hurt.tres" id="11_5vt8l"]
+[ext_resource type="Resource" uid="uid://blgiwdrekacdw" path="res://Resources/sound_effects/Death Sounds/wood_death.tres" id="12_yx46t"]
+
+[sub_resource type="Shader" id="Shader_qky0a"]
+code = "shader_type canvas_item;
+uniform vec4 outline_color : source_color = vec4(1.0);
+//Blinking modulates the base color.
+//Set blink_time_scale to 0 if you don't want blinking.
+uniform vec4 blink_color : source_color = vec4(1.0);
+uniform float blink_time_scale : hint_range(0.0, 20.0, 0.1) = 0.0;
+
+void fragment() {
+	vec2 pixel_size = TEXTURE_PIXEL_SIZE;
+	bool within = texture(TEXTURE, UV + pixel_size * vec2(1.0, 0.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(1.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(1.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(0.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(0.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, 1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, -1.0)).a > 0.0;
+	within = within || texture(TEXTURE, UV + pixel_size * vec2(-1.0, 0.0)).a > 0.0;
+	bool outline = within && texture(TEXTURE, UV).a == 0.0;
+	COLOR = mix(COLOR, COLOR * blink_color, 0.5 - 0.5 * cos(TIME * blink_time_scale));
+	COLOR = float(!outline) * COLOR + float(outline) * outline_color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5i4wc"]
+shader = SubResource("Shader_qky0a")
+shader_parameter/outline_color = Color(1, 0, 0, 0)
+shader_parameter/blink_color = Color(0.945098, 0, 0.156863, 1)
+shader_parameter/blink_time_scale = 0.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n4iry"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_d20j5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hbx6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_d20j5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_0ll3k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_hbx6t"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t2kel"]
+_data = {
+&"RESET": SubResource("Animation_0ll3k"),
+&"idle": SubResource("Animation_hbx6t")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5i4wc"]
+radius = 8.9996
+height = 25.9801
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pltmy"]
+size = Vector2(33.0578, 42.1488)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_308hs"]
+size = Vector2(27, 30)
+
+[node name="Crate" type="CharacterBody2D" node_paths=PackedStringArray("sprite_ref", "anim_ref", "bounce_ref", "health_node")]
+z_index = 1
+y_sort_enabled = true
+collision_layer = 2
+collision_mask = 2
+motion_mode = 1
+platform_wall_layers = 1
+script = ExtResource("1_d20j5")
+sprite_ref = NodePath("AnimatedSprite2D")
+anim_ref = NodePath("AnimationPlayer")
+bounce_ref = NodePath("BOUNCE_CONTROLL")
+health_node = NodePath("Health")
+death_gravity_particles = [{
+"AMOUNT": 4,
+"SCENE": ExtResource("2_pltmy"),
+"VELOCITY": Vector2(0, 20),
+"VELOC_SPREAD": Vector2(100, 40),
+"Z_VELOC_SPREAD": 45.0
+}]
+collision_key = "PROP"
+stats = {
+"DEAD": false,
+"HEALTH": 15,
+"ID": 6,
+"MAX_HEALTH": 50,
+"TEMP_HEALTH": 0
+}
+no_effects_death_sources = Array[String](["FALL"])
+dam_particle_veloc_mult = 5.0
+dam_particle_spread_mult = 0.15
+
+[node name="OutlineSprite" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("copy")]
+modulate = Color(1, 1, 1, 0.0156863)
+z_index = 3
+material = SubResource("ShaderMaterial_5i4wc")
+sprite_frames = SubResource("SpriteFrames_n4iry")
+animation = &"idle"
+offset = Vector2(0, -24.16)
+script = ExtResource("4_wbwjm")
+copy = NodePath("../AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+y_sort_enabled = true
+material = ExtResource("5_pkrhx")
+sprite_frames = SubResource("SpriteFrames_hbx6t")
+animation = &"idle"
+offset = Vector2(0, -24.31)
+
+[node name="BOUNCE_CONTROLL" type="Node2D" parent="." node_paths=PackedStringArray("parent", "area_2d")]
+position = Vector2(0, -27)
+script = ExtResource("6_518l8")
+parent = NodePath("..")
+squash_and_stretch = true
+explosion_base_power = 600.0
+explosion_base_dist = 120.0
+area_2d = NodePath("../Body Coll")
+metadata/_custom_type_script = "uid://mmleuftguf6a"
+
+[node name="FALL_CONTROL" type="Node2D" parent="." node_paths=PackedStringArray("ground_detect_ref", "health_ref", "sprite", "bounce_ref")]
+script = ExtResource("7_rukph")
+ground_detect_ref = NodePath("../DETECT_ground coll")
+health_ref = NodePath("../Health")
+sprite = NodePath("../AnimationPlayer")
+bounce_ref = NodePath("../BOUNCE_CONTROLL")
+metadata/_custom_type_script = "uid://caste4yye5fn2"
+
+[node name="Damage Coll Detection" type="Node2D" parent="." node_paths=PackedStringArray("area_2d", "parent_ref", "bounce_con_ref", "health_node")]
+script = ExtResource("8_caqpj")
+area_2d = NodePath("../Body Coll")
+parent_ref = NodePath("..")
+bounce_con_ref = NodePath("../BOUNCE_CONTROLL")
+health_node = NodePath("../Health")
+metadata/_custom_type_script = "uid://dcsbtxga0pro8"
+
+[node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
+position = Vector2(0, -23)
+script = ExtResource("9_adwaj")
+parent = NodePath("..")
+sprite = NodePath("../AnimatedSprite2D")
+pop_up_prephab = ExtResource("10_ktlli")
+pop_up_radius = 20.0
+use_damage_blink = false
+use_heal_blink = false
+hurt_sfx = ExtResource("11_5vt8l")
+death_sfx = ExtResource("12_yx46t")
+metadata/_custom_type_script = "uid://boadybxmrpvpg"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_t2kel")
+}
+
+[node name="DETECT_ground coll" type="Area2D" parent="."]
+position = Vector2(1, -57)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DETECT_ground coll"]
+position = Vector2(-1, 47)
+rotation = -1.58017
+shape = SubResource("CapsuleShape2D_5i4wc")
+
+[node name="Body Coll" type="Area2D" parent="."]
+z_index = 1
+position = Vector2(0, -29)
+scale = Vector2(1.21, 1.21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body Coll"]
+position = Vector2(-3.9408e-07, 3.719)
+shape = SubResource("RectangleShape2D_pltmy")
+
+[node name="RIGID_BodyColl" type="CollisionShape2D" parent="."]
+z_index = 1
+position = Vector2(1.23584e-06, -26.5)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_308hs")

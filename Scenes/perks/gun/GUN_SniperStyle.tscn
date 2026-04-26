@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://ceie2a2sw0e8r"]
+[gd_scene load_steps=3 format=3 uid="uid://bwnef2na7yl07"]
 
 [ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_pudxj"]
 [ext_resource type="Resource" uid="uid://cf0c1emolq031" path="res://Resources/sound_effects/Weapon/Sniper/sniper_fire.tres" id="2_xgh82"]

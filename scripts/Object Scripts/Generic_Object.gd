@@ -48,6 +48,7 @@ class_name GenericObject
 }
 
 @export_group("Settings")
+@export var no_effects_death_sources: Array[String]
 @export var particle_spawn_offset: Vector2 = Vector2(0, -16)
 @export var dam_particle_veloc_mult: float = .5 # how much the damage of kill was converts to the particles velocity
 @export var dam_particle_spread_mult: float = .5
@@ -78,31 +79,32 @@ func update_velocity(delta: float):
 		
 	velocity = velocity_set
 
-func on_death(damage: int):
+func on_death(damage: int, source: String):
 	if stats["DEAD"]:
 		return	
 		
-	if death_puppet != null:
-		death_puppet.instantiate()		
+	if !no_effects_death_sources.has(source):
 		
-	elif anim_ref.has_animation("death"):
-		anim_ref.play("death")
-		await anim_ref.animation_finished
-		
-	if death_explo_particle != null:
-		var particle: PARTICLE_CLASS = death_explo_particle.instantiate()
-		particle.global_position = global_position + particle_spawn_offset
-		GameAutoload.y_sort_root.add_child(particle)
-		
-		particle.turn_on_all_particles()
-		
-	if death_gravity_particles.is_empty() == false:
-		for particle_dict in death_gravity_particles:
+		if death_puppet != null:
+			death_puppet.instantiate()		
 			
-			var mod_dict = get_modified_particle_dict(particle_dict, damage).duplicate(true)
-			# also need to make "obj_center" var vector 2 so this is instantiate at the obj center
-			GameAutoload.emmit_gravity_particles(mod_dict["SCENE"], mod_dict["AMOUNT"], global_position + particle_spawn_offset, mod_dict["VELOCITY"], mod_dict["VELOC_SPREAD"], mod_dict["Z_VELOC_SPREAD"])
+		elif anim_ref.has_animation("death"):
+			anim_ref.play("death")
+			await anim_ref.animation_finished
 			
+		if death_explo_particle != null:
+			var particle: PARTICLE_CLASS = death_explo_particle.instantiate()
+			particle.global_position = global_position + particle_spawn_offset
+			GameAutoload.y_sort_root.add_child(particle)
+			
+			particle.turn_on_all_particles()
+			
+		if death_gravity_particles.is_empty() == false:
+			for particle_dict in death_gravity_particles:
+				
+				var mod_dict = get_modified_particle_dict(particle_dict, damage).duplicate(true)
+				# also need to make "obj_center" var vector 2 so this is instantiate at the obj center
+				GameAutoload.emmit_gravity_particles(mod_dict["SCENE"], mod_dict["AMOUNT"], global_position + particle_spawn_offset, mod_dict["VELOCITY"], mod_dict["VELOC_SPREAD"], mod_dict["Z_VELOC_SPREAD"])			
 			
 	call_deferred("queue_free")
 	

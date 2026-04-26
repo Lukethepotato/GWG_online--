@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="1_tvltn"]
 [ext_resource type="PackedScene" uid="uid://4ts4pvr5wkqx" path="res://Scenes/perks/bullet/BULLET_SniperStyle.tscn" id="1_wg8uu"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_k5br7"]
-[ext_resource type="PackedScene" uid="uid://ceie2a2sw0e8r" path="res://Scenes/perks/gun/GUN_SniperStyle.tscn" id="3_0om6r"]
+[ext_resource type="PackedScene" uid="uid://bwnef2na7yl07" path="res://Scenes/perks/gun/GUN_SniperStyle.tscn" id="3_0om6r"]
 [ext_resource type="PackedScene" uid="uid://b53nn1306w0w0" path="res://Scenes/perks/passive/PASSIVE_SniperStyle.tscn" id="4_jtoua"]
 
 [resource]
