@@ -1,9 +1,12 @@
 extends Control
 @export var lobby_list_font = preload("res://Fonts/pixel_3/pixel.ttf")
 @export var lobby_list_text_size: int
+@export var black_pannel: ColorRect 
 
 signal switch_off_complete
 signal switch_on_complete
+
+signal ready_for_network_call # once the visuals of the load beginging are done the actual network calls can happen
 
 func _ready() -> void:
 	$Steam/Lobby_choice/Host.pressed.connect(_host_pressed)
@@ -51,11 +54,13 @@ func _on_steam_pressed():
 	#_switch_UI($Server_choice, $Steam)
 
 func _host_pressed() -> void:
+	await await_ready_for_network_calls()
 	NetworkAutoload._host()
 	$Steam.hide()
 	$Lan.hide()
 
 func _on_local_client_pressed() -> void:
+	await await_ready_for_network_calls()
 	NetworkAutoload._join_lobby(0)
 	$Lan.hide()
 
@@ -79,13 +84,26 @@ func on_lobby_match_list(lobbies):
 			but.add_theme_font_override("font", fv)
 			but.add_theme_font_size_override("font_size", lobby_list_text_size)
 			
-			but.connect("pressed", Callable(NetworkAutoload, "_join_lobby").bind(lobby))
-			but.connect("pressed", lobby_button_pressed)
+			but.connect("pressed", lobby_button_pressed.bind(lobby))
 			$Steam/Lobbies/VBoxContainer.add_child(but)
 
-func lobby_button_pressed():
+func lobby_button_pressed(lobby):
 	AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_INPORTANT_CLICK)
 	$Steam.hide()
+	
+	await await_ready_for_network_calls()
+	NetworkAutoload._join_lobby(lobby)
+
+	
+func await_ready_for_network_calls() -> void:
+	black_pannel.modulate.a = 0.0
+	black_pannel.show()
+	
+	var tween = create_tween()
+	tween.tween_property(black_pannel, "modulate:a", 1.0, 0.5).from(0.0)
+	
+	await tween.finished
+	ready_for_network_call.emit()
 
 func _clear_lobby_list():
 	for n in $Steam/Lobbies/VBoxContainer.get_children():

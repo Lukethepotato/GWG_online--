@@ -70,10 +70,10 @@ vec2 getPoint (vec2 id, vec2 offset) {
 float layer (vec2 uv) {
     float m = 0.0;
     float t = TIME * color_cycle_speed;
-   
+
     vec2 gv = fract(uv) - 0.5;
     vec2 id = floor(uv) - 0.5;
-    
+
     vec2 p[9];
     int i = 0;
     for (float y = -1.0; y <= 1.0; y++) {
@@ -81,18 +81,18 @@ float layer (vec2 uv) {
         	p[i++] = getPoint(id, vec2(x,y));
         }
     }
-    
+
     for (int i = 0; i < 9; i++) {
     	m += drawLine(gv, p[4], p[i]);
         float sparkle = 1.0 / pow(length(gv - p[i]), sparkle_size) * sparkle_intensity;
         m += sparkle * (sin(t + fract(p[i].x) * sparkle_flicker_speed) * 0.4 + 0.6);
     }
-    
+
     m += drawLine(gv, p[1], p[3]);
     m += drawLine(gv, p[1], p[5]);
     m += drawLine(gv, p[7], p[3]);
     m += drawLine(gv, p[7], p[5]);
-     
+
     return m;
 }
 
@@ -103,20 +103,20 @@ void vertex() {
 void fragment() {
 	vec2 iResolution = 1.0 / SCREEN_PIXEL_SIZE;
 	vec2 uv = (FRAGCOORD.xy - 0.5 * iResolution.xy) / iResolution.y;
-	
+
 	// Color cycling with customizable base color
 	vec3 c = sin(TIME * color_cycle_speed * vec3(.234, .324,.768)) * color_intensity + 0.6;
 	c *= base_color;
-	
+
 	vec3 col = vec3(0);
     float fft = glow_intensity;
     c.x += (uv.x + 0.5);
     col += pow(-uv.y + glow_strength, glow_power) * fft * c;
-	
+
 	float m = 0.0;
     float x = sin(TIME * 0.1 * animation_speed);
     float y = cos(TIME * 0.2 * animation_speed);
-	
+
 	float layer_step = 1.0 / float(layer_count);
 	for (float i = 0.0; i <= 1.0; i += layer_step) {
         float z = fract(i + TIME * layer_speed);
@@ -124,9 +124,9 @@ void fragment() {
         float fade = smoothstep(0.0, 1.0, z) * smoothstep(1.0, 0.9, z);
         m += layer((size * uv) + i * 10.0) * fade;
     }
-	
+
 	col += m * c * brightness;
-	
+
 	// Apply opacity
 	COLOR = vec4(col, opacity);
 }

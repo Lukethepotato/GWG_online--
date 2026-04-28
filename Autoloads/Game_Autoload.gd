@@ -40,6 +40,8 @@ signal rematch_initiated(keep_perks: bool)
 var dead_players: Array[PLAYER]
 var alive_players: Array[PLAYER]
 
+var all_loading_screens: Array[LOAD_SCREEN]
+
 # used to determine the damage levels that damage applys effects
 @export var damage_lev_thres: Array[int] # index 0 is the nothing thres
 @export var all_cards: Array[Card]
@@ -410,6 +412,24 @@ func get_random_color_from_gradient(tex: GradientTexture2D) -> Color:
 	
 func pick_random_num(numbers: Array) -> int:
 	return numbers[randi() % numbers.size()]
+	
+func get_root_parent() -> Node:
+	var current: Node = self
+	while current.get_parent() != null:
+		current = current.get_parent()
+	return current
+	
+func end_all_loading_screens():
+	for i: LOAD_SCREEN in all_loading_screens:
+		i.load_end()
+		
+func await_signal_with_value(target: Object, signal_name: String, expected_value) -> Variant:
+	while true:
+		var result = await target[signal_name]
+		var check = result if not result is Array else result[0]
+		if check == expected_value:
+			return result
+	return null
 	
 @rpc("any_peer", "call_local", "reliable")
 func network_emit_signal(signal_name: String, args: Array = []) -> void:

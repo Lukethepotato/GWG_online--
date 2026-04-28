@@ -28,6 +28,7 @@ const end_screen_path = "res://Scenes/end_screen.tscn"
 const card_selection_path = "res://Scenes/card_selection.tscn"
 const player_UI_path = "res://Scenes/player_ui.tscn"
 const fight_pop_up_path = "res://Scenes/fight_pop_up.tscn"
+const connection_screen_path = "res://Scenes/prephabs/connecting_screen.tscn"
 
 @export var round_end_buffer: float
 @export var rounds_to_win_game: int = 5
@@ -50,6 +51,21 @@ func _ready() -> void:
 	NetworkAutoload.party_started.connect(on_party_started)
 	NetworkAutoload.disconection.connect(on_disconection)
 	PersonalAutoload.i_got_disconected.connect(on_you_disconected)
+	
+	# eventually want to make "back to lobby button"
+	# need to find out if you pressed lobby or joined from menu
+	# wont call if join from rematch
+	connection_screen()
+	
+func connection_screen():
+	var connection_screen = load(connection_screen_path).instantiate()
+	add_child(connection_screen)
+	connection_screen.get_child(0).play("start")
+	
+	await NetworkAutoload.party_started
+	await get_tree().process_frame
+	
+	connection_screen.get_child(0).play("end")
 
 func on_party_started():
 	if multiplayer.is_server():
@@ -62,6 +78,7 @@ func on_party_started():
 	
 	var lobby: LOBBY = load(lobby_path).instantiate()
 	add_child(lobby)
+	
 
 func round_win_check(ID):
 	if !multiplayer.is_server():
@@ -326,7 +343,7 @@ func change_map(_new_map: int):
 	
 	var load_screen: LOAD_SCREEN = load(loading_screen_path).instantiate()
 	add_child(load_screen)
-	load_screen.initalize_remote_part_load()
+	load_screen.initailize_part_load(null, true, true)
 	
 	var pre_load_cover = GameAutoload.create_timer(1)
 	await pre_load_cover.timeout
@@ -349,7 +366,7 @@ func change_map(_new_map: int):
 		
 		var time_stamp = NetworkAutoload.get_network_time()
 		var load_buffer = 2
-		load_screen.remote_load_end.rpc(time_stamp, load_buffer)
+		load_screen.load_end.rpc(time_stamp, load_buffer)
 	
 	await GameAutoload.loaded
 	

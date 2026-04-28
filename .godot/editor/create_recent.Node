@@ -1,3 +1,5 @@
+ColorRect
+Panel
 AnimatedSprite2D
 CPUParticles2D
 Timer
@@ -8,7 +10,5 @@ Sprite2D
 MarginContainer
 RichTextLabel
 VBoxContainer
-Panel
 Tree
-ColorRect
 CanvasLayer

@@ -438,7 +438,6 @@ bg_color = Color(0.770449, 0.545508, 0.349026, 1)
 script = ExtResource("1_60ddj")
 network_options = NodePath("CanvasLayer/SubViewportContainer/SubViewport/network_options")
 general_options = NodePath("CanvasLayer/SubViewportContainer/SubViewport/general_options")
-background = Color(0.408329, 0.408329, 0.408329, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -466,7 +465,8 @@ z_as_relative = false
 position = Vector2(240, 135)
 sprite_frames = SubResource("SpriteFrames_gxe0d")
 animation = &"Start"
-frame = 1
+frame = 18
+frame_progress = 1.0
 
 [node name="general_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("anima_player")]
 layout_mode = 3
@@ -490,8 +490,8 @@ anchors_preset = -1
 anchor_left = 0.831
 anchor_right = 1.046
 anchor_bottom = 0.964
-offset_left = -22.3149
-offset_right = -22.2998
+offset_left = 101.685
+offset_right = 101.7
 offset_bottom = -0.100006
 grow_horizontal = 0
 
@@ -680,7 +680,7 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] MUTE"
 vertical_alignment = 1
 
-[node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport"]
+[node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("black_pannel")]
 layout_mode = 3
 anchor_right = 1.002
 anchor_bottom = 1.022
@@ -690,7 +690,7 @@ offset_right = -0.280029
 offset_bottom = 0.0799866
 mouse_filter = 2
 script = ExtResource("2_5e717")
-lobby_list_text_size = 5
+black_pannel = NodePath("../../../black pannel")
 metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
@@ -706,9 +706,9 @@ anchor_left = 0.261
 anchor_right = 0.602
 anchor_bottom = 0.703
 offset_left = -0.240471
-offset_top = 305.215
+offset_top = 290.0
 offset_right = 0.056488
-offset_bottom = 305.108
+offset_bottom = 289.893
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
@@ -774,9 +774,9 @@ anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 126.0
-offset_top = 310.67
+offset_top = 313.0
 offset_right = -192.0
-offset_bottom = 231.67
+offset_bottom = 234.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
@@ -825,6 +825,18 @@ offset_top = -26.0
 offset_right = 345.0
 offset_bottom = 14.0
 script = ExtResource("3_mtlf8")
+
+[node name="black pannel" type="ColorRect" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0)
+z_index = 5
+z_as_relative = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM" to="." method="_on_steam_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET" to="." method="_on_enet_pressed"]

@@ -9,13 +9,13 @@ signal UI_switch_complete
 #when party intiated emmit switch to game scene and play load animation
 # until party_started emmits
 
+
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color(background))
 	NetworkAutoload.party_initiated.connect(on_party_initated)
 	
 func on_party_initated():
 	get_tree().call_deferred("change_scene_to_file", "res://Scenes/game.tscn")
-	
 
 
 #any new UI needs a "switch_off_complete" signal thats emmited in "on_switched_off"
@@ -24,6 +24,7 @@ func on_party_initated():
 #"on_switch_off" usually includes hide() and plays "end"
 #"on_switch_on" usuallu includes show() and plays "start"
 
+# called from network options
 func switch_UI(old_UI, new_UI):
 	
 	old_UI.on_switched_off()

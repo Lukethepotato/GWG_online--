@@ -89,14 +89,16 @@ func _host():
 	print("host 1")
 	party_initiated.emit()
 	
+	
 	# Server is always synced with itself
 	is_time_synced = true
 	time_offset = 0
 	
-	var fake_connection_time = GameAutoload.create_timer(1, true)
+	var fake_connection_time = GameAutoload.create_timer(4, true)
 	await fake_connection_time.timeout
 	
 	party_started.emit()
+	MPLogger.print_important("NETWORK: Party started emit (Host)")
 	
 	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
 		change_lobby_type(Steam.LobbyType.LOBBY_TYPE_PUBLIC)
@@ -287,6 +289,9 @@ func cleanup_network():
 
 @rpc("authority", "reliable", "call_remote")
 func sync_data_on_join(_lobby_lock: bool, _current_state, _teams, all_player_data: Dictionary):
+	if GameAutoload.game_tree_node == null:
+		await GameAutoload.loaded
+	
 	MpLogger.print_important("NETWORK: client received on join data from server, _lobby_lock: " + str(_lobby_lock) + ", _current_state: " + str(_current_state) + ", _teams: " + str(_teams))
 	MpLogger.print_important("NETWORK: and recieved all_player_data: " + str(all_player_data))
 	lobby_locked = _lobby_lock
@@ -330,6 +335,7 @@ func _join_lobby(id: int):
 		multiplayer.multiplayer_peer = peer
 		await multiplayer.connected_to_server
 		party_started.emit()
+		MPLogger.print_important("NETWORK: Party started emit (Peer)")
 
 func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
 	MPLogger.print_important("NETWORK: lobby joined 2")
@@ -339,6 +345,8 @@ func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response:
 			multiplayer.multiplayer_peer = peer
 			await multiplayer.connected_to_server 
 			party_started.emit()
+			MPLogger.print_important("NETWORK: Party started emit (Peer)")
+		
 
 func _on_party_started():
 	multiplayer.server_disconnected.connect(_on_server_disconected)
