@@ -1,12 +1,12 @@
 res://Scenes/prephabs
+res://scripts
+res://Shaders
 res://art/start screen
 res://art/anouncers
 res://Resources/sound_effects
 res://Resources/sound_effects/Gravity Particle Bounce
 res://Resources/sound_effects/Death Sounds
 res://Resources/sound_effects/Hurt Sounds
-res://scripts
-res://Shaders
 res://Scenes/perks/gun
 res://Resources/sound_effects/Weapon/RPG
 res://Resources/sound_effects/Weapon/SMG

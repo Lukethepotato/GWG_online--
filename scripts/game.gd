@@ -29,9 +29,14 @@ const card_selection_path = "res://Scenes/card_selection.tscn"
 const player_UI_path = "res://Scenes/player_ui.tscn"
 const fight_pop_up_path = "res://Scenes/fight_pop_up.tscn"
 const connection_screen_path = "res://Scenes/prephabs/connecting_screen.tscn"
+const pause_screen_path = "res://Scenes/prephabs/pause_screen.tscn"
 
 @export var round_end_buffer: float
 @export var rounds_to_win_game: int = 5
+
+@export var cant_pause_states: Array[SYNCED_GAME_STATE]
+var pause_screen_ref: PauseScreen = null
+	
 
 var upcoming_maps_indices: Array[int]
 var upcoming_stadium_selectors_teams: Array[int]
@@ -66,6 +71,9 @@ func connection_screen():
 	await get_tree().process_frame
 	
 	connection_screen.get_child(0).play("end")
+	
+	await connection_screen.get_child(0).animation_finished
+	connection_screen.queue_free()
 
 func on_party_started():
 	if multiplayer.is_server():
@@ -370,7 +378,7 @@ func change_map(_new_map: int):
 	
 	await GameAutoload.loaded
 	
-	RenderingServer.set_default_clear_color(Color(new_map.background_color))
+	RenderingServer.set_default_clear_color(new_map.background_color)
 	
 	current_map = new_map
 	
@@ -388,8 +396,19 @@ func _destroy_all_bullets():
 		tween.tween_property(bullet, "modulate:a", 0.0, 0.3)
 		tween.tween_callback(bullet.queue_free)
 	
-func make_persistent(node):
-	get_tree().root.add_child(node)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("escape"):
+		on_pause_pressed()
+		
+func on_pause_pressed():
+	# might want to add more requirments
+	if !cant_pause_states.has(active_game_sate) && pause_screen_ref == null:
+		var pause_screen = load(pause_screen_path).instantiate()
+		add_child(pause_screen)
+		
+		pause_screen_ref = pause_screen
+
 
 func on_disconection(type: String, peer_id: int):
 	match type:

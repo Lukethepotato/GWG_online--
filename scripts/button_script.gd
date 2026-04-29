@@ -14,6 +14,7 @@ var hovering = false
 
 func _ready():
 	# Store original values
+	pivot_offset = size / 2
 	original_scale = scale
 	original_color = modulate
 	

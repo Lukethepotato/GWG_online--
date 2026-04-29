@@ -86,6 +86,8 @@ func change_scene(scene_load_file_path: String):
 
 	get_tree().call_deferred("change_scene_to_file", scene_load_file_path)
 	
+	await scene_root.get_tree().process_frame
+	
 	actually_loaded.emit()
 
 func instantiate_part():

@@ -88,14 +88,20 @@ func get_peer_count() -> int:
 
 func gracefull_disconect():
 	var loading_screen:LOAD_SCREEN = preload("res://Scenes/loading_screen.tscn").instantiate()
-	loading_screen.initalize_scene_load("res://Scenes/start_screen.tscn")
 	GameAutoload.game_tree_node.add_child(loading_screen)
-	
-	await GameAutoload.loaded
+	loading_screen.initalize_scene_load("res://Scenes/start_screen.tscn")
 	
 	if multiplayer.is_server():
 		multiplayer.multiplayer_peer.close()
 	else:
 		multiplayer.multiplayer_peer.disconnect_peer(1)
 	NetworkAutoload.cleanup_network()
+	
+	#await GameAutoload.loaded
+	#
+	#if multiplayer.is_server():
+		#multiplayer.multiplayer_peer.close()
+	#else:
+		#multiplayer.multiplayer_peer.disconnect_peer(1)
+	#NetworkAutoload.cleanup_network()
 		

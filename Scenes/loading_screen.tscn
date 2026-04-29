@@ -3,18 +3,96 @@
 [ext_resource type="Script" uid="uid://b1a4flmkcyyp1" path="res://Scenes/loading_screen.gd" id="1_oobaa"]
 
 [sub_resource type="Animation" id="Animation_oobaa"]
+resource_name = "start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.466667),
+"transitions": PackedFloat32Array(0.176777, 0.176777),
+"update": 0,
+"values": [Vector2(0, 299.95), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.00833333, 0.441667, 0.633333, 0.766667),
+"transitions": PackedFloat32Array(0.203063, 0.574349, 1, 0.574349),
+"update": 0,
+"values": [Vector2(-0.25, 311.49), Vector2(-0.25, 51.096), Vector2(-0.25, 133.926), Vector2(-0.25, 114.25)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.266667, 0.466667),
+"transitions": PackedFloat32Array(1, 0.366021, 0.366021),
+"update": 0,
+"values": [Vector2(0.41, 0.41), Vector2(0.41, 0.41), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0t5xw"]
+resource_name = "end"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.333333, 0.6),
+"transitions": PackedFloat32Array(0.0980731, 0.0980731, 0.0980731),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.235, 0.235), Vector2(0.235, 0.235)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 4.59479, 4.59479),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(327.105, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.233333, 0.6),
+"transitions": PackedFloat32Array(1, 3.13834, 3.13834),
+"update": 0,
+"values": [Vector2(-0.25, 114.25), Vector2(-0.25, 114.25), Vector2(315.11, 114.25)]
+}
+
+[sub_resource type="Animation" id="Animation_nfm0g"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel:modulate")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 0)]
+"values": [Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -26,81 +104,26 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(144, 216.25)]
-}
-
-[sub_resource type="Animation" id="Animation_h5lxv"]
-resource_name = "start"
-length = 1.483
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(5.85634),
-"update": 0,
-"values": [Vector2(-1, -54)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.16667),
-"transitions": PackedFloat32Array(0.203063, 0.203063),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+"values": [Vector2(-0.25, 114.25)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel:position")
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(144, 216.25)]
+"values": [Vector2(0.41, 0.41)]
 }
 
-[sub_resource type="Animation" id="Animation_dw4yx"]
-resource_name = "end"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.450312),
-"transitions": PackedFloat32Array(3.24901, 3.24901),
-"update": 0,
-"values": [Vector2(144, 216.25), Vector2(321.78, 216.25)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0.00426024, 0.658333),
-"transitions": PackedFloat32Array(0.482968, 0.482968),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_0t5xw"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fayou"]
 _data = {
-&"RESET": SubResource("Animation_oobaa"),
-&"end": SubResource("Animation_dw4yx"),
-&"start": SubResource("Animation_h5lxv")
+&"RESET": SubResource("Animation_nfm0g"),
+&"end": SubResource("Animation_0t5xw"),
+&"start": SubResource("Animation_oobaa")
 }
 
 [sub_resource type="Gradient" id="Gradient_h5lxv"]
@@ -117,7 +140,7 @@ nothing_timer = 2.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-&"": SubResource("AnimationLibrary_0t5xw")
+&"": SubResource("AnimationLibrary_fayou")
 }
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
@@ -149,6 +172,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(240.01, 137.98)
 size_flags_horizontal = 4
 metadata/_edit_use_anchors_ = true
 
@@ -157,33 +181,37 @@ light_mask = 0
 visibility_layer = 2
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.0411463
-anchor_top = -0.0418195
-anchor_right = 0.976047
-anchor_bottom = 1.00541
-offset_left = 18.7502
-offset_top = 5.29127
-offset_right = 72.5784
-offset_bottom = 58.819
+anchor_left = -0.00104167
+anchor_top = 0.00153704
+anchor_right = 0.998958
+anchor_bottom = 1.00154
+offset_left = 327.605
+offset_top = -0.415
+offset_right = 327.605
+offset_bottom = -0.415009
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.41, 0.41)
+pivot_offset = Vector2(230.17, 136.39)
 texture = SubResource("GradientTexture2D_oobaa")
 metadata/_edit_use_anchors_ = true
 
 [node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control"]
-modulate = Color(1, 1, 1, 0)
 light_mask = 0
 visibility_layer = 2
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.406
-anchor_right = 1.002
-anchor_bottom = 0.594
-offset_top = -3.62
-offset_right = -1.28003
-offset_bottom = -3.3
+anchor_left = -0.300521
+anchor_top = 0.0282222
+anchor_right = 0.701479
+anchor_bottom = 0.216222
+offset_left = 459.36
+offset_top = 106.63
+offset_right = 458.08
+offset_bottom = 106.95
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(231.21, 25.135)
 theme_override_colors/font_outline_color = Color(0, 0.392591, 0.688385, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/normal_font_size = 26

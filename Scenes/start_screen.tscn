@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=3 uid="uid://cjfle5ktieoyd"]
+[gd_scene load_steps=56 format=3 uid="uid://cjfle5ktieoyd"]
 
 [ext_resource type="Script" uid="uid://bjyupvac80xsv" path="res://start_screen.gd" id="1_60ddj"]
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="2_5e717"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="5_nqnrp"]
 [ext_resource type="Texture2D" uid="uid://dme2kk7ybirnd" path="res://art/start screen/TitleScreen_Animated_StartUp-Sheet.png" id="5_ssogg"]
 [ext_resource type="Texture2D" uid="uid://bx6flyqdhrm7r" path="res://art/start screen/TitleScreen_Animated-Sheet.png" id="6_akot6"]
+[ext_resource type="FontFile" uid="uid://em3ebkqx7epj" path="res://Fonts/boldpixels/BoldPixels.otf" id="7_akot6"]
+[ext_resource type="Script" uid="uid://udf2j5sjejx3" path="res://scripts/demo_preface.gd" id="8_rjuq2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c1457"]
 atlas = ExtResource("5_ssogg")
@@ -286,6 +288,30 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0, -12)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("controls:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(192, 13)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Demo Preface:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(19, 148)]
+}
 
 [sub_resource type="Animation" id="Animation_akot6"]
 resource_name = "end"
@@ -301,6 +327,30 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(4.14106, 9.18959),
 "update": 0,
 "values": [Vector2(377, 0), Vector2(500, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Demo Preface:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.00831223, 0.508333),
+"transitions": PackedFloat32Array(0.535887, 0.535887),
+"update": 0,
+"values": [Vector2(19, 148), Vector2(19, 282.405)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("controls:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.00831223, 0.508333),
+"transitions": PackedFloat32Array(0.535887, 0.535887),
+"update": 0,
+"values": [Vector2(192, 13), Vector2(192, -139.675)]
 }
 
 [sub_resource type="Animation" id="Animation_5e717"]
@@ -330,6 +380,30 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 3.605, 21.1121, 1, 3.36358),
 "update": 0,
 "values": [Vector2(0, -12), Vector2(0, -12), Vector2(0, -12), Vector2(-22, -12), Vector2(4.315, -12), Vector2(-1.71, -12)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("controls:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.916667, 1.66667),
+"transitions": PackedFloat32Array(6.06287, 6.06287, 6.06287),
+"update": 0,
+"values": [Vector2(192, -143.94), Vector2(192, -143.94), Vector2(192, 13)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Demo Preface:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.916667, 1.66667),
+"transitions": PackedFloat32Array(1, 16, 16),
+"update": 0,
+"values": [Vector2(-252.12, 148), Vector2(-252.12, 148), Vector2(19, 148)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nqnrp"]
@@ -490,8 +564,8 @@ anchors_preset = -1
 anchor_left = 0.831
 anchor_right = 1.046
 anchor_bottom = 0.964
-offset_left = 101.685
-offset_right = 101.7
+offset_left = -21.3149
+offset_right = -21.2999
 offset_bottom = -0.100006
 grow_horizontal = 0
 
@@ -558,8 +632,9 @@ anchors_preset = -1
 anchor_top = -0.387
 anchor_right = 1.051
 anchor_bottom = 1.194
+offset_left = -1.71
 offset_top = -0.00300026
-offset_right = -0.0289993
+offset_right = -1.739
 offset_bottom = -0.0139999
 grow_horizontal = 2
 grow_vertical = 2
@@ -679,6 +754,61 @@ theme_override_constants/outline_size = 18
 bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] MUTE"
 vertical_alignment = 1
+
+[node name="controls" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options"]
+layout_mode = 2
+offset_left = 192.0
+offset_top = 13.0
+offset_right = 346.0
+offset_bottom = 143.0
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/controls"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/controls/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("7_akot6")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "Controls:
+
+[img]res://art/button prompts/left_click.png[/img]: shoot
+[img]res://art/button prompts/r.png[/img]: reload
+[img]res://art/button prompts/space.png[/img]: roll
+[img]res://art/button prompts/right_click.png[/img]: punch (with gun) 
+(hold)[img]res://art/button prompts/b.png[/img]: emote
+"
+
+[node name="Demo Preface" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 19.0
+offset_top = 24.86
+offset_right = 260.0
+offset_bottom = 114.86
+grow_vertical = 2
+script = ExtResource("8_rjuq2")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/Demo Preface"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/Demo Preface/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("7_akot6")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "Hello!!! im Luke Toons, I made this stupid game. I apoligize its kinda unfinished rn. But heres[url=https://discord.gg/hPZk6kxVJ] Our Discord![/url]"
 
 [node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("black_pannel")]
 layout_mode = 3

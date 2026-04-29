@@ -73,7 +73,6 @@ var input_vector: Vector2 = Vector2.ZERO
 var last_faced_direction : Vector2
 # should only be changed in enable player
 var input_enabled = true
-var movement_dis = false
 
 # Gun:
 var gun_refrence: GUN
@@ -275,7 +274,7 @@ func on_synced_game_state_change(new_game_state: int, old_game_state: int):
 			process_mode = Node.PROCESS_MODE_DISABLED
 			
 		GameAutoload.game_tree_node.SYNCED_GAME_STATE.PRE_GAME:
-			_enable_player(false, true, true, true, true, false, true)
+			_enable_player(false, true, true, true, true, false)
 			process_mode = Node.PROCESS_MODE_INHERIT
 			
 		GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME:
@@ -717,12 +716,11 @@ func on_player_really_died(died_ID: int):
 
 		
 #sets values of player to what you input
-func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bool = true, enable_gun: bool = true, enable_coll: bool = true, enable_ground_detect: bool = true, move_dis = false):
+func _enable_player(enable_input: bool, _set_visible: bool, set_process_mode: bool = true, enable_gun: bool = true, enable_coll: bool = true, enable_ground_detect: bool = true):
 	input_vector = Vector2(0,0)
 	
 	input_enabled = enable_input
 	visible = _set_visible
-	movement_dis = move_dis
 	if set_process_mode:
 		process_mode = Node.PROCESS_MODE_INHERIT
 	
