@@ -431,6 +431,24 @@ func await_signal_with_value(target: Object, signal_name: String, expected_value
 			return result
 	return null
 	
+## Awaits [signal_name] on [target] with a [timeout].
+## Returns true if the signal fired, false if timed out.
+func await_signal_timeout(target: Object, signal_name: String, timeout: float) -> bool:
+	var timed_out := false
+	var completed := false
+
+	# Set up a timer to flag timeout
+	create_timer(timeout).timeout.connect(func(): timed_out = true)
+
+	# Set up a one-shot connection to flag completion
+	target.connect(signal_name, func(_a=null,_b=null,_c=null): completed = true, CONNECT_ONE_SHOT)
+
+	# Spin until one of them fires
+	while not completed and not timed_out:
+		await get_tree().process_frame
+
+	return completed
+	
 @rpc("any_peer", "call_local", "reliable")
 func network_emit_signal(signal_name: String, args: Array = []) -> void:
 	# Emit the signal locally with the provided arguments

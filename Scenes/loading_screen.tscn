@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b1a4flmkcyyp1" path="res://Scenes/loading_screen.gd" id="1_oobaa"]
 
-[sub_resource type="Animation" id="Animation_oobaa"]
-resource_name = "start"
+[sub_resource type="Animation" id="Animation_nfm0g"]
+length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -11,10 +11,10 @@ tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:p
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.466667),
-"transitions": PackedFloat32Array(0.176777, 0.176777),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 299.95), Vector2(0, 0)]
+"values": [Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -23,10 +23,10 @@ tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(-0.00833333, 0.441667, 0.633333, 0.766667),
-"transitions": PackedFloat32Array(0.203063, 0.574349, 1, 0.574349),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-0.25, 311.49), Vector2(-0.25, 51.096), Vector2(-0.25, 133.926), Vector2(-0.25, 114.25)]
+"values": [Vector2(-0.25, 114.25)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -35,10 +35,10 @@ tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:s
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.266667, 0.466667),
-"transitions": PackedFloat32Array(1, 0.366021, 0.366021),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0.41, 0.41), Vector2(0.41, 0.41), Vector2(1, 1)]
+"values": [Vector2(0.41, 0.41)]
 }
 
 [sub_resource type="Animation" id="Animation_0t5xw"]
@@ -80,8 +80,8 @@ tracks/2/keys = {
 "values": [Vector2(-0.25, 114.25), Vector2(-0.25, 114.25), Vector2(315.11, 114.25)]
 }
 
-[sub_resource type="Animation" id="Animation_nfm0g"]
-length = 0.001
+[sub_resource type="Animation" id="Animation_oobaa"]
+resource_name = "start"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -89,10 +89,10 @@ tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:p
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.466667),
+"transitions": PackedFloat32Array(0.176777, 0.176777),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(0, 299.95), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -101,10 +101,10 @@ tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(-0.00833333, 0.441667, 0.633333, 0.766667),
+"transitions": PackedFloat32Array(0.203063, 0.574349, 1, 0.574349),
 "update": 0,
-"values": [Vector2(-0.25, 114.25)]
+"values": [Vector2(-0.25, 311.49), Vector2(-0.25, 51.096), Vector2(-0.25, 133.926), Vector2(-0.25, 114.25)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -113,10 +113,10 @@ tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/TextureRect:s
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.266667, 0.466667),
+"transitions": PackedFloat32Array(1, 0.366021, 0.366021),
 "update": 0,
-"values": [Vector2(0.41, 0.41)]
+"values": [Vector2(0.41, 0.41), Vector2(0.41, 0.41), Vector2(1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fayou"]

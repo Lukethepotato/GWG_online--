@@ -278,6 +278,10 @@ func cleanup_network():
 	time_offset = 0
 	sync_samples.clear()
 	
+	#Steam Stuff
+	Steam.leaveLobby(steam_lobby_id)
+	steam_lobby_id = 0
+	
 	# Reset heartbeat
 	client_last_heartbeat.clear()
 	if heartbeat_timer:

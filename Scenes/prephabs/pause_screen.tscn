@@ -1,34 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://jytcgv8xjldy"]
+[gd_scene load_steps=8 format=3 uid="uid://ij3tf4xh7p0g"]
 
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="1_vkit8"]
-[ext_resource type="Script" uid="uid://bhtsenrercmyc" path="res://scripts/pause_screen.gd" id="1_wh64l"]
-
-[sub_resource type="Animation" id="Animation_5624y"]
-resource_name = "start"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.566667),
-"transitions": PackedFloat32Array(0.258816, 0.258816),
-"update": 0,
-"values": [Vector2(0, 253.655), Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.333333, 0.533333),
-"transitions": PackedFloat32Array(16.5642, 0.15932, 17.1484),
-"update": 0,
-"values": [Vector2(0.5, 0.5), Vector2(1.141, 1.141), Vector2(1, 1)]
-}
+[ext_resource type="Script" path="res://scripts/pause_screen.gd" id="1_wh64l"]
 
 [sub_resource type="Animation" id="Animation_75qf3"]
 length = 0.001
@@ -83,6 +56,33 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(6.27667, 6.72717, 6.72717),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 32.537), Vector2(0, -247.915)]
+}
+
+[sub_resource type="Animation" id="Animation_5624y"]
+resource_name = "start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.566667),
+"transitions": PackedFloat32Array(0.258816, 0.258816),
+"update": 0,
+"values": [Vector2(0, 253.655), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.333333, 0.533333),
+"transitions": PackedFloat32Array(16.5642, 0.15932, 17.1484),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1.141, 1.141), Vector2(1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_esnop"]
