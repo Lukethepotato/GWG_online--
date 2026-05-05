@@ -14,6 +14,9 @@ func update_UI():
 	await get_tree().process_frame
 	await get_tree().process_frame
 	
+	if NetworkAutoload.peer == null:
+		return
+	
 	var children = get_children()
 	for i in range(1, children.size()):  # Start at index 1 to skip first
 		children[i].queue_free()

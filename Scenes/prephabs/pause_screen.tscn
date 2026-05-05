@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://ij3tf4xh7p0g"]
 
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="1_vkit8"]
-[ext_resource type="Script" uid="uid://bhtsenrercmyc" path="res://scripts/pause_screen.gd" id="1_wh64l"]
+[ext_resource type="Script" path="res://scripts/pause_screen.gd" id="1_wh64l"]
 
 [sub_resource type="Animation" id="Animation_75qf3"]
 length = 0.001
@@ -142,8 +142,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 0.00488281
-offset_bottom = 0.00488281
+offset_top = 277.075
+offset_bottom = 277.075
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(229.645, 133.45)
