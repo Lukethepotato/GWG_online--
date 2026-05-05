@@ -83,7 +83,7 @@ func _host():
 			multiplayer.multiplayer_peer = peer
 			
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_INVISIBLE, 8)
+			Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_PRIVATE, 8)
 			Steam.lobby_created.connect(_on_lobby_created)
 	
 	print("host 1")

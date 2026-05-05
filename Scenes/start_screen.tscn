@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dme2kk7ybirnd" path="res://art/start screen/TitleScreen_Animated_StartUp-Sheet.png" id="5_ssogg"]
 [ext_resource type="Texture2D" uid="uid://bx6flyqdhrm7r" path="res://art/start screen/TitleScreen_Animated-Sheet.png" id="6_akot6"]
 [ext_resource type="FontFile" uid="uid://em3ebkqx7epj" path="res://Fonts/boldpixels/BoldPixels.otf" id="7_akot6"]
-[ext_resource type="Script" path="res://scripts/demo_preface.gd" id="8_rjuq2"]
+[ext_resource type="Script" uid="uid://udf2j5sjejx3" path="res://scripts/demo_preface.gd" id="8_rjuq2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c1457"]
 atlas = ExtResource("5_ssogg")
@@ -819,7 +819,7 @@ offset_right = -0.280029
 offset_bottom = 0.0799866
 mouse_filter = 2
 script = ExtResource("2_5e717")
-lobby_list_text_size = 10
+lobby_list_text_size = 5
 black_pannel = NodePath("../../../black pannel")
 metadata/_edit_use_anchors_ = true
 
