@@ -32,6 +32,7 @@ func _ready() -> void:
 			#await PersonalAutoload.team_data_refreshed
 		
 		if PersonalAutoload.is_all_data_synced == false:
+			# this casues empty lobby in begging
 			print("all data sync wait...")
 			await PersonalAutoload.all_data_synced
 			print("all data synced!")
