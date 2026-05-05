@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dme2kk7ybirnd" path="res://art/start screen/TitleScreen_Animated_StartUp-Sheet.png" id="5_ssogg"]
 [ext_resource type="Texture2D" uid="uid://bx6flyqdhrm7r" path="res://art/start screen/TitleScreen_Animated-Sheet.png" id="6_akot6"]
 [ext_resource type="FontFile" uid="uid://em3ebkqx7epj" path="res://Fonts/boldpixels/BoldPixels.otf" id="7_akot6"]
-[ext_resource type="Script" path="res://scripts/demo_preface.gd" id="8_rjuq2"]
+[ext_resource type="Script" uid="uid://udf2j5sjejx3" path="res://scripts/demo_preface.gd" id="8_rjuq2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c1457"]
 atlas = ExtResource("5_ssogg")
@@ -564,8 +564,8 @@ anchors_preset = -1
 anchor_left = 0.831
 anchor_right = 1.046
 anchor_bottom = 0.964
-offset_left = -21.3149
-offset_right = -21.2999
+offset_left = -22.3149
+offset_right = -22.2999
 offset_bottom = -0.100006
 grow_horizontal = 0
 
@@ -632,9 +632,8 @@ anchors_preset = -1
 anchor_top = -0.387
 anchor_right = 1.051
 anchor_bottom = 1.194
-offset_left = -1.71
 offset_top = -0.00300026
-offset_right = -1.739
+offset_right = -0.0289993
 offset_bottom = -0.0139999
 grow_horizontal = 2
 grow_vertical = 2
@@ -790,9 +789,9 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 19.0
-offset_top = 24.86
+offset_top = 11.86
 offset_right = 260.0
-offset_bottom = 114.86
+offset_bottom = 101.86
 grow_vertical = 2
 script = ExtResource("8_rjuq2")
 
@@ -820,6 +819,7 @@ offset_right = -0.280029
 offset_bottom = 0.0799866
 mouse_filter = 2
 script = ExtResource("2_5e717")
+lobby_list_text_size = 10
 black_pannel = NodePath("../../../black pannel")
 metadata/_edit_use_anchors_ = true
 
@@ -829,16 +829,15 @@ libraries = {
 }
 
 [node name="Steam" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.261
 anchor_right = 0.602
 anchor_bottom = 0.703
 offset_left = -0.240471
-offset_top = 290.0
+offset_top = 305.215
 offset_right = 0.056488
-offset_bottom = 289.893
+offset_bottom = 305.108
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
@@ -904,9 +903,9 @@ anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 126.0
-offset_top = 313.0
+offset_top = 310.67
 offset_right = -192.0
-offset_bottom = 234.0
+offset_bottom = 231.67
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
