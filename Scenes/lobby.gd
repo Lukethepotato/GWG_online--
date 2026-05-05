@@ -36,6 +36,16 @@ func _ready() -> void:
 			await PersonalAutoload.all_data_synced
 			print("all data synced!")
 			
+			#if PersonalAutoload.is_all_data_synced == false:
+				#MPLogger.print_info("LOBBY: all data sync wait...")
+				#var time_out_time = 4
+				#var synced_in_time: bool = await GameAutoload.await_signal_timeout(PersonalAutoload, "all_data_synced", time_out_time)
+				#
+				#if synced_in_time:
+					#MPLogger.print_info("LOBBY: all data synced!")
+				#else:
+					#MPLogger.print_info("LOBBY: did not sync in time, updating lobby anyway")
+			
 		var team_with_least_players: int = -1
 		for i in GameAutoload.game_tree_node.teams:
 			if team_with_least_players == -1:
