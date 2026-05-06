@@ -5,10 +5,11 @@ var player_prefab = preload("res://Scenes/prephabs/player.tscn")
 func _ready() -> void:
 	spawn_function = _add_player
 	
+	NetworkAutoload.party_started.connect(_on_party_ready, CONNECT_ONE_SHOT)
+	
 	if not multiplayer.is_server():
 		return
-	
-	NetworkAutoload.party_started.connect(_on_party_ready, CONNECT_ONE_SHOT)
+		
 	NetworkAutoload.peer_connected.connect(_on_peer_connected)
 
 func _on_party_ready():
