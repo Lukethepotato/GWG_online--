@@ -94,7 +94,9 @@ func lobby_button_pressed(lobby):
 	AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_INPORTANT_CLICK)
 	$Steam.hide()
 	
-	var memb_count: int = Steam.getNumLobbyMembers(lobby)
+	var lobby_owner: int = Steam.getLobbyOwner(lobby)
+	var updated_lobby: int = await NetworkAutoload.find_lobby_by_owner(lobby_owner)
+	var memb_count: int = Steam.getNumLobbyMembers(updated_lobby)
 	
 	if memb_count <= 0:
 		MPLogger.print_error("NETWORK_OPTIONS: tried to enter empty lobby")

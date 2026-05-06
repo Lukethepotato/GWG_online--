@@ -154,6 +154,7 @@ func unlock_lobby():
 	
 	print("Lobby is now open")
 
+
 func _on_peer_connected(PID: int):
 	MpLogger.print_important("NETWORK: Peer " + str(PID) + " connected")
 	if multiplayer.is_server():
@@ -367,6 +368,24 @@ func _on_party_started():
 func _open_lobby_list():
 	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)
 	Steam.requestLobbyList()
+	
+# USAGE:
+# var owner_id: int = 76561198012345678  # replace with actual Steam ID
+# var lobby_id = await find_lobby_by_owner(owner_id)
+func find_lobby_by_owner(owner_steam_id: int) -> int:
+	# Request a fresh list of lobbies
+	_open_lobby_list()
+	
+	# Wait for the lobby list to come back
+	var result = await Steam.lobby_match_list
+	var lobbies: Array = result[0]
+	
+	for lobby_id in lobbies:
+		var lobby_owner: int = Steam.getLobbyOwner(lobby_id)
+		if lobby_owner == owner_steam_id:
+			return lobby_id
+	
+	return -1
 
 func _on_got_disconected():
 	cleanup_network()
