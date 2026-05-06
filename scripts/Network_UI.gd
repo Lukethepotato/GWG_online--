@@ -2,6 +2,7 @@ extends Control
 @export var lobby_list_font = preload("res://Fonts/pixel_3/pixel.ttf")
 @export var lobby_list_text_size: int
 @export var black_pannel: ColorRect 
+var fade_tween: Tween
 
 signal switch_off_complete
 signal switch_on_complete
@@ -9,6 +10,8 @@ signal switch_on_complete
 signal ready_for_network_call # once the visuals of the load beginging are done the actual network calls can happen
 
 func _ready() -> void:
+	fade_tween = create_tween()
+	
 	$Steam/Lobby_choice/Host.pressed.connect(_host_pressed)
 	$Lan/Lobby_choice/local_Host.pressed.connect(_host_pressed)
 	
@@ -114,13 +117,15 @@ func steam_join_lobby(lobby_id: int):
 	
 	
 func await_ready_for_network_calls() -> void:
+	if fade_tween.is_running():
+		return
+	
 	black_pannel.modulate.a = 0.0
 	black_pannel.show()
 	
-	var tween = create_tween()
-	tween.tween_property(black_pannel, "modulate:a", 1.0, 0.6).from(0.0)
+	fade_tween.tween_property(black_pannel, "modulate:a", 1.0, 0.6).from(0.0)
 	
-	await tween.finished
+	await fade_tween.finished
 	ready_for_network_call.emit()
 
 func _clear_lobby_list():
