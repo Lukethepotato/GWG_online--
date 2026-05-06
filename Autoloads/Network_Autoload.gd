@@ -378,7 +378,7 @@ func find_lobby_by_owner(owner_steam_id: int) -> int:
 	
 	# Wait for the lobby list to come back
 	var result = await Steam.lobby_match_list
-	var lobbies: Array = result[0]
+	var lobbies: Array = result
 	
 	for lobby_id in lobbies:
 		var lobby_owner: int = Steam.getLobbyOwner(lobby_id)

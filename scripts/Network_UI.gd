@@ -92,7 +92,6 @@ func on_lobby_match_list(lobbies):
 
 func lobby_button_pressed(lobby):
 	AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_INPORTANT_CLICK)
-	$Steam.hide()
 	
 	var lobby_owner: int = Steam.getLobbyOwner(lobby)
 	var updated_lobby: int = await NetworkAutoload.find_lobby_by_owner(lobby_owner)
@@ -102,6 +101,8 @@ func lobby_button_pressed(lobby):
 		MPLogger.print_error("NETWORK_OPTIONS: tried to enter empty lobby")
 		_on_refresh_lobbys_pressed()
 		return
+		
+	$Steam.hide()
 	
 	await await_ready_for_network_calls()
 	NetworkAutoload._join_lobby(lobby)
