@@ -91,7 +91,6 @@ func on_lobby_match_list(lobbies):
 			$Steam/Lobbies/VBoxContainer.add_child(but)
 
 func lobby_button_pressed(lobby):
-	AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_INPORTANT_CLICK)
 	
 	var lobby_owner: int = Steam.getLobbyOwner(lobby)
 	var updated_lobby: int = await NetworkAutoload.find_lobby_by_owner(lobby_owner)
@@ -100,8 +99,10 @@ func lobby_button_pressed(lobby):
 	if memb_count <= 0:
 		MPLogger.print_error("NETWORK_OPTIONS: tried to enter empty lobby")
 		_on_refresh_lobbys_pressed()
+		# maybe do an incorrect click sound here
 		return
-		
+	
+	AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_INPORTANT_CLICK)
 	$Steam.hide()
 	
 	await await_ready_for_network_calls()

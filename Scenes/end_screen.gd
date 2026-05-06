@@ -4,13 +4,13 @@ class_name END_SCREEN
 @export var player_count: int
 #@export var every_players_stats: Array[Dictionary] need to use this in final version
 @export var anim_player: AnimationPlayer
-@export var players_readied_up: int = 0
-@export var ready_up_pressed: bool = false
 @export var quit_pressed: bool = false
 
 @export var detecting_inputs: bool = false
 
 func _ready() -> void:
+	if multiplayer.is_server():
+		GameAutoload.player_removed.connect(check_all_readied.rpc)
 	#if !multiplayer.is_server():
 		#.queue_free()
 	anim_player.play("start")
@@ -21,17 +21,25 @@ func initialize(_player_count: int):
 	player_count = _player_count
 	#needs to be lots here since all player data is deleted
 	
+	# huh?
+	
 func _on_ready_up_pressed() -> void:
-	if ready_up_pressed:
+	var already_readied: bool = GameAutoload.game_tree_node.votes["END_SCREEN_READY"]["PLAYER_IDS"].has(multiplayer.get_unique_id())
+	
+	if already_readied:
 		return
-	else:
-		ready_up_pressed = true
-	player_readied_up.rpc()
+
+	player_readied_up.rpc(multiplayer.get_unique_id())
 		
 @rpc("any_peer","call_local","reliable")
-func player_readied_up():
-	players_readied_up += 1
-	if players_readied_up >= player_count:
+func player_readied_up(PID: int):
+	GameAutoload.game_tree_node.add_vote("END_SCREEN_READY", PID)
+	check_all_readied()
+	
+@rpc("any_peer","call_local","reliable")
+func check_all_readied():
+	var players_readied_up: int = GameAutoload.game_tree_node.votes["END_SCREEN_READY"]["AMOUNT"]
+	if players_readied_up >= get_tree().get_nodes_in_group("player_nodes").size():
 		
 		if multiplayer.is_server():
 			detecting_inputs = true

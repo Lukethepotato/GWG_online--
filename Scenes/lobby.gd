@@ -9,11 +9,9 @@ class_name LOBBY
 @export var ready_up_but:Button
 @export var start_game_but:Button
 
-var is_readied_up: bool = false
 var game_started:bool = false
 
 #network wide stuff
-var players_readied_up: int
 
 
 func _ready() -> void:
@@ -134,20 +132,17 @@ func update_team_name_UI():
 	
 func _on_ready_up_pressed():
 	if PersonalAutoload.is_all_data_synced: 
-		is_readied_up = true
-		player_readied_up.rpc()
-	
-@rpc("any_peer","call_local")
-func player_readied_up():
-	
-	print("player readied up")
-	players_readied_up += 1
+		var already_readied: bool = GameAutoload.game_tree_node.votes["LOBBY_READY"]["PLAYER_IDS"].has(multiplayer.get_unique_id())
+		if already_readied == false:
+			GameAutoload.game_tree_node.add_vote.rpc("LOBBY_READY", multiplayer.get_unique_id())
 	
 
 func _on_start_game_pressed():
 	if !multiplayer.is_server():
 		return
-		
+
+	var players_readied_up: int = GameAutoload.game_tree_node.votes["LOBBY_READY"]["AMOUNT"]
+	
 	if players_readied_up >= get_tree().get_nodes_in_group("player_nodes").size() && game_started == false:
 		server_started_game.rpc(GameAutoload.get_random_map_index())
 		send_final_player_data.rpc(NetworkAutoload.server_get_all_player_data(), GameAutoload.game_tree_node.team_stats)

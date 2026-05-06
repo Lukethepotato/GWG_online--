@@ -14,6 +14,8 @@ func update_UI():
 	await get_tree().process_frame
 	await get_tree().process_frame
 	
+	MpLogger.print_important("LOBBY_NAME_DISPLAY: - Update_UI Fired! - ")
+	
 	if NetworkAutoload.peer == null:
 		return
 	
@@ -41,7 +43,7 @@ func update_UI():
 			var player: PLAYER = GameAutoload.get_player_from_ID(ID)
 			var steam_stats = player.get("steam_stats")
 			if steam_stats == null:
-				MpLogger.print_error("LOBBY_TEAM_DISPLAY (ERROR): player: "+ str(ID) + ", failed to get steam_stats")
+				MpLogger.print_error("LOBBY_NAME_DISPLAY (ERROR): player: "+ str(ID) + ", failed to get steam_stats")
 				player_index += 1
 				continue
 				

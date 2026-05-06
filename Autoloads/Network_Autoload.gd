@@ -285,7 +285,8 @@ func cleanup_network():
 	sync_samples.clear()
 	
 	#Steam Stuff
-	Steam.leaveLobby(steam_lobby_id)
+	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
+		Steam.leaveLobby(steam_lobby_id)
 	steam_lobby_id = 0
 	
 	# Reset heartbeat

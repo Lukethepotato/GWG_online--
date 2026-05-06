@@ -17,6 +17,17 @@ enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 	"STANDINGS": [0, 1, 2, 3],
 }
 
+@export var votes: Dictionary = {
+	"LOBBY_READY": {
+		"AMOUNT": 0,
+		"PLAYER_IDS": []
+	},
+	"END_SCREEN_READY": {
+		"AMOUNT": 0,
+		"PLAYER_IDS": []
+	}
+}
+
 @export var round_stats: Array[Dictionary] = []
 
 # Scene paths - load() only loads when needed, not all dependencies upfront
@@ -395,7 +406,18 @@ func _destroy_all_bullets():
 		var tween = create_tween()
 		tween.tween_property(bullet, "modulate:a", 0.0, 0.3)
 		tween.tween_callback(bullet.queue_free)
+		
+@rpc("call_local", "any_peer","reliable")
+func add_vote(key: String, pid: int):
+	if votes[key]["PLAYER_IDS"].has(pid) == false:
+		votes[key]["AMOUNT"] += 1
+		votes[key]["PLAYER_IDS"].append(pid)
 	
+@rpc("call_local", "any_peer","reliable")
+func remove_vote(key: String, pid: int):
+	if votes[key]["PLAYER_IDS"].has(pid):
+		votes[key]["AMOUNT"] -= 1
+		votes[key]["PLAYER_IDS"].erase(pid)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):
@@ -432,22 +454,36 @@ func on_disconection(type: String, peer_id: int):
 				SYNCED_GAME_STATE.LOBBY:
 					#if multiplayer.is_server():
 					if peer_id != 1:
-						var disconected_player: PLAYER = GameAutoload.get_player_from_ID(peer_id)
-
-						disconected_player.remove_player.rpc(peer_id)
-						MpLogger.print_info("GAME: lobby disconection recieved, removing player: " + str(peer_id))
+						
+						if multiplayer.is_server():
+							var disconected_player: PLAYER = GameAutoload.get_player_from_ID(peer_id)
+							disconected_player.remove_player.rpc(peer_id)
+							
+							remove_vote.rpc("LOBBY_READY", peer_id) # wont remove if not in
+						
+							MpLogger.print_info("GAME: lobby disconection recieved, removing player: " + str(peer_id))
 						
 					else:
 						PersonalAutoload.i_got_disconected.emit()
-					
-					# need to figure out if this player was readied up
-					# if so subtract 1 from players readied up
+
 					
 				SYNCED_GAME_STATE.END_SCREEN:
-					if multiplayer.is_server():
-						var disconected_player: PLAYER = GameAutoload.get_player_from_ID(peer_id)
-						disconected_player.remove_player.rpc(peer_id)
-						MpLogger.print_info("GAME: End Screen disconection recieved, removing player: " + str(peer_id))
+					
+					if peer_id != 1:
+						
+						if multiplayer.is_server():
+							var disconected_player: PLAYER = GameAutoload.get_player_from_ID(peer_id)
+							disconected_player.remove_player.rpc(peer_id)
+						
+							remove_vote.rpc("END_SCREEN_READY", peer_id) # wont remove if not in
+						
+							MpLogger.print_info("GAME: End Screen disconection recieved, removing player: " + str(peer_id))
+							
+					else:
+						PersonalAutoload.i_got_disconected.emit()
+						
+					# need to make a state for end screen quit animation so you dont get disconected when the host skips the animation
+							
 		"SERVER":
 			PersonalAutoload.i_got_disconected.emit()
 		"SELF":

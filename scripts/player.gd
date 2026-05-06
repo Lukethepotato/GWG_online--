@@ -808,7 +808,7 @@ func change_gun(ID: int, new_gun_prephab: PackedScene):
 		
 		gun_refrence = new_gun
 
-@rpc("authority","call_local","reliable")
+@rpc("any_peer","call_local","reliable")
 func remove_player(remove_ID: int):
 	if stats["ID"] == remove_ID:
 		GameAutoload.alive_players.erase(self)
