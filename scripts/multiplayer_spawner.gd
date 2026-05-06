@@ -2,6 +2,12 @@ extends MultiplayerSpawner
 
 var player_prefab = preload("res://Scenes/prephabs/player.tscn")
 
+# IMPORTANT NOTE (about the ready function in game scene)
+# because theirs "connection time" 
+# the logic that makes the multiplayer.is_server() return true
+# has not run yet when ready fires
+# thats why when checking for that value you check on_party_started or on_party_initiated
+
 func _ready() -> void:
 	MPLogger.print_info("PlayerSpawner: ready fired")
 	spawn_function = _add_player
