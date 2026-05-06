@@ -1,8 +1,8 @@
 shader_type canvas_item;
 
 
-uniform vec3 color_hielo : source_color = vec3(0, 1, 1);   
-uniform vec3 color_fuego : source_color = vec3(0.41, 0.0, 0.0);   
+uniform vec3 color_hielo : source_color = vec3(0, 1, 1);
+uniform vec3 color_fuego : source_color = vec3(0.41, 0.0, 0.0);
 const float s3 = 1.7320508075688772;
 const float i3 = 0.5773502691896258;
 const mat2 tri2cart = mat2(vec2(1.0, 0.0), vec2(-0.5, 0.5 * s3));

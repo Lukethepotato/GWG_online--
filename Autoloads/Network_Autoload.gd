@@ -51,6 +51,16 @@ signal disconection(type: String, peer_id: int)
 func _ready() -> void:
 	party_started.connect(_on_party_started)
 	PersonalAutoload.i_got_disconected.connect(_on_got_disconected)
+	
+	# steamInitEx FIRST
+	var init_result = Steam.steamInitEx(app_id, true)
+	print(init_result)
+	
+			# Give Steam a moment to fully boot its interfaces
+	await GameAutoload.create_timer(0.5).timeout
+	
+	# NOW networking utils exists
+	Steam.initRelayNetworkAccess()
 
 func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 	active_network_type = network_type
@@ -62,16 +72,6 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 		
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			peer = SteamMultiplayerPeer.new()
-	
-			# steamInitEx FIRST
-			var init_result = Steam.steamInitEx(app_id, true)
-			print(init_result)
-	
-			# Give Steam a moment to fully boot its interfaces
-			await GameAutoload.create_timer(0.5).timeout
-	
-			# NOW networking utils exists
-			Steam.initRelayNetworkAccess()
 	
 			steam_id = Steam.getSteamID()
 			username = Steam.getPersonaName()
