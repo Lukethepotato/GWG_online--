@@ -3,16 +3,19 @@ extends MultiplayerSpawner
 var player_prefab = preload("res://Scenes/prephabs/player.tscn")
 
 func _ready() -> void:
+	MPLogger.print_info("PlayerSpawner: ready fired")
 	spawn_function = _add_player
 	
-	if not multiplayer.is_server():
-		return
+	#if not multiplayer.is_server():
+		#MPLogger.print_info("PlayerSpawner: not server, skip signal connectsions")
+		#return
 	
+	MPLogger.print_info("PlayerSpawner: connecting party started signal")
 	NetworkAutoload.party_started.connect(_on_party_ready, CONNECT_ONE_SHOT)
-	NetworkAutoload.peer_connected.connect(_on_peer_connected)
 
 func _on_party_ready():
 	if not multiplayer.is_server():
+		MPLogger.print_info("PlayerSpawner: not server, skip party started")
 		return
 	
 	MPLogger.print_info("PlayerSpawner: party_ready fired - beginning player spawns")
@@ -20,6 +23,9 @@ func _on_party_ready():
 	for pid in multiplayer.get_peers():
 		MPLogger.print_info("PlayerSpawner: spawning peer: " + str(pid))
 		spawn(pid)
+		
+	MPLogger.print_info("PlayerSpawner: connecting on peer connected")
+	NetworkAutoload.peer_connected.connect(_on_peer_connected)
 
 
 func _on_peer_connected(pid):
