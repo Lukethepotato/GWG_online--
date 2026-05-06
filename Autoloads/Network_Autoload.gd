@@ -270,6 +270,7 @@ func cleanup_network():
 		multiplayer.multiplayer_peer = null
 		
 	stop_connection_monitoring()
+	PersonalAutoload.governed_player = null
 	PersonalAutoload.is_all_data_synced = false
 	PersonalAutoload.is_network_data_synced = false
 	PersonalAutoload.player_amount_synced = 0
