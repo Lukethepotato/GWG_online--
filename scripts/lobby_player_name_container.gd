@@ -33,6 +33,9 @@ func update_UI():
 		var team_color_image: Texture2D = color_images[team_index]
 		
 		for ID in player_ids:
+			if !multiplayer.get_peers().has(ID):
+				continue
+				
 			var pannel: Panel
 			var player: PLAYER = GameAutoload.get_player_from_ID(ID)
 			var steam_stats = player.get("steam_stats")
