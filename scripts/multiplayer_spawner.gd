@@ -9,7 +9,7 @@ func _ready() -> void:
 		return
 	
 	NetworkAutoload.party_started.connect(_on_party_ready, CONNECT_ONE_SHOT)
-	multiplayer.peer_connected.connect(_on_peer_connected)
+	NetworkAutoload.peer_connected.connect(_on_peer_connected)
 
 func _on_party_ready():
 	if not multiplayer.is_server():
