@@ -75,6 +75,9 @@ func on_lobby_match_list(lobbies):
 		if lobby_name != "":
 			var memb_count = Steam.getNumLobbyMembers(lobby)
 			
+			if memb_count <= 0:
+				continue
+			
 			var but = Button.new()
 			but.set_text(lobby_name + " players: " + str(memb_count))
 			but.set_size(Vector2(10, 5))
@@ -90,6 +93,13 @@ func on_lobby_match_list(lobbies):
 func lobby_button_pressed(lobby):
 	AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_INPORTANT_CLICK)
 	$Steam.hide()
+	
+	var memb_count: int = Steam.getNumLobbyMembers(lobby)
+	
+	if memb_count <= 0:
+		MPLogger.print_error("NETWORK_OPTIONS: tried to enter empty lobby")
+		_on_refresh_lobbys_pressed()
+		return
 	
 	await await_ready_for_network_calls()
 	NetworkAutoload._join_lobby(lobby)
