@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=3 uid="uid://bwloxrqtynucp"]
+[gd_scene load_steps=17 format=3 uid="uid://bwloxrqtynucp"]
 
 [ext_resource type="Texture2D" uid="uid://drlviqh38vkch" path="res://art/UI/red.png" id="1_avk8s"]
 [ext_resource type="Script" uid="uid://dvv82hdf87p76" path="res://Scenes/lobby.gd" id="1_ruji2"]
 [ext_resource type="Script" uid="uid://df0qssimu1kkd" path="res://scripts/team_text_edit.gd" id="2_4233d"]
-[ext_resource type="Shader" uid="uid://dchgnmj3qs0ab" path="res://Shaders/scroll-scatter.gdshader" id="2_gdlty"]
+[ext_resource type="Shader" path="res://Shaders/scroll-scatter.gdshader" id="2_gdlty"]
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="2_jigxi"]
+[ext_resource type="Resource" uid="uid://d3alnko34i3pj" path="res://Resources/sound_effects/UI/UI_Click.tres" id="2_o08vn"]
 [ext_resource type="Texture2D" uid="uid://ytdc4on3y1c6" path="res://art/UI/blue.png" id="2_ruji2"]
 [ext_resource type="Texture2D" uid="uid://mpvb3gixfjcq" path="res://art/UI/Green.png" id="3_jigxi"]
 [ext_resource type="Texture2D" uid="uid://qlshn15ojn7h" path="res://art/UI/yellow.png" id="4_4233d"]
@@ -47,9 +48,10 @@ script = ExtResource("1_ruji2")
 client_control = NodePath("SubViewportContainer/SubViewport/all_visible")
 server_control = NodePath("SubViewportContainer/SubViewport/only_server")
 team_options = NodePath("SubViewportContainer/SubViewport/all_visible/OptionButton")
-team_text_edit = NodePath("SubViewportContainer/SubViewport/all_visible/TextEdit")
+team_text_edit = NodePath("SubViewportContainer/SubViewport/all_visible/Team Text Edit")
 ready_up_but = NodePath("SubViewportContainer/SubViewport/all_visible/ready_up")
 start_game_but = NodePath("SubViewportContainer/SubViewport/only_server/start_game")
+text_submit_sfx = ExtResource("2_o08vn")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 anchors_preset = 15
@@ -76,18 +78,20 @@ anchor_right = 1.00833
 anchor_bottom = 1.01852
 metadata/_edit_use_anchors_ = true
 
-[node name="TextEdit" type="TextEdit" parent="SubViewportContainer/SubViewport/all_visible"]
+[node name="Team Text Edit" type="LineEdit" parent="SubViewportContainer/SubViewport/all_visible"]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.273859
 anchor_top = 0.186131
-anchor_right = 0.757261
-anchor_bottom = 0.375912
+anchor_right = 0.899894
+anchor_bottom = 0.375222
 offset_left = -0.546844
 offset_top = -0.186451
 offset_right = -0.546844
 offset_bottom = -0.186455
-placeholder_text = "input team name"
+placeholder_text = "Input Team Name"
+max_length = 20
+clear_button_enabled = true
 script = ExtResource("2_4233d")
 metadata/_edit_use_anchors_ = true
 
@@ -114,6 +118,7 @@ offset_top = 5.5
 offset_right = 184.5
 offset_bottom = 43.5
 selected = 0
+fit_to_longest_item = false
 item_count = 4
 popup/item_0/text = "Red team"
 popup/item_0/icon = ExtResource("1_avk8s")

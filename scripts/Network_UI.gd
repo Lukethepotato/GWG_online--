@@ -102,12 +102,34 @@ func lobby_button_pressed(lobby):
 		# maybe do an incorrect click sound here
 		return
 	
+	# make a return here if your already joing a diffrent lobby
+	# maybe already in await ready for network calls
+	
 	AudioParent.SFX_man.create_audio(SoundEffect.SOUND_EFFECT_TYPE.UI_INPORTANT_CLICK)
 	$Steam.hide()
 	
 	await await_ready_for_network_calls()
 	NetworkAutoload._join_lobby(lobby)
+	
+func _on_lobby_join_requested(lobby_id: int, friend_id: int):
+	MPLogger.print_important("NETWORK: requested join lobby: " + str(lobby_id))
+	if NetworkAutoload.active_network_type != NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
+		await NetworkAutoload._intialize(NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM)
 
+	var memb_count: int = Steam.getNumLobbyMembers(lobby_id)
+	
+	if memb_count <= 0:
+		MPLogger.print_error("NETWORK_OPTIONS: tried to enter empty lobby")
+		_on_refresh_lobbys_pressed()
+		# maybe do an incorrect click sound here
+		return
+		
+	# make a return here if your already joing a diffrent lobby
+	# maybe already in await ready for network calls
+	
+	await await_ready_for_network_calls()
+	NetworkAutoload._join_lobby(lobby_id)
+	
 	
 func await_ready_for_network_calls() -> void:
 	black_pannel.modulate.a = 0.0

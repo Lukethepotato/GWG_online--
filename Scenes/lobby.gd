@@ -5,10 +5,11 @@ class_name LOBBY
 @export var server_control: Control
 
 @export var team_options:OptionButton
-@export var team_text_edit: TextEdit
+@export var team_text_edit: LineEdit
 @export var ready_up_but:Button
 @export var start_game_but:Button
 
+@export var text_submit_sfx: SoundEffect
 var game_started:bool = false
 
 #network wide stuff
@@ -17,7 +18,7 @@ var game_started:bool = false
 func _ready() -> void:
 	ready_up_but.pressed.connect(_on_ready_up_pressed)
 	start_game_but.pressed.connect(_on_start_game_pressed)
-	team_text_edit.text_changed.connect(_on_team_text_changed)
+	team_text_edit.text_submitted.connect(_on_team_text_submitted)
 	
 	if !multiplayer.is_server():
 		server_control.queue_free()
@@ -90,32 +91,23 @@ func _ready() -> void:
 
 func _on_option_button_item_selected(index: int) -> void:
 	PersonalAutoload.governed_player._change_team.rpc(multiplayer.get_unique_id(),index)
+	clear_team_text()
 	update_team_name_UI()
 	
-func _on_team_text_changed():
-	var team_index: int = PersonalAutoload.governed_player.team_key_refrence
-	# Route through server so all peers get it reliably
-	if NetworkAutoload.active_network_type == NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
-		set_team_name.rpc_id(1, team_text_edit.text, team_index)
-	else:
-		set_team_name.rpc(team_text_edit.text, team_index)
+func _on_team_text_submitted(new_text: String):
+	AudioParent.SFX_man.create_audio(text_submit_sfx.type)
 	
+	var team_index: int = PersonalAutoload.governed_player.team_key_refrence
+	set_team_name.rpc(new_text, team_index)
+	
+func clear_team_text():
+	team_text_edit.clear()
 	
 @rpc("call_local","any_peer","reliable")
 func set_team_name(new_team_name: String, team_index: int):
 	GameAutoload.game_tree_node.teams[team_index]["TEAM_NAME"] = new_team_name
-	# If server, rebroadcast to all (star topology instead of mesh)
-	if NetworkAutoload.active_network_type == NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
-		if multiplayer.is_server():
-			broadcast_team_name.rpc(new_team_name, team_index)
-		return
-		
 	update_team_name_UI()
 	
-@rpc("authority", "call_remote", "reliable")
-func broadcast_team_name(new_team_name: String, team_index: int):
-	GameAutoload.game_tree_node.teams[team_index]["TEAM_NAME"] = new_team_name
-	update_team_name_UI()
 	
 func update_team_name_UI():
 	var governed_team_id = PersonalAutoload.governed_player.team_key_refrence
@@ -124,10 +116,6 @@ func update_team_name_UI():
 		var team_dict: Dictionary = GameAutoload.game_tree_node.teams[i]
 		var team_name: String = team_dict["TEAM_NAME"]
 		team_options.set_item_text(i, team_name)
-		
-		if i == governed_team_id:
-			if team_text_edit.text != team_name:
-				team_text_edit.text = team_name
 				
 	
 func _on_ready_up_pressed():

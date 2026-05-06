@@ -218,7 +218,8 @@ func _on_peer_disconected(peer_id: int):
 func _on_server_disconected():
 	MPLogger.print_important("NETWORK: Server disconnected (crash/close/network)")
 	disconection.emit("SERVER")
-	
+
+
 func start_connection_monitoring():
 	if is_monitoring:
 		return
@@ -329,7 +330,8 @@ func _on_lobby_created(result: int, lobby_id: int):
 				var lobby_name = Steam.getLobbyData(lobby_id, "name")
 				var num_members = Steam.getNumLobbyMembers(lobby_id)
 				steam_lobby_id = lobby_id
-
+		
+	
 func _join_lobby(id: int):
 	match active_network_type:
 		MULTIPLAYER_NETWORK_TYPE.ENET:

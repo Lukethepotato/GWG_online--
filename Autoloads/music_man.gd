@@ -36,6 +36,8 @@ func _on_game_state_change(new_state, old_state):
 			MPLogger.print_info("MUSIC_MAN: End screen play")
 			music.switch_to_clip_by_name("end_screen")
 			
+		GAME.SYNCED_GAME_STATE.END_SCREEN_QUIT:
+			pass
 func _on_loaded(scene_path: String):
 	match scene_path:
 		"PARTS":

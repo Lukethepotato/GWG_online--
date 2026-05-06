@@ -1,7 +1,7 @@
 extends Node2D
 class_name GAME
 
-enum SYNCED_GAME_STATE { LOBBY, GAME, PRE_ROUND_END, ROUND_END, CARD_SELECTION, PRE_GAME, END_SCREEN}
+enum SYNCED_GAME_STATE { LOBBY, GAME, PRE_ROUND_END, ROUND_END, CARD_SELECTION, PRE_GAME, END_SCREEN, END_SCREEN_QUIT}
 enum IN_GAME_STATE {DORMENT, FIGHT, CARD_SELECTION}
 @export var active_in_game_state: IN_GAME_STATE = IN_GAME_STATE.DORMENT
 @export var active_game_sate: SYNCED_GAME_STATE = SYNCED_GAME_STATE.LOBBY
@@ -483,6 +483,8 @@ func on_disconection(type: String, peer_id: int):
 						PersonalAutoload.i_got_disconected.emit()
 						
 					# need to make a state for end screen quit animation so you dont get disconected when the host skips the animation
+				SYNCED_GAME_STATE.END_SCREEN_QUIT:
+					pass
 							
 		"SERVER":
 			PersonalAutoload.i_got_disconected.emit()

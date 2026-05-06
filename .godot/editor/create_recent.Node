@@ -1,3 +1,5 @@
+LineEdit
+BUTTON_CLASS
 ColorRect
 TextureRect
 NavigationLink2D
@@ -7,7 +9,6 @@ PanelContainer
 AnimationPlayer
 Control
 Panel
-BUTTON_CLASS
 VBoxContainer
 SubViewport
 SubViewportContainer
