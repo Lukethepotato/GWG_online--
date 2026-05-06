@@ -27,13 +27,14 @@ func update_UI():
 	var game_tree: GAME = GameAutoload.game_tree_node
 	
 	for team: Dictionary in game_tree.teams:
+		
 		var team_index = team["KEY"]
 		var player_ids: Array = team["TEAM_PLAYERS_IDS"]
 		var color_key: String = team["COLOR_KEY"]
 		var team_color_image: Texture2D = color_images[team_index]
 		
 		for ID in player_ids:
-			if !multiplayer.get_peers().has(ID):
+			if !multiplayer.get_peers().has(ID) && ID != multiplayer.get_unique_id():
 				continue
 				
 			var pannel: Panel

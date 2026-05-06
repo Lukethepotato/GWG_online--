@@ -431,10 +431,14 @@ func on_disconection(type: String, peer_id: int):
 					
 				SYNCED_GAME_STATE.LOBBY:
 					#if multiplayer.is_server():
-					var disconected_player: PLAYER = GameAutoload.get_player_from_ID(peer_id)
+					if peer_id != 1:
+						var disconected_player: PLAYER = GameAutoload.get_player_from_ID(peer_id)
 
-					disconected_player.remove_player.rpc(peer_id)
-					MpLogger.print_info("GAME: lobby disconection recieved, removing player: " + str(peer_id))
+						disconected_player.remove_player.rpc(peer_id)
+						MpLogger.print_info("GAME: lobby disconection recieved, removing player: " + str(peer_id))
+						
+					else:
+						PersonalAutoload.i_got_disconected.emit()
 					
 					# need to figure out if this player was readied up
 					# if so subtract 1 from players readied up
