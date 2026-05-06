@@ -99,8 +99,7 @@ func _on_lobby_join_requested(lobby_id: int, friend_id: int):
 	
 	
 func steam_join_lobby(lobby_id: int):
-	if NetworkAutoload.active_network_type != NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM:
-		NetworkAutoload._intialize(NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM)
+	NetworkAutoload._intialize(NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM)
 	
 	var memb_count: int = Steam.getNumLobbyMembers(lobby_id)
 	
@@ -119,7 +118,7 @@ func await_ready_for_network_calls() -> void:
 	black_pannel.show()
 	
 	var tween = create_tween()
-	tween.tween_property(black_pannel, "modulate:a", 1.0, 0.5).from(0.0)
+	tween.tween_property(black_pannel, "modulate:a", 1.0, 0.6).from(0.0)
 	
 	await tween.finished
 	ready_for_network_call.emit()
