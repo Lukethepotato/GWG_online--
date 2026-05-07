@@ -104,7 +104,9 @@ func _on_lobby_join_requested(lobby_id: int, friend_id: int):
 func steam_join_lobby(lobby_id: int):
 	NetworkAutoload._intialize(NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM)
 	
-	var memb_count: int = Steam.getNumLobbyMembers(lobby_id)
+	var lobby_owner = Steam.getLobbyOwner(lobby_id)
+	var updated_lobby: int = await NetworkAutoload.find_lobby_by_owner(lobby_owner)
+	var memb_count: int = Steam.getNumLobbyMembers(updated_lobby)
 	
 	if memb_count <= 0:
 		MPLogger.print_error("NETWORK_OPTIONS: tried to enter empty lobby")
@@ -112,13 +114,14 @@ func steam_join_lobby(lobby_id: int):
 		return
 	
 	await await_ready_for_network_calls()
-	NetworkAutoload._join_lobby(lobby_id)
+	NetworkAutoload._join_lobby(updated_lobby)
 	
 	
 	
 func await_ready_for_network_calls() -> void:
 	if fade_tween.is_running():
 		return
+		
 	
 	black_pannel.modulate.a = 0.0
 	black_pannel.show()
