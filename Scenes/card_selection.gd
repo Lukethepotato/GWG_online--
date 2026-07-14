@@ -53,6 +53,7 @@ func server_selection_initilialize():
 func selection_initialize():	
 	animation_player.play("intro")
 	await animation_player.animation_finished
+	animation_player.play("loop")
 	
 	
 # only done on server and sent to all clients
@@ -97,7 +98,7 @@ func receive_player_order(player_order_set: Array):
 	
 @rpc("authority","call_local","reliable")
 func summon_cards(seed: int):
-	if animation_player.is_playing():
+	if animation_player.current_animation == "intro":
 		await animation_player.animation_finished
 	var index: int = 0
 	var cards_pulled_per_player = get_cards_pulled_per_player()

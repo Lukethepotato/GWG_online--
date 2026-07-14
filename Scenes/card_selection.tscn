@@ -1,41 +1,27 @@
-[gd_scene load_steps=9 format=3 uid="uid://b4hd0gv6ds355"]
+[gd_scene load_steps=22 format=3 uid="uid://b4hd0gv6ds355"]
 
 [ext_resource type="Script" uid="uid://2tv52tnpeuw2" path="res://Scenes/card_selection.gd" id="1_fitbn"]
 [ext_resource type="PackedScene" uid="uid://c4i4osoc1ap6b" path="res://Scenes/prephabs/Card Prephab.tscn" id="2_mmoc0"]
-[ext_resource type="Shader" uid="uid://cghnd21hmsd33" path="res://Scenes/star_sky.gdshader" id="3_8sp6f"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_26osq"]
-shader = ExtResource("3_8sp6f")
-shader_parameter/density = 150.0
-shader_parameter/layer_parascale = 2
-shader_parameter/speedx = 0.2
-shader_parameter/speedy = 1.2
-shader_parameter/star_horizontal_wave = 0.3
-shader_parameter/star_size = 4.2
-shader_parameter/twinkle_effect = 1.0
-shader_parameter/twinkle_speed = 0.3
-shader_parameter/fbm_strength = 0.12
-shader_parameter/fbm_mix = 0.07
-shader_parameter/fbm_freq = 4.0
-shader_parameter/fbm_amp = 1.5
-shader_parameter/fbm_speed = 5.0
-shader_parameter/warp_scale = 2.0
-shader_parameter/cloud_freq = 40.0
-shader_parameter/cloud_amp = 0.02
-shader_parameter/cloud_speed = 5.0
-shader_parameter/cloud_color_ci1 = 0.75
-shader_parameter/cloud_color_ci2 = 0.76
-shader_parameter/cloud_color_ci3 = 0.9
-shader_parameter/cloud_color_shiftx = 0.0
-shader_parameter/cloud_color_shifty = 0.0
-shader_parameter/background_color = Color(0.0878595, 8.94811e-05, 0.157604, 1)
+[ext_resource type="Texture2D" uid="uid://bw1ukkckygijw" path="res://art/card selection background/back color.png" id="3_8sp6f"]
+[ext_resource type="Texture2D" uid="uid://c85foivtrm0mj" path="res://art/card selection background/red dots.png" id="4_05wmt"]
+[ext_resource type="Texture2D" uid="uid://cdswi007u6aju" path="res://art/card selection background/back_bars.png" id="4_n7m4v"]
+[ext_resource type="Texture2D" uid="uid://dtwx55120o4ey" path="res://art/card selection background/bar_trims.png" id="5_i1ony"]
+[ext_resource type="Texture2D" uid="uid://km67vfnklnwq" path="res://art/card selection background/inner_fade.png" id="5_xa2rb"]
+[ext_resource type="Texture2D" uid="uid://cyongarl2ajwc" path="res://art/card selection background/red fade.png" id="6_e1i2a"]
+[ext_resource type="Texture2D" uid="uid://gvidg04lj2y8" path="res://art/card selection background/bar_sparkles.png" id="6_qlt5w"]
+[ext_resource type="Texture2D" uid="uid://bhhmcuol2lkpv" path="res://art/card selection background/left pulse.png" id="7_qmjlm"]
+[ext_resource type="Texture2D" uid="uid://camve1uk6t7af" path="res://art/card selection background/left_fold.png" id="7_romo7"]
+[ext_resource type="Texture2D" uid="uid://s2327l2p5q75" path="res://art/card selection background/Logo_back.png" id="8_rbnr7"]
+[ext_resource type="Texture2D" uid="uid://dxsswr4qot10t" path="res://art/card selection background/bar_fade.png" id="10_uowx6"]
+[ext_resource type="Texture2D" uid="uid://cjn21q3hohtq2" path="res://art/card selection background/Logo_letters.png" id="13_m8jiu"]
+[ext_resource type="Texture2D" uid="uid://djnk6sytj5upu" path="res://art/card selection background/text_plate.png" id="14_n4y2g"]
 
 [sub_resource type="Animation" id="Animation_26osq"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:modulate")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Back:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -47,137 +33,789 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:position")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Right Fold:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-669.6, 0)]
+"values": [Vector2(479.75, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material:shader_parameter/speedy")
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Left Fold:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.2]
+"values": [Vector2(0, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material")
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [SubResource("ShaderMaterial_26osq")]
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:scale")
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Control/Top bar:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1, 1)]
+"values": [Vector2(0, 270)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo/Letters:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Text Plate:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 270)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Text Plate/RichTextLabel:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(104, 30)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("SubViewportContainer/SubViewport/Control/Back/Red Dots:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.262745)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Bar Sparkles:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.427451)]
+}
+tracks/11/type = "bezier"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Bar Sparkles:modulate:r")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.0005, 0, 0.0005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/12/type = "bezier"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Bar Sparkles:modulate:g")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.0005, 0, 0.0005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/13/type = "bezier"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Bar Sparkles:modulate:b")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.0005, 0, 0.0005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/14/type = "bezier"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Bar Sparkles:modulate:a")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.419608, -0.0005, 0, 0.0005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("SubViewportContainer/SubViewport/Control/Back/Red Fade:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency):modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Left Pulses:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -4.1008e-05)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Right Pulses:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(139, -4.1008e-05)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo/Back:position")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_8i3rm"]
+[sub_resource type="Animation" id="Animation_e1i2a"]
 resource_name = "exit"
-length = 1.394
+length = 1.003
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:scale")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Back:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.466667, 0.733333),
-"transitions": PackedFloat32Array(19.6983, 19.6983, 19.6983),
+"times": PackedFloat32Array(0, 0.502885, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(-0.175, -0.175), Vector2(-0.175, -0.175)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:position")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Right Fold:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.733333, 1.36667),
-"transitions": PackedFloat32Array(1, 23.4254, 23.4254),
+"times": PackedFloat32Array(0, 0.502885, 0.7),
+"transitions": PackedFloat32Array(2.07053, 2.07053, 2.07053),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(-0.175, -0.175), Vector2(444, -0.175)]
+"values": [Vector2(479.75, 0), Vector2(479.75, 0), Vector2(554.751, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Left Fold:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.697115),
+"transitions": PackedFloat32Array(2.07053, 2.07053, 2.07053),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(-75, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.698343, 0.797115),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 75)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Control/Top bar:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.698343, 0.797115),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 270), Vector2(0, 270), Vector2(0, 270), Vector2(0, 195)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo/Letters:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Text Plate:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 270)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Text Plate/RichTextLabel:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(104, 30)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("SubViewportContainer/SubViewport/Control/Back/Red Dots:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.262745)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Bar Sparkles:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.427451)]
+}
+tracks/11/type = "bezier"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Bar Sparkles:modulate:r")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.0005, 0, 0.0005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/12/type = "bezier"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Bar Sparkles:modulate:g")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.0005, 0, 0.0005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/13/type = "bezier"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Bar Sparkles:modulate:b")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.0005, 0, 0.0005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/14/type = "bezier"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Bar Sparkles:modulate:a")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.419608, -0.0005, 0, 0.0005, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("SubViewportContainer/SubViewport/Control/Back/Red Fade:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency):modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Left Pulses:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -4.1008e-05)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Right Pulses:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(139, -4.1008e-05)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo/Back:position")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_8sp6f"]
 resource_name = "intro"
-length = 2.6095
+length = 0.598
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:modulate")
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Back:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.466667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Left Fold:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.292785, 0.543069),
+"transitions": PackedFloat32Array(1, 0.241484, 0.241484),
+"update": 0,
+"values": [Vector2(-50, 0), Vector2(-50, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Right Fold:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.292785, 0.543069),
+"transitions": PackedFloat32Array(1, 0.241484, 0.241484),
+"update": 0,
+"values": [Vector2(529.75, 0), Vector2(529.75, 0), Vector2(479.75, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Top bar:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(4.28709, 8.57418),
+"update": 0,
+"values": [Vector2(0, 170), Vector2(0, 270)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(4.28709, 8.57418),
+"update": 0,
+"values": [Vector2(0, 170), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.433333, 0.525296),
+"transitions": PackedFloat32Array(6.06287, 6.06287, 6.06287, 6.06287),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -19.57), Vector2(0, 9.35), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo/Letters:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.233333, 0.433333),
+"transitions": PackedFloat32Array(6.06287, 6.06287, 6.06287),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10.695), Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Text Plate:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.433333, 0.566667),
+"transitions": PackedFloat32Array(5.46416, 5.46416, 1, 5.46416),
+"update": 0,
+"values": [Vector2(0, 270), Vector2(0, 266.875), Vector2(0, 273.605), Vector2(0, 270)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SubViewportContainer/SubViewport/Control/Back/Red Dots:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
 "times": PackedFloat32Array(),
 "transitions": PackedFloat32Array(),
 "update": 0,
 "values": []
 }
+
+[sub_resource type="Animation" id="Animation_05wmt"]
+resource_name = "loop"
+length = 4.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Right Fold:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.831935, 1.03333, 1.5, 1.9, 2.33193, 2.53333, 3, 3.4, 3.83193, 4.03333, 4.5),
+"transitions": PackedFloat32Array(0.5, 0.5, 0.5, 4.14106, 4.14106, 0.5, 0.5, 4.14106, 4.14106, 0.5, 0.5, 4.14106, 4.14106),
+"update": 0,
+"values": [Vector2(479.75, 0), Vector2(479.75, 0), Vector2(484.75, 0), Vector2(484.75, 0), Vector2(479.75, 0), Vector2(479.75, 0), Vector2(484.75, 0), Vector2(484.75, 0), Vector2(479.75, 0), Vector2(479.75, 0), Vector2(484.75, 0), Vector2(484.75, 0), Vector2(479.75, 0)]
+}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:position")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Left Fold:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 2.2),
-"transitions": PackedFloat32Array(0.116629, 0.116629),
+"times": PackedFloat32Array(0, 0.4, 0.831935, 1.03333, 1.5, 1.9, 2.33193, 2.53333, 3, 3.4, 3.83193, 4.03333, 4.5),
+"transitions": PackedFloat32Array(0.5, 0.5, 0.5, 4.14106, 4.14106, 0.5, 0.5, 4.14106, 4.14106, 0.5, 0.5, 4.14106, 4.14106),
 "update": 0,
-"values": [Vector2(-674.333, 0), Vector2(0, 0)]
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(-5, 0), Vector2(-5, 0), Vector2(0, 0), Vector2(0, 0), Vector2(-5, 0), Vector2(-5, 0), Vector2(0, 0), Vector2(0, 0), Vector2(-5, 0), Vector2(-5, 0), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material:shader_parameter/speedy")
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Back/Red Fade:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(-0.133333, 2.03333),
-"transitions": PackedFloat32Array(0.258817, 0.258817),
+"times": PackedFloat32Array(0, 1.50735, 2.06667, 2.33333, 3, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.1, 0.0]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.364706), Color(1, 1, 1, 0.364706), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Panel:material")
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency):modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(2.19667),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [SubResource("ShaderMaterial_26osq")]
+"times": PackedFloat32Array(0, 1.51275, 1.88566, 2.06667, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.509804), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Left Pulses:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.88566, 2.3, 3, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -4.1008e-05), Vector2(0, -4.1008e-05), Vector2(-225, 0), Vector2(-225, 0), Vector2(0, -4.1008e-05)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Right Pulses:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.88566, 2.3, 3, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(139, -4.1008e-05), Vector2(139, -4.1008e-05), Vector2(364, 0), Vector2(364, 0), Vector2(139, -4.1008e-05)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo/Back:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.436657, 0.533333, 0.967018, 1.06667, 1.5, 1.93666, 2.03333, 2.46702, 2.56667, 2.99728, 3, 3.43394, 3.53061, 3.9643, 4.06395, 4.49728),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 2), Vector2(0, 2), Vector2(0, -2), Vector2(0, -2), Vector2(0, 0), Vector2(0, 2), Vector2(0, 2), Vector2(0, -2), Vector2(0, -2), Vector2(0, 0), Vector2(0, 0), Vector2(0, 2), Vector2(0, 2), Vector2(0, -2), Vector2(0, -2), Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo/Letters:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.436657, 0.533333, 0.967018, 1.06702, 1.5, 1.93666, 2.03333, 2.46702, 2.56702, 2.99728, 3, 3.43394, 3.53061, 3.9643, 4.0643, 4.49728),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 4), Vector2(0, 2), Vector2(0, -4), Vector2(0, -2), Vector2(0, 0), Vector2(0, 4), Vector2(0, 2), Vector2(0, -4), Vector2(0, -2), Vector2(0, 0), Vector2(0, 0), Vector2(0, 4), Vector2(0, 2), Vector2(0, -4), Vector2(0, -2), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xa2rb"]
+resource_name = "loop_(All in one)"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Right Fold:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.831935, 1.03333, 1.5),
+"transitions": PackedFloat32Array(0.5, 0.5, 0.5, 4.14106, 4.14106),
+"update": 0,
+"values": [Vector2(479.75, 0), Vector2(479.75, 0), Vector2(484.75, 0), Vector2(484.75, 0), Vector2(479.75, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Left Fold:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.831935, 1.03333, 1.5),
+"transitions": PackedFloat32Array(0.5, 0.5, 0.5, 4.14106, 4.14106),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(-5, 0), Vector2(-5, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Back/Red Fade:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.566667, 0.833333, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.364706), Color(1, 1, 1, 0.364706), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency):modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.385657, 0.566667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0.509804)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Left Pulses:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.385657, 0.8, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -4.1008e-05), Vector2(0, -4.1008e-05), Vector2(-225, 0), Vector2(-225, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Right Pulses:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.385657, 0.8, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(139, -4.1008e-05), Vector2(139, -4.1008e-05), Vector2(364, 0), Vector2(364, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo/Back:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.436657, 0.533333, 0.967018, 1.06667, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 2), Vector2(0, 2), Vector2(0, -2), Vector2(0, -2), Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewportContainer/SubViewport/Control/bottom bar/Logo/Letters:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.436657, 0.533333, 0.967018, 1.06702, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 4), Vector2(0, 2), Vector2(0, -4), Vector2(0, -2), Vector2(0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8i3rm"]
 _data = {
 &"RESET": SubResource("Animation_26osq"),
-&"exit": SubResource("Animation_8i3rm"),
-&"intro": SubResource("Animation_8sp6f")
+&"exit": SubResource("Animation_e1i2a"),
+&"intro": SubResource("Animation_8sp6f"),
+&"loop": SubResource("Animation_05wmt"),
+&"loop_(All in one)": SubResource("Animation_xa2rb")
 }
 
 [node name="Card Selection" type="CanvasLayer" node_paths=PackedStringArray("animation_player", "display_text", "cards_container", "outside_container")]
@@ -185,8 +823,8 @@ layer = 3
 script = ExtResource("1_fitbn")
 card_prephab = ExtResource("2_mmoc0")
 animation_player = NodePath("AnimationPlayer")
-display_text = NodePath("SubViewportContainer/SubViewport/Control/RichTextLabel")
-cards_container = NodePath("SubViewportContainer/SubViewport/cards container")
+display_text = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Text Plate/RichTextLabel")
+cards_container = NodePath("CanvasLayer/SubViewportContainer/SubViewport/Marker2D/cards container")
 outside_container = NodePath("SubViewportContainer/SubViewport/Control")
 x_sep = 500.0
 based_pulled_per_player = 8
@@ -195,10 +833,12 @@ based_pulled_per_player = 8
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 stretch = true
-stretch_shrink = 3
+stretch_shrink = 4
 metadata/_edit_use_anchors_ = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
@@ -206,7 +846,7 @@ own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 snap_2d_transforms_to_pixel = true
-size = Vector2i(640, 360)
+size = Vector2i(480, 270)
 render_target_update_mode = 4
 
 [node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
@@ -218,39 +858,336 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="SubViewportContainer/SubViewport/Control"]
-material = SubResource("ShaderMaterial_26osq")
-layout_mode = 0
-offset_left = -669.6
-offset_right = -26.6
-offset_bottom = 360.0
-pivot_offset = Vector2(304.04, 171.94)
+[node name="Back" type="Control" parent="SubViewportContainer/SubViewport/Control"]
+editor_description = "only change transparency in intro (all else done to children)"
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control"]
+[node name="Back Color" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Back"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_8sp6f")
+metadata/_edit_use_anchors_ = true
+
+[node name="Red Dots" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Back"]
+modulate = Color(1, 1, 1, 0.262745)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_05wmt")
+metadata/_edit_use_anchors_ = true
+
+[node name="Blue Fade" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Back"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_xa2rb")
+metadata/_edit_use_anchors_ = true
+
+[node name="Red Fade" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Back"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_e1i2a")
+metadata/_edit_use_anchors_ = true
+
+[node name="Pulses (only for transparency)" type="Control" parent="SubViewportContainer/SubViewport/Control"]
+editor_description = "use this only in animtor for transparency"
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 0
+offset_left = 169.5
+offset_top = 70.0
+offset_right = 209.5
+offset_bottom = 110.0
+
+[node name="Left Pulses" type="Control" parent="SubViewportContainer/SubViewport/Control/Pulses (only for transparency)"]
+layout_mode = 1
+anchor_left = 0.353125
+anchor_top = 0.259259
+anchor_right = 0.436458
+anchor_bottom = 0.407407
+offset_left = -14.125
+offset_top = -10.3704
+offset_right = -14.125
+offset_bottom = -10.3704
+metadata/_edit_use_anchors_ = true
+
+[node name="Left Pulse" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Left Pulses"]
 layout_mode = 0
-offset_left = 2.0
-offset_top = 273.0
-offset_right = 637.0
-offset_bottom = 338.0
+offset_left = -36.25
+offset_top = -0.25
+offset_right = 25.75
+offset_bottom = 129.75
+texture = ExtResource("7_qmjlm")
+
+[node name="Left Pulse2" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Left Pulses"]
+layout_mode = 0
+offset_right = 62.0
+offset_bottom = 130.0
+texture = ExtResource("7_qmjlm")
+
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Left Pulses"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Right Pulses" type="Control" parent="SubViewportContainer/SubViewport/Control/Pulses (only for transparency)"]
+layout_mode = 1
+anchor_left = 0.642708
+anchor_top = 0.259259
+anchor_right = 0.726042
+anchor_bottom = 0.407407
+offset_left = 113.292
+offset_top = -10.3704
+offset_right = 113.292
+offset_bottom = -10.3704
+scale = Vector2(-1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Right Pulse" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Right Pulses"]
+layout_mode = 0
+offset_left = -36.25
+offset_top = -0.25
+offset_right = 25.75
+offset_bottom = 129.75
+texture = ExtResource("7_qmjlm")
+
+[node name="Right Pulse2" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Pulses (only for transparency)/Right Pulses"]
+layout_mode = 0
+offset_right = 62.0
+offset_bottom = 130.0
+texture = ExtResource("7_qmjlm")
+
+[node name="bottom bar" type="Control" parent="SubViewportContainer/SubViewport/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="back" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/bottom bar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_n7m4v")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bar Sparkles" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/bottom bar"]
+modulate = Color(1, 1, 1, 0.419608)
+light_mask = 2049
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_qlt5w")
+metadata/_edit_use_anchors_ = true
+
+[node name="fade" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/bottom bar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_uowx6")
+metadata/_edit_use_anchors_ = true
+
+[node name="Trim" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/bottom bar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_i1ony")
+metadata/_edit_use_anchors_ = true
+
+[node name="Logo" type="Control" parent="SubViewportContainer/SubViewport/Control/bottom bar"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Back" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/bottom bar/Logo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 440.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_rbnr7")
+metadata/_edit_use_anchors_ = true
+
+[node name="Letters" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/bottom bar/Logo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 440.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_m8jiu")
+metadata/_edit_use_anchors_ = true
+
+[node name="Top bar" type="Control" parent="SubViewportContainer/SubViewport/Control"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, -1)
+metadata/_edit_use_anchors_ = true
+
+[node name="back" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Top bar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_n7m4v")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bar Sparkles" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Top bar"]
+modulate = Color(1, 1, 1, 0.427451)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -1.0
+anchor_right = 1.0
+offset_top = 270.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_qlt5w")
+metadata/_edit_use_anchors_ = true
+
+[node name="fade" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Top bar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_uowx6")
+metadata/_edit_use_anchors_ = true
+
+[node name="Trim" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Top bar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_i1ony")
+metadata/_edit_use_anchors_ = true
+
+[node name="Text Plate" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Top bar"]
+layout_mode = 0
+offset_top = 270.0
+offset_right = 480.0
+offset_bottom = 540.0
+scale = Vector2(1, -1)
+texture = ExtResource("14_n4y2g")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Top bar/Text Plate"]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 30.0
+offset_right = 375.0
+offset_bottom = 54.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 20
-theme_override_font_sizes/normal_font_size = 30
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "Jesus's turn"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="cards container" type="Control" parent="SubViewportContainer/SubViewport"]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Right Fold" type="TextureRect" parent="SubViewportContainer/SubViewport/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.999479
+anchor_right = 1.99948
+anchor_bottom = 1.0
+offset_left = 9.15527e-05
+offset_right = 6.10352e-05
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(-1, 1)
+texture = ExtResource("7_romo7")
+metadata/_edit_use_anchors_ = true
 
-[node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2(922, 312)
+[node name="Left Fold" type="TextureRect" parent="SubViewportContainer/SubViewport/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_romo7")
+metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_8i3rm")
 }
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="Marker2D" type="Marker2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
+position = Vector2(39, 104)
+
+[node name="cards container" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport/Marker2D"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1918.0
+offset_bottom = 1091.0

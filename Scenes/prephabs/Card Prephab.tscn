@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://c4i4osoc1ap6b"]
+[gd_scene load_steps=10 format=3 uid="uid://c4i4osoc1ap6b"]
 
 [ext_resource type="Script" uid="uid://wc0yeux3nhy1" path="res://scripts/card_prephap.gd" id="1_bi6dl"]
 [ext_resource type="PackedScene" uid="uid://bw0fa36ji8dqg" path="res://Scenes/prephabs/free_particles.tscn" id="2_pa5pd"]
@@ -6,6 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://ts1j87wifpib" path="res://Scenes/prephabs/tool_tip_buttons/FREE tool tip button.tscn" id="3_j3bb3"]
 [ext_resource type="Script" uid="uid://b2ke866t7tnqm" path="res://scripts/card_button.gd" id="3_pa5pd"]
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="3_v2qnm"]
+[ext_resource type="FontFile" uid="uid://c8bjsfwxh03lv" path="res://Fonts/pixel_3/pixel.ttf" id="7_1j6no"]
+[ext_resource type="FontFile" uid="uid://debhp661pv0vn" path="res://Fonts/boldpixels/BoldPixels.ttf" id="8_k4q5v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k4q5v"]
+bg_color = Color(0, 0, 0, 0.588235)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="Card Prephab" type="Node2D" node_paths=PackedStringArray("card_button", "desc_text", "control_ref")]
 z_index = 1
@@ -44,9 +53,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 7.0
-offset_top = 205.0
+offset_top = 195.0
 offset_right = 288.0
-offset_bottom = 264.0
+offset_bottom = 254.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -56,9 +65,11 @@ anchors_preset = -1
 anchor_top = -0.847
 anchor_right = 0.488
 anchor_bottom = -0.034
-offset_top = -0.0269966
-offset_right = -0.128006
-offset_bottom = 0.00600004
+offset_left = -4.0
+offset_top = 9.973
+offset_right = -4.12801
+offset_bottom = 10.006
+theme_override_styles/panel = SubResource("StyleBoxFlat_k4q5v")
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer"]
 layout_mode = 2
@@ -69,7 +80,10 @@ theme_override_constants/margin_bottom = 10
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Control/PanelContainer/MarginContainer"]
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 10
+theme_override_fonts/normal_font = ExtResource("7_1j6no")
+theme_override_fonts/bold_font = ExtResource("8_k4q5v")
+theme_override_font_sizes/normal_font_size = 5
+theme_override_font_sizes/bold_font_size = 15
 bbcode_enabled = true
 text = "This is a card description"
 fit_content = true
