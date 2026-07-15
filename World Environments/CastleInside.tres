@@ -1,4 +1,4 @@
-[gd_resource type="Environment" load_steps=3 format=3 uid="uid://jv2qjihi07s5"]
+[gd_resource type="Environment" format=3 uid="uid://jv2qjihi07s5"]
 
 [sub_resource type="Gradient" id="Gradient_s88s6"]
 colors = PackedColorArray(0.555521, 1.35729e-05, 0.401321, 1, 0.794864, 0, 0.315484, 1)
@@ -13,7 +13,6 @@ glow_normalized = true
 glow_intensity = 0.87
 glow_strength = 1.27
 glow_bloom = 0.49
-glow_blend_mode = 1
 glow_hdr_luminance_cap = 30.73
 glow_map_strength = 1.0
 glow_map = SubResource("GradientTexture2D_iinca")

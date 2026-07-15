@@ -1,4 +1,4 @@
-[gd_resource type="Environment" load_steps=3 format=3 uid="uid://csc5mppo680it"]
+[gd_resource type="Environment" format=3 uid="uid://csc5mppo680it"]
 
 [sub_resource type="Gradient" id="Gradient_t8bco"]
 offsets = PackedFloat32Array(0.146154, 1)
@@ -13,7 +13,6 @@ glow_enabled = true
 glow_normalized = true
 glow_strength = 1.27
 glow_bloom = 0.47
-glow_blend_mode = 1
 glow_map = SubResource("GradientTexture2D_2202m")
 adjustment_enabled = true
 adjustment_brightness = 1.35

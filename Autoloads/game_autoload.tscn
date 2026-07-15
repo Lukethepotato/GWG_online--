@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3 uid="uid://d1wfjpgk1rxph"]
+[gd_scene format=3 uid="uid://d1wfjpgk1rxph"]
 
 [ext_resource type="Script" uid="uid://ll5u81cya2xr" path="res://Autoloads/Game_Autoload.gd" id="1_qda48"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_gnkst"]
@@ -45,7 +45,7 @@
 [ext_resource type="Resource" uid="uid://vk8uf7vei7ui" path="res://Resources/cards/Weapon Cards/Sword_Style.tres" id="34_fipwp"]
 [ext_resource type="Resource" uid="uid://djnonbdpkbs38" path="res://Resources/cards/Ninja Roll.tres" id="35_x0jfp"]
 
-[node name="Game_Autoload" type="Node2D"]
+[node name="Game_Autoload" type="Node2D" unique_id=1484731817]
 position = Vector2(-421, 34)
 script = ExtResource("1_qda48")
 damage_lev_thres = Array[int]([4, 5, 7, 10])

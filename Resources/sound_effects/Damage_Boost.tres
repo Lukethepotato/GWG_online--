@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SoundEffect" load_steps=6 format=3 uid="uid://36u823nvvccc"]
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://36u823nvvccc"]
 
 [ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_3xlc3"]
 [ext_resource type="AudioStream" uid="uid://b0is2e1c7dwua" path="res://Sound/sound_effects/bullet_damage_boosts/GWG_flame_on.mp3" id="2_ivgl6"]
@@ -21,6 +21,5 @@ type = 10
 sound_effect = SubResource("AudioStreamRandomizer_3xlc3")
 audio_bus = 5
 volume = 1.0
-pitch_scale = 1.0
 pitch_randomness = 0.05
 metadata/_custom_type_script = "uid://2jv0wppn8ci3"

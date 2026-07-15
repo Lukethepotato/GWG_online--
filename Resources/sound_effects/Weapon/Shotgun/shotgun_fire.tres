@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SoundEffect" load_steps=6 format=3 uid="uid://cgiyj5xgmvpbs"]
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://cgiyj5xgmvpbs"]
 
 [ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_myw50"]
 [ext_resource type="AudioStream" uid="uid://dsudw2d0jgcgy" path="res://Sound/sound_effects/Gun/Shotgun/1_fire.mp3" id="2_tgmkl"]
@@ -19,6 +19,5 @@ type = 1
 sound_effect = SubResource("AudioStreamRandomizer_8vowm")
 audio_bus = 6
 volume = 0.75
-pitch_scale = 1.0
 pitch_randomness = 0.15
 metadata/_custom_type_script = "uid://2jv0wppn8ci3"
