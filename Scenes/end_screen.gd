@@ -72,6 +72,10 @@ func check_all_readied():
 		
 func rematch_initiated():
 	MPLogger.print_important("END_SCREEN: rematch intiated")
+	
+	if multiplayer.is_server():
+		GameAutoload.game_tree_node.reset_poll.rpc("END_SCREEN_READY")
+	
 	# server needs to decide this
 	var keep_perks: bool = true
 	GameAutoload.rematch_initiated.emit(keep_perks)

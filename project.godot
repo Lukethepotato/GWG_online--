@@ -39,6 +39,7 @@ RpcNodeGuard="*res://scripts/Rpc_Node_Guard.gd"
 [debug]
 
 file_logging/enable_file_logging=true
+gdscript/warnings/enable=false
 
 [display]
 

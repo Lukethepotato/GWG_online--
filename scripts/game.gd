@@ -261,6 +261,7 @@ func start_card_selection():
 		CheckpointAutoload.create_checkpoint("CARD_SELEC_SPAWN", -1)
 	
 	var card_selec: CARD_SELECTION = load(card_selection_path).instantiate()
+	card_selec.hide()
 	add_child(card_selec)
 	CheckpointAutoload.i_reached("CARD_SELEC_SPAWN")
 	
@@ -418,6 +419,11 @@ func remove_vote(key: String, pid: int):
 	if votes[key]["PLAYER_IDS"].has(pid):
 		votes[key]["AMOUNT"] -= 1
 		votes[key]["PLAYER_IDS"].erase(pid)
+		
+@rpc("call_local", "any_peer","reliable")
+func reset_poll(key: String):
+	votes[key]["AMOUNT"] = 0
+	votes[key]["PLAYER_IDS"].clear()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):

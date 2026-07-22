@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://ij3tf4xh7p0g"]
+[gd_scene format=3 uid="uid://ij3tf4xh7p0g"]
 
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="1_vkit8"]
 [ext_resource type="Script" uid="uid://bhtsenrercmyc" path="res://scripts/pause_screen.gd" id="1_wh64l"]
@@ -105,19 +105,17 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[node name="pause_screen" type="CanvasLayer" node_paths=PackedStringArray("anim_player", "quit_but", "resume")]
+[node name="pause_screen" type="CanvasLayer" unique_id=2123380067 node_paths=PackedStringArray("anim_player", "quit_but", "resume")]
 layer = 5
 script = ExtResource("1_wh64l")
 anim_player = NodePath("AnimationPlayer")
 quit_but = NodePath("SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer/Quit")
 resume = NodePath("SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer/Resume")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_esnop")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=162276689]
+libraries/ = SubResource("AnimationLibrary_esnop")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1167131753]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -126,7 +124,7 @@ grow_vertical = 2
 stretch = true
 stretch_shrink = 4
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1615422877]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
@@ -135,7 +133,7 @@ canvas_cull_mask = 4293918723
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport" unique_id=2075939409]
 light_mask = 3
 visibility_layer = 3
 layout_mode = 3
@@ -143,13 +141,13 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 277.075
-offset_bottom = 277.075
+offset_bottom = 277.07507
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(229.645, 133.45)
 metadata/_edit_use_anchors_ = true
 
-[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control"]
+[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=509979492]
 light_mask = 3
 visibility_layer = 3
 custom_minimum_size = Vector2(190, 132.49)
@@ -165,7 +163,7 @@ pivot_offset = Vector2(93.85, 63.57)
 theme_override_styles/panel = SubResource("StyleBoxFlat_wh64l")
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control/PanelContainer" unique_id=2120943283]
 light_mask = 3
 visibility_layer = 3
 layout_mode = 2
@@ -174,34 +172,31 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer" unique_id=1835043877]
 light_mask = 3
 visibility_layer = 3
 layout_mode = 2
 alignment = 1
 
-[node name="Quit" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer"]
-light_mask = 3
-visibility_layer = 3
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 15
-text = "Quit"
-expand_icon = true
-script = ExtResource("1_vkit8")
-metadata/_custom_type_script = "uid://2whf4sm5xqej"
-
-[node name="Resume" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Resume" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=443421559]
 light_mask = 3
 visibility_layer = 3
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/outline_size = 15
 text = "Resume"
+expand_icon = true
+script = ExtResource("1_vkit8")
+metadata/_custom_type_script = "uid://2whf4sm5xqej"
+
+[node name="Quit" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=645300462]
+light_mask = 3
+visibility_layer = 3
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/outline_size = 15
+text = "Quit
+"
 expand_icon = true
 script = ExtResource("1_vkit8")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"

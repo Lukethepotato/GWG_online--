@@ -458,7 +458,18 @@ func network_emit_signal(signal_name: String, args: Array = []) -> void:
 		push_error("Signal '%s' does not exist on this node" % signal_name)
 	
 	
-
+func get_parity(number: int) -> String:
+	if number % 2 == 0:
+		return "Even"
+		# this includes 0
+		
+	else:
+		return "Odd"
+		
+func reverse_children(parent: Node) -> void:
+	var child_count = parent.get_child_count()
+	for i in range(child_count):
+		parent.move_child(parent.get_child(child_count - 1), i)
 
 				
 	

@@ -1,11 +1,11 @@
-[gd_scene load_steps=10 format=3 uid="uid://c4i4osoc1ap6b"]
+[gd_scene format=3 uid="uid://c4i4osoc1ap6b"]
 
 [ext_resource type="Script" uid="uid://wc0yeux3nhy1" path="res://scripts/card_prephap.gd" id="1_bi6dl"]
 [ext_resource type="PackedScene" uid="uid://bw0fa36ji8dqg" path="res://Scenes/prephabs/free_particles.tscn" id="2_pa5pd"]
 [ext_resource type="Material" uid="uid://byjv7jckp11xj" path="res://materials/Card_Normal_mat.tres" id="2_v2qnm"]
 [ext_resource type="PackedScene" uid="uid://ts1j87wifpib" path="res://Scenes/prephabs/tool_tip_buttons/FREE tool tip button.tscn" id="3_j3bb3"]
 [ext_resource type="Script" uid="uid://b2ke866t7tnqm" path="res://scripts/card_button.gd" id="3_pa5pd"]
-[ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="3_v2qnm"]
+[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Bases/passive/generic_3.png" id="5_k4q5v"]
 [ext_resource type="FontFile" uid="uid://c8bjsfwxh03lv" path="res://Fonts/pixel_3/pixel.ttf" id="7_1j6no"]
 [ext_resource type="FontFile" uid="uid://debhp661pv0vn" path="res://Fonts/boldpixels/BoldPixels.ttf" id="8_k4q5v"]
 
@@ -16,8 +16,9 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="Card Prephab" type="Node2D" node_paths=PackedStringArray("card_button", "desc_text", "control_ref")]
+[node name="Card Prephab" type="Node2D" unique_id=1426787188 node_paths=PackedStringArray("card_button", "desc_text", "control_ref")]
 z_index = 1
+position = Vector2(-41, -59)
 script = ExtResource("1_bi6dl")
 card_button = NodePath("Card Button")
 desc_text = NodePath("Control/PanelContainer/MarginContainer/RichTextLabel")
@@ -31,54 +32,50 @@ all_tool_tip_buttons = {
 "GRAIL": null
 }
 
-[node name="Card Button" type="Button" parent="."]
+[node name="Card Button" type="Button" parent="." unique_id=1470797660]
 material = ExtResource("2_v2qnm")
-anchors_preset = -1
-anchor_top = -3.475
-anchor_right = 1.011
-anchor_bottom = 1.464
-offset_left = 27.0
-offset_right = 185.0
-offset_bottom = 158.0
-pivot_offset = Vector2(76.95, 91.41)
-icon = ExtResource("3_v2qnm")
+custom_maximum_size = Vector2(116.575, 146.295)
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 86.0
+offset_bottom = 126.0
+icon = ExtResource("5_k4q5v")
 flat = true
 script = ExtResource("3_pa5pd")
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=503311235]
+custom_maximum_size = Vector2(137.535, 47.28)
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 7.0
-offset_top = 195.0
-offset_right = 288.0
-offset_bottom = 254.0
+offset_left = -32.0
+offset_top = 137.0
+offset_right = 124.880005
+offset_bottom = 184.28
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="Control"]
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1558533229]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = -0.847
-anchor_right = 0.488
-anchor_bottom = -0.034
-offset_left = -4.0
-offset_top = 9.973
-offset_right = -4.12801
-offset_bottom = 10.006
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k4q5v")
+metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer" unique_id=689286507]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Control/PanelContainer/MarginContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/PanelContainer/MarginContainer" unique_id=907868433]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("7_1j6no")
 theme_override_fonts/bold_font = ExtResource("8_k4q5v")
@@ -90,6 +87,3 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 text_direction = 1
-
-[node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2(104, 26)

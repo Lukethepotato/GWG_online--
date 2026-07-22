@@ -4,13 +4,13 @@ class_name CARD_SELECTION
 @export var card_prephab: PackedScene
 @export var animation_player: AnimationPlayer
 @export var display_text: RichTextLabel
-@export var cards_container: Control
+@export var cards_container: Node2D
 # where the cards are put once their selected
 @export var outside_container: Control
 
 @export_group("Card Settings")
-@export var start_pos: Vector2
-@export var x_sep: float
+@export var start_pos: Vector2 = Vector2.ZERO
+@export var base_x_sep: float
 @export var based_pulled_per_player: int = 3
 
 var player_order: Array
@@ -19,11 +19,9 @@ signal player_selected_card(ID: int, card_index: int)
 signal player_order_set
 
 func _ready() -> void:
+	#hide() dont need to hide cuz do in instantiate
 	player_selected_card.connect(on_player_selected_card)
 	display_text.hide()
-	hide()
-	await get_tree().process_frame
-	show()
 	
 	#var game_tree = GameAutoload.game_tree_node
 	#game_tree.change_game_state(GAME.SYNCED_GAME_STATE.CARD_SELECTION)
@@ -51,6 +49,7 @@ func server_selection_initilialize():
 
 @rpc("authority","call_local","reliable")	
 func selection_initialize():	
+	show()
 	animation_player.play("intro")
 	await animation_player.animation_finished
 	animation_player.play("loop")
@@ -100,27 +99,33 @@ func receive_player_order(player_order_set: Array):
 func summon_cards(seed: int):
 	if animation_player.current_animation == "intro":
 		await animation_player.animation_finished
+		
 	var index: int = 0
 	var cards_pulled_per_player = get_cards_pulled_per_player()
+	var card_count = cards_pulled_per_player * player_order.size()
+	
+	var last_dist_to_center: float = 1000000
 	for ID in player_order:
-		for i in range(0,cards_pulled_per_player):
-			# here you would draw a rand card from their remaing deck
+		for i in range(0, cards_pulled_per_player):
+			# here you would draw a rand card from their remaining deck
 			
 			var card_resource = get_random_card(seed + index)
 			
 			var card: CARD_PREPHAB = card_prephab.instantiate()
 			cards_container.add_child(card)
 			
-			var card_count = cards_pulled_per_player * player_order.size()
-			var target_pos_x = start_pos.x + (x_sep / card_count) * index
-			var target_pos = Vector2(target_pos_x,  start_pos.y)
+			var x_sep: float = (base_x_sep / float(card_count)) * (index - (card_count - 1) / 2.0)
+			
+			var target_pos_x = start_pos.x + x_sep
+			var target_pos = Vector2(target_pos_x, start_pos.y)
 			
 			# maybe roll for card amps and if it hits apply here (using seed and index)
-			# probbally not physically but like it calls the function from here
+			# probably not physically but like it calls the function from here
 			
 			card.initialize(card_resource, target_pos, self, (seed + index))
 			
 			index += 1
+			
 
 func get_cards_pulled_per_player() -> int:
 	var tree = GameAutoload.game_tree_node.get_tree()
