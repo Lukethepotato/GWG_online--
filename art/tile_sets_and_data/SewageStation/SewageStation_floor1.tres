@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://c1ruoeo5xe32v"]
+[gd_resource type="TileSet" format=3 uid="uid://c1ruoeo5xe32v"]
 
 [ext_resource type="Texture2D" uid="uid://nt8n42pr7fcy" path="res://art/tile_sets_and_data/SewageStation/SewageStation_floor.png" id="1_ihya6"]
 

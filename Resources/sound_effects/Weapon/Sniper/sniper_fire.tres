@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SoundEffect" load_steps=6 format=3 uid="uid://cf0c1emolq031"]
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://cf0c1emolq031"]
 
 [ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_1lv1s"]
 [ext_resource type="AudioStream" uid="uid://ck7syo1jfxkax" path="res://Sound/sound_effects/Gun/Sniper/1_fire.mp3" id="2_x0cqt"]
@@ -14,11 +14,9 @@ stream_2/stream = ExtResource("4_0mcgj")
 
 [resource]
 script = ExtResource("1_1lv1s")
-limit = 5
 type = 2
 sound_effect = SubResource("AudioStreamRandomizer_23l6c")
 audio_bus = 6
 volume = 0.6
-pitch_scale = 1.0
 pitch_randomness = 0.13
 metadata/_custom_type_script = "uid://2jv0wppn8ci3"
