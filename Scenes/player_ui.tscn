@@ -298,15 +298,3 @@ offset_right = 102.5
 offset_bottom = 40.0
 texture = ExtResource("12_r1ks8")
 stretch_mode = 2
-
-[node name="Left Score" type="RichTextLabel" parent="." unique_id=2021507430]
-offset_left = 61.0
-offset_top = 1.0
-offset_right = 81.0
-offset_bottom = 21.0
-theme_override_fonts/normal_font = ExtResource("11_cfvot")
-bbcode_enabled = true
-text = "5"
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1

@@ -6,7 +6,7 @@ class_name CARD_SELECTION
 @export var display_text: RichTextLabel
 @export var cards_container: Control
 # where the cards are put once their selected
-@export var outside_container: Control
+@export var outside_container: Node
 
 @export_group("Card Settings")
 @export var start_pos: Vector2
