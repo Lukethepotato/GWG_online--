@@ -1,4 +1,4 @@
-[gd_resource type="Environment" load_steps=3 format=3 uid="uid://bjefko1win3uc"]
+[gd_resource type="Environment" format=3 uid="uid://bjefko1win3uc"]
 
 [sub_resource type="Gradient" id="Gradient_n68ga"]
 colors = PackedColorArray(0.9861, 0.99186, 1, 1, 0.378072, 0.686112, 1, 1)
@@ -12,7 +12,6 @@ glow_enabled = true
 glow_normalized = true
 glow_strength = 0.98
 glow_bloom = 0.47
-glow_blend_mode = 1
 glow_map = SubResource("GradientTexture2D_o2177")
 adjustment_enabled = true
 adjustment_contrast = 0.84

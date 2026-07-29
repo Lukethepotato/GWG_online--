@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SoundEffect" load_steps=8 format=3 uid="uid://oldgl5dxyxxd"]
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://oldgl5dxyxxd"]
 
 [ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_g8d4g"]
 [ext_resource type="AudioStream" uid="uid://ckhkyexa7wa12" path="res://Sound/sound_effects/Gun/SMG/1_Fire.mp3" id="2_i1ubr"]

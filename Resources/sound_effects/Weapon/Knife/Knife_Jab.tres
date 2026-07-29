@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SoundEffect" load_steps=7 format=3 uid="uid://onc4gfcoumow"]
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://onc4gfcoumow"]
 
 [ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_pudf7"]
 [ext_resource type="AudioStream" uid="uid://by18u5aqyrdl1" path="res://Sound/sound_effects/melee/knife/Knife_Jab_1.mp3" id="2_5fcx8"]
@@ -20,6 +20,5 @@ type = 26
 sound_effect = SubResource("AudioStreamRandomizer_0jri4")
 audio_bus = 6
 volume = 1.0
-pitch_scale = 1.0
 pitch_randomness = 0.2
 metadata/_custom_type_script = "uid://2jv0wppn8ci3"

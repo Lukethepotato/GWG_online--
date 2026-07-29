@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://cs3o2pqh58lds"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://cs3o2pqh58lds"]
 
 [ext_resource type="PackedScene" uid="uid://csya0y2k5c0cd" path="res://Scenes/perks/bullet/BULLET_BulletSplit.tscn" id="1_s3hrb"]
 [ext_resource type="Texture2D" uid="uid://d63uy0s00yrt" path="res://art/Cards/Bases/passive/generic_5.png" id="2_s3hrb"]
@@ -9,15 +9,6 @@ resource_local_to_scene = true
 script = ExtResource("3_wq6u8")
 card_name = "Bullet Spliter"
 card_art = ExtResource("2_s3hrb")
-card_type = "PASSIVE"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
 negitive_stats = Array[String](["Bullet Bounces"])
 stat_mods = Array[Dictionary]([{
 "Bullet Bounce Dupes": "+ 1",
@@ -31,5 +22,3 @@ stat_mods = Array[Dictionary]([{
 }])
 general_desc = "When your bullets bounce they duplicate."
 bullet_perks = Array[PackedScene]([ExtResource("1_s3hrb")])
-gun_perks = Array[PackedScene]([])
-passive_perks = Array[PackedScene]([])

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SoundEffect" load_steps=6 format=3 uid="uid://b3dlqcp3845ve"]
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://b3dlqcp3845ve"]
 
 [ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_b8aom"]
 [ext_resource type="AudioStream" uid="uid://cendtr73ptnng" path="res://Sound/sound_effects/melee/knife/Unedited_Swing_1.mp3" id="2_v33yp"]
@@ -19,6 +19,5 @@ type = 25
 sound_effect = SubResource("AudioStreamRandomizer_a3js2")
 audio_bus = 6
 volume = 1.0
-pitch_scale = 1.0
 pitch_randomness = 0.1
 metadata/_custom_type_script = "uid://2jv0wppn8ci3"

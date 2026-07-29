@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://byjv7jckp11xj"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://byjv7jckp11xj"]
 
 [ext_resource type="Texture2D" uid="uid://c1kxbywfx7bwy" path="res://art/hologram-background-iridescent-foil-effect-texture-holography-pattern-pearlescent-gradient-rainbow-surface-design-prints-221006864.jpg" id="2_2amxm"]
 

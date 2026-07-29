@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://yxcwui4de3r3"]
+[gd_scene format=3 uid="uid://yxcwui4de3r3"]
 
 [ext_resource type="Script" uid="uid://dkh3gis7k40r4" path="res://Scenes/player_ui.gd" id="1_jbpjp"]
 [ext_resource type="Script" uid="uid://dwfhg0j7uqq73" path="res://Scenes/prephabs/health_veiw_man.gd" id="1_ohrjl"]
@@ -96,12 +96,12 @@ shader = ExtResource("9_2l008")
 shader_parameter/tint_color = Color(0, 0.430269, 0.95471, 1)
 shader_parameter/tint_strength = 1.0
 
-[node name="player UI" type="CanvasLayer" node_paths=PackedStringArray("health_change_overlay")]
+[node name="player UI" type="CanvasLayer" unique_id=187028304 node_paths=PackedStringArray("health_change_overlay")]
 layer = 2
 script = ExtResource("1_jbpjp")
 health_change_overlay = NodePath("SubViewportContainer/SubViewport/health change edge")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=170472355]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -111,7 +111,7 @@ stretch = true
 stretch_shrink = 4
 metadata/_edit_use_anchors_ = true
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1853886760]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
@@ -120,7 +120,7 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="Health veiw man" type="Control" parent="SubViewportContainer/SubViewport" node_paths=PackedStringArray("sub_veiwport")]
+[node name="Health veiw man" type="Control" parent="SubViewportContainer/SubViewport" unique_id=989104982 node_paths=PackedStringArray("sub_veiwport")]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 483.75
@@ -134,7 +134,7 @@ temp_health_sprite_prephab = ExtResource("4_uflt7")
 pos_x_offset = -20.0
 sub_veiwport = NodePath("..")
 
-[node name="health change edge" type="ColorRect" parent="SubViewportContainer/SubViewport"]
+[node name="health change edge" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=821146495]
 light_mask = 1023
 visibility_layer = 2047
 z_index = 5
@@ -157,9 +157,9 @@ heal_tween_time = 0.4
 damage_hold_time = 2.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Win Stats" type="Control" parent="SubViewportContainer/SubViewport" node_paths=PackedStringArray("left_bar", "right_bar", "left_name", "right_name", "left_score", "right_score", "to_win_text", "anim_player")]
-clip_contents = true
+[node name="Win Stats" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1530548265 node_paths=PackedStringArray("left_bar", "right_bar", "left_name", "right_name", "left_score", "right_score", "to_win_text", "anim_player")]
 custom_minimum_size = Vector2(75.515, 48.31)
+clip_contents = true
 layout_mode = 3
 anchors_preset = 7
 anchor_left = 0.5
@@ -169,7 +169,7 @@ anchor_bottom = 1.0
 offset_left = -81.25
 offset_top = 13.75
 offset_right = 80.75
-offset_bottom = 62.06
+offset_bottom = 62.059998
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("8_byt00")
@@ -183,17 +183,15 @@ to_win_text = NodePath("To Win Bar/Text")
 anim_player = NodePath("AnimationPlayer")
 metadata/_edit_use_anchors_ = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport/Win Stats"]
-libraries = {
-&"": SubResource("AnimationLibrary_xibup")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport/Win Stats" unique_id=1574740715]
+libraries/ = SubResource("AnimationLibrary_xibup")
 
-[node name="Team Bars" type="Control" parent="SubViewportContainer/SubViewport/Win Stats"]
+[node name="Team Bars" type="Control" parent="SubViewportContainer/SubViewport/Win Stats" unique_id=484505288]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Left Bar" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+[node name="Left Bar" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars" unique_id=356905626]
 material = SubResource("ShaderMaterial_r1ks8")
 layout_mode = 0
 offset_right = 80.0
@@ -201,7 +199,7 @@ offset_bottom = 21.0
 texture = ExtResource("9_dneem")
 metadata/_edit_use_anchors_ = true
 
-[node name="Right Bar" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+[node name="Right Bar" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars" unique_id=796904152]
 material = SubResource("ShaderMaterial_2l008")
 layout_mode = 1
 anchors_preset = -1
@@ -213,7 +211,7 @@ offset_bottom = 21.0
 texture = ExtResource("10_cfvot")
 metadata/_edit_use_anchors_ = true
 
-[node name="Left Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+[node name="Left Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars" unique_id=2048610553]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 1.0
@@ -225,7 +223,7 @@ text = "BRO"
 scroll_active = false
 vertical_alignment = 1
 
-[node name="Right Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+[node name="Right Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars" unique_id=480180385]
 layout_mode = 0
 offset_left = 110.0
 offset_top = 1.0
@@ -237,7 +235,7 @@ text = "BRO"
 scroll_active = false
 vertical_alignment = 1
 
-[node name="Left Score" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+[node name="Left Score" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars" unique_id=785837891]
 layout_mode = 0
 offset_left = 61.0
 offset_top = 1.0
@@ -250,7 +248,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Right Score" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars"]
+[node name="Right Score" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/Team Bars" unique_id=478643431]
 layout_mode = 0
 offset_left = 82.75
 offset_top = 0.75
@@ -264,21 +262,21 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="To Win Bar" type="Control" parent="SubViewportContainer/SubViewport/Win Stats"]
+[node name="To Win Bar" type="Control" parent="SubViewportContainer/SubViewport/Win Stats" unique_id=1732709120]
 anchors_preset = 0
 offset_left = 81.25
 offset_top = 21.0
 offset_right = 121.25
 offset_bottom = 61.0
 
-[node name="Bar" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats/To Win Bar"]
+[node name="Bar" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats/To Win Bar" unique_id=1147681949]
 layout_mode = 0
 offset_right = 79.0
 offset_bottom = 40.0
 texture = ExtResource("11_2l008")
 stretch_mode = 2
 
-[node name="Text" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/To Win Bar"]
+[node name="Text" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Win Stats/To Win Bar" unique_id=1331472979]
 layout_mode = 0
 offset_left = 19.75
 offset_top = -2.0
@@ -292,22 +290,10 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats"]
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport/Win Stats" unique_id=1448407201]
 layout_mode = 0
 offset_left = 58.5
 offset_right = 102.5
 offset_bottom = 40.0
 texture = ExtResource("12_r1ks8")
 stretch_mode = 2
-
-[node name="Left Score" type="RichTextLabel" parent="."]
-offset_left = 61.0
-offset_top = 1.0
-offset_right = 81.0
-offset_bottom = 21.0
-theme_override_fonts/normal_font = ExtResource("11_cfvot")
-bbcode_enabled = true
-text = "5"
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1

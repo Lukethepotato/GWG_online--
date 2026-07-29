@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SoundEffect" load_steps=7 format=3 uid="uid://615wyumxas7o"]
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://615wyumxas7o"]
 
 [ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_kh332"]
 [ext_resource type="AudioStream" uid="uid://bk5eiquqa5tij" path="res://Sound/sound_effects/props/Wood/Hurt/1_Hurt.mp3" id="2_5vhkc"]
@@ -15,11 +15,9 @@ stream_3/stream = ExtResource("5_rd3h7")
 
 [resource]
 script = ExtResource("1_kh332")
-limit = 5
 type = 30
 sound_effect = SubResource("AudioStreamRandomizer_88ece")
 audio_bus = 6
 volume = 1.0
-pitch_scale = 1.0
 pitch_randomness = 0.2
 metadata/_custom_type_script = "uid://2jv0wppn8ci3"
