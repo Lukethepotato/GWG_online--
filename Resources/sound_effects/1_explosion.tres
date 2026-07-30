@@ -2,14 +2,13 @@
 
 [ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_ey32c"]
 [ext_resource type="AudioStream" uid="uid://p38sphke8dad" path="res://Sound/sound_effects/explosions/GWG_explo1.mp3" id="2_6fwyv"]
-[ext_resource type="AudioStream" uid="uid://6n8k7uykqknx" path="res://Sound/sound_effects/explosions/GWG_explo2.mp3" id="3_fd1gu"]
-[ext_resource type="AudioStream" uid="uid://oyyraasy82t5" path="res://Sound/sound_effects/explosions/GWG_explo3.mp3" id="4_qtb78"]
+[ext_resource type="AudioStream" uid="uid://6n8k7uykqknx" path="res://Sound/sound_effects/explosions/GWG_explo2.mp3" id="4_qtb78"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_6fwyv"]
 playback_mode = 1
 streams_count = 3
 stream_0/stream = ExtResource("2_6fwyv")
-stream_1/stream = ExtResource("3_fd1gu")
+stream_1/stream = ExtResource("4_qtb78")
 stream_2/stream = ExtResource("4_qtb78")
 
 [resource]

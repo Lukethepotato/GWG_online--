@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/GWG_explo1.mp3-6f63f62d41b06ff1a59eb51d6d20ba
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4
