@@ -101,9 +101,9 @@ func _host():
 	MPLogger.print_important("NETWORK: Party started emit (Host)")
 	
 	# time between lobby set up and steam players actually being able to join
-	var lobby_display_time = GameAutoload.create_timer(1, true)
+	var lobby_display_time = GameAutoload.create_timer(2, true)
 	await lobby_display_time.timeout
-	
+	 
 	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
 		change_lobby_type(Steam.LobbyType.LOBBY_TYPE_PUBLIC)
 	# could maybe choose lobby type before and set to that here or not
