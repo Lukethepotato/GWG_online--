@@ -176,7 +176,7 @@ func _ready() -> void:
 		MpLogger.print_info("PLAYER: Sending local steam stats..., steam_stats: " + str(steam_stats))
 		
 		var rpc_sent = false
-		NetworkAutoload.queue_rpc(self, "send_stats_on_join", [stats["ID"], steam_stats, stats, team_key_refrence])
+		send_stats_on_join.rpc(stats["ID"], steam_stats, stats, team_key_refrence)
 	
 # Due to their often being problems with players joining after you not seeing their correct team
 # this sends their data to the prexisting peers puppets

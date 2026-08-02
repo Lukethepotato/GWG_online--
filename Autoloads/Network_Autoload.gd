@@ -535,53 +535,6 @@ func _check_client_heartbeats():
 # ============================================
 # RPC QUEUE
 # ============================================
-
-func queue_rpc(target: Node, method: String, args: Array = []):
-	rpc_queue.append({
-		"target": target,
-		"method": method,
-		"args": args
-	})
-	
-	if not is_processing:
-		process_queue()
-
-func queue_rpc_id(peer_id: int, target: Node, method: String, args: Array = []):
-	rpc_queue.append({
-		"peer_id": peer_id,
-		"target": target,
-		"method": method,
-		"args": args
-	})
-	
-	if not is_processing:
-		process_queue()
-
-func process_queue():
-	if rpc_queue.is_empty():
-		is_processing = false
-		return
-	
-	is_processing = true
-
-	# Wait until connection is stable before sending
-	await _wait_for_stable_connection()
-
-	var rpc_data = rpc_queue.pop_front()
-	
-	if not is_instance_valid(rpc_data.target):
-		process_queue()
-		return
-	
-	if "peer_id" in rpc_data:
-		var full_args = [rpc_data.peer_id, rpc_data.method] + rpc_data.args
-		rpc_data.target.callv("rpc_id", full_args)
-	else:
-		var full_args = [rpc_data.method] + rpc_data.args
-		rpc_data.target.callv("rpc", full_args)
-	
-	await get_tree().create_timer(queue_delay).timeout
-	process_queue()
 	
 func _wait_for_stable_connection() -> void:
 	var wait_start = Time.get_ticks_msec()
