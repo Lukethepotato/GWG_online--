@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://bwloxrqtynucp"]
+[gd_scene format=3 uid="uid://bwloxrqtynucp"]
 
 [ext_resource type="Texture2D" uid="uid://drlviqh38vkch" path="res://art/UI/red.png" id="1_avk8s"]
 [ext_resource type="Script" uid="uid://dvv82hdf87p76" path="res://Scenes/lobby.gd" id="1_ruji2"]
@@ -43,7 +43,7 @@ shader_parameter/speed = 1.0
 shader_parameter/direction = Vector2(1, 1)
 shader_parameter/rotation = Transform2D(1, -1, 1, 1, 0, 0)
 
-[node name="Lobby" type="CanvasLayer" node_paths=PackedStringArray("client_control", "server_control", "team_options", "team_text_edit", "ready_up_but", "start_game_but")]
+[node name="Lobby" type="CanvasLayer" unique_id=407582449 node_paths=PackedStringArray("client_control", "server_control", "team_options", "team_text_edit", "ready_up_but", "start_game_but")]
 script = ExtResource("1_ruji2")
 client_control = NodePath("SubViewportContainer/SubViewport/all_visible")
 server_control = NodePath("SubViewportContainer/SubViewport/only_server")
@@ -53,7 +53,7 @@ ready_up_but = NodePath("SubViewportContainer/SubViewport/all_visible/ready_up")
 start_game_but = NodePath("SubViewportContainer/SubViewport/only_server/start_game")
 text_submit_sfx = ExtResource("2_o08vn")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=331621877]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -63,7 +63,7 @@ stretch = true
 stretch_shrink = 4
 metadata/_edit_use_anchors_ = true
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1521754145]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
@@ -72,13 +72,13 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="all_visible" type="Control" parent="SubViewportContainer/SubViewport"]
+[node name="all_visible" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1668242560]
 layout_mode = 3
 anchor_right = 1.00833
 anchor_bottom = 1.01852
 metadata/_edit_use_anchors_ = true
 
-[node name="Team Text Edit" type="LineEdit" parent="SubViewportContainer/SubViewport/all_visible"]
+[node name="Team Text Edit" type="LineEdit" parent="SubViewportContainer/SubViewport/all_visible" unique_id=225719828]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.273859
@@ -95,7 +95,7 @@ clear_button_enabled = true
 script = ExtResource("2_4233d")
 metadata/_edit_use_anchors_ = true
 
-[node name="ready_up" type="Button" parent="SubViewportContainer/SubViewport/all_visible"]
+[node name="ready_up" type="Button" parent="SubViewportContainer/SubViewport/all_visible" unique_id=1783296004]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -111,7 +111,7 @@ grow_vertical = 0
 text = "ready up"
 script = ExtResource("2_jigxi")
 
-[node name="OptionButton" type="OptionButton" parent="SubViewportContainer/SubViewport/all_visible"]
+[node name="OptionButton" type="OptionButton" parent="SubViewportContainer/SubViewport/all_visible" unique_id=752812237]
 layout_mode = 0
 offset_left = 20.5
 offset_top = 5.5
@@ -133,7 +133,7 @@ popup/item_3/text = "Yellow Team"
 popup/item_3/icon = ExtResource("4_4233d")
 popup/item_3/id = 3
 
-[node name="Player Name Container" type="VBoxContainer" parent="SubViewportContainer/SubViewport/all_visible" node_paths=PackedStringArray("player_template")]
+[node name="Player Name Container" type="VBoxContainer" parent="SubViewportContainer/SubViewport/all_visible" unique_id=1898506796 node_paths=PackedStringArray("player_template")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0273761
@@ -147,13 +147,13 @@ player_template = NodePath("Player Name Template")
 image_size = 17.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Player Name Template" type="Panel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container"]
+[node name="Player Name Template" type="Panel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container" unique_id=268397987]
 custom_minimum_size = Vector2(0, 26.805)
 layout_mode = 2
 size_flags_vertical = 2
 size_flags_stretch_ratio = 0.12
 
-[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template"]
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template" unique_id=2024156073]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -167,7 +167,7 @@ theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template/MarginContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template/MarginContainer" unique_id=377504160]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
@@ -177,14 +177,14 @@ autowrap_mode = 0
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="only_server" type="Control" parent="SubViewportContainer/SubViewport"]
+[node name="only_server" type="Control" parent="SubViewportContainer/SubViewport" unique_id=602889499]
 layout_mode = 3
 anchor_right = 1.00417
 anchor_bottom = 1.01481
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="start_game" type="Button" parent="SubViewportContainer/SubViewport/only_server"]
+[node name="start_game" type="Button" parent="SubViewportContainer/SubViewport/only_server" unique_id=2038179990]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -201,7 +201,7 @@ text = "start game"
 script = ExtResource("2_jigxi")
 click_sfx = 22
 
-[node name="scroll2" type="ColorRect" parent="SubViewportContainer/SubViewport"]
+[node name="scroll2" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=1159600746]
 z_index = -1
 material = SubResource("ShaderMaterial_5ndqc")
 anchors_preset = 15
@@ -213,7 +213,7 @@ size_flags_horizontal = 4
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="scroll" type="ColorRect" parent="SubViewportContainer/SubViewport"]
+[node name="scroll" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=43186717]
 z_index = -1
 material = SubResource("ShaderMaterial_gdlty")
 anchors_preset = 15
@@ -225,7 +225,7 @@ size_flags_horizontal = 4
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="ColorRect2" type="ColorRect" parent="SubViewportContainer/SubViewport"]
+[node name="ColorRect2" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=1547370181]
 z_index = -2
 anchors_preset = 15
 anchor_right = 1.0

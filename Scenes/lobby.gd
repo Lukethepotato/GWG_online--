@@ -141,7 +141,7 @@ func send_final_player_data(all_player_data: Dictionary, team_stats: Dictionary)
 	NetworkAutoload.final_data_sync.emit(all_player_data, team_stats)
 	GameAutoload.game_tree_node.team_stats = team_stats
 	
-@rpc("authority","call_local")
+@rpc("authority","call_local", "reliable")
 func server_started_game(random_map_index: int):
 	NetworkAutoload.lock_lobby()
 	GameAutoload.game_started.emit(GameAutoload.all_maps[random_map_index])
@@ -150,4 +150,7 @@ func server_started_game(random_map_index: int):
 	if multiplayer.is_server():
 		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME)
 		
+	var lobby_free_delay: Timer = GameAutoload.create_timer(1)
+	await lobby_free_delay.timeout
+	
 	queue_free()
