@@ -834,8 +834,6 @@ based_pulled_per_player = 8
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -2.0
-offset_right = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 stretch = true
@@ -852,9 +850,11 @@ render_target_update_mode = 4
 
 [node name="Control" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1515411094]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
+anchor_left = 0.0010416667
+anchor_right = 1.0010417
 anchor_bottom = 1.0
+offset_left = -0.5
+offset_right = -0.5
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
