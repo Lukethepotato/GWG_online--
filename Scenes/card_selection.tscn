@@ -254,6 +254,18 @@ tracks/19/keys = {
 "update": 0,
 "values": [Vector2(0, 0)]
 }
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("SubViewportContainer/SubViewport/Control:visible")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_e1i2a"]
 resource_name = "exit"
@@ -606,6 +618,18 @@ tracks/8/keys = {
 "update": 0,
 "values": []
 }
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("SubViewportContainer/SubViewport/Control:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_05wmt"]
 resource_name = "loop"
@@ -849,6 +873,7 @@ size = Vector2i(480, 270)
 render_target_update_mode = 4
 
 [node name="Control" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1515411094]
+visible = false
 layout_mode = 3
 anchor_left = 0.0010416667
 anchor_right = 1.0010417
@@ -1115,7 +1140,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 0
 offset_top = 270.0
 offset_right = 480.0
-offset_bottom = 540.0
+offset_bottom = 540.0003
 scale = Vector2(1, -1)
 texture = ExtResource("14_n4y2g")
 
@@ -1141,7 +1166,7 @@ anchor_left = 0.999479
 anchor_right = 1.99948
 anchor_bottom = 1.0
 offset_left = 9.1552734e-05
-offset_right = 6.1035156e-05
+offset_right = 0.00018310547
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(-1, 1)

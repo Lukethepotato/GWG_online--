@@ -14,7 +14,6 @@
 y_sort_enabled = true
 script = ExtResource("1_wrm1d")
 round_end_buffer = 3.0
-rounds_to_win_game = 1
 cant_pause_states = Array[int]([6, 7])
 
 [node name="hitstop man" type="Node2D" parent="." unique_id=1167697564]
