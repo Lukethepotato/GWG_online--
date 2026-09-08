@@ -71,6 +71,9 @@ func check_all_readied():
 		
 		
 func rematch_initiated():
+	GameAutoload.game_tree_node.votes["END_SCREEN_READY"]["AMOUNT"] = 0
+	GameAutoload.game_tree_node.votes["END_SCREEN_READY"]["PLAYER_IDS"].clear()
+	
 	MPLogger.print_important("END_SCREEN: rematch intiated")
 	# server needs to decide this
 	var keep_perks: bool = true

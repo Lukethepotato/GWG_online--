@@ -44,7 +44,6 @@ file_logging/enable_file_logging=true
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=3
 window/size/window_width_override=480
 window/size/window_height_override=270
 window/stretch/mode="viewport"
