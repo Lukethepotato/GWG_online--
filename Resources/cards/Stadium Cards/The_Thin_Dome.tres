@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://7trjxxcb3fyd"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://7trjxxcb3fyd"]
 
-[ext_resource type="Texture2D" uid="uid://c54ip57jc0fd6" path="res://art/Cards/Bases/stadium/generic_Stadium.png" id="1_pfy31"]
+[ext_resource type="Texture2D" uid="uid://dkik76bls5esn" path="res://art/Cards/Bases/stadium/thin_dome.png" id="1_pfy31"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_tpblu"]
 [ext_resource type="Resource" uid="uid://chrj3gnj6ti" path="res://Resources/maps/stadiums/Stadium_TheThinDome.tres" id="3_wm7ug"]
 
@@ -17,18 +17,5 @@ card_amps = {
 "LEVEL": -1
 }
 }
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
-stat_mods = Array[Dictionary]([{
-"Damage": "",
-"Delay": "",
-"Fire Points": "",
-"Size": "",
-"Speed": "",
-"Spread": ""
-}])
 general_desc = "Next map up is The Thin Dome. A short but long room surounded by walls."
-bullet_perks = Array[PackedScene]([])
-gun_perks = Array[PackedScene]([])
-passive_perks = Array[PackedScene]([])
 stadium = ExtResource("3_wm7ug")

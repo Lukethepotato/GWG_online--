@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://cykymvaiui0k6"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://cykymvaiui0k6"]
 
-[ext_resource type="Texture2D" uid="uid://c54ip57jc0fd6" path="res://art/Cards/Bases/stadium/generic_Stadium.png" id="1_lkre0"]
+[ext_resource type="Texture2D" uid="uid://dsxth73tqqbbi" path="res://art/Cards/Bases/stadium/goblins_dilema.png" id="1_lkre0"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_axgly"]
 [ext_resource type="Resource" uid="uid://c1bcuee62hjer" path="res://Resources/maps/stadiums/Stadium_Goblin'sDilemma.tres" id="3_lkre0"]
 
@@ -17,11 +17,6 @@ card_amps = {
 "LEVEL": -1
 }
 }
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([])
 general_desc = "Next map up is Goblins Dilemma. Every splayer is isolated and far away from eachother."
-bullet_perks = Array[PackedScene]([])
-gun_perks = Array[PackedScene]([])
-passive_perks = Array[PackedScene]([])
 stadium = ExtResource("3_lkre0")

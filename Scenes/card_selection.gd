@@ -130,7 +130,7 @@ func get_cards_pulled_per_player() -> int:
 	if amount < 1:
 		amount = 1
 	
-	return amount
+	return amount +1
 	
 	
 func get_random_card(seed: int) -> Card:
@@ -150,7 +150,7 @@ func get_random_card(seed: int) -> Card:
 		# clears the discard_pile in GAME as well since not duplicate
 	
 	# duplicate cuz we might want to roll 
-	# for card amps and change the cards
+	# for card amps and change the cardswd
 	var remaining_deck: Array[Card] = get_remaining_deck(card_deck, discard_pile).duplicate()
 	
 	var random_index = randf_range(0, remaining_deck.size())
