@@ -27,6 +27,7 @@ var is_all_data_synced:bool = false
 func _ready() -> void:
 	network_data_synced.connect(on_network_data_synced)
 	player_data_synced.connect(on_player_data_synced)	
+	NetworkAutoload.peer_connected.connect(on_peer_connected)
 	
 func on_player_data_synced(PID):
 	player_amount_synced += 1
@@ -37,6 +38,9 @@ func on_player_spawned():
 	players_spawned += 1
 	check_if_all_data_synced()
 	
+func on_peer_connected():
+	check_if_all_data_synced()
+
 func on_network_data_synced():
 	is_network_data_synced = true
 	MPLogger.print_info("PERSONAL: network data has synced")
@@ -51,7 +55,7 @@ func check_if_all_data_synced():
 		# if your the server (first in the server) than the data is synced
 	
 	# +1 on the players synced because we dont need to sync the governed player
-	var all_players_synced: bool = (player_amount_synced +1) == players_spawned and players_spawned == get_peer_count()
+	var all_players_synced: bool = (player_amount_synced +1) == players_spawned and players_spawned == (get_peer_count() +1)
 	
 	if all_players_synced && is_network_data_synced:
 		all_data_synced.emit()
@@ -80,10 +84,7 @@ func copy_log_to_clipboard():
 	
 # including yourself
 func get_peer_count() -> int:
-	if multiplayer.is_server():
-		return multiplayer.get_peers().size() + 1
-	else:
-		return multiplayer.get_peers().size() + 1
+	return multiplayer.get_peers().size()
 	
 
 func gracefull_disconect():

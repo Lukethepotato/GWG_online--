@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://baf8ehekmj7sv"]
+[gd_scene format=3 uid="uid://baf8ehekmj7sv"]
 
 [ext_resource type="Script" uid="uid://d1lwt5ybrv1uk" path="res://Scenes/disconected_scene.gd" id="1_4wvn5"]
 [ext_resource type="PackedScene" uid="uid://bs5ipgy7nead4" path="res://Scenes/loading_screen.tscn" id="2_5o5mf"]
@@ -157,7 +157,7 @@ anti_aliasing_size = 0.01
 
 [sub_resource type="Theme" id="Theme_54k0r"]
 
-[node name="Disconected_scene" type="Node2D" node_paths=PackedStringArray("animation_player")]
+[node name="Disconected_scene" type="Node2D" unique_id=1756378392 node_paths=PackedStringArray("animation_player")]
 process_mode = 3
 process_priority = 10
 script = ExtResource("1_4wvn5")
@@ -166,16 +166,14 @@ start_screen_scene_path = "res://Scenes/start_screen.tscn"
 animation_player = NodePath("AnimationPlayer")
 await_input_text = "awaiting input..."
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1294829321]
 root_node = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/Control")
-libraries = {
-&"": SubResource("AnimationLibrary_47113")
-}
+libraries/ = SubResource("AnimationLibrary_47113")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1127663839]
 layer = 6
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer"]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=991277252]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -185,7 +183,7 @@ stretch = true
 stretch_shrink = 4
 metadata/_edit_use_anchors_ = true
 
-[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=752131903]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
@@ -194,7 +192,7 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="Control" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport"]
+[node name="Control" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2111923780]
 light_mask = 2
 visibility_layer = 2
 layout_mode = 3
@@ -204,7 +202,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="black_back" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/Control"]
+[node name="black_back" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/Control" unique_id=1574065763]
 light_mask = 2
 visibility_layer = 2
 layout_mode = 1
@@ -218,7 +216,7 @@ offset_right = 1.0
 offset_bottom = 0.0799866
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/Control"]
+[node name="Panel" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/Control" unique_id=997740270]
 light_mask = 2
 visibility_layer = 2
 layout_mode = 1
@@ -227,14 +225,14 @@ anchor_left = 0.166031
 anchor_top = 0.15575
 anchor_right = 0.733031
 anchor_bottom = 0.74675
-offset_left = 22.3051
-offset_top = 11.9475
-offset_right = 22.3525
-offset_bottom = 11.9115
+offset_left = 22.305115
+offset_top = 11.947498
+offset_right = 22.35254
+offset_bottom = 11.911499
 pivot_offset = Vector2(107, 60)
 theme_override_styles/panel = SubResource("StyleBoxFlat_fbirt")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/Control/Panel"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/Control/Panel" unique_id=1004091106]
 light_mask = 2
 visibility_layer = 2
 layout_mode = 1
@@ -249,8 +247,8 @@ pivot_offset = Vector2(97, 50)
 theme = SubResource("Theme_54k0r")
 theme_override_colors/font_outline_color = Color(0.0835809, 5.13435e-05, 0.289119, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 15
 theme_override_constants/shadow_outline_size = 20
+theme_override_constants/outline_size = 15
 bbcode_enabled = true
 text = "you got disconected blud
 
