@@ -38,7 +38,7 @@ func on_player_spawned():
 	players_spawned += 1
 	check_if_all_data_synced()
 	
-func on_peer_connected():
+func on_peer_connected(PID: int):
 	check_if_all_data_synced()
 
 func on_network_data_synced():
