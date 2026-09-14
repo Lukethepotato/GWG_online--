@@ -191,6 +191,8 @@ func send_stats_on_join(ID: int, _steam_stats: Dictionary, _stats: Dictionary, _
 	stats = _stats
 	steam_stats = _steam_stats
 	
+	PersonalAutoload.player_data_synced.emit(_stats["ID"])
+	
 # Called after network data synced on this computers PUPPET players
 func _sync_puppet_data():
 	MpLogger.print_info("PLAYER: Attempting to sync puppet of peer: " + str(stats["ID"]) +"...")
