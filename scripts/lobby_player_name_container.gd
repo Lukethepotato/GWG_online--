@@ -7,11 +7,21 @@ var firstTiem = true
 
 func _ready() -> void:
 	#update_UI()
-	GameAutoload.player_changed_team.connect(update_UI)
+	GameAutoload.player_changed_team.connect(player_changed_team)
 	GameAutoload.player_removed.connect(update_UI)
-	NetworkAutoload.peer_connected.connect(peer_connected.unbind(1))
+	NetworkAutoload.peer_connected.connect(peer_connected)
+	PersonalAutoload.player_data_synced.connect(player_data_synced)
 	
-func peer_connected():
+func player_changed_team():
+	MpLogger.print_info("LOBBY_NAME_DISPLAY: received player_changed_team now update UI")
+	update_UI()
+	
+func peer_connected(PID):
+	MpLogger.print_info("LOBBY_NAME_DISPLAY: received peer_connected now update UI")
+	update_UI()
+	
+func player_data_synced(PID: int):
+	MpLogger.print_info("LOBBY_NAME_DISPLAY: player: " +str(PID)+ " is synced, now update UI")
 	update_UI()
 	
 func update_UI():
