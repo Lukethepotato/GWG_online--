@@ -9,7 +9,10 @@ func _ready() -> void:
 	#update_UI()
 	GameAutoload.player_changed_team.connect(update_UI)
 	GameAutoload.player_removed.connect(update_UI)
-	NetworkAutoload.peer_connected.connect(update_UI.unbind(1))
+	NetworkAutoload.peer_connected.connect(peer_connected.unbind(1))
+	
+func peer_connected():
+	update_UI()
 	
 func update_UI():
 	await get_tree().process_frame
