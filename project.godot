@@ -35,6 +35,7 @@ AudioParent="*res://Autoloads/audio_parent.tscn"
 GameAutoload="*res://Autoloads/game_autoload.tscn"
 CheckpointAutoload="*res://Autoloads/Checkpoint_Autoload.gd"
 RpcNodeGuard="*res://scripts/Rpc_Node_Guard.gd"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [debug]
 
@@ -50,7 +51,7 @@ window/stretch/mode="viewport"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/AutoKey_SpriteFrames/plugin.cfg", "res://addons/fancy_editor_sounds/plugin.cfg", "res://addons/fancy_folder_colors/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/raytraced_audio/plugin.cfg", "res://addons/rpc-await/plugin.cfg")
+enabled=PackedStringArray("res://addons/AutoKey_SpriteFrames/plugin.cfg", "res://addons/fancy_editor_sounds/plugin.cfg", "res://addons/fancy_folder_colors/plugin.cfg", "res://addons/godot_ai/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/raytraced_audio/plugin.cfg", "res://addons/rpc-await/plugin.cfg")
 
 [file_customization]
 

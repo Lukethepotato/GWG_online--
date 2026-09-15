@@ -1,4 +1,4 @@
-[gd_scene load_steps=177 format=3 uid="uid://dmpirx8k17sy2"]
+[gd_scene format=3 uid="uid://dmpirx8k17sy2"]
 
 [ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_0fe5s"]
 [ext_resource type="Script" uid="uid://crnqvnqxnhdve" path="res://scripts/player.gd" id="1_6lwbj"]
@@ -49,8 +49,6 @@ properties/3/replication_mode = 2
 [sub_resource type="Resource" id="Resource_jjmr6"]
 script = ExtResource("17_0kyhe")
 duration = 0.75
-transition = 0
-ease = 2
 
 [sub_resource type="Shader" id="Shader_8ip73"]
 code = "shader_type canvas_item;
@@ -551,7 +549,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_0fe5s")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -571,7 +569,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pnuu3")
 }],
-"loop": false,
+"loop": 0,
 "name": &"fall",
 "speed": 5.0
 }, {
@@ -588,7 +586,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j3rod")
 }],
-"loop": true,
+"loop": 1,
 "name": &"homer_shake",
 "speed": 7.5
 }, {
@@ -695,7 +693,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rp340")
 }],
-"loop": true,
+"loop": 1,
 "name": &"hump",
 "speed": 10.0
 }, {
@@ -703,7 +701,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_0fe5s")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -723,7 +721,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3ilkj")
 }],
-"loop": true,
+"loop": 1,
 "name": &"ninja_roll",
 "speed": 5.0
 }, {
@@ -752,7 +750,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ohbma")
 }],
-"loop": true,
+"loop": 1,
 "name": &"roll_back",
 "speed": 5.0
 }, {
@@ -781,7 +779,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lnl5a")
 }],
-"loop": true,
+"loop": 1,
 "name": &"roll_forward",
 "speed": 5.0
 }, {
@@ -813,7 +811,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cu71m")
 }],
-"loop": true,
+"loop": 1,
 "name": &"roll_left",
 "speed": 5.0
 }, {
@@ -845,7 +843,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6r0yc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"roll_right",
 "speed": 5.0
 }, {
@@ -865,7 +863,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fbdvk")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run_backward",
 "speed": 5.0
 }, {
@@ -888,7 +886,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jjmr6")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run_backward_left",
 "speed": 5.0
 }, {
@@ -911,7 +909,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5ty8p")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run_backward_right",
 "speed": 5.0
 }, {
@@ -931,7 +929,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ml3jg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run_forward",
 "speed": 5.0
 }, {
@@ -954,7 +952,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jua7m")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run_forward_left",
 "speed": 5.0
 }, {
@@ -977,7 +975,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2y8l6")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run_forward_right",
 "speed": 5.0
 }]
@@ -1819,7 +1817,7 @@ light_mode = 1
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ubfwx"]
 light_mode = 1
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("phantom_cam_ref", "bounce_ref", "passive_perk_container", "health_node") groups=["bullet_ignore", "player_nodes"]]
+[node name="Player" type="CharacterBody2D" unique_id=1377677039 node_paths=PackedStringArray("phantom_cam_ref", "bounce_ref", "passive_perk_container", "health_node") groups=["bullet_ignore", "player_nodes"]]
 z_index = 1
 y_sort_enabled = true
 collision_layer = 2
@@ -1860,10 +1858,10 @@ stats = {
 }
 metadata/_custom_type_script = "uid://crnqvnqxnhdve"
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=338521]
 replication_config = SubResource("SceneReplicationConfig_6lwbj")
 
-[node name="Fall Control" type="Node2D" parent="." node_paths=PackedStringArray("ground_detect_ref", "health_ref", "sprite", "bounce_ref")]
+[node name="Fall Control" type="Node2D" parent="." unique_id=889589937 node_paths=PackedStringArray("ground_detect_ref", "health_ref", "sprite", "bounce_ref")]
 script = ExtResource("3_5ty8p")
 ground_detect_ref = NodePath("../DETECT_GroundColl")
 health_ref = NodePath("../Health")
@@ -1871,7 +1869,7 @@ sprite = NodePath("../AnimationPlayer")
 bounce_ref = NodePath("../Bounce Control")
 fall_respawn = true
 
-[node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
+[node name="Health" type="Node2D" parent="." unique_id=1221268988 node_paths=PackedStringArray("parent", "sprite")]
 position = Vector2(0, -14)
 script = ExtResource("19_jjmr6")
 parent = NodePath("..")
@@ -1883,7 +1881,7 @@ heal_blink_color = Color(0, 0.74559, 0.228649, 1)
 count_for_stats = true
 self_dam_ignore_sources = Array[String](["MELEE"])
 
-[node name="Damage Coll Detection" type="Node2D" parent="." node_paths=PackedStringArray("area_2d", "parent_ref", "bounce_con_ref", "health_node")]
+[node name="Damage Coll Detection" type="Node2D" parent="." unique_id=449308832 node_paths=PackedStringArray("area_2d", "parent_ref", "bounce_con_ref", "health_node")]
 script = ExtResource("7_f0b2o")
 area_2d = NodePath("../Body Coll")
 parent_ref = NodePath("..")
@@ -1892,7 +1890,7 @@ health_node = NodePath("../Health")
 explo_wait_time = 0.1
 explo_push_div = 2.0
 
-[node name="Bounce Control" type="Node2D" parent="." node_paths=PackedStringArray("parent", "area_2d")]
+[node name="Bounce Control" type="Node2D" parent="." unique_id=798362287 node_paths=PackedStringArray("parent", "area_2d")]
 position = Vector2(0, -14)
 script = ExtResource("6_scv7n")
 parent = NodePath("..")
@@ -1901,11 +1899,11 @@ explosion_base_power = 600.0
 explosion_base_dist = 120.0
 area_2d = NodePath("../Body Coll")
 
-[node name="follow target" type="Node2D" parent="." node_paths=PackedStringArray("player")]
+[node name="follow target" type="Node2D" parent="." unique_id=720660323 node_paths=PackedStringArray("player")]
 script = ExtResource("3_bh5jt")
 player = NodePath("..")
 
-[node name="PhantomCamera2D" type="Node2D" parent="follow target" node_paths=PackedStringArray("follow_target")]
+[node name="PhantomCamera2D" type="Node2D" parent="follow target" unique_id=680593149 node_paths=PackedStringArray("follow_target")]
 top_level = true
 script = ExtResource("16_iwa1n")
 follow_mode = 2
@@ -1916,7 +1914,7 @@ follow_damping_value = Vector2(0.17, 0.17)
 draw_limits = true
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
-[node name="Outline sprite" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("copy")]
+[node name="Outline sprite" type="AnimatedSprite2D" parent="." unique_id=13547673 node_paths=PackedStringArray("copy")]
 modulate = Color(1, 1, 1, 0.0156863)
 visibility_layer = 1023
 z_index = 3
@@ -1928,7 +1926,7 @@ offset = Vector2(0, -15.99)
 script = ExtResource("23_ubfwx")
 copy = NodePath("../AnimatedSprite2D")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1796962087]
 visibility_layer = 1023
 y_sort_enabled = true
 material = SubResource("ShaderMaterial_8ip73")
@@ -1936,7 +1934,7 @@ sprite_frames = SubResource("SpriteFrames_6lwbj")
 animation = &"idle"
 offset = Vector2(0, -15.99)
 
-[node name="RIGID_GroundColl" type="CollisionShape2D" parent="." groups=["bullet_ignore"]]
+[node name="RIGID_GroundColl" type="CollisionShape2D" parent="." unique_id=1508971903 groups=["bullet_ignore"]]
 physics_interpolation_mode = 2
 z_index = 1
 position = Vector2(0, -14)
@@ -1944,33 +1942,31 @@ scale = Vector2(1, 0.835)
 shape = SubResource("CapsuleShape2D_jjmr6")
 script = ExtResource("18_qqp0i")
 
-[node name="DETECT_GroundColl" type="Area2D" parent="."]
+[node name="DETECT_GroundColl" type="Area2D" parent="." unique_id=1917802777]
 position = Vector2(0, -2)
 rotation = 1.5708
 priority = 1
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="DETECT_GroundColl"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="DETECT_GroundColl" unique_id=2005395257]
 shape = SubResource("CapsuleShape2D_5ty8p")
 
-[node name="Body Coll" type="Area2D" parent="."]
+[node name="Body Coll" type="Area2D" parent="." unique_id=1336443050]
 z_index = 1
 position = Vector2(0, -14)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Body Coll"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body Coll" unique_id=1325510700]
 position = Vector2(-0.5, 0)
 shape = SubResource("CapsuleShape2D_0kyhe")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_ufgu4")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2102331017]
+libraries/ = SubResource("AnimationLibrary_ufgu4")
 speed_scale = 0.5
 movie_quit_on_finish = true
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1889406199]
 visible = false
 
-[node name="on player UI" type="Control" parent="."]
+[node name="on player UI" type="Control" parent="." unique_id=675691817]
 light_mask = 2
 visibility_layer = 514
 material = SubResource("CanvasItemMaterial_8ip73")
@@ -1982,7 +1978,7 @@ offset_right = 33.0
 offset_bottom = -41.0
 script = ExtResource("19_qqp0i")
 
-[node name="name" type="RichTextLabel" parent="on player UI"]
+[node name="name" type="RichTextLabel" parent="on player UI" unique_id=708140531]
 material = SubResource("CanvasItemMaterial_ubfwx")
 use_parent_material = true
 layout_mode = 1
@@ -2001,10 +1997,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Passive Perk Container" type="Node2D" parent="."]
+[node name="Passive Perk Container" type="Node2D" parent="." unique_id=2029755421]
 script = ExtResource("24_fuq8d")
 
-[node name="round start stat getter" type="Node" parent="." node_paths=PackedStringArray("perk_container")]
+[node name="round start stat getter" type="Node" parent="." unique_id=312089861 node_paths=PackedStringArray("perk_container")]
 script = ExtResource("19_bh5jt")
 base_sencond_hand_stats = {
 "ELECTRICITY": null,

@@ -55,6 +55,7 @@ var break_queued = false
 
 var gun_ref: GUN = null
 
+@export var rollback_ignore_coll: Array[String] # the names of all the colliders the rollback raycast should ignore
 @onready var raycast: RayCast2D = $RayCast2D
 signal perks_transfered
 signal bullet_initailized
@@ -157,27 +158,49 @@ func roll_back_bullet_sync(time_stamp: float):
 	# Calculate target position
 	var target_position = global_position + (direction * distance_traveled)
 	
+	# Test for collisions/results you want to ignore (like the melee hit box)
+	var current_hit_coll: CollisionObject2D = null
+	var exclusion_list: Array[RID] = [self] # start with just self then add more until list complete
+	var first_pass = true # have to have this so doesnt try to read current hit coll when null
+	
+	while first_pass || rollback_ignore_coll.has(current_hit_coll.name):
+		current_hit_coll = _test_rollback_raycast(exclusion_list, start_position, target_position)
+		
+		if current_hit_coll == null:
+			break
+		
+		exclusion_list.append(current_hit_coll.get_rid())
+		
+		first_pass = false
+	
 	# Perform a raycast along the path to check for missed collisions
 	var space_state = get_world_2d().direct_space_state
 	var query = PhysicsRayQueryParameters2D.create(start_position, target_position)
-	query.exclude = [self]
-	query.collide_with_areas = true
+	query.exclude = exclusion_list
+	query.collide_with_areas = true	
 	query.collide_with_bodies = true
+	query.hit_from_inside = true 
+	query.collision_mask = 1
+	
 	
 	var result = space_state.intersect_ray(query)
 	
 	if result:
 		var hit_object = result.collider
 		var hit_parent = hit_object.get_parent()
+		
+		MPLogger.print_info("BULLET: rollback raycast hit object called: " + hit_object.name)
+		MPLogger.print_info("BULLET: rollback raycast hit object with parent called: " + hit_parent.name)
+		
 		# Check if we hit a player
-		if hit_parent is PLAYER:
+		if hit_parent is CharacterBody2D:
 			var owner_player: PLAYER = GameAutoload.get_player_from_ID(stats["OWNER_ID"])
 			if hit_parent == owner_player:
 				MPLogger.print_info("BULLET: client thinks player shot themselves, they probbally wrong")
 				return
 			# Position bullet at collision point and let it handle the hit
 			global_position = result.position
-			MPLogger.print_info("BULLET: Rollback caught missed player collision")
+			MPLogger.print_info("BULLET: Rollback caught missed player/object collision")
 			# The normal collision detection will handle it next frame
 			return
 		
@@ -201,6 +224,26 @@ func roll_back_bullet_sync(time_stamp: float):
 	global_position = target_position
 	
 	MPLogger.print_info("BULLET: Rolled back %.1f ms, traveled %.1f units" % [time_elapsed_ms, distance_traveled])
+
+# finds what we dont care about so the actual raycast can find the objects we do care about
+# for example without this we would detect collions with the melee collider on the gun
+func _test_rollback_raycast(excluded_list: Array[RID], start_position, target_position) -> CollisionObject2D:
+	var test_query = PhysicsRayQueryParameters2D.create(start_position, target_position)
+	var space_state = get_world_2d().direct_space_state
+	
+	test_query.exclude = excluded_list
+	test_query.collide_with_areas = true	
+	test_query.collide_with_bodies = true
+	test_query.hit_from_inside = true 
+	test_query.collision_mask = 3
+	
+	var result = space_state.intersect_ray(test_query)
+	
+	if result:
+		var hit_object = result.collider
+		return result.collider
+	else: 
+		return null
 
 func _process(delta: float) -> void:
 	update_bullet_scale()
