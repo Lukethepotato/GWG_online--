@@ -114,6 +114,7 @@ func initailize_bullet(ID: int, UID_set: int, time_stamp: float = -1, bullet_UID
 	if self_imunity_time != -1:
 		set_self_imunity(self_imunity_time)
 	
+	
 	if time_stamp != -1:
 		roll_back_bullet_sync(time_stamp)
 	

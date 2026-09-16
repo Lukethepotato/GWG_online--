@@ -3192,10 +3192,15 @@ bullet_perk_container = NodePath("../../Bullet Perk Container")
 gun_parent = NodePath("../..")
 anim_ref = NodePath("../../AnimationPlayer")
 module_ref = NodePath("..")
+whiff_threshold = null
 min_deflection_angle = 0.0
 max_deflection_angle = 25.0
+player_speed_threshold = null
 max_speed_inc = 30.0
-raycast_distance = 20.0
+max_nudge_distance = null
+raycast_distance = null
+reverse_raycast_distance = null
+weapon_size_to_bullet_div = null
 non_governed_sfx_mult = 0.45
 
 [node name="MELEE" type="Node2D" parent="Gun Module" unique_id=57335501 node_paths=PackedStringArray("bullet_perk_container", "gun_parent", "anim_ref", "module_ref", "stat_getter", "cooldown_timer", "combo_timer", "hitbox")]
@@ -3231,6 +3236,7 @@ stats = {
 gun_rotation_deflection = true
 collision_key = "MELEE"
 active_bullet_reaction = 1
+start_enable = false
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" parent="Gun Module/MELEE/Melee Hitbox (SQUARE)" index="0"]

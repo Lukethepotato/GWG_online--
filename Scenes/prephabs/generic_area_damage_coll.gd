@@ -1,6 +1,8 @@
 extends Area2D
 class_name GENERIC_AREA_DAMAGE_COLL
 
+# Make sure in editor if starts as "moniturable" starts on layer 1 else starts on 0
+
 @export var stats: Dictionary = {
 	"OWNER_ID": -1,
 	"PUSH_BACK": 0,
@@ -19,9 +21,12 @@ class_name GENERIC_AREA_DAMAGE_COLL
 enum bullet_reaction {NONE, DESTROY, REFLECT}
 @export var active_bullet_reaction = bullet_reaction.NONE
 
+@export var start_enable = true # decides whether it starts enabled or not
+
 var enabled = true
 
 func start():
+	set_enable(start_enable)
 	area_entered.connect(_on_area_entered)
 
 func initilze_area_damage_coll(new_stats: Dictionary, _collision_key = "", UID = -1):
@@ -41,6 +46,12 @@ func set_enable(_set: bool):
 	monitoring = _set
 	
 	enabled = _set
+	
+	# so raycasts dont detect it
+	if _set:
+		collision_layer = 1
+	else:
+		collision_layer = 0
 	
 	MpLogger.print_info("GEN_COLL: hitbox: ("+ name +") set to " + str(_set))
 

@@ -25,7 +25,8 @@ class_name FIRE_MODULE_SINGLE_SHOT
 @export var max_nudge_distance: float = 20.0
 
 # Raycast settings
-@export var raycast_distance: float = 1000.0
+@export var raycast_distance: float = 60.0
+@export var reverse_raycast_distance: float = 20.0 # how far behind the fire point the raycast will look
 
 @export var weapon_size_to_bullet_div: float = 3
 
@@ -79,7 +80,7 @@ func initiate_fire(bullet_UID_imunitys: Array[int] = [], fire_point_overide: Vec
 		if raycast_result["hit"]:
 			fire_pos = raycast_result["hit_position"]
 			# Use base rotation without deflection
-			stat_overide["SPEED"] = 0
+			#stat_overide["SPEED"] = .2
 		else:
 			# Use deflection result as normal
 			fire_angle = deflection_result["rotation"]
@@ -140,10 +141,13 @@ func play_fire_sfx():
 	#var idle_anim = module_ref.one_for_all_stats["ANIMATION_SET"]["IDLE"]
 	#anim_ref.play(idle_anim)
 
-func check_raycast_for_player(rotation: float, start_pos: Vector2, shooter_ID: int) -> Dictionary:
+func check_raycast_for_player(rotation: float, _start_pos: Vector2, shooter_ID: int) -> Dictionary:
 	# Get the direction from rotation
+	
+	
 	var direction = Vector2.RIGHT.rotated(rotation)
-	var end_pos = start_pos + direction * raycast_distance
+	var start_pos = _start_pos - direction * reverse_raycast_distance * .5
+	var end_pos = _start_pos + direction * raycast_distance
 	
 	# Set up raycast query
 	var space_state = get_world_2d().direct_space_state
