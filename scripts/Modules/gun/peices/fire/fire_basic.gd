@@ -153,8 +153,11 @@ func check_raycast_for_player(rotation: float, start_pos: Vector2, shooter_ID: i
 	# Adjust collision mask based on your game's layer setup
 	# Example: if players are on layer 1, use collision_mask = 1
 	query.collision_mask = 1  # Adjust this to match your player collision layer
-	query.collide_with_areas = false
+	query.collide_with_areas = true
 	query.collide_with_bodies = true
+	query.hit_from_inside
+	var shooter_coll_RID = GameAutoload.get_player_from_ID(shooter_ID).find_child("Body Coll").get_rid()
+	query.exclude = [shooter_coll_RID]
 	
 	# Perform raycast
 	var result = space_state.intersect_ray(query)
@@ -162,13 +165,15 @@ func check_raycast_for_player(rotation: float, start_pos: Vector2, shooter_ID: i
 	if result:
 		# Check if the hit object is a player and not the shooter
 		var hit_object = result.collider
+		MpLogger.print_info("FIRE_BASIC: deflection and nudge player raycast check hit collider: " + hit_object.name)
+		MpLogger.print_info("FIRE_BASIC: deflection and nudge player raycast check hit collider parent: " + hit_object.get_parent().name)
 		
 		# Check if it's a player (adjust this check based on your player node structure)
 		if hit_object is PLAYER or hit_object.get_parent() is PLAYER:
 			var hit_player = hit_object if hit_object is PLAYER else hit_object.get_parent()
 			
 			# Make sure it's not the shooter
-			if hit_player.owner_stats["ID"] != shooter_ID:
+			if hit_player.stats["ID"] != shooter_ID:
 				if shooter_ID == multiplayer.get_unique_id():
 					MpLogger.print_info("RAYCAST HIT: Player detected at distance %.1f" % start_pos.distance_to(result.position))
 				
