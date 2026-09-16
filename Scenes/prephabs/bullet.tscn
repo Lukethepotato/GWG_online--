@@ -530,7 +530,7 @@ spawn_stat_getter = NodePath("spawn stat getter")
 bullet_TEMP_con_ref = NodePath("Bullet TEMP Perk Container")
 object_UID_set_ref = NodePath("object UID setter")
 damage_boost_fx_ref = NodePath("Damage Boost FX")
-rollback_ignore_coll = Array[String](["Melee Hitbox (SQUARE)", "Area2D"])
+rollback_ignore_coll = Array[String](["Melee Hitbox (SQUARE)", "Area2D", "Bullet"])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=766446100]
 light_mask = 2

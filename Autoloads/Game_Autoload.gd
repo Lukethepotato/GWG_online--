@@ -422,6 +422,31 @@ func get_root_parent() -> Node:
 func end_all_loading_screens():
 	for i: LOAD_SCREEN in all_loading_screens:
 		i.load_end()
+
+# checks if any of the strings in array contain any slice of text		
+func contains_any(text: String, list: Array[String]) -> bool:
+	for s in list:
+		if text.contains(s):
+			return true
+	return false
+	
+func test_raycast(excluded_list: Array[RID], start_position, target_position, coll_mask: int = 1) -> CollisionObject2D:
+	var test_query = PhysicsRayQueryParameters2D.create(start_position, target_position)
+	var space_state = game_tree_node.get_world_2d().direct_space_state
+	
+	test_query.exclude = excluded_list
+	test_query.collide_with_areas = true	
+	test_query.collide_with_bodies = true
+	test_query.hit_from_inside = true 
+	test_query.collision_mask = coll_mask
+	
+	var result = space_state.intersect_ray(test_query)
+	
+	if result:
+		var hit_object = result.collider
+		return result.collider
+	else: 
+		return null
 		
 func await_signal_with_value(target: Object, signal_name: String, expected_value) -> Variant:
 	while true:

@@ -13,9 +13,9 @@ class_name FIRE_MODULE_SINGLE_SHOT
 @export var whiff_threshold: float = 500
 
 # Minimum angle deflection in degrees when player is moving toward bullet path
-@export var min_deflection_angle: float = 15.0
+@export var min_deflection_angle: float = 0
 # Maximum angle deflection in degrees
-@export var max_deflection_angle: float = 45.0
+@export var max_deflection_angle: float = 25
 # Speed threshold - only deflect if player is moving faster than this
 @export var player_speed_threshold: float = 50.0
 
@@ -26,7 +26,7 @@ class_name FIRE_MODULE_SINGLE_SHOT
 
 # Raycast settings
 @export var raycast_distance: float = 60.0
-@export var reverse_raycast_distance: float = 20.0 # how far behind the fire point the raycast will look
+@export var raycast_coll_ignore: Array[String]
 
 @export var weapon_size_to_bullet_div: float = 3
 
@@ -45,6 +45,7 @@ func initiate_fire(bullet_UID_imunitys: Array[int] = [], fire_point_overide: Vec
 	var fire_poses: Array[Vector2]
 	var fire_angles: Array[float]
 	var stat_overides: Array[Dictionary]
+	var hit_player_id: int = -1
 	
 	var fire_stats: Dictionary = module_ref.stats.duplicate(true)
 	$"../../Round Start Stat Getter".add_stats_by_key_search(fire_stats, fire_stat_mod)
@@ -78,7 +79,7 @@ func initiate_fire(bullet_UID_imunitys: Array[int] = [], fire_point_overide: Vec
 		var deflection_result = calculate_deflection_and_nudge(fire_angle, fire_pos, gun_parent.owner_stats["ID"], predicted_stats["SPEED"], deflection_mult)
 		
 		if raycast_result["hit"]:
-			fire_pos = raycast_result["hit_position"]
+			hit_player_id = raycast_result["hit_ID"]
 			# Use base rotation without deflection
 			#stat_overide["SPEED"] = .2
 		else:
@@ -91,10 +92,10 @@ func initiate_fire(bullet_UID_imunitys: Array[int] = [], fire_point_overide: Vec
 		fire_angles[i] = fire_angle
 		stat_overides[i] = stat_overide
 		
-	fire.rpc(multiplayer.get_unique_id(), fire_poses, fire_angles, fire_stats, stat_overides, NetworkAutoload.get_network_time(), bullet_UID_imunitys, bullet_stat_mod,self_imunity_time, play_anim)
+	fire.rpc(multiplayer.get_unique_id(), fire_poses, fire_angles, fire_stats, stat_overides, NetworkAutoload.get_network_time(), bullet_UID_imunitys, bullet_stat_mod,self_imunity_time, play_anim, hit_player_id)
 		
 @rpc("call_local", "reliable", "any_peer")
-func fire(shooter_ID: int, fire_poses: Array[Vector2], fire_angles: Array[float], fire_stats: Dictionary, stat_overides: Array[Dictionary], time_stamp: float, bullet_UID_imunitys:Array[int] = [], bullet_stat_mod: Dictionary = {}, self_imunity_time = -1, play_anim = true):
+func fire(shooter_ID: int, fire_poses: Array[Vector2], fire_angles: Array[float], fire_stats: Dictionary, stat_overides: Array[Dictionary], time_stamp: float, bullet_UID_imunitys:Array[int] = [], bullet_stat_mod: Dictionary = {}, self_imunity_time = -1, play_anim = true, raycast_hit_player_id: int = -1):
 	if shooter_ID == $"../..".owner_stats["ID"]:
 		if play_anim:
 			play_fire_anim()
@@ -141,13 +142,26 @@ func play_fire_sfx():
 	#var idle_anim = module_ref.one_for_all_stats["ANIMATION_SET"]["IDLE"]
 	#anim_ref.play(idle_anim)
 
-func check_raycast_for_player(rotation: float, _start_pos: Vector2, shooter_ID: int) -> Dictionary:
+func check_raycast_for_player(rotation: float, start_pos: Vector2, shooter_ID: int) -> Dictionary:
 	# Get the direction from rotation
 	
-	
 	var direction = Vector2.RIGHT.rotated(rotation)
-	var start_pos = _start_pos - direction * reverse_raycast_distance * .5
-	var end_pos = _start_pos + direction * raycast_distance
+	var end_pos = start_pos + direction * raycast_distance
+	
+	# Test for collisions/results you want to ignore (like the melee hit box)
+	var current_hit_coll: CollisionObject2D = null
+	var exclusion_list: Array[RID] = [self] # start with just self then add more until list complete
+	var first_pass = true # have to have this so doesnt try to read current hit coll when null
+	
+	while first_pass || GameAutoload.contains_any(current_hit_coll.name, raycast_coll_ignore):
+		current_hit_coll = GameAutoload.test_raycast(exclusion_list, start_pos, end_pos)
+		
+		if current_hit_coll == null:
+			break
+		
+		exclusion_list.append(current_hit_coll.get_rid())
+		
+		first_pass = false
 	
 	# Set up raycast query
 	var space_state = get_world_2d().direct_space_state
@@ -159,9 +173,7 @@ func check_raycast_for_player(rotation: float, _start_pos: Vector2, shooter_ID: 
 	query.collision_mask = 1  # Adjust this to match your player collision layer
 	query.collide_with_areas = true
 	query.collide_with_bodies = true
-	query.hit_from_inside
-	var shooter_coll_RID = GameAutoload.get_player_from_ID(shooter_ID).find_child("Body Coll").get_rid()
-	query.exclude = [shooter_coll_RID]
+	query.hit_from_inside = true
 	
 	# Perform raycast
 	var result = space_state.intersect_ray(query)
@@ -174,7 +186,7 @@ func check_raycast_for_player(rotation: float, _start_pos: Vector2, shooter_ID: 
 		
 		# Check if it's a player (adjust this check based on your player node structure)
 		if hit_object is PLAYER or hit_object.get_parent() is PLAYER:
-			var hit_player = hit_object if hit_object is PLAYER else hit_object.get_parent()
+			var hit_player: PLAYER = hit_object if hit_object is PLAYER else hit_object.get_parent()
 			
 			# Make sure it's not the shooter
 			if hit_player.stats["ID"] != shooter_ID:
@@ -184,10 +196,11 @@ func check_raycast_for_player(rotation: float, _start_pos: Vector2, shooter_ID: 
 				return {
 					"hit": true,
 					"hit_position": result.position,
-					"hit_player": hit_player
+					"hit_player": hit_player,
+					"hit_ID": hit_player.stats["ID"]
 				}
 	
-	return {"hit": false, "hit_position": start_pos, "hit_player": null}
+	return {"hit": false, "hit_position": start_pos, "hit_player": null, "hit_ID": -1}
 
 func calculate_deflection_and_nudge(base_rotation: float, fire_pos: Vector2, shooter_ID: int, bullet_speed: float, deflection_mult: int = 1) -> Dictionary:
 	# Get the shooter player

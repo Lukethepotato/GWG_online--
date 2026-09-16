@@ -876,7 +876,7 @@ func _exit_tree() -> void:
 @rpc("call_local","reliable", "any_peer")
 func _on_debug_1_pressed(ID: int):
 	if ID == stats["ID"]:
-		health_node.change_health(stats["ID"], 1)
+		health_node.change_health(stats["ID"], 2, "", Health.HealType.BASIC)
 		#var explo = preload("res://Scenes/prephabs/explosion_container.tscn").instantiate()
 		#GameAutoload.game_viewport.add_child(explo)
 		#explo.global_position = global_position

@@ -73,7 +73,8 @@ func _ready() -> void:
 	
 	
 # charge amount (from gun) would probally be a parameter here
-func initailize_bullet(ID: int, UID_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, stat_mod = {}, self_imunity_time = -1):
+# raycast_hit_player_id: when the fire_basic script detects for players before nudging the bullets out of the shooters way, this is the ID of the player that raycast hit
+func initailize_bullet(ID: int, UID_set: int, time_stamp: float = -1, bullet_UID_imunitys: Array[int] = [], stat_overide = {}, OFA_overide = {}, stat_mod = {}, self_imunity_time = -1, raycast_hit_player_id: int = -1):
 	# intial stat setting	
 	MpLogger.print_info("BULLET: inilize starting")
 	
@@ -114,9 +115,12 @@ func initailize_bullet(ID: int, UID_set: int, time_stamp: float = -1, bullet_UID
 	if self_imunity_time != -1:
 		set_self_imunity(self_imunity_time)
 	
-	
-	if time_stamp != -1:
-		roll_back_bullet_sync(time_stamp)
+	if raycast_hit_player_id == -1:
+		if time_stamp != -1:
+			roll_back_bullet_sync(time_stamp)
+	else:
+		print(raycast_hit_player_id)
+		position = GameAutoload.get_player_from_ID(raycast_hit_player_id).position
 	
 	name = name + str(stats["UID"])
 	bullet_initailized.emit()
@@ -164,8 +168,8 @@ func roll_back_bullet_sync(time_stamp: float):
 	var exclusion_list: Array[RID] = [self] # start with just self then add more until list complete
 	var first_pass = true # have to have this so doesnt try to read current hit coll when null
 	
-	while first_pass || rollback_ignore_coll.has(current_hit_coll.name):
-		current_hit_coll = _test_rollback_raycast(exclusion_list, start_position, target_position)
+	while first_pass || GameAutoload.contains_any(current_hit_coll.name, rollback_ignore_coll):
+		current_hit_coll = GameAutoload.test_raycast(exclusion_list, start_position, target_position)
 		
 		if current_hit_coll == null:
 			break
@@ -225,26 +229,6 @@ func roll_back_bullet_sync(time_stamp: float):
 	global_position = target_position
 	
 	MPLogger.print_info("BULLET: Rolled back %.1f ms, traveled %.1f units" % [time_elapsed_ms, distance_traveled])
-
-# finds what we dont care about so the actual raycast can find the objects we do care about
-# for example without this we would detect collions with the melee collider on the gun
-func _test_rollback_raycast(excluded_list: Array[RID], start_position, target_position) -> CollisionObject2D:
-	var test_query = PhysicsRayQueryParameters2D.create(start_position, target_position)
-	var space_state = get_world_2d().direct_space_state
-	
-	test_query.exclude = excluded_list
-	test_query.collide_with_areas = true	
-	test_query.collide_with_bodies = true
-	test_query.hit_from_inside = true 
-	test_query.collision_mask = 3
-	
-	var result = space_state.intersect_ray(test_query)
-	
-	if result:
-		var hit_object = result.collider
-		return result.collider
-	else: 
-		return null
 
 func _process(delta: float) -> void:
 	update_bullet_scale()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://cjfle5ktieoyd"]
+[gd_scene format=3 uid="uid://cjfle5ktieoyd"]
 
 [ext_resource type="Script" uid="uid://bjyupvac80xsv" path="res://start_screen.gd" id="1_60ddj"]
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="2_5e717"]
@@ -207,7 +207,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_agkgc")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Start",
 "speed": 12.0
 }, {
@@ -257,7 +257,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s45kw")
 }],
-"loop": true,
+"loop": 1,
 "name": &"loop",
 "speed": 12.0
 }]
@@ -508,14 +508,14 @@ _data = {
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1na2"]
 bg_color = Color(0.770449, 0.545508, 0.349026, 1)
 
-[node name="Start_screen" type="Node2D" node_paths=PackedStringArray("network_options", "general_options")]
+[node name="Start_screen" type="Node2D" unique_id=785778604 node_paths=PackedStringArray("network_options", "general_options")]
 script = ExtResource("1_60ddj")
 network_options = NodePath("CanvasLayer/SubViewportContainer/SubViewport/network_options")
 general_options = NodePath("CanvasLayer/SubViewportContainer/SubViewport/general_options")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=3688805]
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer"]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=2071081478]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -524,7 +524,7 @@ grow_vertical = 2
 stretch = true
 stretch_shrink = 4
 
-[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=222255871]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
@@ -533,7 +533,7 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="background" type="AnimatedSprite2D" parent="CanvasLayer/SubViewportContainer/SubViewport"]
+[node name="background" type="AnimatedSprite2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2036922801]
 z_index = -1
 z_as_relative = false
 position = Vector2(240, 135)
@@ -542,7 +542,7 @@ animation = &"Start"
 frame = 18
 frame_progress = 1.0
 
-[node name="general_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("anima_player")]
+[node name="general_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=471134616 node_paths=PackedStringArray("anima_player")]
 layout_mode = 3
 anchor_right = 0.998
 anchor_bottom = 1.008
@@ -553,12 +553,10 @@ anima_player = NodePath("AnimationPlayer")
 start_anim = "start"
 metadata/_edit_use_anchors_ = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options"]
-libraries = {
-&"": SubResource("AnimationLibrary_nqnrp")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options" unique_id=135993128]
+libraries/ = SubResource("AnimationLibrary_nqnrp")
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options"]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options" unique_id=931432971]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.831
@@ -569,25 +567,25 @@ offset_right = -22.2999
 offset_bottom = -0.100006
 grow_horizontal = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer" unique_id=445519210]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer" unique_id=1180278052]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 size_flags_stretch_ratio = 116.25
 alignment = 1
 
-[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=556480325]
 layout_mode = 2
 theme = SubResource("Theme_60ddj")
 theme_override_constants/margin_bottom = 7
 
-[node name="STEAM" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2"]
+[node name="STEAM" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2" unique_id=1451353167]
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/outline_size = 15
@@ -595,7 +593,7 @@ text = "                 "
 script = ExtResource("5_nqnrp")
 hover_scale = 1.2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM" unique_id=1423453762]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -613,12 +611,12 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] STEAM"
 vertical_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=1646997929]
 layout_mode = 2
 theme = SubResource("Theme_60ddj")
 theme_override_constants/margin_bottom = 7
 
-[node name="ENET" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer"]
+[node name="ENET" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=1158237197]
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/outline_size = 15
@@ -626,7 +624,7 @@ text = "                 "
 script = ExtResource("5_nqnrp")
 hover_scale = 1.2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET" unique_id=382923302]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -644,7 +642,7 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] ENET"
 vertical_alignment = 1
 
-[node name="Settings" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Settings" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=481661167]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = SubResource("Theme_60ddj")
@@ -653,7 +651,7 @@ text = "                 "
 alignment = 2
 script = ExtResource("5_nqnrp")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/Settings"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/Settings" unique_id=810432827]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -672,7 +670,7 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] Settings"
 vertical_alignment = 1
 
-[node name="card_selection" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="card_selection" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=2060727978]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = SubResource("Theme_60ddj")
@@ -681,7 +679,7 @@ text = "              "
 alignment = 2
 script = ExtResource("5_nqnrp")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/card_selection"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/card_selection" unique_id=1101167492]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -700,7 +698,7 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] Deck"
 vertical_alignment = 1
 
-[node name="credits" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="credits" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=563153276]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = SubResource("Theme_60ddj")
@@ -709,7 +707,7 @@ text = "                "
 alignment = 2
 script = ExtResource("5_nqnrp")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/credits"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/credits" unique_id=26625128]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -727,7 +725,7 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] Credits"
 vertical_alignment = 1
 
-[node name="MUTE" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="MUTE" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=1644161121]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = SubResource("Theme_60ddj")
@@ -736,7 +734,7 @@ text = "                "
 alignment = 2
 script = ExtResource("3_nqnrp")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MUTE"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MUTE" unique_id=1059556963]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -754,22 +752,22 @@ bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1] MUTE"
 vertical_alignment = 1
 
-[node name="controls" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options"]
-layout_mode = 2
+[node name="controls" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options" unique_id=1247755151]
+layout_mode = 0
 offset_left = 192.0
 offset_top = 13.0
 offset_right = 346.0
 offset_bottom = 143.0
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/controls"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/controls" unique_id=592326384]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/controls/MarginContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/controls/MarginContainer" unique_id=781530769]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("7_akot6")
 theme_override_font_sizes/normal_font_size = 16
@@ -783,33 +781,33 @@ text = "Controls:
 (hold)[img]res://art/button prompts/b.png[/img]: emote
 "
 
-[node name="Demo Preface" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options"]
+[node name="Demo Preface" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options" unique_id=59815296]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 19.0
-offset_top = 11.86
-offset_right = 260.0
+offset_top = 11.860001
+offset_right = 268.5
 offset_bottom = 101.86
 grow_vertical = 2
 script = ExtResource("8_rjuq2")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/Demo Preface"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/Demo Preface" unique_id=223851513]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/Demo Preface/MarginContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/Demo Preface/MarginContainer" unique_id=1364749738]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("7_akot6")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "Hello!!! im Luke Toons, I made this stupid game. I apoligize its kinda unfinished rn. But heres[url=https://discord.gg/hPZk6kxVJ] Our Discord![/url]"
+text = "Hello!!! im Luke Toons, I made this stupid game. I apoligize its kinda unfinished rn. But heres[url=https://discord.gg/ecHgpSgxYX] Our Discord![/url]"
 
-[node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" node_paths=PackedStringArray("black_pannel")]
+[node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2106446622 node_paths=PackedStringArray("black_pannel")]
 layout_mode = 3
 anchor_right = 1.002
 anchor_bottom = 1.022
@@ -823,12 +821,10 @@ lobby_list_text_size = 5
 black_pannel = NodePath("../../../black pannel")
 metadata/_edit_use_anchors_ = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
-libraries = {
-&"": SubResource("AnimationLibrary_ssogg")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1895548441]
+libraries/ = SubResource("AnimationLibrary_ssogg")
 
-[node name="Steam" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
+[node name="Steam" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1424780726]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.261
@@ -842,16 +838,16 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
 
-[node name="TextEdit" type="TextEdit" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam"]
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam" unique_id=1677696367]
 visible = false
-layout_mode = 2
+layout_mode = 0
 offset_left = 17.0
 offset_top = 131.0
 offset_right = 124.0
 offset_bottom = 169.0
 text = "lobby name"
 
-[node name="Lobby_choice" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam"]
+[node name="Lobby_choice" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam" unique_id=1391896910]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -861,7 +857,7 @@ offset_right = 34.0
 offset_bottom = 89.0
 grow_horizontal = 2
 
-[node name="Host" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice"]
+[node name="Host" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice" unique_id=1132604171]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Host
@@ -869,14 +865,14 @@ text = "Host
 script = ExtResource("5_nqnrp")
 click_sfx = 22
 
-[node name="Refresh_lobbys" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice"]
+[node name="Refresh_lobbys" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice" unique_id=1376159092]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Refresh"
 script = ExtResource("5_nqnrp")
 
-[node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice"]
+[node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice" unique_id=783443989]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -884,8 +880,8 @@ text = "back"
 script = ExtResource("5_nqnrp")
 click_sfx = 23
 
-[node name="Lobbies" type="ScrollContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam"]
-layout_mode = 2
+[node name="Lobbies" type="ScrollContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam" unique_id=625482351]
+layout_mode = 0
 anchor_left = 1.04242
 anchor_top = 0.00529101
 anchor_right = 2.12121
@@ -893,10 +889,10 @@ anchor_bottom = 1.33862
 grow_horizontal = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobbies"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobbies" unique_id=1989372059]
 layout_mode = 2
 
-[node name="Lan" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
+[node name="Lan" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1852158638]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -910,7 +906,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
 
-[node name="Lobby_choice" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan"]
+[node name="Lobby_choice" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan" unique_id=1799578932]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -924,21 +920,21 @@ offset_bottom = 33.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="local_Host" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
+[node name="local_Host" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice" unique_id=306537433]
 layout_mode = 2
 text = "Host
 "
 script = ExtResource("5_nqnrp")
 click_sfx = 22
 
-[node name="local_Client" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
+[node name="local_Client" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice" unique_id=1011862]
 layout_mode = 2
 text = "Client
 "
 script = ExtResource("5_nqnrp")
 click_sfx = 22
 
-[node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice"]
+[node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice" unique_id=344593931]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -946,7 +942,7 @@ text = "back"
 script = ExtResource("5_nqnrp")
 click_sfx = 23
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options"]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1520469134]
 visible = false
 layout_mode = 0
 offset_left = 305.0
@@ -955,7 +951,7 @@ offset_right = 345.0
 offset_bottom = 14.0
 script = ExtResource("3_mtlf8")
 
-[node name="black pannel" type="ColorRect" parent="CanvasLayer"]
+[node name="black pannel" type="ColorRect" parent="CanvasLayer" unique_id=1044349477]
 modulate = Color(1, 1, 1, 0)
 z_index = 5
 z_as_relative = false

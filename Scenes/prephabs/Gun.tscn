@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b2m2utg3t1uml"]
+[gd_scene format=3 uid="uid://blyu5vvoluj4r"]
 
 [ext_resource type="Script" uid="uid://c2koswyjie2oj" path="res://scripts/gun.gd" id="1_0jlvh"]
 [ext_resource type="Script" uid="uid://c22g4ynb4cxwp" path="res://scripts/spread_indicator.gd" id="2_auaqj"]
@@ -3192,16 +3192,8 @@ bullet_perk_container = NodePath("../../Bullet Perk Container")
 gun_parent = NodePath("../..")
 anim_ref = NodePath("../../AnimationPlayer")
 module_ref = NodePath("..")
-whiff_threshold = null
-min_deflection_angle = 0.0
-max_deflection_angle = 25.0
-player_speed_threshold = null
 max_speed_inc = 30.0
-max_nudge_distance = null
-raycast_distance = null
-reverse_raycast_distance = null
-weapon_size_to_bullet_div = null
-non_governed_sfx_mult = 0.45
+raycast_coll_ignore = Array[String](["Melee Hitbox (SQUARE)", "Area2D", "Bullet"])
 
 [node name="MELEE" type="Node2D" parent="Gun Module" unique_id=57335501 node_paths=PackedStringArray("bullet_perk_container", "gun_parent", "anim_ref", "module_ref", "stat_getter", "cooldown_timer", "combo_timer", "hitbox")]
 script = ExtResource("13_bhs8a")
