@@ -3193,6 +3193,7 @@ gun_parent = NodePath("../..")
 anim_ref = NodePath("../../AnimationPlayer")
 module_ref = NodePath("..")
 max_speed_inc = 30.0
+raycast_distance = 15.0
 raycast_coll_ignore = Array[String](["Melee Hitbox (SQUARE)", "Area2D", "Bullet"])
 
 [node name="MELEE" type="Node2D" parent="Gun Module" unique_id=57335501 node_paths=PackedStringArray("bullet_perk_container", "gun_parent", "anim_ref", "module_ref", "stat_getter", "cooldown_timer", "combo_timer", "hitbox")]
