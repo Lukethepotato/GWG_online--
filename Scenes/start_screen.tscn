@@ -562,9 +562,9 @@ anchors_preset = -1
 anchor_left = 0.831
 anchor_right = 1.046
 anchor_bottom = 0.964
-offset_left = -22.3149
-offset_right = -22.2999
-offset_bottom = -0.100006
+offset_left = -22.31488
+offset_right = -22.299866
+offset_bottom = -0.1000061
 grow_horizontal = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer" unique_id=445519210]
@@ -630,9 +630,9 @@ anchors_preset = -1
 anchor_top = -0.387
 anchor_right = 1.051
 anchor_bottom = 1.194
-offset_top = -0.00300026
-offset_right = -0.0289993
-offset_bottom = -0.0139999
+offset_top = -0.0030002594
+offset_right = -0.028999329
+offset_bottom = -0.013999939
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -805,7 +805,7 @@ layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("7_akot6")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "Hello!!! im Luke Toons, I made this stupid game. I apoligize its kinda unfinished rn. But heres[url=https://discord.gg/ecHgpSgxYX] Our Discord![/url]"
+text = "Hello!!! im Luke Toons, I made this game. Thank you so much for playing. Also, heres[url=https://discord.gg/ecHgpSgxYX] Our Discord![/url]"
 
 [node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2106446622 node_paths=PackedStringArray("black_pannel")]
 layout_mode = 3
@@ -830,10 +830,10 @@ anchors_preset = -1
 anchor_left = 0.261
 anchor_right = 0.602
 anchor_bottom = 0.703
-offset_left = -0.240471
+offset_left = -0.24047089
 offset_top = 305.215
-offset_right = 0.056488
-offset_bottom = 305.108
+offset_right = 0.056488037
+offset_bottom = 305.10803
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
@@ -901,7 +901,7 @@ anchor_bottom = 1.0
 offset_left = 126.0
 offset_top = 310.67
 offset_right = -192.0
-offset_bottom = 231.67
+offset_bottom = 231.67001
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
