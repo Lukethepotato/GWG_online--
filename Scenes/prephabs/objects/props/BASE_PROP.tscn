@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://cftkw3s0kaxsc"]
+[gd_scene format=3 uid="uid://cftkw3s0kaxsc"]
 
 [ext_resource type="Script" uid="uid://damgpbf83d685" path="res://scripts/Object Scripts/Generic_Object.gd" id="1_hbx6t"]
 [ext_resource type="PackedScene" uid="uid://74h0rpvlrorq" path="res://Scenes/prephabs/Gravity Particles/BASE_GRAVITY_PARTICLE.tscn" id="2_t2kel"]
@@ -48,7 +48,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_btejf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]
@@ -59,7 +59,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_btejf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]
@@ -135,7 +135,7 @@ radius = 14.899
 radius = 5.0
 height = 20.0
 
-[node name="BASE_PROP" type="CharacterBody2D" node_paths=PackedStringArray("sprite_ref", "anim_ref", "bounce_ref", "health_node")]
+[node name="BASE_PROP" type="CharacterBody2D" unique_id=1541060880 node_paths=PackedStringArray("sprite_ref", "anim_ref", "bounce_ref", "health_node")]
 z_index = 1
 y_sort_enabled = true
 collision_layer = 2
@@ -169,7 +169,7 @@ no_effects_death_sources = Array[String](["FALL"])
 dam_particle_veloc_mult = 5.0
 dam_particle_spread_mult = 0.15
 
-[node name="OutlineSprite" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("copy")]
+[node name="OutlineSprite" type="AnimatedSprite2D" parent="." unique_id=899192823 node_paths=PackedStringArray("copy")]
 modulate = Color(1, 1, 1, 0.0156863)
 z_index = 3
 material = SubResource("ShaderMaterial_5i4wc")
@@ -179,14 +179,14 @@ offset = Vector2(0, -29.65)
 script = ExtResource("3_t2kel")
 copy = NodePath("../AnimatedSprite2D")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=22430349]
 y_sort_enabled = true
 material = ExtResource("4_0ll3k")
 sprite_frames = SubResource("SpriteFrames_hbx6t")
 animation = &"idle"
 offset = Vector2(0, -17.12)
 
-[node name="BOUNCE_CONTROLL" type="Node2D" parent="." node_paths=PackedStringArray("parent", "area_2d")]
+[node name="BOUNCE_CONTROLL" type="Node2D" parent="." unique_id=486111227 node_paths=PackedStringArray("parent", "area_2d")]
 position = Vector2(0, -27)
 script = ExtResource("4_btejf")
 parent = NodePath("..")
@@ -196,7 +196,7 @@ explosion_base_dist = 120.0
 area_2d = NodePath("../Body Coll")
 metadata/_custom_type_script = "uid://mmleuftguf6a"
 
-[node name="FALL_CONTROL" type="Node2D" parent="." node_paths=PackedStringArray("ground_detect_ref", "health_ref", "sprite", "bounce_ref")]
+[node name="FALL_CONTROL" type="Node2D" parent="." unique_id=1923488623 node_paths=PackedStringArray("ground_detect_ref", "health_ref", "sprite", "bounce_ref")]
 script = ExtResource("5_hvud8")
 ground_detect_ref = NodePath("../DETECT_ground coll")
 health_ref = NodePath("../Health")
@@ -204,7 +204,7 @@ sprite = NodePath("../AnimationPlayer")
 bounce_ref = NodePath("../BOUNCE_CONTROLL")
 metadata/_custom_type_script = "uid://caste4yye5fn2"
 
-[node name="Damage Coll Detection" type="Node2D" parent="." node_paths=PackedStringArray("area_2d", "parent_ref", "bounce_con_ref", "health_node")]
+[node name="Damage Coll Detection" type="Node2D" parent="." unique_id=10676418 node_paths=PackedStringArray("area_2d", "parent_ref", "bounce_con_ref", "health_node")]
 script = ExtResource("6_ci4iv")
 area_2d = NodePath("../Body Coll")
 parent_ref = NodePath("..")
@@ -212,7 +212,7 @@ bounce_con_ref = NodePath("../BOUNCE_CONTROLL")
 health_node = NodePath("../Health")
 metadata/_custom_type_script = "uid://dcsbtxga0pro8"
 
-[node name="Health" type="Node2D" parent="." node_paths=PackedStringArray("parent", "sprite")]
+[node name="Health" type="Node2D" parent="." unique_id=403886321 node_paths=PackedStringArray("parent", "sprite")]
 position = Vector2(0, -23)
 script = ExtResource("7_l667s")
 parent = NodePath("..")
@@ -225,29 +225,27 @@ hurt_sfx = ExtResource("11_btejf")
 death_sfx = ExtResource("12_hvud8")
 metadata/_custom_type_script = "uid://boadybxmrpvpg"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_t2kel")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=894338894]
+libraries/ = SubResource("AnimationLibrary_t2kel")
 
-[node name="DETECT_ground coll" type="Area2D" parent="."]
+[node name="DETECT_ground coll" type="Area2D" parent="." unique_id=1364510712]
 position = Vector2(1, -57)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DETECT_ground coll"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DETECT_ground coll" unique_id=1511481453]
 position = Vector2(-1, 49)
 rotation = -1.58017
 shape = SubResource("CapsuleShape2D_5i4wc")
 
-[node name="Body Coll" type="Area2D" parent="."]
+[node name="Body Coll" type="Area2D" parent="." unique_id=1762518887]
 z_index = 1
 position = Vector2(0, -29)
 scale = Vector2(1.21, 1.21)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Body Coll"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body Coll" unique_id=1435773013]
 position = Vector2(0, 9.91735)
 shape = SubResource("CircleShape2D_5i4wc")
 
-[node name="RIGID_BodyColl" type="CollisionShape2D" parent="."]
+[node name="RIGID_BodyColl" type="CollisionShape2D" parent="." unique_id=654240500]
 z_index = 1
 position = Vector2(0, -14)
 rotation = 1.5708

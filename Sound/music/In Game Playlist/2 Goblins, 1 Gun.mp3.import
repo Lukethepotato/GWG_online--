@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dvi76ojhtfl0r"
+path="res://.godot/imported/2 Goblins, 1 Gun.mp3-a69d15de8d2644cda22d1c60445c88d7.mp3str"
+
+[deps]
+
+source_file="res://Sound/music/In Game Playlist/2 Goblins, 1 Gun.mp3"
+dest_files=["res://.godot/imported/2 Goblins, 1 Gun.mp3-a69d15de8d2644cda22d1c60445c88d7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

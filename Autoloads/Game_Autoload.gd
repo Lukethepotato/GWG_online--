@@ -430,6 +430,15 @@ func contains_any(text: String, list: Array[String]) -> bool:
 			return true
 	return false
 	
+func is_FFA() -> bool:
+	for team: Dictionary in game_tree_node.teams:
+		var team_player_ids = team["TEAM_PLAYERS_IDS"]
+		
+		if team_player_ids.size() > 1:
+			return false
+	
+	return true
+	
 func test_raycast(excluded_list: Array[RID], start_position, target_position, coll_mask: int = 1) -> CollisionObject2D:
 	var test_query = PhysicsRayQueryParameters2D.create(start_position, target_position)
 	var space_state = game_tree_node.get_world_2d().direct_space_state

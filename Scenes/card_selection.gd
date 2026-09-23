@@ -12,6 +12,7 @@ class_name CARD_SELECTION
 @export var start_pos: Vector2
 @export var x_sep: float
 @export var based_pulled_per_player: int = 3
+@export var FFA_divider: int = 2 # how much "cards_pulled_per_player" is divided by if in FFA
 
 var player_order: Array
 var players_complete: int = 0
@@ -127,6 +128,11 @@ func get_cards_pulled_per_player() -> int:
 	var player_amount = tree.get_nodes_in_group("player_nodes").size()
 	
 	var amount: int = ceili(float(based_pulled_per_player) / float(player_amount))
+	
+	# stopping FFA from getting to many cards
+	if GameAutoload.is_FFA():
+		amount /= FFA_divider
+	
 	if amount < 1:
 		amount = 1
 	

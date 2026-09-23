@@ -1969,6 +1969,7 @@ visible = false
 [node name="on player UI" type="Control" parent="." unique_id=675691817]
 light_mask = 2
 visibility_layer = 514
+z_index = 4
 material = SubResource("CanvasItemMaterial_8ip73")
 layout_mode = 3
 anchors_preset = 0
