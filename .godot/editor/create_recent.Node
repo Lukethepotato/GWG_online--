@@ -1,8 +1,9 @@
+Sprite2D
+TextureRect
+Control
 SubViewport
 SubViewportContainer
 CanvasLayer
-Control
-TextureRect
 TextEdit
 ColorRect
 LineEdit
@@ -11,4 +12,3 @@ NavigationLink2D
 RichTextLabel
 MarginContainer
 PanelContainer
-AnimationPlayer
