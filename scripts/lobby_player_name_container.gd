@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends BoxContainer
 @export var color_images: Array[Texture2D]
 @export var player_template: Panel
 @export var image_size: float = 26

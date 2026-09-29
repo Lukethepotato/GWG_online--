@@ -10,8 +10,22 @@
 [ext_resource type="Texture2D" uid="uid://qlshn15ojn7h" path="res://art/UI/yellow.png" id="4_4233d"]
 [ext_resource type="Script" uid="uid://cssqytrebwfut" path="res://scripts/lobby_player_name_container.gd" id="8_bvheq"]
 [ext_resource type="Texture2D" uid="uid://dsixvgmv2il0r" path="res://art/lobby/background.png" id="10_o08vn"]
-[ext_resource type="Texture2D" uid="uid://cercyumcbkvhp" path="res://art/lobby/Cage/cell.png" id="11_5ndqc"]
-[ext_resource type="Texture2D" uid="uid://c8navoavcklmw" path="res://art/lobby/Cage/goblin.png" id="12_gdlty"]
+[ext_resource type="Script" uid="uid://i8xfam4bpmox" path="res://scripts/lobby_player_cages_parent.gd" id="10_xfaul"]
+[ext_resource type="Texture2D" uid="uid://cercyumcbkvhp" path="res://art/lobby/Cage/cell.png" id="11_0f3vc"]
+[ext_resource type="Texture2D" uid="uid://dn8a8hjwvva3x" path="res://art/lobby/Cage/cell-and-gob.png" id="11_5ndqc"]
+[ext_resource type="Texture2D" uid="uid://b3w2dbqt3abww" path="res://art/white_circle_human.png" id="11_jjrc4"]
+[ext_resource type="Script" uid="uid://wviu3hjbs2ml" path="res://scripts/lobby_player_cage.gd" id="12_bbmoa"]
+[ext_resource type="Texture2D" uid="uid://oi22n56p3jae" path="res://art/lobby/overlay.png" id="12_pvv31"]
+[ext_resource type="Texture2D" uid="uid://c8navoavcklmw" path="res://art/lobby/Cage/goblin.png" id="13_4jmuv"]
+[ext_resource type="Script" uid="uid://cgcn2e3s2e3sn" path="res://scripts/cage_sway.gd" id="13_sway"]
+
+[sub_resource type="Curve" id="Curve_8lw56"]
+_data = [Vector2(0, 0.8333333), 0.0, 0.0, 0, 0, Vector2(0.41133454, 0.83771926), 0.0, 0.0, 0, 0, Vector2(0.7550274, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_m6uqe"]
+offsets = PackedFloat32Array(0, 0.5182342)
+colors = PackedColorArray(0, 0, 0, 0.57254905, 0, 0, 0, 0)
 
 [node name="Lobby" type="CanvasLayer" unique_id=407582449 node_paths=PackedStringArray("client_control", "server_control", "team_options", "team_text_edit", "ready_up_but", "start_game_but")]
 script = ExtResource("1_ruji2")
@@ -43,19 +57,28 @@ size = Vector2i(480, 270)
 render_target_update_mode = 4
 
 [node name="all_visible" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1668242560]
-visible = false
+z_index = 3
 layout_mode = 3
 anchor_right = 1.00833
 anchor_bottom = 1.01852
 metadata/_edit_use_anchors_ = true
 
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/all_visible" unique_id=1058114387]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
 [node name="Team Text Edit" type="LineEdit" parent="SubViewportContainer/SubViewport/all_visible" unique_id=225719828]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.273859
-anchor_top = 0.186131
-anchor_right = 0.899894
-anchor_bottom = 0.375222
+anchor_left = 0.34720537
+anchor_top = 0.07431426
+anchor_right = 0.96290994
+anchor_bottom = 0.2124959
 offset_left = -0.546844
 offset_top = -0.186451
 offset_right = -0.546844
@@ -84,10 +107,11 @@ script = ExtResource("2_jigxi")
 
 [node name="OptionButton" type="OptionButton" parent="SubViewportContainer/SubViewport/all_visible" unique_id=752812237]
 layout_mode = 0
-offset_left = 20.5
-offset_top = 5.5
-offset_right = 184.5
-offset_bottom = 43.5
+offset_left = 13.75
+offset_top = 20.25
+offset_right = 163.25
+offset_bottom = 58.25
+clip_text = true
 selected = 0
 fit_to_longest_item = false
 item_count = 4
@@ -104,13 +128,14 @@ popup/item_3/text = "Yellow Team"
 popup/item_3/icon = ExtResource("4_4233d")
 popup/item_3/id = 3
 
-[node name="Player Name Container" type="VBoxContainer" parent="SubViewportContainer/SubViewport/all_visible" unique_id=1898506796 node_paths=PackedStringArray("player_template")]
+[node name="Player Name Container" type="HBoxContainer" parent="SubViewportContainer/SubViewport/all_visible" unique_id=1426727223 node_paths=PackedStringArray("player_template")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.0273761
-anchor_top = 0.186363
-anchor_right = 0.256716
-anchor_bottom = 0.284545
+anchor_left = 0.018078573
+anchor_top = 0.29363593
+anchor_right = 0.9705611
+anchor_bottom = 0.39181793
+offset_bottom = 30.999916
 grow_horizontal = 2
 script = ExtResource("8_bvheq")
 color_images = Array[Texture2D]([ExtResource("1_avk8s"), ExtResource("2_ruji2"), ExtResource("3_jigxi"), ExtResource("4_4233d")])
@@ -119,7 +144,7 @@ image_size = 17.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Player Name Template" type="Panel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container" unique_id=268397987]
-custom_minimum_size = Vector2(0, 26.805)
+custom_minimum_size = Vector2(88.235, 24.065)
 layout_mode = 2
 size_flags_vertical = 2
 size_flags_stretch_ratio = 0.12
@@ -150,6 +175,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="only_server" type="Control" parent="SubViewportContainer/SubViewport" unique_id=602889499]
 visible = false
+z_index = 3
 layout_mode = 3
 anchor_right = 1.00417
 anchor_bottom = 1.01481
@@ -173,8 +199,27 @@ text = "start game"
 script = ExtResource("2_jigxi")
 click_sfx = 22
 
-[node name="background" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=1651340682]
+[node name="player_cages" type="Control" parent="SubViewportContainer/SubViewport" unique_id=315883886]
+z_index = 2
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_xfaul")
+
+[node name="Cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/player_cages" unique_id=442320606]
+position = Vector2(49.5, -328.5)
+texture = ExtResource("11_0f3vc")
+offset = Vector2(190, 269)
+script = ExtResource("12_bbmoa")
+
+[node name="goblin" type="Sprite2D" parent="SubViewportContainer/SubViewport/player_cages/Cage" unique_id=378726041]
 z_index = -1
+texture = ExtResource("13_4jmuv")
+offset = Vector2(190, 269)
+
+[node name="background" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=1651340682]
+z_index = -2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -183,191 +228,177 @@ grow_vertical = 2
 texture = ExtResource("10_o08vn")
 metadata/_edit_use_anchors_ = true
 
+[node name="CPUParticles2D" type="CPUParticles2D" parent="SubViewportContainer/SubViewport" unique_id=1700482029]
+z_index = -2
+position = Vector2(240.25, 295)
+amount = 50
+texture = ExtResource("11_jjrc4")
+lifetime = 2.4699999999999998
+emission_shape = 3
+emission_rect_extents = Vector2(-260.62, 1)
+gravity = Vector2(0, -100)
+linear_accel_min = -82.15
+linear_accel_max = -37.86
+scale_amount_min = 0.05
+scale_amount_max = 0.07
+scale_amount_curve = SubResource("Curve_8lw56")
+color_ramp = SubResource("Gradient_m6uqe")
+
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=1796011376]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("12_pvv31")
+
 [node name="Back cages" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1663116330]
+z_index = -1
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="cage9" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1115259406]
+modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
+position = Vector2(213.75002, -127.25001)
+scale = Vector2(0.46562493, 0.465625)
+texture = ExtResource("11_5ndqc")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
+
 [node name="cage15" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=2135363200]
 modulate = Color(1.6852883, 0.61307275, 0.61307275, 1)
-position = Vector2(331.25, 73.75)
+position = Vector2(178.94531, -84.446106)
 scale = Vector2(0.49583325, 0.49583328)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage15" unique_id=625675794]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage16" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1570476195]
 modulate = Color(1.6852883, 0.61307275, 0.61307275, 1)
-position = Vector2(181, 113)
+position = Vector2(25.5, -110.74999)
 scale = Vector2(0.49583325, 0.49583328)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage16" unique_id=900166615]
-z_index = -1
-texture = ExtResource("12_gdlty")
-
-[node name="cage11" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=873633491]
-modulate = Color(1, 0.74, 0.74, 1)
-position = Vector2(376, -43.000004)
-scale = Vector2(0.84166664, 0.84166664)
-texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage11" unique_id=1558955654]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage6" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1284538546]
 modulate = Color(1.6852883, 0.61307275, 0.61307275, 1)
-position = Vector2(253.5, 95.5)
+position = Vector2(101.19531, -62.696106)
 scale = Vector2(0.49583325, 0.49583328)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage6" unique_id=600428906]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage8" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1884490467]
 modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
-position = Vector2(401, 65.25001)
+position = Vector2(248.69531, -92.94607)
 scale = Vector2(0.46562496, 0.465625)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage8" unique_id=390277363]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage12" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=668830132]
 modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
-position = Vector2(438, -25.499985)
+position = Vector2(285.6953, -183.69606)
 scale = Vector2(0.46562496, 0.465625)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage12" unique_id=1945510372]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage13" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=350084623]
 modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
-position = Vector2(249, -50.75)
+position = Vector2(96.69531, -208.94608)
 scale = Vector2(0.46562496, 0.465625)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage13" unique_id=210210658]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage14" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1694329395]
 modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
-position = Vector2(161.5, -17.750004)
+position = Vector2(9.1953125, -175.94608)
 scale = Vector2(0.46562496, 0.465625)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage14" unique_id=357953739]
-z_index = -1
-texture = ExtResource("12_gdlty")
-
-[node name="cage9" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1115259406]
-modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
-position = Vector2(360.75, 22.000011)
-scale = Vector2(0.46562496, 0.465625)
-texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage9" unique_id=880385538]
-z_index = -1
-texture = ExtResource("12_gdlty")
-
-[node name="cage10" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=2110173469]
-modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
-position = Vector2(360.75, 22.000011)
-scale = Vector2(0.46562496, 0.465625)
-texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage10" unique_id=650690258]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage18" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=742260050]
 modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
-position = Vector2(481.25, 122.249985)
+position = Vector2(328.9453, -35.94609)
 scale = Vector2(0.46562496, 0.465625)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage18" unique_id=2117930079]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage7" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1395397686]
 modulate = Color(1.6852883, 0.61307275, 0.61307275, 1)
-position = Vector2(450, 49.999996)
+position = Vector2(297.6953, -108.196106)
 scale = Vector2(0.49583325, 0.49583328)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage7" unique_id=344992251]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage5" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1324175050]
 modulate = Color(1.5561339, 0.6551206, 0.6551206, 1)
-position = Vector2(226.75002, 7.999997)
+position = Vector2(74.44533, -150.1961)
 scale = Vector2(0.54375, 0.54375005)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage5" unique_id=1273834959]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage3" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1692256454]
 modulate = Color(1.1759251, 0.61588335, 0.61588335, 1)
-position = Vector2(226.5, -38.999992)
+position = Vector2(137.5, -246)
 scale = Vector2(0.703125, 0.70312506)
 texture = ExtResource("11_5ndqc")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage3" unique_id=1101895865]
-z_index = -1
-texture = ExtResource("12_gdlty")
+[node name="cage19" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1467754852]
+modulate = Color(1.1759251, 0.61588335, 0.61588335, 1)
+position = Vector2(374, -258.5)
+scale = Vector2(0.703125, 0.70312506)
+texture = ExtResource("11_5ndqc")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage4" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=2012201332]
 modulate = Color(1.1759251, 0.61588335, 0.61588335, 1)
-position = Vector2(552.5, -18.5)
+position = Vector2(400.1953, -176.6961)
 scale = Vector2(0.703125, 0.70312506)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage4" unique_id=2115310906]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage2" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=839897201]
 modulate = Color(1, 0.74, 0.74, 1)
-position = Vector2(613.25, -20.500006)
+position = Vector2(460.9453, -178.69608)
 scale = Vector2(0.84166664, 0.84166664)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage2" unique_id=1189918490]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1635482628]
 modulate = Color(1, 0.74, 0.74, 1)
-position = Vector2(190.50002, -43.000004)
+position = Vector2(38.195343, -201.19608)
 scale = Vector2(0.84166664, 0.84166664)
 texture = ExtResource("11_5ndqc")
-
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage" unique_id=1159965828]
-z_index = -1
-texture = ExtResource("12_gdlty")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [node name="cage17" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1971706634]
 modulate = Color(1, 0.74, 0.74, 1)
-position = Vector2(484.75, -17.250006)
+position = Vector2(332.4453, -175.44608)
 scale = Vector2(0.84166664, 0.84166664)
 texture = ExtResource("11_5ndqc")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
-[node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages/cage17" unique_id=1822780321]
-z_index = -1
-texture = ExtResource("12_gdlty")
+[node name="cage11" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=873633491]
+modulate = Color(1, 0.74, 0.74, 1)
+position = Vector2(203.5, -225)
+scale = Vector2(0.8416666, 0.8416666)
+texture = ExtResource("11_5ndqc")
+offset = Vector2(190, 269)
+script = ExtResource("13_sway")
 
 [connection signal="pressed" from="SubViewportContainer/SubViewport/all_visible/ready_up" to="." method="_on_button_pressed"]
 [connection signal="item_selected" from="SubViewportContainer/SubViewport/all_visible/OptionButton" to="." method="_on_option_button_item_selected"]
