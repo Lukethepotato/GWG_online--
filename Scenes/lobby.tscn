@@ -11,12 +11,10 @@
 [ext_resource type="Script" uid="uid://cssqytrebwfut" path="res://scripts/lobby_player_name_container.gd" id="8_bvheq"]
 [ext_resource type="Texture2D" uid="uid://dsixvgmv2il0r" path="res://art/lobby/background.png" id="10_o08vn"]
 [ext_resource type="Script" uid="uid://i8xfam4bpmox" path="res://scripts/lobby_player_cages_parent.gd" id="10_xfaul"]
-[ext_resource type="Texture2D" uid="uid://cercyumcbkvhp" path="res://art/lobby/Cage/cell.png" id="11_0f3vc"]
 [ext_resource type="Texture2D" uid="uid://dn8a8hjwvva3x" path="res://art/lobby/Cage/cell-and-gob.png" id="11_5ndqc"]
 [ext_resource type="Texture2D" uid="uid://b3w2dbqt3abww" path="res://art/white_circle_human.png" id="11_jjrc4"]
-[ext_resource type="Script" uid="uid://wviu3hjbs2ml" path="res://scripts/lobby_player_cage.gd" id="12_bbmoa"]
+[ext_resource type="PackedScene" uid="uid://dsxnoteu8xvh7" path="res://Scenes/prephabs/Player Cage Prephab.tscn" id="11_sqxuf"]
 [ext_resource type="Texture2D" uid="uid://oi22n56p3jae" path="res://art/lobby/overlay.png" id="12_pvv31"]
-[ext_resource type="Texture2D" uid="uid://c8navoavcklmw" path="res://art/lobby/Cage/goblin.png" id="13_4jmuv"]
 [ext_resource type="Script" uid="uid://cgcn2e3s2e3sn" path="res://scripts/cage_sway.gd" id="13_sway"]
 
 [sub_resource type="Curve" id="Curve_8lw56"]
@@ -206,17 +204,9 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("10_xfaul")
-
-[node name="Cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/player_cages" unique_id=442320606]
-position = Vector2(49.5, -328.5)
-texture = ExtResource("11_0f3vc")
-offset = Vector2(190, 269)
-script = ExtResource("12_bbmoa")
-
-[node name="goblin" type="Sprite2D" parent="SubViewportContainer/SubViewport/player_cages/Cage" unique_id=378726041]
-z_index = -1
-texture = ExtResource("13_4jmuv")
-offset = Vector2(190, 269)
+player_cage_prephab = ExtResource("11_sqxuf")
+cage_orgin_pos = Vector2(50.75, -329.25)
+y_variation = 20.0
 
 [node name="background" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=1651340682]
 z_index = -2
@@ -233,7 +223,7 @@ z_index = -2
 position = Vector2(240.25, 295)
 amount = 50
 texture = ExtResource("11_jjrc4")
-lifetime = 2.4699999999999998
+lifetime = 2.47
 emission_shape = 3
 emission_rect_extents = Vector2(-260.62, 1)
 gravity = Vector2(0, -100)

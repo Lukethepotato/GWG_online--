@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dsxnoteu8xvh7"]
+
+[ext_resource type="Texture2D" uid="uid://cercyumcbkvhp" path="res://art/lobby/Cage/cell.png" id="1_fecq2"]
+[ext_resource type="Script" uid="uid://wviu3hjbs2ml" path="res://scripts/lobby_player_cage.gd" id="2_w4h0q"]
+[ext_resource type="Texture2D" uid="uid://c8navoavcklmw" path="res://art/lobby/Cage/goblin.png" id="3_csdh2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8lw56"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"drop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fecq2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m6uqe"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"drop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_csdh2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Cage" type="AnimatedSprite2D" unique_id=1293652861]
+sprite_frames = SubResource("SpriteFrames_8lw56")
+animation = &"drop"
+offset = Vector2(190, 269)
+script = ExtResource("2_w4h0q")
+
+[node name="goblin" type="AnimatedSprite2D" parent="." unique_id=337938678]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_m6uqe")
+animation = &"drop"
+offset = Vector2(190, 269)
