@@ -4,10 +4,14 @@ class_name LOBBY
 @export var client_control: Control
 @export var server_control: Control
 
+@export var player_cage_parent: PlayerCageParent
+@export var cage_slide_time: float
+
 @export var team_options:OptionButton
 @export var team_text_edit: LineEdit
 @export var ready_up_but:Button
 @export var start_game_but:Button
+
 
 @export var text_submit_sfx: SoundEffect
 var game_started:bool = false
@@ -144,6 +148,11 @@ func send_final_player_data(all_player_data: Dictionary, team_stats: Dictionary)
 @rpc("authority","call_local", "reliable")
 func server_started_game(random_map_index: int):
 	NetworkAutoload.lock_lobby()
+	player_cage_parent.cage_slide_right.emit()
+	
+	var cage_slide_timer: Timer = GameAutoload.create_timer(cage_slide_time)
+	await cage_slide_timer.timeout
+	
 	GameAutoload.game_started.emit(GameAutoload.all_maps[random_map_index])
 	GameAutoload.game_tree_node.change_game_state(GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME)
 	
