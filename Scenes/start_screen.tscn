@@ -3,264 +3,153 @@
 [ext_resource type="Script" uid="uid://bjyupvac80xsv" path="res://start_screen.gd" id="1_60ddj"]
 [ext_resource type="Script" uid="uid://bk1cuay4w5jam" path="res://scripts/Network_UI.gd" id="2_5e717"]
 [ext_resource type="Script" uid="uid://cpjfdd5nxkuf5" path="res://Scenes/general_options.gd" id="2_mtlf8"]
+[ext_resource type="Texture2D" uid="uid://kfd4u3mwxuut" path="res://art/IMG_2338.PNG" id="3_c1457"]
 [ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="3_mtlf8"]
 [ext_resource type="Script" uid="uid://cw3e6f6dunjjc" path="res://Scenes/mute.gd" id="3_nqnrp"]
+[ext_resource type="Texture2D" uid="uid://b8kjvqb8j21dk" path="res://art/Logo.PNG" id="4_64bn7"]
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="5_nqnrp"]
-[ext_resource type="Texture2D" uid="uid://dme2kk7ybirnd" path="res://art/start screen/TitleScreen_Animated_StartUp-Sheet.png" id="5_ssogg"]
-[ext_resource type="Texture2D" uid="uid://bx6flyqdhrm7r" path="res://art/start screen/TitleScreen_Animated-Sheet.png" id="6_akot6"]
 [ext_resource type="FontFile" uid="uid://em3ebkqx7epj" path="res://Fonts/boldpixels/BoldPixels.otf" id="7_akot6"]
 [ext_resource type="Script" uid="uid://udf2j5sjejx3" path="res://scripts/demo_preface.gd" id="8_rjuq2"]
+[ext_resource type="Shader" uid="uid://cvgv86cwi6l2v" path="res://Shaders/frame_scroll.gdshader" id="9_scroll"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c1457"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(0, 0, 480, 270)
+[sub_resource type="Animation" id="Animation_c1457"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("black cover:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Logo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1.5, -25.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Logo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("black cover:mouse_filter")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Logo:z_index")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_64bn7"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(480, 0, 480, 270)
+[sub_resource type="Animation" id="Animation_64bn7"]
+resource_name = "start"
+length = 1.865
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("black cover:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8666667),
+"transitions": PackedFloat32Array(5.8563395, 5.8563395),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Logo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.13333334, 1.3333334),
+"transitions": PackedFloat32Array(0.21763775, 0.21763775),
+"update": 0,
+"values": [Vector2(-1.5, -171.47), Vector2(-1.5, -25.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Logo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.76666665),
+"transitions": PackedFloat32Array(0.9012503, 0.5743491),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("black cover:mouse_filter")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 2]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Logo:z_index")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 0]
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_357se"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(960, 0, 480, 270)
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_357se"]
+_data = {
+&"RESET": SubResource("Animation_c1457"),
+&"start": SubResource("Animation_64bn7")
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hppi5"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(1440, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_poqtw"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(1920, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a0dpv"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(2400, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_eun7n"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(2880, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a7t2b"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(3360, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nfbbu"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(3840, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_egw72"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(4320, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h6eqq"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(0, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7c08c"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(480, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ww5j8"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(960, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yxnix"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(1440, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1ihil"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(1920, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l8004"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(2400, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hpm0e"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(2880, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g0lqn"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(3360, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_agkgc"]
-atlas = ExtResource("5_ssogg")
-region = Rect2(3840, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pb7s7"]
-atlas = ExtResource("6_akot6")
-region = Rect2(0, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_05gxk"]
-atlas = ExtResource("6_akot6")
-region = Rect2(480, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0b1s6"]
-atlas = ExtResource("6_akot6")
-region = Rect2(960, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hewch"]
-atlas = ExtResource("6_akot6")
-region = Rect2(1440, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wqg45"]
-atlas = ExtResource("6_akot6")
-region = Rect2(1920, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nafss"]
-atlas = ExtResource("6_akot6")
-region = Rect2(2400, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uobrc"]
-atlas = ExtResource("6_akot6")
-region = Rect2(2880, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nm47k"]
-atlas = ExtResource("6_akot6")
-region = Rect2(3360, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6gk16"]
-atlas = ExtResource("6_akot6")
-region = Rect2(3840, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nc1vp"]
-atlas = ExtResource("6_akot6")
-region = Rect2(4320, 0, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ct8e7"]
-atlas = ExtResource("6_akot6")
-region = Rect2(0, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6jkay"]
-atlas = ExtResource("6_akot6")
-region = Rect2(480, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4ji2r"]
-atlas = ExtResource("6_akot6")
-region = Rect2(960, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hjld4"]
-atlas = ExtResource("6_akot6")
-region = Rect2(1440, 270, 480, 270)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_s45kw"]
-atlas = ExtResource("6_akot6")
-region = Rect2(1920, 270, 480, 270)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_gxe0d"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c1457")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_64bn7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_357se")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hppi5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_poqtw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a0dpv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_eun7n")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7t2b")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nfbbu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_egw72")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h6eqq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7c08c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ww5j8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yxnix")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1ihil")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_l8004")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hpm0e")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g0lqn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_agkgc")
-}],
-"loop": 0,
-"name": &"Start",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pb7s7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_05gxk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0b1s6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hewch")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wqg45")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nafss")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uobrc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nm47k")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6gk16")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nc1vp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ct8e7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6jkay")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4ji2r")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hjld4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_s45kw")
-}],
-"loop": 1,
-"name": &"loop",
-"speed": 12.0
-}]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scroll"]
+shader = ExtResource("9_scroll")
+shader_parameter/direction = Vector2(1, -1)
+shader_parameter/speed = 185.625
+shader_parameter/frame_size = Vector2(4096, 1714)
 
 [sub_resource type="Animation" id="Animation_mtlf8"]
 length = 0.001
@@ -298,7 +187,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(192, 13)]
+"values": [Vector2(230.75, 17.5)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -310,7 +199,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(19, 148)]
+"values": [Vector2(15.75, 176.5)]
 }
 
 [sub_resource type="Animation" id="Animation_akot6"]
@@ -335,10 +224,10 @@ tracks/1/path = NodePath("Demo Preface:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.00831223, 0.508333),
+"times": PackedFloat32Array(0, 0.508333),
 "transitions": PackedFloat32Array(0.535887, 0.535887),
 "update": 0,
-"values": [Vector2(19, 148), Vector2(19, 282.405)]
+"values": [Vector2(15.75, 176.5), Vector2(15.75, 282.405)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -347,10 +236,10 @@ tracks/2/path = NodePath("controls:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.00831223, 0.508333),
-"transitions": PackedFloat32Array(0.535887, 0.535887),
+"times": PackedFloat32Array(0, 0.508333),
+"transitions": PackedFloat32Array(1, 0.535887),
 "update": 0,
-"values": [Vector2(192, 13), Vector2(192, -139.675)]
+"values": [Vector2(230.75, 17.5), Vector2(230, -160.975)]
 }
 
 [sub_resource type="Animation" id="Animation_5e717"]
@@ -388,10 +277,10 @@ tracks/2/path = NodePath("controls:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.916667, 1.66667),
-"transitions": PackedFloat32Array(6.06287, 6.06287, 6.06287),
+"times": PackedFloat32Array(0, 0.916667, 1.5833334),
+"transitions": PackedFloat32Array(6.06287, 7.4642744, 7.4642744),
 "update": 0,
-"values": [Vector2(192, -143.94), Vector2(192, -143.94), Vector2(192, 13)]
+"values": [Vector2(230, -171.245), Vector2(230, -171.245), Vector2(230.75, 17.5)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -400,10 +289,10 @@ tracks/3/path = NodePath("Demo Preface:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.916667, 1.66667),
-"transitions": PackedFloat32Array(1, 16, 16),
+"times": PackedFloat32Array(0, 0.916667, 1.66668),
+"transitions": PackedFloat32Array(1, 9.513665, 9.513665),
 "update": 0,
-"values": [Vector2(-252.12, 148), Vector2(-252.12, 148), Vector2(19, 148)]
+"values": [Vector2(-361.205, 176.5), Vector2(-361.205, 176.5), Vector2(15.75, 176.5)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nqnrp"]
@@ -508,10 +397,11 @@ _data = {
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1na2"]
 bg_color = Color(0.770449, 0.545508, 0.349026, 1)
 
-[node name="Start_screen" type="Node2D" unique_id=785778604 node_paths=PackedStringArray("network_options", "general_options")]
+[node name="Start_screen" type="Node2D" unique_id=785778604 node_paths=PackedStringArray("network_options", "general_options", "absolute_anim")]
 script = ExtResource("1_60ddj")
 network_options = NodePath("CanvasLayer/SubViewportContainer/SubViewport/network_options")
 general_options = NodePath("CanvasLayer/SubViewportContainer/SubViewport/general_options")
+absolute_anim = NodePath("CanvasLayer/SubViewportContainer/SubViewport/absolute AnimationPlayer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=3688805]
 
@@ -533,14 +423,49 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="background" type="AnimatedSprite2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2036922801]
+[node name="absolute AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=736556076]
+libraries/ = SubResource("AnimationLibrary_357se")
+
+[node name="background" type="TextureRect" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1852296468]
 z_index = -1
 z_as_relative = false
-position = Vector2(240, 135)
-sprite_frames = SubResource("SpriteFrames_gxe0d")
-animation = &"Start"
-frame = 18
-frame_progress = 1.0
+material = SubResource("ShaderMaterial_scroll")
+anchors_preset = -1
+anchor_right = 1.08125
+anchor_bottom = 1.0
+offset_left = -67.0
+offset_bottom = -5.25
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_c1457")
+expand_mode = 3
+stretch_mode = 6
+metadata/_edit_use_anchors_ = true
+
+[node name="Logo" type="TextureRect" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1681495585]
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.5
+offset_top = -25.5
+offset_right = -124.63107
+offset_bottom = -133.00027
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_64bn7")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="black cover" type="ColorRect" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=138959704]
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="general_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=471134616 node_paths=PackedStringArray("anima_player")]
 layout_mode = 3
@@ -563,7 +488,7 @@ anchor_left = 0.831
 anchor_right = 1.046
 anchor_bottom = 0.964
 offset_left = -22.31488
-offset_right = -22.299866
+offset_right = -22.300232
 offset_bottom = -0.1000061
 grow_horizontal = 0
 
@@ -754,11 +679,10 @@ vertical_alignment = 1
 
 [node name="controls" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options" unique_id=1247755151]
 layout_mode = 0
-offset_left = 192.0
-offset_top = 13.0
-offset_right = 346.0
-offset_bottom = 143.0
-grow_vertical = 2
+offset_left = 230.75
+offset_top = 17.5
+offset_right = 365.00024
+offset_bottom = 168.25
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/controls" unique_id=592326384]
 layout_mode = 2
@@ -786,10 +710,10 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 19.0
-offset_top = 11.860001
-offset_right = 268.5
-offset_bottom = 101.86
+offset_left = 15.75
+offset_top = 40.36
+offset_right = 365.5
+offset_bottom = 110.60982
 grow_vertical = 2
 script = ExtResource("8_rjuq2")
 
@@ -818,7 +742,7 @@ offset_bottom = 0.0799866
 mouse_filter = 2
 script = ExtResource("2_5e717")
 lobby_list_text_size = 5
-black_pannel = NodePath("../../../black pannel")
+black_pannel = NodePath("")
 metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1895548441]
@@ -950,18 +874,6 @@ offset_top = -26.0
 offset_right = 345.0
 offset_bottom = 14.0
 script = ExtResource("3_mtlf8")
-
-[node name="black pannel" type="ColorRect" parent="CanvasLayer" unique_id=1044349477]
-modulate = Color(1, 1, 1, 0)
-z_index = 5
-z_as_relative = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM" to="." method="_on_steam_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET" to="." method="_on_enet_pressed"]

@@ -4,6 +4,7 @@ signal UI_switch_complete
 
 @export var network_options: Control
 @export var general_options: Control
+@export var absolute_anim: AnimationPlayer
 
 @export var background: Color
 #when party intiated emmit switch to game scene and play load animation
@@ -13,6 +14,9 @@ signal UI_switch_complete
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color(background))
 	NetworkAutoload.party_initiated.connect(on_party_initated)
+	
+	absolute_anim.play("start")
+	
 	
 func on_party_initated():
 	get_tree().call_deferred("change_scene_to_file", "res://Scenes/game.tscn")

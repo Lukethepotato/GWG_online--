@@ -1,3 +1,6 @@
+ColorRect
+AnimationPlayer
+TextureRect
 MarginContainer
 Panel
 CheckBox
@@ -5,10 +8,7 @@ AnimatedSprite2D
 Sprite2D
 Control
 HBoxContainer
-TextureRect
 CPUParticles2D
-ColorRect
 SubViewport
 SubViewportContainer
 CanvasLayer
-TextEdit
