@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cercyumcbkvhp"
-path="res://.godot/imported/cell.png-de38f12fffe0743af53e8b9333c1c2e0.ctex"
+uid="uid://507uxnsdy25h"
+path="res://.godot/imported/gob_idle.png-0b374819012f34edab0f84d63b4b4b2c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/lobby/Cage/cell.png"
-dest_files=["res://.godot/imported/cell.png-de38f12fffe0743af53e8b9333c1c2e0.ctex"]
+source_file="res://art/lobby/Cage/gob_idle.png"
+dest_files=["res://.godot/imported/gob_idle.png-0b374819012f34edab0f84d63b4b4b2c.ctex"]
 
 [params]
 

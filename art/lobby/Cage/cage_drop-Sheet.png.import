@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cer2gejx0kd1a"
-path="res://.godot/imported/cage_idle.png-af00427a5166602e7a44e1511658baba.ctex"
+uid="uid://cy07ja60wkwt2"
+path="res://.godot/imported/cage_drop-Sheet.png-d61b20db0eea196b895825e709c01b7a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/lobby/Cage/cage_idle.png"
-dest_files=["res://.godot/imported/cage_idle.png-af00427a5166602e7a44e1511658baba.ctex"]
+source_file="res://art/lobby/Cage/cage_drop-Sheet.png"
+dest_files=["res://.godot/imported/cage_drop-Sheet.png-d61b20db0eea196b895825e709c01b7a.ctex"]
 
 [params]
 

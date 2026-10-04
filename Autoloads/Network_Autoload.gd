@@ -167,11 +167,12 @@ func _on_peer_connected(PID: int):
 		var active_game_state = GameAutoload.game_tree_node.active_game_sate
 		var teams = GameAutoload.game_tree_node.teams
 		var all_player_data = server_get_all_player_data()
+		var votes = GameAutoload.game_tree_node.votes
 		
 		MpLogger.print_important("NETWORK: server sending on join data to player: " + str(PID) + ", lobby_locked: " + str(lobby_locked) + ", current_state: " + str(active_game_state) + ", teams: "+ str(teams))
 		MpLogger.print_important("NETWORK: server also sending all player data: " + str(all_player_data))
 		
-		sync_data_on_join.rpc_id(PID, lobby_locked, active_game_state, teams, all_player_data)
+		sync_data_on_join.rpc_id(PID, lobby_locked, active_game_state, teams, all_player_data, votes)
 	
 	if lobby_locked:
 		multiplayer.multiplayer_peer.disconnect_peer(PID)
@@ -300,7 +301,7 @@ func cleanup_network():
 	lobby_locked = false
 
 @rpc("authority", "reliable", "call_remote")
-func sync_data_on_join(_lobby_lock: bool, _current_state, _teams, all_player_data: Dictionary):
+func sync_data_on_join(_lobby_lock: bool, _current_state, _teams, all_player_data: Dictionary, votes: Dictionary):
 	if GameAutoload.game_tree_node == null:
 		await GameAutoload.loaded
 	
@@ -310,6 +311,7 @@ func sync_data_on_join(_lobby_lock: bool, _current_state, _teams, all_player_dat
 	GameAutoload.game_tree_node.change_game_state(_current_state)
 	GameAutoload.game_tree_node.teams = _teams
 	player_data_bank = all_player_data
+	GameAutoload.game_tree_node.votes = votes
 	
 	PersonalAutoload.network_data_synced.emit()
 	

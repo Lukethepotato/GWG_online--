@@ -3,9 +3,12 @@ extends BoxContainer
 @export var player_template: Panel
 @export var image_size: float = 26
 
-var firstTiem = true
+signal cage_slide_right
+
+var _template: Panel # clean copy kept out of the tree, used to make new panels
 
 func _ready() -> void:
+	_template = player_template.duplicate()
 	#update_UI()
 	GameAutoload.player_changed_team.connect(player_changed_team)
 	GameAutoload.player_removed.connect(update_UI)
@@ -33,44 +36,57 @@ func update_UI():
 	if NetworkAutoload.peer == null:
 		return
 	
-	var children = get_children()
-	for i in range(1, children.size()):  # Start at index 1 to skip first
-		children[i].queue_free()
-		
-	var player_index: int = 0
+	# each panel (and its cage) belongs to one player ID; panels are reordered, not recreated,
+	# so cages follow their player when teams change and "drop" only plays for new players
+	var panels_by_id: Dictionary = {}
+	var free_panels: Array = []
+	for child in get_children():
+		if child.is_queued_for_deletion():
+			continue
+		var pid = child.get_meta("assigned_pid", null)
+		if pid == null or panels_by_id.has(pid):
+			free_panels.append(child)
+		else:
+			panels_by_id[pid] = child
 	
-	var last_pannel: Panel 
+	var slot: int = 0
 	var game_tree: GAME = GameAutoload.game_tree_node
 	
 	for team: Dictionary in game_tree.teams:
-		
 		var team_index = team["KEY"]
 		var player_ids: Array = team["TEAM_PLAYERS_IDS"]
-		var color_key: String = team["COLOR_KEY"]
 		var team_color_image: Texture2D = color_images[team_index]
 		
 		for ID in player_ids:
 			if !multiplayer.get_peers().has(ID) && ID != multiplayer.get_unique_id():
 				continue
-				
-			var pannel: Panel
+			
 			var player: PLAYER = GameAutoload.get_player_from_ID(ID)
 			var steam_stats = player.get("steam_stats")
 			if steam_stats == null:
 				MpLogger.print_error("LOBBY_NAME_DISPLAY (ERROR): player: "+ str(ID) + ", failed to get steam_stats")
-				player_index += 1
 				continue
-				
-			var player_name: String = player.steam_stats["NAME"]
-			if last_pannel == null:
-				pannel = player_template
-			else:
-				pannel = last_pannel.duplicate()
-				add_child(pannel)
-				
-			var text: RichTextLabel = pannel.get_child(0).get_child(0)
 			
-			GameAutoload.set_content(text, team_color_image, player_name, image_size)
-			last_pannel = pannel
-			player_index += 1	
-				
+			var pannel: PlayerNameTemplate = panels_by_id.get(ID)
+			if pannel == null:
+				if free_panels.is_empty():
+					pannel = _template.duplicate()
+					add_child(pannel)
+				else:
+					pannel = free_panels.pop_front()
+				pannel.initiate_player_name_template(ID)
+			panels_by_id.erase(ID)
+			
+			move_child(pannel, slot)
+			slot += 1
+			
+			var text: RichTextLabel = pannel.get_child(0).get_child(0)
+			GameAutoload.set_content(text, team_color_image, player.steam_stats["NAME"], image_size)
+	
+	# panels left over belong to players who left
+	for pannel in free_panels + panels_by_id.values():
+		pannel.queue_free()
+
+func _exit_tree() -> void:
+	if is_instance_valid(_template):
+		_template.free()

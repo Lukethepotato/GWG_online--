@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8navoavcklmw"
-path="res://.godot/imported/goblin.png-d46f40c950c59a98190ea84af56188b0.ctex"
+uid="uid://c55kgu13g7oom"
+path="res://.godot/imported/cage_slide-right-Sheet.png-528b6e8cc831f8e96e13bdcab26c7487.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/lobby/Cage/goblin.png"
-dest_files=["res://.godot/imported/goblin.png-d46f40c950c59a98190ea84af56188b0.ctex"]
+source_file="res://art/lobby/Cage/cage_slide-right-Sheet.png"
+dest_files=["res://.godot/imported/cage_slide-right-Sheet.png-528b6e8cc831f8e96e13bdcab26c7487.ctex"]
 
 [params]
 

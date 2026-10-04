@@ -1,0 +1,62 @@
+[gd_resource type="Theme" format=3 uid="uid://cf670sdfjpqgf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2cxus"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.052800007, 0.13111994, 0.48, 0.5411765)
+skew = Vector2(0.425, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oufqg"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.052800007, 0.13111994, 0.48, 0.38039216)
+skew = Vector2(0.425, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4yy16"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.052800007, 0.13111994, 0.48, 0.5411765)
+skew = Vector2(0.425, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rt35s"]
+bg_color = Color(0.08200002, 0.2049999, 0.82, 0.3764706)
+border_width_left = 1
+border_width_top = 12
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.33999997, 0.6589998, 1, 0.39607844)
+border_blend = true
+shadow_size = 3
+anti_aliasing = false
+anti_aliasing_size = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_68c27"]
+bg_color = Color(0.69439954, 0.45132452, 1, 1)
+
+[resource]
+Button/constants/align_to_largest_stylebox = 0
+Button/styles/normal = null
+LineEdit/styles/focus = SubResource("StyleBoxFlat_2cxus")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_2cxus")
+LineEdit/styles/read_only = null
+OptionButton/styles/focus = SubResource("StyleBoxFlat_2cxus")
+OptionButton/styles/hover = SubResource("StyleBoxFlat_2cxus")
+OptionButton/styles/normal = SubResource("StyleBoxFlat_oufqg")
+OptionButton/styles/pressed = SubResource("StyleBoxFlat_4yy16")
+Panel/styles/panel = SubResource("StyleBoxFlat_rt35s")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_68c27")

@@ -55,6 +55,9 @@ var active_map_node = null
 
 var discard_pile: Array[Card] = []
 
+signal vote_added(key: String, pid: int)
+signal vote_removed(key: String, pid: int)
+
 func _ready() -> void:
 	GameAutoload.game_tree_node = self
 	GameAutoload.game_viewport = $CanvasLayer/SubViewportContainer/SubViewport
@@ -202,6 +205,10 @@ func on_game_started(new_map: map_class):
 	var player_ui = load(player_UI_path).instantiate()
 	reset_round_stats()
 	reset_team_stats_on_new_game()
+	
+	var player_ui_wait: Timer = GameAutoload.create_timer(2)
+	await player_ui_wait.timeout # dont want the UI appearing in the lobby
+	
 	add_child(player_ui)
 
 func reset_round_stats():
@@ -412,12 +419,16 @@ func add_vote(key: String, pid: int):
 	if votes[key]["PLAYER_IDS"].has(pid) == false:
 		votes[key]["AMOUNT"] += 1
 		votes[key]["PLAYER_IDS"].append(pid)
+		
+		vote_added.emit(key, pid)
 	
 @rpc("call_local", "any_peer","reliable")
 func remove_vote(key: String, pid: int):
 	if votes[key]["PLAYER_IDS"].has(pid):
 		votes[key]["AMOUNT"] -= 1
 		votes[key]["PLAYER_IDS"].erase(pid)
+		
+		vote_removed.emit(key, pid)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):

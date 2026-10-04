@@ -1,7 +1,9 @@
+MarginContainer
+Panel
+CheckBox
 AnimatedSprite2D
 Sprite2D
 Control
-MarginContainer
 HBoxContainer
 TextureRect
 CPUParticles2D
@@ -10,5 +12,3 @@ SubViewport
 SubViewportContainer
 CanvasLayer
 TextEdit
-LineEdit
-BUTTON_CLASS

@@ -25,11 +25,17 @@ func _ready():
 
 # Virtual function - override in child scripts
 func _on_button_pressed():
+	if disabled:
+		return
+	
 	if use_sfx:
 		AudioParent.SFX_man.create_audio(click_sfx)
 
 # Virtual function - override in child scripts (has default behavior)
 func _on_button_hover():
+	if disabled:
+		return
+	
 	hovering = true
 	if use_sfx:
 		AudioParent.SFX_man.create_audio(hover_sfx)
@@ -41,6 +47,9 @@ func _on_button_hover():
 
 # Virtual function - override in child scripts (has default behavior)
 func _on_button_exit():
+	if disabled:
+		return
+	
 	# Undo hover effect
 	hovering = false
 	var tween = create_tween()

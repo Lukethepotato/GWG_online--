@@ -7,15 +7,59 @@
 [ext_resource type="Resource" uid="uid://d3alnko34i3pj" path="res://Resources/sound_effects/UI/UI_Click.tres" id="2_o08vn"]
 [ext_resource type="Texture2D" uid="uid://ytdc4on3y1c6" path="res://art/UI/blue.png" id="2_ruji2"]
 [ext_resource type="Texture2D" uid="uid://mpvb3gixfjcq" path="res://art/UI/Green.png" id="3_jigxi"]
+[ext_resource type="Theme" uid="uid://cf670sdfjpqgf" path="res://Themes/Lobby_UI.tres" id="3_xfaul"]
 [ext_resource type="Texture2D" uid="uid://qlshn15ojn7h" path="res://art/UI/yellow.png" id="4_4233d"]
+[ext_resource type="FontFile" uid="uid://debhp661pv0vn" path="res://Fonts/boldpixels/BoldPixels.ttf" id="5_0f3vc"]
 [ext_resource type="Script" uid="uid://cssqytrebwfut" path="res://scripts/lobby_player_name_container.gd" id="8_bvheq"]
+[ext_resource type="Script" uid="uid://jqqx8dheqmew" path="res://scripts/player_name_template.gd" id="10_a2vla"]
 [ext_resource type="Texture2D" uid="uid://dsixvgmv2il0r" path="res://art/lobby/background.png" id="10_o08vn"]
-[ext_resource type="Script" uid="uid://i8xfam4bpmox" path="res://scripts/lobby_player_cages_parent.gd" id="10_xfaul"]
+[ext_resource type="FontFile" uid="uid://c8bjsfwxh03lv" path="res://Fonts/pixel_3/pixel.ttf" id="10_sqxuf"]
 [ext_resource type="Texture2D" uid="uid://dn8a8hjwvva3x" path="res://art/lobby/Cage/cell-and-gob.png" id="11_5ndqc"]
 [ext_resource type="Texture2D" uid="uid://b3w2dbqt3abww" path="res://art/white_circle_human.png" id="11_jjrc4"]
 [ext_resource type="PackedScene" uid="uid://dsxnoteu8xvh7" path="res://Scenes/prephabs/Player Cage Prephab.tscn" id="11_sqxuf"]
 [ext_resource type="Texture2D" uid="uid://oi22n56p3jae" path="res://art/lobby/overlay.png" id="12_pvv31"]
 [ext_resource type="Script" uid="uid://cgcn2e3s2e3sn" path="res://scripts/cage_sway.gd" id="13_sway"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bbmoa"]
+content_margin_left = 5.0
+content_margin_top = 0.0
+content_margin_right = 5.0
+content_margin_bottom = 0.0
+bg_color = Color(0.098470904, 0.21191913, 0.71002054, 1)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.52394, 0.8498997, 1, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0f3vc"]
+content_margin_left = 5.0
+content_margin_top = 0.0
+content_margin_right = 5.0
+content_margin_bottom = 0.0
+bg_color = Color(0.4509804, 0.74509805, 0.9529412, 1)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+shadow_color = Color(0.55773216, 0.80001456, 1, 0.6)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4jmuv"]
+content_margin_left = 5.0
+content_margin_top = 0.0
+content_margin_right = 5.0
+content_margin_bottom = 0.0
+bg_color = Color(0.057458103, 0.14112452, 0.51227474, 0.47058824)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.52394, 0.8498997, 1, 1)
+border_blend = true
 
 [sub_resource type="Curve" id="Curve_8lw56"]
 _data = [Vector2(0, 0.8333333), 0.0, 0.0, 0, 0, Vector2(0.41133454, 0.83771926), 0.0, 0.0, 0, 0, Vector2(0.7550274, 0), 0.0, 0.0, 0, 0]
@@ -25,16 +69,15 @@ point_count = 3
 offsets = PackedFloat32Array(0, 0.5182342)
 colors = PackedColorArray(0, 0, 0, 0.57254905, 0, 0, 0, 0)
 
-[node name="Lobby" type="CanvasLayer" unique_id=407582449 node_paths=PackedStringArray("client_control", "server_control", "player_cage_parent", "team_options", "team_text_edit", "ready_up_but", "start_game_but")]
+[node name="Lobby" type="CanvasLayer" unique_id=407582449 node_paths=PackedStringArray("client_control", "player_name_container", "team_options", "team_text_edit", "ready_up_but", "start_game_but")]
 script = ExtResource("1_ruji2")
 client_control = NodePath("SubViewportContainer/SubViewport/all_visible")
-server_control = NodePath("SubViewportContainer/SubViewport/only_server")
-player_cage_parent = NodePath("SubViewportContainer/SubViewport/player_cages")
+player_name_container = NodePath("SubViewportContainer/SubViewport/all_visible/Player Name Container")
 cage_slide_time = 1.0
 team_options = NodePath("SubViewportContainer/SubViewport/all_visible/OptionButton")
 team_text_edit = NodePath("SubViewportContainer/SubViewport/all_visible/Team Text Edit")
-ready_up_but = NodePath("SubViewportContainer/SubViewport/all_visible/ready_up")
-start_game_but = NodePath("SubViewportContainer/SubViewport/only_server/start_game")
+ready_up_but = NodePath("SubViewportContainer/SubViewport/all_visible/Ready-Start/MarginContainer/ready_up")
+start_game_but = NodePath("SubViewportContainer/SubViewport/all_visible/Ready-Start/MarginContainer/start_game")
 text_submit_sfx = ExtResource("2_o08vn")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=331621877]
@@ -53,6 +96,7 @@ transparent_bg = true
 handle_input_locally = false
 snap_2d_transforms_to_pixel = true
 canvas_item_default_texture_filter = 0
+gui_embed_subwindows = true
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
@@ -83,27 +127,63 @@ offset_left = -0.546844
 offset_top = -0.186451
 offset_right = -0.546844
 offset_bottom = -0.186455
+theme = ExtResource("3_xfaul")
 placeholder_text = "Input Team Name"
 max_length = 20
 clear_button_enabled = true
 script = ExtResource("2_4233d")
 metadata/_edit_use_anchors_ = true
 
-[node name="ready_up" type="Button" parent="SubViewportContainer/SubViewport/all_visible" unique_id=1783296004]
+[node name="Ready-Start" type="Panel" parent="SubViewportContainer/SubViewport/all_visible" unique_id=2072607762]
+custom_minimum_size = Vector2(203.5, 0)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 87.7508
-offset_top = -49.0004
-offset_right = 217.751
-offset_bottom = -13.0004
+offset_left = -20.000015
+offset_top = -59.500397
+offset_right = 20.000015
+offset_bottom = -19.500397
 grow_horizontal = 2
 grow_vertical = 0
-text = "ready up"
+theme = ExtResource("3_xfaul")
+
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/all_visible/Ready-Start" unique_id=980904533]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="ready_up" type="Button" parent="SubViewportContainer/SubViewport/all_visible/Ready-Start/MarginContainer" unique_id=1783296004]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("5_0f3vc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bbmoa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0f3vc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_4jmuv")
+text = "READY UP"
 script = ExtResource("2_jigxi")
+
+[node name="start_game" type="Button" parent="SubViewportContainer/SubViewport/all_visible/Ready-Start/MarginContainer" unique_id=2038179990]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("3_xfaul")
+theme_override_fonts/font = ExtResource("5_0f3vc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bbmoa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0f3vc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_4jmuv")
+text = "START GAME"
+script = ExtResource("2_jigxi")
+click_sfx = 22
 
 [node name="OptionButton" type="OptionButton" parent="SubViewportContainer/SubViewport/all_visible" unique_id=752812237]
 layout_mode = 0
@@ -111,6 +191,7 @@ offset_left = 13.75
 offset_top = 20.25
 offset_right = 163.25
 offset_bottom = 58.25
+theme = ExtResource("3_xfaul")
 clip_text = true
 selected = 0
 fit_to_longest_item = false
@@ -137,17 +218,23 @@ anchor_right = 0.9705611
 anchor_bottom = 0.39181793
 offset_bottom = 30.999916
 grow_horizontal = 2
+theme_override_constants/separation = 2
 script = ExtResource("8_bvheq")
 color_images = Array[Texture2D]([ExtResource("1_avk8s"), ExtResource("2_ruji2"), ExtResource("3_jigxi"), ExtResource("4_4233d")])
 player_template = NodePath("Player Name Template")
 image_size = 17.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Player Name Template" type="Panel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container" unique_id=268397987]
-custom_minimum_size = Vector2(88.235, 24.065)
+[node name="Player Name Template" type="Panel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container" unique_id=268397987 node_paths=PackedStringArray("lobby", "cage", "ready_box")]
+custom_minimum_size = Vector2(74.145, 21.675)
 layout_mode = 2
 size_flags_vertical = 2
 size_flags_stretch_ratio = 0.12
+theme = ExtResource("3_xfaul")
+script = ExtResource("10_a2vla")
+lobby = NodePath("../../../../..")
+cage = NodePath("Cage")
+ready_box = NodePath("CheckBox")
 
 [node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template" unique_id=2024156073]
 layout_mode = 1
@@ -157,58 +244,43 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 2
+theme = ExtResource("3_xfaul")
 theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 4
+theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 3
+theme_override_constants/margin_bottom = 0
 metadata/_edit_use_anchors_ = true
 
 [node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template/MarginContainer" unique_id=377504160]
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 12
+theme_override_fonts/normal_font = ExtResource("10_sqxuf")
+theme_override_font_sizes/normal_font_size = 5
 bbcode_enabled = true
-text = "ffffe"
+text = "Luke Toons"
 scroll_active = false
 autowrap_mode = 0
+horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="only_server" type="Control" parent="SubViewportContainer/SubViewport" unique_id=602889499]
-z_index = 4
-layout_mode = 3
-anchor_right = 1.00417
-anchor_bottom = 1.01481
+[node name="Cage" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template" unique_id=1293652861 node_paths=PackedStringArray("player_name_container") instance=ExtResource("11_sqxuf")]
+z_index = -1
+position = Vector2(36, -363.75)
+animation = &"idle"
+frame = 0
+frame_progress = 0.0
+slide_start_time_vari = 0.2
+player_name_container = NodePath("../..")
+
+[node name="CheckBox" type="CheckBox" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template" unique_id=1191300752]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30666667
+anchor_top = -1.0380623
+anchor_right = 0.62666667
+anchor_bottom = 0.06920415
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
-
-[node name="start_game" type="Button" parent="SubViewportContainer/SubViewport/only_server" unique_id=2038179990]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -63.0
-offset_top = -60.0
-offset_right = 63.0
-offset_bottom = -12.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "start game"
-script = ExtResource("2_jigxi")
-click_sfx = 22
-
-[node name="player_cages" type="Control" parent="SubViewportContainer/SubViewport" unique_id=315883886]
-z_index = 2
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("10_xfaul")
-player_cage_prephab = ExtResource("11_sqxuf")
-cage_orgin_pos = Vector2(50.75, -329.25)
-x_cage_sep = 80.0
-y_variation = 20.0
 
 [node name="background" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=1651340682]
 z_index = -2
@@ -217,6 +289,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("10_o08vn")
 metadata/_edit_use_anchors_ = true
 
@@ -239,6 +312,7 @@ color_ramp = SubResource("Gradient_m6uqe")
 [node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=1796011376]
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("12_pvv31")
 
 [node name="Back cages" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1663116330]
@@ -247,9 +321,10 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="cage9" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1115259406]
-modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
+modulate = Color(0.60960835, 0.1812352, 0.1812352, 1)
 position = Vector2(213.75002, -127.25001)
 scale = Vector2(0.46562493, 0.465625)
 texture = ExtResource("11_5ndqc")
@@ -257,7 +332,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage15" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=2135363200]
-modulate = Color(1.6852883, 0.61307275, 0.61307275, 1)
+modulate = Color(0.60960835, 0.1812352, 0.1812352, 1)
 position = Vector2(178.94531, -84.446106)
 scale = Vector2(0.49583325, 0.49583328)
 texture = ExtResource("11_5ndqc")
@@ -265,7 +340,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage16" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1570476195]
-modulate = Color(1.6852883, 0.61307275, 0.61307275, 1)
+modulate = Color(0.60960835, 0.1812352, 0.1812352, 1)
 position = Vector2(25.5, -110.74999)
 scale = Vector2(0.49583325, 0.49583328)
 texture = ExtResource("11_5ndqc")
@@ -273,7 +348,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage6" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1284538546]
-modulate = Color(1.6852883, 0.61307275, 0.61307275, 1)
+modulate = Color(0.60960835, 0.1812352, 0.1812352, 1)
 position = Vector2(101.19531, -62.696106)
 scale = Vector2(0.49583325, 0.49583328)
 texture = ExtResource("11_5ndqc")
@@ -281,7 +356,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage8" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1884490467]
-modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
+modulate = Color(0.60960835, 0.1812352, 0.1812352, 1)
 position = Vector2(248.69531, -92.94607)
 scale = Vector2(0.46562496, 0.465625)
 texture = ExtResource("11_5ndqc")
@@ -289,7 +364,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage12" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=668830132]
-modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
+modulate = Color(0.60960835, 0.1812352, 0.1812352, 1)
 position = Vector2(285.6953, -183.69606)
 scale = Vector2(0.46562496, 0.465625)
 texture = ExtResource("11_5ndqc")
@@ -297,7 +372,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage13" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=350084623]
-modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
+modulate = Color(0.60960835, 0.1812352, 0.1812352, 1)
 position = Vector2(96.69531, -208.94608)
 scale = Vector2(0.46562496, 0.465625)
 texture = ExtResource("11_5ndqc")
@@ -305,7 +380,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage14" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1694329395]
-modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
+modulate = Color(0.60960835, 0.1812352, 0.1812352, 1)
 position = Vector2(9.1953125, -175.94608)
 scale = Vector2(0.46562496, 0.465625)
 texture = ExtResource("11_5ndqc")
@@ -313,7 +388,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage18" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=742260050]
-modulate = Color(2.1382592, 0.6830161, 0.6830161, 1)
+modulate = Color(1.5565991, 0.5178433, 0.5178433, 1)
 position = Vector2(328.9453, -35.94609)
 scale = Vector2(0.46562496, 0.465625)
 texture = ExtResource("11_5ndqc")
@@ -321,7 +396,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage7" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1395397686]
-modulate = Color(1.6852883, 0.61307275, 0.61307275, 1)
+modulate = Color(0.60960835, 0.1812352, 0.1812352, 1)
 position = Vector2(297.6953, -108.196106)
 scale = Vector2(0.49583325, 0.49583328)
 texture = ExtResource("11_5ndqc")
@@ -329,7 +404,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage5" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1324175050]
-modulate = Color(1.5561339, 0.6551206, 0.6551206, 1)
+modulate = Color(1.5565991, 0.5178433, 0.5178433, 1)
 position = Vector2(74.44533, -150.1961)
 scale = Vector2(0.54375, 0.54375005)
 texture = ExtResource("11_5ndqc")
@@ -337,7 +412,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage3" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1692256454]
-modulate = Color(1.1759251, 0.61588335, 0.61588335, 1)
+modulate = Color(2.137626, 0.8906348, 0.8906348, 1)
 position = Vector2(137.5, -246)
 scale = Vector2(0.703125, 0.70312506)
 texture = ExtResource("11_5ndqc")
@@ -345,7 +420,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage19" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1467754852]
-modulate = Color(1.1759251, 0.61588335, 0.61588335, 1)
+modulate = Color(2.137626, 0.8906348, 0.8906348, 1)
 position = Vector2(374, -258.5)
 scale = Vector2(0.703125, 0.70312506)
 texture = ExtResource("11_5ndqc")
@@ -353,7 +428,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage4" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=2012201332]
-modulate = Color(1.1759251, 0.61588335, 0.61588335, 1)
+modulate = Color(2.137626, 0.8906348, 0.8906348, 1)
 position = Vector2(400.1953, -176.6961)
 scale = Vector2(0.703125, 0.70312506)
 texture = ExtResource("11_5ndqc")
@@ -361,7 +436,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage2" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=839897201]
-modulate = Color(1, 0.74, 0.74, 1)
+modulate = Color(3.4255767, 1.1821718, 1.1821718, 1)
 position = Vector2(460.9453, -178.69608)
 scale = Vector2(0.84166664, 0.84166664)
 texture = ExtResource("11_5ndqc")
@@ -369,7 +444,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1635482628]
-modulate = Color(1, 0.74, 0.74, 1)
+modulate = Color(3.4255767, 1.1821718, 1.1821718, 1)
 position = Vector2(38.195343, -201.19608)
 scale = Vector2(0.84166664, 0.84166664)
 texture = ExtResource("11_5ndqc")
@@ -377,7 +452,7 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage17" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=1971706634]
-modulate = Color(1, 0.74, 0.74, 1)
+modulate = Color(3.4255767, 1.1821718, 1.1821718, 1)
 position = Vector2(332.4453, -175.44608)
 scale = Vector2(0.84166664, 0.84166664)
 texture = ExtResource("11_5ndqc")
@@ -385,12 +460,12 @@ offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
 [node name="cage11" type="Sprite2D" parent="SubViewportContainer/SubViewport/Back cages" unique_id=873633491]
-modulate = Color(1, 0.74, 0.74, 1)
+modulate = Color(3.4255767, 1.1821718, 1.1821718, 1)
 position = Vector2(203.5, -225)
 scale = Vector2(0.8416666, 0.8416666)
 texture = ExtResource("11_5ndqc")
 offset = Vector2(190, 269)
 script = ExtResource("13_sway")
 
-[connection signal="pressed" from="SubViewportContainer/SubViewport/all_visible/ready_up" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="SubViewportContainer/SubViewport/all_visible/Ready-Start/MarginContainer/ready_up" to="." method="_on_button_pressed"]
 [connection signal="item_selected" from="SubViewportContainer/SubViewport/all_visible/OptionButton" to="." method="_on_option_button_item_selected"]

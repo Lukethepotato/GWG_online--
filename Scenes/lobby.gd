@@ -2,9 +2,9 @@ extends CanvasLayer
 class_name LOBBY
 
 @export var client_control: Control
-@export var server_control: Control
 
-@export var player_cage_parent: PlayerCageParent
+@export var player_name_container: BoxContainer
+
 @export var cage_slide_time: float
 
 @export var team_options:OptionButton
@@ -25,7 +25,7 @@ func _ready() -> void:
 	team_text_edit.text_submitted.connect(_on_team_text_submitted)
 	
 	if !multiplayer.is_server():
-		server_control.queue_free()
+		start_game_but.disabled = true
 		
 		##this for loop is to find the team with the least players
 			## Steam relay may have dropped or reordered the initial sync
@@ -127,6 +127,7 @@ func _on_ready_up_pressed():
 		var already_readied: bool = GameAutoload.game_tree_node.votes["LOBBY_READY"]["PLAYER_IDS"].has(multiplayer.get_unique_id())
 		if already_readied == false:
 			GameAutoload.game_tree_node.add_vote.rpc("LOBBY_READY", multiplayer.get_unique_id())
+			
 	
 
 func _on_start_game_pressed():
@@ -148,7 +149,7 @@ func send_final_player_data(all_player_data: Dictionary, team_stats: Dictionary)
 @rpc("authority","call_local", "reliable")
 func server_started_game(random_map_index: int):
 	NetworkAutoload.lock_lobby()
-	player_cage_parent.cage_slide_right.emit()
+	player_name_container.cage_slide_right.emit()
 	
 	var cage_slide_timer: Timer = GameAutoload.create_timer(cage_slide_time)
 	await cage_slide_timer.timeout
