@@ -488,7 +488,7 @@ anchor_left = 0.831
 anchor_right = 1.046
 anchor_bottom = 0.964
 offset_left = -22.31488
-offset_right = -22.300232
+offset_right = -22.300201
 offset_bottom = -0.1000061
 grow_horizontal = 0
 
@@ -681,7 +681,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 230.75
 offset_top = 17.5
-offset_right = 365.00024
+offset_right = 365.0002
 offset_bottom = 168.25
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/controls" unique_id=592326384]
