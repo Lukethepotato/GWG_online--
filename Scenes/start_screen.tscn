@@ -7,10 +7,18 @@
 [ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="3_mtlf8"]
 [ext_resource type="Script" uid="uid://cw3e6f6dunjjc" path="res://Scenes/mute.gd" id="3_nqnrp"]
 [ext_resource type="Texture2D" uid="uid://b8kjvqb8j21dk" path="res://art/Logo.PNG" id="4_64bn7"]
+[ext_resource type="Shader" uid="uid://dchgnmj3qs0ab" path="res://Shaders/scroll-scatter.gdshader" id="4_hppi5"]
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="5_nqnrp"]
+[ext_resource type="Texture2D" uid="uid://wr6dge6icqo0" path="res://art/UI/9 slicing/basic-green-double-outline.png" id="6_64bn7"]
 [ext_resource type="FontFile" uid="uid://em3ebkqx7epj" path="res://Fonts/boldpixels/BoldPixels.otf" id="7_akot6"]
+[ext_resource type="Texture2D" uid="uid://b0v4m4jmlhmt8" path="res://art/UI/9 slicing/basic-blue-tripple.png" id="7_nfbbu"]
+[ext_resource type="Texture2D" uid="uid://cbg5ra7sdp0ig" path="res://art/UI/9 slicing/button-blue.png" id="8_egw72"]
 [ext_resource type="Script" uid="uid://udf2j5sjejx3" path="res://scripts/demo_preface.gd" id="8_rjuq2"]
+[ext_resource type="Texture2D" uid="uid://cq6hqolsxybnv" path="res://art/UI/9 slicing/square-button-green-press.png" id="9_egw72"]
+[ext_resource type="Texture2D" uid="uid://dt7u1lpr5gvlg" path="res://art/UI/9 slicing/square-button-green-hover.png" id="9_nfbbu"]
 [ext_resource type="Shader" uid="uid://cvgv86cwi6l2v" path="res://Shaders/frame_scroll.gdshader" id="9_scroll"]
+[ext_resource type="FontVariation" path="res://Claude outputs/Claude-font/GWGPixel.tres" id="11_egw72"]
+[ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="12_h6eqq"]
 
 [sub_resource type="Animation" id="Animation_c1457"]
 length = 0.001
@@ -151,6 +159,29 @@ shader_parameter/direction = Vector2(1, -1)
 shader_parameter/speed = 185.625
 shader_parameter/frame_size = Vector2(4096, 1714)
 
+[sub_resource type="Gradient" id="Gradient_a0dpv"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m6uqe"]
+gradient = SubResource("Gradient_a0dpv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8lw56"]
+shader = ExtResource("4_hppi5")
+shader_parameter/gradient = SubResource("GradientTexture2D_m6uqe")
+shader_parameter/circle_color = Color(0, 0.58664495, 0.44894707, 1)
+shader_parameter/circle_multiplier = 10.0
+shader_parameter/speed = 0.5
+shader_parameter/direction = Vector2(-1, 0)
+shader_parameter/rotation = Transform2D(1, -1, 1, 1, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hppi5"]
+shader = ExtResource("4_hppi5")
+shader_parameter/gradient = SubResource("GradientTexture2D_m6uqe")
+shader_parameter/circle_color = Color(1.540184e-06, 0.333306, 0.42288882, 1)
+shader_parameter/circle_multiplier = 10.0
+shader_parameter/speed = 0.5
+shader_parameter/direction = Vector2(-1, 0)
+shader_parameter/rotation = Transform2D(1, -1, 1, 1, 0, 0)
+
 [sub_resource type="Animation" id="Animation_mtlf8"]
 length = 0.001
 tracks/0/type = "value"
@@ -163,7 +194,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(376, 0)]
+"values": [Vector2(370.4999, 8.139999)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -187,7 +218,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(230.75, 17.5)]
+"values": [Vector2(230.75, 16)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -199,7 +230,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(15.75, 176.5)]
+"values": [Vector2(15.75, 183.25)]
 }
 
 [sub_resource type="Animation" id="Animation_akot6"]
@@ -215,7 +246,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(4.14106, 9.18959),
 "update": 0,
-"values": [Vector2(377, 0), Vector2(500, 0)]
+"values": [Vector2(370.4999, 8.139999), Vector2(500, 8.14)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -227,7 +258,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.508333),
 "transitions": PackedFloat32Array(0.535887, 0.535887),
 "update": 0,
-"values": [Vector2(15.75, 176.5), Vector2(15.75, 282.405)]
+"values": [Vector2(15.75, 183.25), Vector2(15.75, 282.405)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -244,7 +275,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_5e717"]
 resource_name = "start"
-length = 1.66668
+length = 1.1617
 step = 0.0833333
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -253,10 +284,10 @@ tracks/0/path = NodePath("PanelContainer:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.916667, 1.25, 1.45667),
+"times": PackedFloat32Array(0, 0.41666663, 0.74999964, 0.9474891),
 "transitions": PackedFloat32Array(0.329877, 0.329877, 6.9644, 1),
 "update": 0,
-"values": [Vector2(531, 0), Vector2(531, 0), Vector2(308, 0), Vector2(377, 0)]
+"values": [Vector2(531, 0), Vector2(531, 8.14), Vector2(308, 8.14), Vector2(370.4999, 8.139999)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -265,7 +296,7 @@ tracks/1/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginCon
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.916667, 1.28333, 1.45, 1.51667, 1.58333),
+"times": PackedFloat32Array(0, 0.41666663, 0.7833296, 0.9499997, 1.0166696, 1.0833297),
 "transitions": PackedFloat32Array(1, 1, 3.605, 21.1121, 1, 3.36358),
 "update": 0,
 "values": [Vector2(0, -12), Vector2(0, -12), Vector2(0, -12), Vector2(-22, -12), Vector2(4.315, -12), Vector2(-1.71, -12)]
@@ -277,10 +308,10 @@ tracks/2/path = NodePath("controls:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.916667, 1.5833334),
-"transitions": PackedFloat32Array(6.06287, 7.4642744, 7.4642744),
+"times": PackedFloat32Array(0, 0.41666663, 1.083333),
+"transitions": PackedFloat32Array(6.06287, 7.4642744, 8.5741825),
 "update": 0,
-"values": [Vector2(230, -171.245), Vector2(230, -171.245), Vector2(230.75, 17.5)]
+"values": [Vector2(230, -171.245), Vector2(230, -171.245), Vector2(230.75, 16)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -289,10 +320,10 @@ tracks/3/path = NodePath("Demo Preface:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.916667, 1.66668),
-"transitions": PackedFloat32Array(1, 9.513665, 9.513665),
+"times": PackedFloat32Array(0, 0.41666663, 1.1606526),
+"transitions": PackedFloat32Array(1, 9.513665, 8.282118),
 "update": 0,
-"values": [Vector2(-361.205, 176.5), Vector2(-361.205, 176.5), Vector2(15.75, 176.5)]
+"values": [Vector2(-361.205, 176.5), Vector2(-361.205, 183.25), Vector2(15.75, 183.25)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nqnrp"]
@@ -302,7 +333,56 @@ _data = {
 &"start": SubResource("Animation_5e717")
 }
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cenje"]
+texture = ExtResource("7_nfbbu")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 7.0
+texture_margin_bottom = 8.0
+
 [sub_resource type="Theme" id="Theme_60ddj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_poqtw"]
+texture = ExtResource("8_egw72")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ww5j8"]
+texture = ExtResource("9_egw72")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a0dpv"]
+texture = ExtResource("9_nfbbu")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eun7n"]
+texture = ExtResource("8_egw72")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dqt2m"]
+texture = ExtResource("6_64bn7")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7kkex"]
+texture = ExtResource("6_64bn7")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
 
 [sub_resource type="Animation" id="Animation_5a7ho"]
 length = 0.001
@@ -431,8 +511,9 @@ z_index = -1
 z_as_relative = false
 material = SubResource("ShaderMaterial_scroll")
 anchors_preset = -1
-anchor_right = 1.08125
-anchor_bottom = 1.0
+anchor_left = -0.06356239
+anchor_right = 1.1448123
+anchor_bottom = 1.0240741
 offset_left = -67.0
 offset_bottom = -5.25
 grow_horizontal = 2
@@ -440,6 +521,30 @@ grow_vertical = 2
 texture = ExtResource("3_c1457")
 expand_mode = 3
 stretch_mode = 6
+metadata/_edit_use_anchors_ = true
+
+[node name="Dot Scroll Shader" type="ColorRect" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2002082649]
+material = SubResource("ShaderMaterial_8lw56")
+anchors_preset = -1
+anchor_left = 0.0052083335
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.25
+offset_right = 75.25
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Dot Scroll Shader2" type="ColorRect" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=130058977]
+material = SubResource("ShaderMaterial_hppi5")
+anchors_preset = -1
+anchor_left = 0.17395833
+anchor_right = 0.6046875
+anchor_bottom = 1.0
+offset_left = 193.25
+offset_right = 193.25
+grow_horizontal = 2
+grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Logo" type="TextureRect" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1681495585]
@@ -483,14 +588,18 @@ libraries/ = SubResource("AnimationLibrary_nqnrp")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options" unique_id=931432971]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.831
-anchor_right = 1.046
-anchor_bottom = 0.964
-offset_left = -22.31488
-offset_right = -22.300201
-offset_bottom = -0.1000061
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -108.82007
+offset_top = -128.0
+offset_right = 0.00012207031
+offset_bottom = 128.00002
 grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_cenje")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer" unique_id=445519210]
 layout_mode = 2
@@ -514,27 +623,32 @@ theme_override_constants/margin_bottom = 7
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/outline_size = 15
-text = "                 "
+theme_override_styles/normal = SubResource("StyleBoxTexture_poqtw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+text = "                   "
 script = ExtResource("5_nqnrp")
 hover_scale = 1.2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM" unique_id=1423453762]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = -0.387
-anchor_right = 1.051
-anchor_bottom = 1.194
-offset_top = -0.00299931
-offset_right = -0.0289993
-offset_bottom = -0.0139999
+anchor_left = -0.08423913
+anchor_top = -0.3773611
+anchor_right = 0.9375
+anchor_bottom = 1.2777778
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_colors/font_outline_color = Color(2.575e-05, 0.178786, 0.552227, 1)
-theme_override_constants/outline_size = 18
+theme_override_colors/font_outline_color = Color(0, 0.11764706, 0.3254902, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("11_egw72")
+theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = " [wave amp=50.0 freq=7.0 connected=1] STEAM"
+text = " [wave amp=25.0 freq=7.0 connected=1] STEAM"
+horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=1646997929]
 layout_mode = 2
@@ -545,6 +659,9 @@ theme_override_constants/margin_bottom = 7
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/outline_size = 15
+theme_override_styles/normal = SubResource("StyleBoxTexture_eun7n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
 text = "                 "
 script = ExtResource("5_nqnrp")
 hover_scale = 1.2
@@ -555,16 +672,18 @@ anchors_preset = -1
 anchor_top = -0.387
 anchor_right = 1.051
 anchor_bottom = 1.194
-offset_top = -0.0030002594
-offset_right = -0.028999329
-offset_bottom = -0.013999939
+offset_top = 1.9320002
+offset_right = -0.029006958
+offset_bottom = 1.9210014
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_colors/font_outline_color = Color(2.575e-05, 0.178786, 0.552227, 1)
-theme_override_constants/outline_size = 18
+theme_override_colors/font_outline_color = Color(0, 0.11764706, 0.3254902, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/normal_font = ExtResource("12_h6eqq")
+theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = " [wave amp=50.0 freq=7.0 connected=1] ENET"
+text = " [wave amp=25.0 freq=7.0 connected=1] ENET"
 vertical_alignment = 1
 
 [node name="Settings" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=481661167]
@@ -572,7 +691,10 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme = SubResource("Theme_60ddj")
 theme_override_constants/outline_size = 15
-text = "                 "
+theme_override_styles/normal = SubResource("StyleBoxTexture_eun7n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+text = "              "
 alignment = 2
 script = ExtResource("5_nqnrp")
 
@@ -582,45 +704,19 @@ anchors_preset = -1
 anchor_top = -0.387
 anchor_right = 1.051
 anchor_bottom = 1.194
-offset_left = 1.0
-offset_top = -0.00299931
-offset_right = 10.481
-offset_bottom = 2.986
+offset_left = 3.25
+offset_top = 4.792014
+offset_right = 19.215996
+offset_bottom = -3.014
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 18
+theme_override_colors/font_outline_color = Color(0, 0.11764706, 0.3254902, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/normal_font = ExtResource("12_h6eqq")
+theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
-text = " [wave amp=50.0 freq=7.0 connected=1] Settings"
-vertical_alignment = 1
-
-[node name="card_selection" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=2060727978]
-layout_mode = 2
-size_flags_horizontal = 8
-theme = SubResource("Theme_60ddj")
-theme_override_constants/outline_size = 15
-text = "              "
-alignment = 2
-script = ExtResource("5_nqnrp")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/card_selection" unique_id=1101167492]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = -0.387
-anchor_right = 1.051
-anchor_bottom = 1.194
-offset_left = 6.0
-offset_top = -0.00299931
-offset_right = 15.481
-offset_bottom = 2.986
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 18
-bbcode_enabled = true
-text = " [wave amp=50.0 freq=7.0 connected=1] Deck"
+text = " [wave amp=25.0 freq=7.0 connected=1] Settings"
 vertical_alignment = 1
 
 [node name="credits" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=563153276]
@@ -628,7 +724,10 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme = SubResource("Theme_60ddj")
 theme_override_constants/outline_size = 15
-text = "                "
+theme_override_styles/normal = SubResource("StyleBoxTexture_eun7n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+text = "              "
 alignment = 2
 script = ExtResource("5_nqnrp")
 
@@ -638,16 +737,19 @@ anchors_preset = -1
 anchor_top = -0.387
 anchor_right = 1.051
 anchor_bottom = 1.194
-offset_top = -3.003
-offset_right = 9.481
-offset_bottom = -0.0139999
+offset_left = 8.930023
+offset_top = 2.0970068
+offset_right = 18.411026
+offset_bottom = 5.086006
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 18
+theme_override_colors/font_outline_color = Color(0, 0.11764706, 0.3254902, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/normal_font = ExtResource("12_h6eqq")
+theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
-text = " [wave amp=50.0 freq=7.0 connected=1] Credits"
+text = " [wave amp=25.0 freq=7.0 connected=1] Credits"
 vertical_alignment = 1
 
 [node name="MUTE" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=1644161121]
@@ -655,7 +757,10 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme = SubResource("Theme_60ddj")
 theme_override_constants/outline_size = 15
-text = "                "
+theme_override_styles/normal = SubResource("StyleBoxTexture_eun7n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+text = "              "
 alignment = 2
 script = ExtResource("3_nqnrp")
 
@@ -665,24 +770,28 @@ anchors_preset = -1
 anchor_top = -0.387
 anchor_right = 1.051
 anchor_bottom = 1.194
-offset_top = -3.003
-offset_right = 9.48109
-offset_bottom = -0.0139999
+offset_left = 12.930023
+offset_top = 1.0970068
+offset_right = 22.41111
+offset_bottom = 4.086006
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 18
+theme_override_colors/font_outline_color = Color(0, 0.11764706, 0.3254902, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/normal_font = ExtResource("12_h6eqq")
+theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
-text = " [wave amp=50.0 freq=7.0 connected=1] MUTE"
+text = " [wave amp=25.0 freq=7.0 connected=1] MUTE"
 vertical_alignment = 1
 
 [node name="controls" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options" unique_id=1247755151]
 layout_mode = 0
 offset_left = 230.75
-offset_top = 17.5
-offset_right = 365.0002
-offset_bottom = 168.25
+offset_top = 16.0
+offset_right = 364.99963
+offset_bottom = 178.25
+theme_override_styles/panel = SubResource("StyleBoxTexture_dqt2m")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/controls" unique_id=592326384]
 layout_mode = 2
@@ -693,6 +802,7 @@ theme_override_constants/margin_bottom = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/controls/MarginContainer" unique_id=781530769]
 layout_mode = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_fonts/normal_font = ExtResource("7_akot6")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
@@ -711,18 +821,19 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 15.75
-offset_top = 40.36
+offset_top = 47.11
 offset_right = 365.5
-offset_bottom = 110.60982
+offset_bottom = 120.36015
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_7kkex")
 script = ExtResource("8_rjuq2")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/Demo Preface" unique_id=223851513]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/Demo Preface/MarginContainer" unique_id=1364749738]
 layout_mode = 2
@@ -731,18 +842,17 @@ theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "Hello!!! im Luke Toons, I made this game. Thank you so much for playing. Also, heres[url=https://discord.gg/ecHgpSgxYX] Our Discord![/url]"
 
-[node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2106446622 node_paths=PackedStringArray("black_pannel")]
+[node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2106446622]
 layout_mode = 3
 anchor_right = 1.002
 anchor_bottom = 1.022
 offset_left = -3.0
-offset_top = 3.0
-offset_right = -0.280029
-offset_bottom = 0.0799866
+offset_top = 4.0
+offset_right = -0.2800293
+offset_bottom = 1.0799866
 mouse_filter = 2
 script = ExtResource("2_5e717")
 lobby_list_text_size = 5
-black_pannel = NodePath("")
 metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1895548441]
