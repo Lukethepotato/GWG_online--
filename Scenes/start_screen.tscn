@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://b0v4m4jmlhmt8" path="res://art/UI/9 slicing/basic-blue-tripple.png" id="7_nfbbu"]
 [ext_resource type="Texture2D" uid="uid://cbg5ra7sdp0ig" path="res://art/UI/9 slicing/button-blue.png" id="8_egw72"]
 [ext_resource type="Script" uid="uid://udf2j5sjejx3" path="res://scripts/demo_preface.gd" id="8_rjuq2"]
-[ext_resource type="Texture2D" uid="uid://cq6hqolsxybnv" path="res://art/UI/9 slicing/square-button-green-press.png" id="9_egw72"]
 [ext_resource type="Texture2D" uid="uid://dt7u1lpr5gvlg" path="res://art/UI/9 slicing/square-button-green-hover.png" id="9_nfbbu"]
 [ext_resource type="Shader" uid="uid://cvgv86cwi6l2v" path="res://Shaders/frame_scroll.gdshader" id="9_scroll"]
 [ext_resource type="FontVariation" path="res://Claude outputs/Claude-font/GWGPixel.tres" id="11_egw72"]
@@ -350,7 +349,6 @@ texture_margin_right = 7.0
 texture_margin_bottom = 7.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ww5j8"]
-texture = ExtResource("9_egw72")
 texture_margin_left = 6.0
 texture_margin_top = 6.0
 texture_margin_right = 7.0
@@ -840,7 +838,7 @@ layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("7_akot6")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "Hello!!! im Luke Toons, I made this game. Thank you so much for playing. Also, heres[url=https://discord.gg/ecHgpSgxYX] Our Discord![/url]"
+text = "Hello!!! im Dr Dev.com, I made this game. Thank you so much for playing. Also, heres[url=https://discord.gg/ecHgpSgxYX] Our Discord![/url]"
 
 [node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2106446622]
 layout_mode = 3

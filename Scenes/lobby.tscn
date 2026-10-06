@@ -6,11 +6,16 @@
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="2_jigxi"]
 [ext_resource type="Resource" uid="uid://d3alnko34i3pj" path="res://Resources/sound_effects/UI/UI_Click.tres" id="2_o08vn"]
 [ext_resource type="Texture2D" uid="uid://ytdc4on3y1c6" path="res://art/UI/blue.png" id="2_ruji2"]
+[ext_resource type="Texture2D" uid="uid://br8dpee7ug18a" path="res://art/UI/9 slicing/basic-grey-double.png" id="3_4jmuv"]
 [ext_resource type="Texture2D" uid="uid://mpvb3gixfjcq" path="res://art/UI/Green.png" id="3_jigxi"]
 [ext_resource type="Theme" uid="uid://cf670sdfjpqgf" path="res://Themes/Lobby_UI.tres" id="3_xfaul"]
 [ext_resource type="Texture2D" uid="uid://qlshn15ojn7h" path="res://art/UI/yellow.png" id="4_4233d"]
 [ext_resource type="FontFile" uid="uid://debhp661pv0vn" path="res://Fonts/boldpixels/BoldPixels.ttf" id="5_0f3vc"]
+[ext_resource type="Texture2D" uid="uid://c8h3poh2vkr4u" path="res://art/UI/9 slicing/button-grey.png" id="6_og020"]
+[ext_resource type="Texture2D" uid="uid://c30cx4cxp7xlf" path="res://art/UI/9 slicing/button-grey-press.png" id="7_ic8vi"]
 [ext_resource type="Script" uid="uid://cssqytrebwfut" path="res://scripts/lobby_player_name_container.gd" id="8_bvheq"]
+[ext_resource type="Texture2D" uid="uid://d0gbauqmr8lqx" path="res://art/UI/9 slicing/button-grey-hover.png" id="8_kqui2"]
+[ext_resource type="Texture2D" uid="uid://bl62c2ps1kugg" path="res://art/UI/9 slicing/button-grey-disabled.png" id="9_ic8vi"]
 [ext_resource type="Script" uid="uid://jqqx8dheqmew" path="res://scripts/player_name_template.gd" id="10_a2vla"]
 [ext_resource type="Texture2D" uid="uid://dsixvgmv2il0r" path="res://art/lobby/background.png" id="10_o08vn"]
 [ext_resource type="FontFile" uid="uid://c8bjsfwxh03lv" path="res://Fonts/pixel_3/pixel.ttf" id="10_sqxuf"]
@@ -18,48 +23,64 @@
 [ext_resource type="Texture2D" uid="uid://b3w2dbqt3abww" path="res://art/white_circle_human.png" id="11_jjrc4"]
 [ext_resource type="PackedScene" uid="uid://dsxnoteu8xvh7" path="res://Scenes/prephabs/Player Cage Prephab.tscn" id="11_sqxuf"]
 [ext_resource type="Texture2D" uid="uid://oi22n56p3jae" path="res://art/lobby/overlay.png" id="12_pvv31"]
+[ext_resource type="Texture2D" uid="uid://c5ew0ghywbhp4" path="res://art/UI/9 slicing/basic-grey.png" id="13_3ngni"]
 [ext_resource type="Script" uid="uid://cgcn2e3s2e3sn" path="res://scripts/cage_sway.gd" id="13_sway"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bbmoa"]
-content_margin_left = 5.0
-content_margin_top = 0.0
-content_margin_right = 5.0
-content_margin_bottom = 0.0
-bg_color = Color(0.098470904, 0.21191913, 0.71002054, 1)
-border_width_left = 1
-border_width_top = 3
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.52394, 0.8498997, 1, 1)
-border_blend = true
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nfbbu"]
+texture = ExtResource("3_4jmuv")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0f3vc"]
-content_margin_left = 5.0
-content_margin_top = 0.0
-content_margin_right = 5.0
-content_margin_bottom = 0.0
-bg_color = Color(0.4509804, 0.74509805, 0.9529412, 1)
-border_width_left = 1
-border_width_top = 3
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(1, 1, 1, 1)
-border_blend = true
-shadow_color = Color(0.55773216, 0.80001456, 1, 0.6)
-shadow_size = 2
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4jmuv"]
+texture = ExtResource("3_4jmuv")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 5.0
+texture_margin_bottom = 7.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4jmuv"]
-content_margin_left = 5.0
-content_margin_top = 0.0
-content_margin_right = 5.0
-content_margin_bottom = 0.0
-bg_color = Color(0.057458103, 0.14112452, 0.51227474, 0.47058824)
-border_width_left = 1
-border_width_top = 3
-border_width_right = 1
-border_width_bottom = 3
-border_color = Color(0.52394, 0.8498997, 1, 1)
-border_blend = true
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4hnpw"]
+texture = ExtResource("6_og020")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wbbk6"]
+texture = ExtResource("7_ic8vi")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ngni"]
+texture = ExtResource("8_kqui2")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_og020"]
+texture = ExtResource("9_ic8vi")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_egw72"]
+texture = ExtResource("3_4jmuv")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 5.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h6eqq"]
+texture = ExtResource("13_3ngni")
+texture_margin_left = 5.0
+texture_margin_top = 6.0
+texture_margin_right = 5.0
+texture_margin_bottom = 6.0
 
 [sub_resource type="Curve" id="Curve_8lw56"]
 _data = [Vector2(0, 0.8333333), 0.0, 0.0, 0, 0, Vector2(0.41133454, 0.83771926), 0.0, 0.0, 0, 0, Vector2(0.7550274, 0), 0.0, 0.0, 0, 0]
@@ -122,12 +143,14 @@ anchors_preset = -1
 anchor_left = 0.34720537
 anchor_top = 0.07431426
 anchor_right = 0.96290994
-anchor_bottom = 0.2124959
+anchor_bottom = 0.22976859
 offset_left = -0.546844
 offset_top = -0.186451
 offset_right = -0.546844
 offset_bottom = -0.186455
-theme = ExtResource("3_xfaul")
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_nfbbu")
 placeholder_text = "Input Team Name"
 max_length = 20
 clear_button_enabled = true
@@ -142,13 +165,13 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -20.000015
-offset_top = -59.500397
-offset_right = 20.000015
-offset_bottom = -19.500397
+offset_left = -102.37541
+offset_top = -49.000397
+offset_right = 102.37541
+offset_bottom = -9.000397
 grow_horizontal = 2
 grow_vertical = 0
-theme = ExtResource("3_xfaul")
+theme_override_styles/panel = SubResource("StyleBoxTexture_4jmuv")
 
 [node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/all_visible/Ready-Start" unique_id=980904533]
 layout_mode = 1
@@ -167,20 +190,21 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_fonts/font = ExtResource("5_0f3vc")
-theme_override_styles/normal = SubResource("StyleBoxFlat_bbmoa")
-theme_override_styles/hover = SubResource("StyleBoxFlat_0f3vc")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_4jmuv")
+theme_override_styles/normal = SubResource("StyleBoxTexture_4hnpw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wbbk6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3ngni")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_og020")
 text = "READY UP"
 script = ExtResource("2_jigxi")
 
 [node name="start_game" type="Button" parent="SubViewportContainer/SubViewport/all_visible/Ready-Start/MarginContainer" unique_id=2038179990]
 layout_mode = 2
 size_flags_horizontal = 8
-theme = ExtResource("3_xfaul")
 theme_override_fonts/font = ExtResource("5_0f3vc")
-theme_override_styles/normal = SubResource("StyleBoxFlat_bbmoa")
-theme_override_styles/hover = SubResource("StyleBoxFlat_0f3vc")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_4jmuv")
+theme_override_styles/normal = SubResource("StyleBoxTexture_4hnpw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wbbk6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3ngni")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_og020")
 text = "START GAME"
 script = ExtResource("2_jigxi")
 click_sfx = 22
@@ -189,9 +213,9 @@ click_sfx = 22
 layout_mode = 0
 offset_left = 13.75
 offset_top = 20.25
-offset_right = 163.25
-offset_bottom = 58.25
-theme = ExtResource("3_xfaul")
+offset_right = 163.0
+offset_bottom = 63.25
+theme_override_styles/normal = SubResource("StyleBoxTexture_egw72")
 clip_text = true
 selected = 0
 fit_to_longest_item = false
@@ -230,7 +254,7 @@ custom_minimum_size = Vector2(74.145, 21.675)
 layout_mode = 2
 size_flags_vertical = 2
 size_flags_stretch_ratio = 0.12
-theme = ExtResource("3_xfaul")
+theme_override_styles/panel = SubResource("StyleBoxTexture_h6eqq")
 script = ExtResource("10_a2vla")
 lobby = NodePath("../../../../..")
 cage = NodePath("Cage")
