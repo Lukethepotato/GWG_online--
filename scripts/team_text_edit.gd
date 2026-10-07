@@ -1,12 +1,8 @@
 extends LineEdit
 
-#const MAX_CHARS = 25
-#
-#func _ready():
-	#text_changed.connect(_on_text_changed)
-#
-#func _on_text_changed():
-	#if text.length() > MAX_CHARS:
-		#var caret = get_caret_column()
-		#text = text.substr(0, MAX_CHARS)
-		#set_caret_column(caret)
+@export var hover_style: StyleBox
+
+func _ready():
+	var normal_style := get_theme_stylebox("normal")
+	mouse_entered.connect(func(): add_theme_stylebox_override("normal", hover_style))
+	mouse_exited.connect(func(): add_theme_stylebox_override("normal", normal_style))

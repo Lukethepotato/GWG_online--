@@ -43,8 +43,8 @@ func update_UI():
 	for child in get_children():
 		if child.is_queued_for_deletion():
 			continue
-		var pid = child.get_meta("assigned_pid", null)
-		if pid == null or panels_by_id.has(pid):
+		var pid: int = child.assigned_pid # 0 = never initiated (peer IDs are never 0)
+		if pid == 0 or panels_by_id.has(pid):
 			free_panels.append(child)
 		else:
 			panels_by_id[pid] = child

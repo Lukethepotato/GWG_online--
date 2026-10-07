@@ -8,9 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://ytdc4on3y1c6" path="res://art/UI/blue.png" id="2_ruji2"]
 [ext_resource type="Texture2D" uid="uid://br8dpee7ug18a" path="res://art/UI/9 slicing/basic-grey-double.png" id="3_4jmuv"]
 [ext_resource type="Texture2D" uid="uid://mpvb3gixfjcq" path="res://art/UI/Green.png" id="3_jigxi"]
+[ext_resource type="FontVariation" path="res://Fonts/GWGPixel.tres" id="3_wawvb"]
 [ext_resource type="Theme" uid="uid://cf670sdfjpqgf" path="res://Themes/Lobby_UI.tres" id="3_xfaul"]
 [ext_resource type="Texture2D" uid="uid://qlshn15ojn7h" path="res://art/UI/yellow.png" id="4_4233d"]
 [ext_resource type="FontFile" uid="uid://debhp661pv0vn" path="res://Fonts/boldpixels/BoldPixels.ttf" id="5_0f3vc"]
+[ext_resource type="StyleBox" uid="uid://bn3pbywlbg6lw" path="res://Themes/basic-grey-double-hover-StyleBoxTexture.tres" id="5_gut7a"]
 [ext_resource type="Texture2D" uid="uid://c8h3poh2vkr4u" path="res://art/UI/9 slicing/button-grey.png" id="6_og020"]
 [ext_resource type="Texture2D" uid="uid://c30cx4cxp7xlf" path="res://art/UI/9 slicing/button-grey-press.png" id="7_ic8vi"]
 [ext_resource type="Script" uid="uid://cssqytrebwfut" path="res://scripts/lobby_player_name_container.gd" id="8_bvheq"]
@@ -19,19 +21,27 @@
 [ext_resource type="Script" uid="uid://jqqx8dheqmew" path="res://scripts/player_name_template.gd" id="10_a2vla"]
 [ext_resource type="Texture2D" uid="uid://dsixvgmv2il0r" path="res://art/lobby/background.png" id="10_o08vn"]
 [ext_resource type="FontFile" uid="uid://c8bjsfwxh03lv" path="res://Fonts/pixel_3/pixel.ttf" id="10_sqxuf"]
+[ext_resource type="Texture2D" uid="uid://56884vffbubn" path="res://art/UI/9 slicing/basic-grey-double-press.png" id="11_4hnpw"]
 [ext_resource type="Texture2D" uid="uid://dn8a8hjwvva3x" path="res://art/lobby/Cage/cell-and-gob.png" id="11_5ndqc"]
 [ext_resource type="Texture2D" uid="uid://b3w2dbqt3abww" path="res://art/white_circle_human.png" id="11_jjrc4"]
 [ext_resource type="PackedScene" uid="uid://dsxnoteu8xvh7" path="res://Scenes/prephabs/Player Cage Prephab.tscn" id="11_sqxuf"]
 [ext_resource type="Texture2D" uid="uid://oi22n56p3jae" path="res://art/lobby/overlay.png" id="12_pvv31"]
+[ext_resource type="Texture2D" uid="uid://0kynpqmdpxop" path="res://art/UI/9 slicing/basic-grey-double-hover.png" id="12_wawvb"]
 [ext_resource type="Texture2D" uid="uid://c5ew0ghywbhp4" path="res://art/UI/9 slicing/basic-grey.png" id="13_3ngni"]
+[ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="13_n7tg3"]
 [ext_resource type="Script" uid="uid://cgcn2e3s2e3sn" path="res://scripts/cage_sway.gd" id="13_sway"]
+[ext_resource type="Texture2D" uid="uid://drpp60h3345ad" path="res://art/UI/9 slicing/basic-grey-hover.png" id="14_5ue8w"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nfbbu"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ledmy"]
 texture = ExtResource("3_4jmuv")
-texture_margin_left = 6.0
-texture_margin_top = 6.0
-texture_margin_right = 7.0
-texture_margin_bottom = 7.0
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4jmuv"]
 texture = ExtResource("3_4jmuv")
@@ -68,12 +78,52 @@ texture_margin_top = 6.0
 texture_margin_right = 7.0
 texture_margin_bottom = 7.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_egw72"]
-texture = ExtResource("3_4jmuv")
-texture_margin_left = 6.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7583p"]
+texture = ExtResource("14_5ue8w")
+texture_margin_left = 5.0
 texture_margin_top = 6.0
 texture_margin_right = 5.0
-texture_margin_bottom = 7.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rx6ac"]
+texture = ExtResource("13_3ngni")
+texture_margin_left = 5.0
+texture_margin_top = 6.0
+texture_margin_right = 5.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="Theme" id="Theme_n7tg3"]
+PopupMenu/font_sizes/font_size = 10
+PopupMenu/fonts/font = ExtResource("13_n7tg3")
+PopupMenu/styles/hover = SubResource("StyleBoxTexture_7583p")
+PopupMenu/styles/panel = SubResource("StyleBoxTexture_rx6ac")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_egw72"]
+texture = ExtResource("3_4jmuv")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+expand_margin_left = 1.0
+expand_margin_right = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ic8vi"]
+texture = ExtResource("11_4hnpw")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+expand_margin_left = 1.0
+expand_margin_right = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kqui2"]
+texture = ExtResource("12_wawvb")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+expand_margin_left = 1.0
+expand_margin_right = 1.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h6eqq"]
 texture = ExtResource("13_3ngni")
@@ -150,8 +200,11 @@ offset_right = -0.546844
 offset_bottom = -0.186455
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_nfbbu")
-placeholder_text = "Input Team Name"
+theme_override_fonts/font = ExtResource("3_wawvb")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_ledmy")
+theme_override_styles/focus = ExtResource("5_gut7a")
+placeholder_text = "Input Team Name And Press Enter"
 max_length = 20
 clear_button_enabled = true
 script = ExtResource("2_4233d")
@@ -212,10 +265,15 @@ click_sfx = 22
 [node name="OptionButton" type="OptionButton" parent="SubViewportContainer/SubViewport/all_visible" unique_id=752812237]
 layout_mode = 0
 offset_left = 13.75
-offset_top = 20.25
+offset_top = 19.0
 offset_right = 163.0
-offset_bottom = 63.25
+offset_bottom = 64.0
+theme = SubResource("Theme_n7tg3")
+theme_override_fonts/font = ExtResource("3_wawvb")
+theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_egw72")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ic8vi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_kqui2")
 clip_text = true
 selected = 0
 fit_to_longest_item = false
