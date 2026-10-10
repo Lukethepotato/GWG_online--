@@ -20,7 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://bl62c2ps1kugg" path="res://art/UI/9 slicing/button-grey-disabled.png" id="9_ic8vi"]
 [ext_resource type="Script" uid="uid://jqqx8dheqmew" path="res://scripts/player_name_template.gd" id="10_a2vla"]
 [ext_resource type="Texture2D" uid="uid://dsixvgmv2il0r" path="res://art/lobby/background.png" id="10_o08vn"]
-[ext_resource type="FontFile" uid="uid://c8bjsfwxh03lv" path="res://Fonts/pixel_3/pixel.ttf" id="10_sqxuf"]
 [ext_resource type="Texture2D" uid="uid://56884vffbubn" path="res://art/UI/9 slicing/basic-grey-double-press.png" id="11_4hnpw"]
 [ext_resource type="Texture2D" uid="uid://dn8a8hjwvva3x" path="res://art/lobby/Cage/cell-and-gob.png" id="11_5ndqc"]
 [ext_resource type="Texture2D" uid="uid://b3w2dbqt3abww" path="res://art/white_circle_human.png" id="11_jjrc4"]
@@ -31,6 +30,7 @@
 [ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="13_n7tg3"]
 [ext_resource type="Script" uid="uid://cgcn2e3s2e3sn" path="res://scripts/cage_sway.gd" id="13_sway"]
 [ext_resource type="Texture2D" uid="uid://drpp60h3345ad" path="res://art/UI/9 slicing/basic-grey-hover.png" id="14_5ue8w"]
+[ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="23_n7tg3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ledmy"]
 texture = ExtResource("3_4jmuv")
@@ -124,6 +124,12 @@ texture_margin_right = 6.0
 texture_margin_bottom = 8.0
 expand_margin_left = 1.0
 expand_margin_right = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a7t2b"]
+shader = ExtResource("23_n7tg3")
+shader_parameter/outline_color = Color(1, 1, 1, 0)
+shader_parameter/blink_color = Color(1, 1, 1, 1)
+shader_parameter/blink_time_scale = 0.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h6eqq"]
 texture = ExtResource("13_3ngni")
@@ -308,6 +314,7 @@ image_size = 17.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Player Name Template" type="Panel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container" unique_id=268397987 node_paths=PackedStringArray("lobby", "cage", "ready_box")]
+material = SubResource("ShaderMaterial_a7t2b")
 custom_minimum_size = Vector2(74.145, 21.675)
 layout_mode = 2
 size_flags_vertical = 2
@@ -335,8 +342,8 @@ metadata/_edit_use_anchors_ = true
 
 [node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template/MarginContainer" unique_id=377504160]
 layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("10_sqxuf")
-theme_override_font_sizes/normal_font_size = 5
+theme_override_fonts/normal_font = ExtResource("13_n7tg3")
+theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
 text = "Luke Toons"
 scroll_active = false

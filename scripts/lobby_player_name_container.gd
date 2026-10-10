@@ -81,7 +81,10 @@ func update_UI():
 			slot += 1
 			
 			var text: RichTextLabel = pannel.get_child(0).get_child(0)
-			GameAutoload.set_content(text, team_color_image, player.steam_stats["NAME"], image_size)
+			#GameAutoload.set_content(text, team_color_image, player.steam_stats["NAME"], image_size) outline now team color, no need for image
+			
+			text.text = player.steam_stats["NAME"]
+			pannel.set_outline_color(team["TEAM_COLOR"])
 	
 	# panels left over belong to players who left
 	for pannel in free_panels + panels_by_id.values():

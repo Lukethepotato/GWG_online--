@@ -1,3 +1,5 @@
+Camera2D
+MultiMeshInstance2D
 ColorRect
 AnimationPlayer
 TextureRect
@@ -11,4 +13,3 @@ HBoxContainer
 CPUParticles2D
 SubViewport
 SubViewportContainer
-CanvasLayer

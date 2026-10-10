@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b5fownect7lpx"]
+
+[ext_resource type="Texture2D" uid="uid://oau15nxylf8q" path="res://art/Goblin/Run-idle/Goblin_Idle.png" id="1_yqt70"]
+[ext_resource type="Script" uid="uid://cco16p4jc37gy" path="res://wizards_multi_mesh_instance_2d.gd" id="2_nkegi"]
+[ext_resource type="Texture2D" uid="uid://dyypwal04xo36" path="res://art/double money sign.png" id="3_nkegi"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_m6uqe"]
+size = Vector2(41, -32)
+
+[sub_resource type="MultiMesh" id="MultiMesh_26vb3"]
+instance_count = 30
+visible_instance_count = 20
+mesh = SubResource("QuadMesh_m6uqe")
+buffer = PackedFloat32Array(-1, 0, 0, 11, 0, 1, 0, 1, 1, 0, 0, 10, 0, 1, 0, 1, 1, 0, 0, 19, 0, 1, 0, 2, 1, 0, 0, 14, 0, 1, 0, 3, 1, 0, 0, 11, 0, 1, 0, 4, -1, 0, 0, 14, 0, 1, 0, 4, 1, 0, 0, 6, 0, 1, 0, 5, 1, 0, 0, 14, 0, 1, 0, 5, 1, 0, 0, 7, 0, 1, 0, 5, -1, 0, 0, 7, 0, 1, 0, 6, -1, 0, 0, 7, 0, 1, 0, 8, 1, 0, 0, 13, 0, 1, 0, 9, -1, 0, 0, 17, 0, 1, 0, 10, 1, 0, 0, 7, 0, 1, 0, 11, -1, 0, 0, 13, 0, 1, 0, 11, -1, 0, 0, 3, 0, 1, 0, 11, 1, 0, 0, 9, 0, 1, 0, 11, -1, 0, 0, 15, 0, 1, 0, 12, -1, 0, 0, 16, 0, 1, 0, 13, 1, 0, 0, 4, 0, 1, 0, 14, 1, 0, 0, 17, 0, 1, 0, 14, -1, 0, 0, 14, 0, 1, 0, 14, 1, 0, 0, 1, 0, 1, 0, 15, -1, 0, 0, 15, 0, 1, 0, 15, -1, 0, 0, 13, 0, 1, 0, 15, -1, 0, 0, 10, 0, 1, 0, 15, -1, 0, 0, 5, 0, 1, 0, 16, 1, 0, 0, 15, 0, 1, 0, 17, -1, 0, 0, 1, 0, 1, 0, 19, -1, 0, 0, 13, 0, 1, 0, 20)
+
+[node name="Multi Mesh testing" type="Node2D" unique_id=1214153942]
+
+[node name="Wizards-MultiMeshInstance2D" type="MultiMeshInstance2D" parent="." unique_id=1384149485]
+z_index = 5
+position = Vector2(2, 1)
+multimesh = SubResource("MultiMesh_26vb3")
+texture = ExtResource("1_yqt70")
+script = ExtResource("2_nkegi")
+area = Rect2(0, 0, 20, 20)
+
+[node name="DoubleMoneySign" type="Sprite2D" parent="." unique_id=1701775111]
+position = Vector2(-4, -7)
+texture = ExtResource("3_nkegi")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1315475368]

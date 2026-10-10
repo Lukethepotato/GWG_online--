@@ -1,6 +1,8 @@
-res://Themes/
-res://Shaders/
+res://Scenes/
+res://
 res://scripts/
+res://Shaders/
+res://Themes/
 res://art/lobby/Cage/
 res://Scenes/prephabs/
 res://Resources/sound_effects/UI/

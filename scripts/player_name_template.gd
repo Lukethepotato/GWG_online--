@@ -10,6 +10,8 @@ var assigned_pid: int
 func initiate_player_name_template(_assigned_pid: int):
 	assigned_pid = _assigned_pid
 	ready_box.button_pressed = false # panel may be reused from another player
+	if material:
+		material = material.duplicate() # duplicated panels share the template's material, give each its own
 	check_if_player_readied_before_join()
 	
 	# panels can be re-initiated, so only connect once
@@ -37,3 +39,8 @@ func vote_removed(key: String, PID: int):
 	
 	if PID == assigned_pid:
 		ready_box.button_pressed = false
+
+
+func set_outline_color(color: Color):
+	if material:
+		material.set_shader_parameter("outline_color", color)

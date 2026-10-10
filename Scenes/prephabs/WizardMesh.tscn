@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dxu6qbn2kupx3"]
+
+[ext_resource type="Script" uid="uid://btikpuclk2hpu" path="res://scripts/wizard_mesh.gd" id="1_3yewt"]
+
+[node name="WizardMesh" type="Node2D" unique_id=295447760]
+script = ExtResource("1_3yewt")
