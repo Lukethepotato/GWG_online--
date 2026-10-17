@@ -1,3 +1,5 @@
+Node2D
+Marker2D
 Camera2D
 MultiMeshInstance2D
 ColorRect
@@ -10,6 +12,3 @@ AnimatedSprite2D
 Sprite2D
 Control
 HBoxContainer
-CPUParticles2D
-SubViewport
-SubViewportContainer

@@ -841,6 +841,7 @@ bbcode_enabled = true
 text = "Hello!!! im Dr Dev.com, I made this game. Thank you so much for playing. Also, heres[url=https://discord.gg/ecHgpSgxYX] Our Discord![/url]"
 
 [node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2106446622]
+visible = false
 layout_mode = 3
 anchor_right = 1.002
 anchor_bottom = 1.022
