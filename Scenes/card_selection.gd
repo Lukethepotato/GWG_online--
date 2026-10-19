@@ -130,7 +130,8 @@ func get_cards_pulled_per_player() -> int:
 	var amount: int = ceili(float(based_pulled_per_player) / float(player_amount))
 	
 	# stopping FFA from getting to many cards
-	if GameAutoload.is_FFA():
+	
+	if GameAutoload.is_FFA() && GameAutoload.get_player_count() != 2:
 		amount /= FFA_divider
 	
 	if amount < 1:

@@ -30,44 +30,32 @@ const FACING := {
 }
 
 func _ready() -> void:
+	# don't auto-run in the editor; use the "Fill Rows" button instead
+	if Engine.is_editor_hint():
+		return
 	fill_rows()
 
-# h_index = height_index (what level of the wizard seats are we on)
-func fill_rows(h_index: int = 0):
+func fill_rows():
 	for key in multimesh_instances:
 		# key is either RF, LF, DF, UF (__ facing)
 		# both dictionarys (row_point_parents & multimesh_instances) take in only the prior keys (RF, LF, DF, UF)
 		var wizard_multimesh: MultiMeshManager = get_node(multimesh_instances[key])
 		var wiz_row_parent: Node2D = get_node(row_point_parents[key])
+		wizard_multimesh.multimesh.visible_instance_count = 0 # start fresh, don't stack on old wizards
 		
-		# actually placing the wizards
-		var i: int = 0
-		for s_point: WizardRowStartPoint in wiz_row_parent.get_children():
-			
-			var height_offset: Vector2 = height_offset_calc(h_index, s_point.direction, key)
-			
-			var hit_other_s_point: bool = false
-			var j: int = 0
-			while hit_other_s_point == false && j < max_wiz_in_row:
-				var wiz_pos: Vector2 
+		# h_index = height_index (what level of the wizard seats are we on)
+		for h_index in range(max_height_levels + 1):
+			for s_point: WizardRowStartPoint in wiz_row_parent.get_children():
+				var height_offset: Vector2 = height_offset_calc(h_index, s_point.direction, key)
+				var exlude: Array[WizardRowStartPoint] = [s_point]
 				
-				wiz_pos = s_point.position + (s_point.direction * (j * wizard_sep))
-				wiz_pos += height_offset
-				
-				var exlude: Array[WizardRowStartPoint]
-				exlude.append(s_point)
-				
-				if is_near_start_point(wiz_pos, exlude):
-					break
-				
-				wizard_multimesh.register_instance(wiz_pos)
-				j += 1
-				
-			i += 1
+				for j in max_wiz_in_row:
+					var wiz_pos: Vector2 = s_point.position + (s_point.direction * (j * wizard_sep)) + height_offset
+					if is_near_start_point(wiz_pos, exlude):
+						break
+					wizard_multimesh.register_instance(wiz_pos)
 		
 		wizard_multimesh.sort_by_y()
-		if h_index < max_height_levels:
-			fill_rows(h_index + 1)
 		
 # Returns true if pos (global) is within point_cutoff_dist of the nearest row start point.
 # Pass the row's own start point as `exclude`, or it will always "hit" itself.
@@ -104,7 +92,7 @@ func height_offset_calc(h_index: int, point_dir: Vector2, facing_key: String) ->
 	if is_vertical_row:
 		lift_amount = side_lift
 	else:
-		match facing:
+		match facing_key:
 			"UF":
 				lift_amount = front_back_lift
 			"DF":

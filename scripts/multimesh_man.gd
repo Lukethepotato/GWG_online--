@@ -14,6 +14,8 @@ func register_instance(pos: Vector2):
 	# no longer raising instance count (cuz when you do, resets all old instance posistions to multimesh node pos)
 	# now just revealing more
 	
+	if multimesh.visible_instance_count >= multimesh.instance_count:
+		return # full, raise instance_count on the MultiMesh if you need more
 	multimesh.visible_instance_count += 1
 	var instance_id = multimesh.visible_instance_count -1
 	
