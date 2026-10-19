@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b7bp7o6rpasov"]
+
+[ext_resource type="Shader" uid="uid://dpatdrvhywylb" path="res://Shaders/shader_animation.gdshader" id="1_rjjc7"]
+
+[resource]
+shader = ExtResource("1_rjjc7")
+shader_parameter/use_rotation_value_curve = false
+shader_parameter/rotation_start = 0.0
+shader_parameter/max_rotation = 0.066000003135
+shader_parameter/pivot = Vector2(0, 0)
+shader_parameter/use_x_move_value_curve = false
+shader_parameter/x_move_amount = 0.0
+shader_parameter/use_y_move_value_curve = false
+shader_parameter/y_move_amount = 2.138000101555
+shader_parameter/animation_duration = 1.0
+shader_parameter/max_scale = Vector2(1, 1)
+shader_parameter/lerp_percent = 0.0
+shader_parameter/camera_position = Vector2(0, 0)
+shader_parameter/frame_count = 6

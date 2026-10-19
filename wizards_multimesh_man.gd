@@ -16,6 +16,9 @@ extends Node2D
 @export var max_wiz_in_row: int = 10
 @export var max_height_levels: int = 2 # how many levels of wizards each row gets
 
+@export_group("Anim Setting")
+@export var offset_range: float = 1.5
+
 @export_group("Height")
 @export var level_step_back: float = 20 # how far each level moves back, away from the field
 @export var side_lift: float = 12 # how far each level moves up (-y) on vertical rows (LF / RF)
@@ -54,8 +57,21 @@ func fill_rows():
 					if is_near_start_point(wiz_pos, exlude):
 						break
 					wizard_multimesh.register_instance(wiz_pos)
+					start_instance_anim(wizard_multimesh.multimesh, wizard_multimesh.multimesh.visible_instance_count -1)
 		
 		wizard_multimesh.sort_by_y()
+		
+func start_instance_anim(multimesh: MultiMesh,instance_id: int):
+	#var multimesh_mat = multimesh.material
+	
+	var time_scale: float = 1.0
+	var time_offset: float = randf_range(0, offset_range)
+	var manual_frame: int = 1 # the frame it forces to hold on
+	
+	multimesh.set_instance_custom_data(instance_id, Color(time_scale,time_offset,manual_frame,0))
+	
+	
+	#multimesh_mat.set_shader_parameter("", damage_blink_color)
 		
 # Returns true if pos (global) is within point_cutoff_dist of the nearest row start point.
 # Pass the row's own start point as `exclude`, or it will always "hit" itself.
@@ -114,5 +130,7 @@ func reset():
 	for key in multimesh_instances:
 		var multimesh_man: MultiMeshManager = get_node(multimesh_instances[key])
 		
+		multimesh_man.multimesh.set_use_colors(true)
+		multimesh_man.multimesh.set_use_custom_data(true)
 		multimesh_man.multimesh.set_instance_count(instance_count)
 		multimesh_man.multimesh.set_visible_instance_count(0)
