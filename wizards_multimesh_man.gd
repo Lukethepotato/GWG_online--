@@ -15,9 +15,14 @@ extends Node2D
 @export var point_cutoff_dist: float = 12 # how close a wizard in a row has to be to the beginning of another row to end the orginal row
 @export var max_wiz_in_row: int = 10
 @export var max_height_levels: int = 2 # how many levels of wizards each row gets
+@export var height_wiz_growth: int = 1 # how many more wizards show up on each level compared to the last
 
 @export_group("Anim Setting")
 @export var offset_range: float = 1.5
+
+@export_group("Color Setting")
+@export var color_choices: Array[Color]
+@export_range(0.0, 1.0, 0.01) var level_darken_step: float = 0.15
 
 @export_group("Height")
 @export var level_step_back: float = 20 # how far each level moves back, away from the field
@@ -50,16 +55,34 @@ func fill_rows():
 		for h_index in range(max_height_levels + 1):
 			for s_point: WizardRowStartPoint in wiz_row_parent.get_children():
 				var height_offset: Vector2 = height_offset_calc(h_index, s_point.direction, key)
-				var exlude: Array[WizardRowStartPoint] = [s_point]
-				
+				# how far this row can go: up to the next start point in front of it (minus the cutoff gap),
+				# plus height_wiz_growth more wizards for each level back
+				var stop_at: float = row_length(s_point) - point_cutoff_dist + h_index * height_wiz_growth * wizard_sep
+
 				for j in max_wiz_in_row:
 					var wiz_pos: Vector2 = s_point.position + (s_point.direction * (j * wizard_sep)) + height_offset
-					if is_near_start_point(wiz_pos, exlude):
+					wiz_pos += s_point.wiz_offset
+					
+					#if s_point.individual_wiz_x_offset_range != 0:
+						#var individual_wiz_x_offset = randf_range(-s_point.individual_wiz_x_offset_range, s_point.individual_wiz_x_offset_range)
+					#
+						#wiz_pos.x += individual_wiz_x_offset
+					
+					# distance along the row from the marker (wiz_offset can start the row before/after it)
+					var along: float = j * wizard_sep + s_point.wiz_offset.dot(s_point.direction)
+					if along >= stop_at:
 						break
 					wizard_multimesh.register_instance(wiz_pos)
+					set_instance_color(wizard_multimesh.multimesh, wizard_multimesh.multimesh.visible_instance_count -1, h_index)
 					start_instance_anim(wizard_multimesh.multimesh, wizard_multimesh.multimesh.visible_instance_count -1)
 		
 		wizard_multimesh.sort_by_y()
+		
+func set_instance_color(multimesh: MultiMesh,instance_id: int, h_index: int):
+	var chosen_color: Color = color_choices.pick_random()
+	chosen_color = chosen_color.darkened(clampf(level_darken_step * h_index, 0.0, 1.0))
+	
+	multimesh.set_instance_color(instance_id, chosen_color)
 		
 func start_instance_anim(multimesh: MultiMesh,instance_id: int):
 	#var multimesh_mat = multimesh.material
@@ -73,21 +96,21 @@ func start_instance_anim(multimesh: MultiMesh,instance_id: int):
 	
 	#multimesh_mat.set_shader_parameter("", damage_blink_color)
 		
-# Returns true if pos (global) is within point_cutoff_dist of the nearest row start point.
-# Pass the row's own start point as `exclude`, or it will always "hit" itself.
-func is_near_start_point(pos: Vector2, exclude: Array[WizardRowStartPoint] = []) -> bool:
-	var closest_dist: float = INF
-
+# Distance from s_point to the closest other start point straight ahead of it on its row's line
+# (within point_cutoff_dist sideways). That's the corner where this row should end.
+# Returns INF if nothing is ahead, so the row just uses max_wiz_in_row.
+func row_length(s_point: WizardRowStartPoint) -> float:
+	var best: float = INF
 	for key in row_point_parents:
-		var parent: Node2D = get_node(row_point_parents[key])
-		for point: Node2D in parent.get_children():
-			if exclude.has(point):
+		for point: Node2D in get_node(row_point_parents[key]).get_children():
+			if point == s_point:
 				continue
-			var d := pos.distance_to(point.global_position)
-			if d < closest_dist:
-				closest_dist = d
-
-	return closest_dist <= point_cutoff_dist
+			var to: Vector2 = point.global_position - s_point.global_position
+			var along: float = to.dot(s_point.direction)
+			var sideways: float = absf(to.cross(s_point.direction))
+			if along > 0 and sideways <= point_cutoff_dist and along < best:
+				best = along
+	return best
 	
 # How far to shift a wizard for its seat level.
 # Every level steps back away from the field. Vertical rows (LF / RF) also lift up in -y.
@@ -129,6 +152,8 @@ func rebuild() -> void:
 func reset():
 	for key in multimesh_instances:
 		var multimesh_man: MultiMeshManager = get_node(multimesh_instances[key])
+		
+		multimesh_man.multimesh.set_instance_count(0)
 		
 		multimesh_man.multimesh.set_use_colors(true)
 		multimesh_man.multimesh.set_use_custom_data(true)

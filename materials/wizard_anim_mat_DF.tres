@@ -16,4 +16,4 @@ shader_parameter/animation_duration = 1.0
 shader_parameter/max_scale = Vector2(1, 1)
 shader_parameter/lerp_percent = 0.0
 shader_parameter/camera_position = Vector2(0, 0)
-shader_parameter/frame_count = 5
+shader_parameter/frame_count = 1

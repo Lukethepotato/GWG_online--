@@ -27,12 +27,15 @@ func register_instance(pos: Vector2):
 # makes the lower ones draw on top of higher ones
 func sort_by_y() -> void:
 	var count := multimesh.visible_instance_count
-	var ts: Array[Transform2D] = []
+	# move color + custom data along with the transform, or colors end up on the wrong wizards
+	var data: Array = []
 	for i in count:
-		ts.append(multimesh.get_instance_transform_2d(i))
-	ts.sort_custom(func(a, b): return a.origin.y < b.origin.y)  # top drawn first, bottom drawn last = in front
+		data.append([multimesh.get_instance_transform_2d(i), multimesh.get_instance_color(i), multimesh.get_instance_custom_data(i)])
+	data.sort_custom(func(a, b): return a[0].origin.y < b[0].origin.y)  # top drawn first, bottom drawn last = in front
 	for i in count:
-		multimesh.set_instance_transform_2d(i, ts[i])
+		multimesh.set_instance_transform_2d(i, data[i][0])
+		multimesh.set_instance_color(i, data[i][1])
+		multimesh.set_instance_custom_data(i, data[i][2])
 	
 #
 #func _physics_process(delta: float) -> void:

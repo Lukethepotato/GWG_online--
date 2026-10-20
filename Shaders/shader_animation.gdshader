@@ -187,7 +187,7 @@ void fragment() {
 	frame_uv.x += float(frame)/float(frame_count);
 	
 	vec4 texture_color = texture(TEXTURE, frame_uv);
-	COLOR = texture_color;
+	COLOR = texture_color * COLOR; // COLOR holds the per-instance color from set_instance_color
 }
 
 //void light() {
