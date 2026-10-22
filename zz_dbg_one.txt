@@ -1,0 +1,3 @@
+res://Scenes/Audience Wizards.tscn | node=Wizards tex=res://art/wizards/audience wizards/full_sprite_sheet.png frame_count=4 instance_count=10000 visible=123 per_frame={ 3: 37, 2: 26, 1: 30, 4: 30 } other_multimesh_nodes=0
+res://Scenes/maps/SewageStation/SewageStation_1.tscn | node=Wizards tex=res://art/wizards/audience wizards/full_sprite_sheet.png frame_count=4 instance_count=2000 visible=812 per_frame={ 3: 189, 1: 224, 2: 175, 4: 224 } other_multimesh_nodes=0
+res://Scenes/maps/SewageStation/SewageStation_2.tscn | node=Wizards tex=res://art/wizards/audience wizards/full_sprite_sheet.png frame_count=4 instance_count=10000 visible=616 per_frame={ 1: 176, 2: 132, 3: 132, 4: 176 } other_multimesh_nodes=0

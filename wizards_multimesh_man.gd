@@ -6,7 +6,7 @@ extends Node2D
 @export_tool_button("Rebuild") var rebuild_btn = rebuild
 @export_tool_button("Reset") var reset_btn = reset
 
-@export var multimesh_instances: Dictionary 
+@export var wizard_multimesh: MultiMeshManager # the one multimesh every stand draws into (uses full_sprite_sheet)
 @export var row_point_parents: Dictionary
 
 @export_group("Setting")
@@ -40,6 +40,14 @@ const FACING := {
 	"UF": Vector2.UP,
 }
 
+# which frame of full_sprite_sheet each stand holds on (shader frames start at 1)
+const SHEET_FRAME := {
+	"DF": 1,
+	"LF": 2,
+	"RF": 3,
+	"UF": 4,
+}
+
 func _ready() -> void:
 	# don't auto-run in the editor; use the "Fill Rows" button instead
 	if Engine.is_editor_hint():
@@ -49,12 +57,14 @@ func _ready() -> void:
 	GameAutoload.player_really_died.connect(on_player_killed)
 
 func fill_rows():
-	for key in multimesh_instances:
+	var multimesh: MultiMesh = wizard_multimesh.multimesh
+	if multimesh.instance_count != instance_count:
+		multimesh.instance_count = instance_count # all stands share this one multimesh, so it needs room for all of them
+	multimesh.visible_instance_count = 0 # start fresh, don't stack on old wizards
+	
+	for key in row_point_parents:
 		# key is either RF, LF, DF, UF (__ facing)
-		# both dictionarys (row_point_parents & multimesh_instances) take in only the prior keys (RF, LF, DF, UF)
-		var wizard_multimesh: MultiMeshManager = get_node(multimesh_instances[key])
 		var wiz_row_parent: Node2D = get_node(row_point_parents[key])
-		wizard_multimesh.multimesh.visible_instance_count = 0 # start fresh, don't stack on old wizards
 		
 		# h_index = height_index (what level of the wizard seats are we on)
 		for h_index in range(max_height_levels + 1):
@@ -78,10 +88,10 @@ func fill_rows():
 					if along >= stop_at:
 						break
 					wizard_multimesh.register_instance(wiz_pos)
-					set_instance_color(wizard_multimesh.multimesh, wizard_multimesh.multimesh.visible_instance_count -1, h_index)
-					start_instance_anim(wizard_multimesh.multimesh, wizard_multimesh.multimesh.visible_instance_count -1)
-		
-		wizard_multimesh.sort_by_y()
+					set_instance_color(multimesh, multimesh.visible_instance_count -1, h_index)
+					start_instance_anim(multimesh, multimesh.visible_instance_count -1, key)
+	
+	wizard_multimesh.sort_by_y()
 		
 func set_instance_color(multimesh: MultiMesh,instance_id: int, h_index: int):
 	var chosen_color: Color = color_choices.pick_random()
@@ -89,39 +99,36 @@ func set_instance_color(multimesh: MultiMesh,instance_id: int, h_index: int):
 	
 	multimesh.set_instance_color(instance_id, chosen_color)
 		
-func start_instance_anim(multimesh: MultiMesh,instance_id: int):
+func start_instance_anim(multimesh: MultiMesh,instance_id: int, key: String):
 	#var multimesh_mat = multimesh.material
 	
 	var time_scale: float = 1.0
 	var time_offset: float = randf_range(0, offset_range)
-	var manual_frame: int = 1 # the frame it forces to hold on
+	var manual_frame: int = SHEET_FRAME.get(key, 1) # the frame it forces to hold on (which way this stand faces)
 	
 	multimesh.set_instance_custom_data(instance_id, Color(time_scale,time_offset,manual_frame,0))
 	
 func on_player_killed(ID: int):
 	# making the wizards clap
-	for key in multimesh_instances:
-		var multimesh: MultiMesh = get_node(multimesh_instances[key]).multimesh
-		for instance_id in multimesh.instance_count:
-			var orgin_custom_data: Color = multimesh.get_instance_custom_data(instance_id)
-			
-			var time_scale: float = 1.0
-			var roll = randf_range(0, 100)
-			
-			if roll < kill_clap_chance:
-				time_scale = clap_time_sclae
-			
-			multimesh.set_instance_custom_data(instance_id, Color(time_scale, orgin_custom_data.g, orgin_custom_data.b,  orgin_custom_data.a))
+	var multimesh: MultiMesh = wizard_multimesh.multimesh
+	for instance_id in multimesh.visible_instance_count:
+		var orgin_custom_data: Color = multimesh.get_instance_custom_data(instance_id)
+		
+		var time_scale: float = 1.0
+		var roll = randf_range(0, 100)
+		
+		if roll < kill_clap_chance:
+			time_scale = clap_time_sclae
+		
+		multimesh.set_instance_custom_data(instance_id, Color(time_scale, orgin_custom_data.g, orgin_custom_data.b,  orgin_custom_data.a))
 	
 	await GameAutoload.create_timer(kill_clap_time).timeout
 	# stopping the clapping
 	
-	for key in multimesh_instances:
-		var multimesh: MultiMesh = get_node(multimesh_instances[key]).multimesh
-		for instance_id in multimesh.instance_count:
-			var orgin_custom_data: Color = multimesh.get_instance_custom_data(instance_id)
-			
-			multimesh.set_instance_custom_data(instance_id, Color(1.0, orgin_custom_data.g, orgin_custom_data.b,  orgin_custom_data.a))
+	for instance_id in multimesh.visible_instance_count:
+		var orgin_custom_data: Color = multimesh.get_instance_custom_data(instance_id)
+		
+		multimesh.set_instance_custom_data(instance_id, Color(1.0, orgin_custom_data.g, orgin_custom_data.b,  orgin_custom_data.a))
 	
 	
 	#multimesh_mat.set_shader_parameter("", damage_blink_color)
@@ -176,16 +183,13 @@ func rebuild() -> void:
 		
 		var origin = Vector2(randf_range(-50,50), randf_range(-50,50))
 		
-		var multimesh_man: MultiMeshManager = get_node(multimesh_instances["RF"])
-		multimesh_man.register_instance(origin)		
+		wizard_multimesh.register_instance(origin)
 		
 func reset():
-	for key in multimesh_instances:
-		var multimesh_man: MultiMeshManager = get_node(multimesh_instances[key])
-		
-		multimesh_man.multimesh.set_instance_count(0)
-		
-		multimesh_man.multimesh.set_use_colors(true)
-		multimesh_man.multimesh.set_use_custom_data(true)
-		multimesh_man.multimesh.set_instance_count(instance_count)
-		multimesh_man.multimesh.set_visible_instance_count(0)
+	var multimesh: MultiMesh = wizard_multimesh.multimesh
+	multimesh.set_instance_count(0)
+	
+	multimesh.set_use_colors(true)
+	multimesh.set_use_custom_data(true)
+	multimesh.set_instance_count(instance_count)
+	multimesh.set_visible_instance_count(0)

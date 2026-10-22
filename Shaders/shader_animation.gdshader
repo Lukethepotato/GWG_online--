@@ -86,6 +86,15 @@ void vertex() {
 	time_scale = INSTANCE_CUSTOM.r;
 	time_offset = INSTANCE_CUSTOM.g;
 	manual_frame = int(INSTANCE_CUSTOM.b);
+	
+	// pick the sprite sheet frame here, per vertex, so the whole quad shows exactly one frame
+	// (passing manual_frame to fragment() through a varying came out scrambled across the quad)
+	float frame_progress = fract(TIME / (animation_duration / max(time_scale, .000001)) + time_offset);
+	float frame = floor(frame_progress * float(frame_count));
+	if (round(INSTANCE_CUSTOM.b) > 0.0) {
+		frame = round(INSTANCE_CUSTOM.b) - 1.0; // custom data b = frame to hold on (1 = first frame)
+	}
+	UV = UV / vec2(float(frame_count), 1.) + vec2(frame / float(frame_count), 0.);
 	//INSTANCE_ID
 	int id = INSTANCE_ID;
 	
@@ -172,21 +181,8 @@ void vertex() {
 }
 
 void fragment() {
-	//this solution is inefficient and could be moved to the vertex shader
-	//frame animation
-	float time = TIME ;
-	//INSTANCE_ID
-	float progress = fract(time / (animation_duration / max(time_scale,.000001))+ time_offset);
-	int frame = int(floor(progress * float(frame_count)));
-	
-	if (manual_frame != 0) {
-		frame = manual_frame - 1;
-	}
-	
-	vec2 frame_uv = UV / vec2(float(frame_count), 1.);
-	frame_uv.x += float(frame)/float(frame_count);
-	
-	vec4 texture_color = texture(TEXTURE, frame_uv);
+	// UV already points at the right frame (set in vertex)
+	vec4 texture_color = texture(TEXTURE, UV);
 	COLOR = texture_color * COLOR; // COLOR holds the per-instance color from set_instance_color
 }
 
