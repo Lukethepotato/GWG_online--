@@ -439,6 +439,13 @@ func is_FFA() -> bool:
 	
 	return true
 	
+func get_player_count() -> int:
+	var total: int = 0
+	for team: Dictionary in game_tree_node.teams:
+		total += team["TEAM_PLAYERS_IDS"].size()
+	
+	return total
+	
 	
 func test_raycast(excluded_list: Array[RID], start_position, target_position, coll_mask: int = 1) -> CollisionObject2D:
 	var test_query = PhysicsRayQueryParameters2D.create(start_position, target_position)

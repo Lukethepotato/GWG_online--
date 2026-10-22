@@ -19,6 +19,9 @@ extends Node2D
 
 @export_group("Anim Setting")
 @export var offset_range: float = 1.5
+@export var kill_clap_chance: float = 20.0 # the chance that any wizard will speed up when a player is killed
+@export var kill_clap_time: float = 1.5 # how long the wizards that do clap will stay clapping
+@export var clap_time_sclae: float = 1.7
 
 @export_group("Color Setting")
 @export var color_choices: Array[Color]
@@ -42,6 +45,8 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	fill_rows()
+	
+	GameAutoload.player_really_died.connect(on_player_killed)
 
 func fill_rows():
 	for key in multimesh_instances:
@@ -92,6 +97,31 @@ func start_instance_anim(multimesh: MultiMesh,instance_id: int):
 	var manual_frame: int = 1 # the frame it forces to hold on
 	
 	multimesh.set_instance_custom_data(instance_id, Color(time_scale,time_offset,manual_frame,0))
+	
+func on_player_killed(ID: int):
+	# making the wizards clap
+	for key in multimesh_instances:
+		var multimesh: MultiMesh = get_node(multimesh_instances[key]).multimesh
+		for instance_id in multimesh.instance_count:
+			var orgin_custom_data: Color = multimesh.get_instance_custom_data(instance_id)
+			
+			var time_scale: float = 1.0
+			var roll = randf_range(0, 100)
+			
+			if roll < kill_clap_chance:
+				time_scale = clap_time_sclae
+			
+			multimesh.set_instance_custom_data(instance_id, Color(time_scale, orgin_custom_data.g, orgin_custom_data.b,  orgin_custom_data.a))
+	
+	await GameAutoload.create_timer(kill_clap_time).timeout
+	# stopping the clapping
+	
+	for key in multimesh_instances:
+		var multimesh: MultiMesh = get_node(multimesh_instances[key]).multimesh
+		for instance_id in multimesh.instance_count:
+			var orgin_custom_data: Color = multimesh.get_instance_custom_data(instance_id)
+			
+			multimesh.set_instance_custom_data(instance_id, Color(1.0, orgin_custom_data.g, orgin_custom_data.b,  orgin_custom_data.a))
 	
 	
 	#multimesh_mat.set_shader_parameter("", damage_blink_color)

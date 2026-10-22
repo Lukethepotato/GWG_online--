@@ -110,6 +110,9 @@ wizard_sep = 25.0
 point_cutoff_dist = 20.0
 max_wiz_in_row = 100
 max_height_levels = 6
+kill_clap_chance = 40.0
+kill_clap_time = 2.0
+clap_time_sclae = 4.0
 color_choices = Array[Color]([Color(0.09558555, 0.00013782241, 0.23945987, 1), Color(6.617978e-08, 0.098290615, 0.22023538, 1), Color(1.504086e-07, 0.10953324, 0.15536791, 1)])
 front_back_lift = 2.0
 
@@ -154,7 +157,6 @@ position = Vector2(0, 545)
 script = ExtResource("9_b13cy")
 direction = Vector2(0, -1)
 wiz_offset = Vector2(0, 40)
-individual_wiz_x_offset_range = null
 
 [node name="LF-wizard row points2" type="Node2D" parent="Audience Wizards" unique_id=5904181]
 
@@ -163,7 +165,6 @@ position = Vector2(742, -1)
 script = ExtResource("9_b13cy")
 direction = Vector2(0, 1)
 wiz_offset = Vector2(0, -20)
-individual_wiz_x_offset_range = null
 
 [node name="DF-wizard row points" type="Node2D" parent="Audience Wizards" unique_id=1109525050]
 
