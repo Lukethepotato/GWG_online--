@@ -33,6 +33,10 @@ uniform vec2 camera_position = vec2(0.);
 
 uniform int frame_count = 1;
 
+// time the animation runs on. wizards_multimesh_man sets this every frame so its tweens know the exact time.
+// left at -1 (nothing driving it) the shader just uses TIME
+uniform float anim_time = -1.0;
+
 
 const int CURVE_RESOLUTION = 256;
 
@@ -89,7 +93,8 @@ void vertex() {
 	
 	// pick the sprite sheet frame here, per vertex, so the whole quad shows exactly one frame
 	// (passing manual_frame to fragment() through a varying came out scrambled across the quad)
-	float frame_progress = fract(TIME / (animation_duration / max(time_scale, .000001)) + time_offset);
+	float now = anim_time >= 0.0 ? anim_time : TIME;
+	float frame_progress = fract(now / (animation_duration / max(time_scale, .000001)) + time_offset);
 	float frame = floor(frame_progress * float(frame_count));
 	if (round(INSTANCE_CUSTOM.b) > 0.0) {
 		frame = round(INSTANCE_CUSTOM.b) - 1.0; // custom data b = frame to hold on (1 = first frame)
@@ -98,7 +103,7 @@ void vertex() {
 	//INSTANCE_ID
 	int id = INSTANCE_ID;
 	
-	float time = TIME + time_offset;// (world_position.x + 10000000.0) * .1;// * .1 + abs(position_on_screen.x) * .03;// + time_offset// + float(INSTANCE_ID) * .1 + position.x * .2;
+	float time = now + time_offset;// (world_position.x + 10000000.0) * .1;// * .1 + abs(position_on_screen.x) * .03;// + time_offset// + float(INSTANCE_ID) * .1 + position.x * .2;
 	float progress = fract(time / (animation_duration / max(time_scale,.000001)));
 
 	// skew animation

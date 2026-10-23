@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dwbdy4yi7p1wi"
+path="res://.godot/imported/Robots Can Dance, Watch Me.mp3-6bc40fc6648e0f9d818f70965d6ea97d.mp3str"
+
+[deps]
+
+source_file="res://Sound/music/In Game Playlist/Robots Can Dance, Watch Me.mp3"
+dest_files=["res://.godot/imported/Robots Can Dance, Watch Me.mp3-6bc40fc6648e0f9d818f70965d6ea97d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

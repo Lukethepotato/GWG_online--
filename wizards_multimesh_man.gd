@@ -1,7 +1,7 @@
 @tool
 extends Node2D
 
-
+@export_tool_button("Player Killed") var player_killed_btn = on_player_killed
 @export_tool_button("Fill Rows") var fill_rows_btn = fill_rows
 @export_tool_button("Rebuild") var rebuild_btn = rebuild
 @export_tool_button("Reset") var reset_btn = reset
@@ -19,9 +19,33 @@ extends Node2D
 
 @export_group("Anim Setting")
 @export var offset_range: float = 1.5
-@export var kill_clap_chance: float = 20.0 # the chance that any wizard will speed up when a player is killed
-@export var kill_clap_time: float = 1.5 # how long the wizards that do clap will stay clapping
-@export var clap_time_sclae: float = 1.7
+
+@export_subgroup("Kill Clap")
+@export var kill_clap_chance: float = 20.0 # the chance (0-100) that any wizard will speed up when a player is killed
+@export var clap_time_sclae: float = 1.7 # how fast the clapping wizards animate at the top of the tween (1 = normal)
+@export var clap_tween_up_time: float = 0.3 # seconds to speed up
+@export var kill_clap_time: float = 1.5 # seconds the clapping wizards stay at full speed
+@export var clap_tween_down_time: float = 0.8 # seconds to slow back down
+@export var clap_trans_type: Tween.TransitionType = Tween.TRANS_SINE
+@export var clap_ease_up: Tween.EaseType = Tween.EASE_OUT
+@export var clap_ease_down: Tween.EaseType = Tween.EASE_IN_OUT
+
+var _clap_tween: Tween
+var _clappers: PackedInt32Array = [] # instance ids clapping right now
+var _clap_weight: float = 0.0 # 0 = normal speed, 1 = clap_time_sclae
+
+func _process(_delta: float) -> void:
+	_drive_shader_time()
+
+# Hands the shader the time it animates on (its anim_time uniform), and returns it.
+# The clap tween needs the exact time the shader is using to keep the sway smooth, and Godot's
+# built-in TIME can't be read from a script. Every manager uses the same clock, so ones sharing a material agree.
+func _drive_shader_time() -> float:
+	# ponytail: wraps every hour like Godot's own TIME does; the sway jumps once when it wraps
+	var t: float = fmod(Time.get_ticks_msec() / 1000.0, 3600.0)
+	if wizard_multimesh and wizard_multimesh.material:
+		wizard_multimesh.material.set_shader_parameter("anim_time", t)
+	return t
 
 @export_group("Color Setting")
 @export var color_choices: Array[Color]
@@ -108,30 +132,65 @@ func start_instance_anim(multimesh: MultiMesh,instance_id: int, key: String):
 	
 	multimesh.set_instance_custom_data(instance_id, Color(time_scale,time_offset,manual_frame,0))
 	
-func on_player_killed(ID: int):
-	# making the wizards clap
+func on_player_killed(_ID: int = -1):
+	# making some wizards clap: tween their time scale up, hold, then back down
+	if Engine.is_editor_hint() == false:
+		if GameAutoload.game_tree_node.active_game_sate == GAME.SYNCED_GAME_STATE.PRE_ROUND_END:
+			on_pre_round_end()
+			return
+	
 	var multimesh: MultiMesh = wizard_multimesh.multimesh
-	for instance_id in multimesh.visible_instance_count:
-		var orgin_custom_data: Color = multimesh.get_instance_custom_data(instance_id)
-		
-		var time_scale: float = 1.0
-		var roll = randf_range(0, 100)
-		
-		if roll < kill_clap_chance:
-			time_scale = clap_time_sclae
-		
-		multimesh.set_instance_custom_data(instance_id, Color(time_scale, orgin_custom_data.g, orgin_custom_data.b,  orgin_custom_data.a))
 	
-	await GameAutoload.create_timer(kill_clap_time).timeout
-	# stopping the clapping
+	if _clap_tween and _clap_tween.is_valid():
+		# already clapping from an earlier kill: keep the same clappers, just ramp back up from where we are
+		_clap_tween.kill()
+	else:
+		_clappers.clear()
+		for instance_id in multimesh.visible_instance_count:
+			if randf_range(0, 100) < kill_clap_chance:
+				_clappers.append(instance_id)
 	
-	for instance_id in multimesh.visible_instance_count:
-		var orgin_custom_data: Color = multimesh.get_instance_custom_data(instance_id)
-		
-		multimesh.set_instance_custom_data(instance_id, Color(1.0, orgin_custom_data.g, orgin_custom_data.b,  orgin_custom_data.a))
+	_clap_tween = create_tween()
+	_clap_tween.tween_method(_set_clap_weight, _clap_weight, 1.0, clap_tween_up_time).set_trans(clap_trans_type).set_ease(clap_ease_up)
+	_clap_tween.tween_interval(kill_clap_time)
+	_clap_tween.tween_method(_set_clap_weight, 1.0, 0.0, clap_tween_down_time).set_trans(clap_trans_type).set_ease(clap_ease_down)
 	
+func on_pre_round_end():
+	# making some wizards clap: tween their time scale up, hold, then back down
+	var multimesh: MultiMesh = wizard_multimesh.multimesh
 	
-	#multimesh_mat.set_shader_parameter("", damage_blink_color)
+	if _clap_tween and _clap_tween.is_valid():
+		# already clapping from an earlier kill: keep the same clappers, just ramp back up from where we are
+		_clap_tween.kill()
+	else:
+		_clappers.clear()
+		for instance_id in multimesh.visible_instance_count:
+			_clappers.append(instance_id)
+	
+	var round_end_kill_clap_time: float = 10
+	
+	_clap_tween = create_tween()
+	_clap_tween.tween_method(_set_clap_weight, _clap_weight, 1.0, clap_tween_up_time).set_trans(clap_trans_type).set_ease(clap_ease_up)
+	_clap_tween.tween_interval(round_end_kill_clap_time)
+	_clap_tween.tween_method(_set_clap_weight, 1.0, 0.0, clap_tween_down_time).set_trans(clap_trans_type).set_ease(clap_ease_down)
+
+# weight 0 = normal speed, 1 = clap_time_sclae. Called every frame by the clap tween.
+func _set_clap_weight(weight: float) -> void:
+	_clap_weight = weight
+	var multimesh: MultiMesh = wizard_multimesh.multimesh
+	var new_scale: float = maxf(lerpf(1.0, clap_time_sclae, weight), 0.001) # never 0, we divide by it below
+	# the shader animates with (TIME + offset) * time_scale, so changing time_scale alone makes every wizard
+	# jump to a different point in its sway. Shift the offset too so (TIME + offset) * scale stays the same.
+	var t: float = _drive_shader_time() # the exact time the shader will draw with
+	for instance_id in _clappers:
+		if instance_id >= multimesh.visible_instance_count:
+			continue
+		var data: Color = multimesh.get_instance_custom_data(instance_id)
+		var old_scale: float = data.r
+		var new_offset: float = (t + data.g) * old_scale / new_scale - t
+		multimesh.set_instance_custom_data(instance_id, Color(new_scale, new_offset, data.b, data.a))
+	
+		#multimesh_mat.set_shader_parameter("", damage_blink_color)
 		
 # Distance from s_point to the closest other start point straight ahead of it on its row's line
 # (within point_cutoff_dist sideways). That's the corner where this row should end.

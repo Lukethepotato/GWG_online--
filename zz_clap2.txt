@@ -1,0 +1,19 @@
+ms=3 tween_speed=1.450 actual_speed=1.442
+ms=8 tween_speed=1.464 actual_speed=1.452
+ms=209 tween_speed=1.700 actual_speed=1.700
+ms=410 tween_speed=1.700 actual_speed=1.700
+ms=609 tween_speed=1.700 actual_speed=1.700
+ms=809 tween_speed=1.700 actual_speed=1.700
+ms=1009 tween_speed=1.700 actual_speed=1.700
+ms=1210 tween_speed=1.700 actual_speed=1.700
+ms=1410 tween_speed=1.700 actual_speed=1.700
+ms=1610 tween_speed=1.700 actual_speed=1.700
+ms=1810 tween_speed=1.648 actual_speed=1.660
+ms=2010 tween_speed=1.432 actual_speed=1.454
+ms=2211 tween_speed=1.165 actual_speed=1.184
+ms=2411 tween_speed=1.009 actual_speed=1.016
+ms=2610 tween_speed=1.000 actual_speed=1.000
+ms=2810 tween_speed=1.000 actual_speed=1.000
+ms=3010 tween_speed=1.000 actual_speed=1.000
+ms=3210 tween_speed=1.000 actual_speed=1.000
+worst difference between actual and tween speed: 0.044
