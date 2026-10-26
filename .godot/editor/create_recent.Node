@@ -1,5 +1,6 @@
-Node
+AudioStreamPlayer2D
 Node2D
+Node
 Marker2D
 Camera2D
 MultiMeshInstance2D
@@ -11,5 +12,3 @@ Panel
 CheckBox
 AnimatedSprite2D
 Sprite2D
-Control
-HBoxContainer
