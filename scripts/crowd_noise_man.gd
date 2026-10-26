@@ -1,8 +1,8 @@
 extends Node2D
 class_name CrowdNoiseMan
 
-@export var crowd_bed_player: AudioStreamPlayer2D 
-@export var clapping_player: AudioStreamPlayer2D
+@export var crowd_bed_player: AudioStreamPlayer
+@export var clapping_player: AudioStreamPlayer
 
 @export_group("tween setting")
 @export var crowd_bed_base_vol: float
@@ -13,12 +13,12 @@ class_name CrowdNoiseMan
 @export var high_hold_time: float
 
 func _ready() -> void:
-	crowd_bed_player.volume_db = crowd_bed_base_vol
-	clapping_player.volume_db = -80
+	crowd_bed_player.set_volume_db(crowd_bed_base_vol)
+	clapping_player.set_volume_db(-80)
 	
 	GameAutoload.player_really_died.connect(on_player_killed)
 	
-func on_player_killed(pid: int):
+func on_player_killed(id: int):
 	crowd_bed_player.play()
 	var crowd_tween_time_up: float = base_time + randf_range(0, time_add_range)
 	tween_volume(crowd_bed_player, crowd_bed_high_vol, crowd_tween_time_up)
@@ -37,14 +37,11 @@ func on_player_killed(pid: int):
 func on_pre_round_end():
 	pass
 
-
-func tween_volume(player: Node, goal_db: float, time: float) -> Tween:
+func tween_volume(player: Node, goal_db: float, time: float):
 	# Stop any fade already running on this player so two fades don't fight
-	if player.has_meta("vol_tween"):
-		player.get_meta("vol_tween").kill()
-	var t := player.create_tween()
-	t.tween_property(player, "volume_linear", db_to_linear(goal_db), time)
-	player.set_meta("vol_tween", t)
-	return t
+	#if player.has_meta("vol_tween"):
+		#player.get_meta("vol_tween").kill()
+	player.tween_property("set_volume_db", goal_db, time)
+	#player.set_meta("vol_tween", t)
 	
 	

@@ -1,3 +1,4 @@
+AudioStreamPlayer
 AudioStreamPlayer2D
 Node2D
 Node
@@ -11,4 +12,3 @@ MarginContainer
 Panel
 CheckBox
 AnimatedSprite2D
-Sprite2D
