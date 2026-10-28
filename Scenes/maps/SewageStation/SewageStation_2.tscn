@@ -115,22 +115,23 @@ position = Vector2(-149, -60)
 script = ExtResource("1_cm7rn")
 crowd_bed_player = NodePath("crowd bed")
 clapping_player = NodePath("clapping")
-crowd_bed_high_vol = 10.0
-clapping_vol = 20.0
-base_time = 1.5
-time_add_range = 0.5
-high_hold_time = 6.0
+crowd_bed_base_vol = -30.0
+crowd_bed_high_vol = -20.0
+clapping_vol = -20.0
+base_time = 0.4
+time_add_range = 0.2
+high_hold_time = 1.5
 
 [node name="crowd bed" type="AudioStreamPlayer" parent="Audience Wizards/crowd noise man" unique_id=429186272]
 stream = SubResource("AudioStreamMP3_jfcbc")
-volume_db = -30.069
+volume_db = -21.051
 autoplay = true
 bus = &"SFX"
 parameters/looping = true
 
 [node name="clapping" type="AudioStreamPlayer" parent="Audience Wizards/crowd noise man" unique_id=1993713333]
 stream = SubResource("AudioStreamMP3_6uci3")
-volume_db = -80.0
+volume_db = -18.957
 autoplay = true
 bus = &"SFX"
 parameters/looping = true

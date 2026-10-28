@@ -787,7 +787,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 230.75
 offset_top = 16.0
-offset_right = 364.9996
+offset_right = 364.99957
 offset_bottom = 178.25
 theme_override_styles/panel = SubResource("StyleBoxTexture_dqt2m")
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d1lwt5ybrv1uk" path="res://Scenes/disconected_scene.gd" id="1_4wvn5"]
 [ext_resource type="PackedScene" uid="uid://bs5ipgy7nead4" path="res://Scenes/loading_screen.tscn" id="2_5o5mf"]
+[ext_resource type="FontFile" uid="uid://bphrrokp3a8km" path="res://Claude outputs/Claude-font/GWGPixel-Bold.ttf" id="3_5o5mf"]
 
 [sub_resource type="Animation" id="Animation_sv18q"]
 length = 0.001
@@ -228,7 +229,7 @@ anchor_bottom = 0.74675
 offset_left = 22.305115
 offset_top = 11.947498
 offset_right = 22.35254
-offset_bottom = 11.911499
+offset_bottom = 11.911575
 pivot_offset = Vector2(107, 60)
 theme_override_styles/panel = SubResource("StyleBoxFlat_fbirt")
 
@@ -249,6 +250,8 @@ theme_override_colors/font_outline_color = Color(0.0835809, 5.13435e-05, 0.28911
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_outline_size = 20
 theme_override_constants/outline_size = 15
+theme_override_fonts/normal_font = ExtResource("3_5o5mf")
+theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
 text = "you got disconected blud
 

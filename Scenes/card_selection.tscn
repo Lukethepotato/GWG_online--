@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dxsswr4qot10t" path="res://art/card selection background/bar_fade.png" id="10_uowx6"]
 [ext_resource type="Texture2D" uid="uid://cjn21q3hohtq2" path="res://art/card selection background/Logo_letters.png" id="13_m8jiu"]
 [ext_resource type="Texture2D" uid="uid://djnk6sytj5upu" path="res://art/card selection background/text_plate.png" id="14_n4y2g"]
+[ext_resource type="FontFile" uid="uid://bafben8gdvrci" path="res://Claude outputs/Claude-font/GWGPixel.ttf" id="15_xa2rb"]
 
 [sub_resource type="Animation" id="Animation_26osq"]
 length = 0.001
@@ -1152,7 +1153,8 @@ offset_right = 375.0
 offset_bottom = 54.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 9
-theme_override_font_sizes/normal_font_size = 16
+theme_override_fonts/normal_font = ExtResource("15_xa2rb")
+theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
 text = "Jesus's turn"
 fit_content = true
@@ -1166,7 +1168,7 @@ anchor_left = 0.999479
 anchor_right = 1.99948
 anchor_bottom = 1.0
 offset_left = 9.1552734e-05
-offset_right = 0.00018310547
+offset_right = -6.1035156e-05
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(-1, 1)

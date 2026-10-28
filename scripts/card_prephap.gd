@@ -64,7 +64,7 @@ func format_text():
 	var formatted_text = ""
 	
 	# Add card title as header with styling
-	formatted_text += "[center][font_size=16][outline_size=0][outline_color=black][b]" + card_resource.card_name + "[/b][/outline_color][/outline_size][/font_size][/center]\n\n"
+	formatted_text += "[center][font_size=10][outline_size=0][outline_color=black][b]" + card_resource.card_name + "[/b][/outline_color][/outline_size][/font_size][/center]\n\n"
 	
 	# Add stat modifications if they exist
 	var has_stats = false

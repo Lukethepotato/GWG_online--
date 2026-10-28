@@ -136,7 +136,7 @@ func on_player_killed(_ID: int = -1):
 	# making some wizards clap: tween their time scale up, hold, then back down
 	if Engine.is_editor_hint() == false:
 		if GameAutoload.game_tree_node.active_game_sate == GAME.SYNCED_GAME_STATE.PRE_ROUND_END:
-			on_pre_round_end()
+			on_last_player_killed()
 			return
 	
 	var multimesh: MultiMesh = wizard_multimesh.multimesh
@@ -155,7 +155,7 @@ func on_player_killed(_ID: int = -1):
 	_clap_tween.tween_interval(kill_clap_time)
 	_clap_tween.tween_method(_set_clap_weight, 1.0, 0.0, clap_tween_down_time).set_trans(clap_trans_type).set_ease(clap_ease_down)
 	
-func on_pre_round_end():
+func on_last_player_killed():
 	# making some wizards clap: tween their time scale up, hold, then back down
 	var multimesh: MultiMesh = wizard_multimesh.multimesh
 	

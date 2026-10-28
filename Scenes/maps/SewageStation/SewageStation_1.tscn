@@ -67,11 +67,12 @@ y_sort_enabled = true
 script = ExtResource("1_sp0mx")
 crowd_bed_player = NodePath("crowd bed")
 clapping_player = NodePath("clapping")
-crowd_bed_high_vol = 10.0
-clapping_vol = 20.0
-base_time = 2.0
-time_add_range = 0.5
-high_hold_time = 5.0
+crowd_bed_base_vol = -30.0
+crowd_bed_high_vol = -20.0
+clapping_vol = -20.0
+base_time = 0.4
+time_add_range = 0.2
+high_hold_time = 1.5
 
 [node name="crowd bed" type="AudioStreamPlayer" parent="Audience Wizards/crowd noise man" unique_id=1595742509]
 stream = SubResource("AudioStreamMP3_sp0mx")

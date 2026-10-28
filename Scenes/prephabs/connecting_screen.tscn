@@ -1,4 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://cogbealcmotcx"]
+[gd_scene format=3 uid="uid://cogbealcmotcx"]
+
+[ext_resource type="FontFile" uid="uid://bafben8gdvrci" path="res://Claude outputs/Claude-font/GWGPixel.ttf" id="1_kxhag"]
 
 [sub_resource type="Animation" id="Animation_oobaa"]
 length = 0.001
@@ -24,7 +26,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(144, 216.25)]
+"values": [Vector2(127.25, 216.25)]
 }
 
 [sub_resource type="Animation" id="Animation_dw4yx"]
@@ -39,7 +41,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.450312),
 "transitions": PackedFloat32Array(3.24901, 3.24901),
 "update": 0,
-"values": [Vector2(144, 216.25), Vector2(321.78, 216.25)]
+"values": [Vector2(127.25, 216.25), Vector2(321.78, 216.25)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -91,7 +93,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(144, 216.25)]
+"values": [Vector2(127.25, 216.25)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0t5xw"]
@@ -107,15 +109,13 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_oobaa"]
 gradient = SubResource("Gradient_h5lxv")
 
-[node name="connecting_screen" type="CanvasLayer"]
+[node name="connecting_screen" type="CanvasLayer" unique_id=1188645402]
 layer = 7
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_0t5xw")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=588369715]
+libraries/ = SubResource("AnimationLibrary_0t5xw")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1119446766]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -125,7 +125,7 @@ stretch = true
 stretch_shrink = 4
 metadata/_edit_use_anchors_ = true
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1305746516]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
@@ -135,7 +135,7 @@ canvas_cull_mask = 4293918722
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1918654685]
 light_mask = 0
 visibility_layer = 2
 layout_mode = 3
@@ -147,7 +147,7 @@ grow_vertical = 2
 size_flags_horizontal = 4
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport/Control"]
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport/Control" unique_id=1679333485]
 light_mask = 0
 visibility_layer = 2
 layout_mode = 1
@@ -156,34 +156,35 @@ anchor_left = -0.0411463
 anchor_top = -0.0418195
 anchor_right = 0.976047
 anchor_bottom = 1.00541
-offset_left = 18.7502
-offset_top = -42.7087
-offset_right = 72.5784
-offset_bottom = 10.819
+offset_left = 18.750225
+offset_top = -42.708733
+offset_right = 72.57837
+offset_bottom = 10.81897
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_oobaa")
 metadata/_edit_use_anchors_ = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control"]
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control" unique_id=1001539286]
 modulate = Color(1, 1, 1, 0)
 light_mask = 0
 visibility_layer = 2
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 1.17135
-anchor_top = 1.99092
-anchor_right = 2.17335
-anchor_bottom = 2.17892
-offset_left = -418.248
-offset_top = -321.298
-offset_right = -419.528
-offset_bottom = -320.978
+anchor_left = 1.1062458
+anchor_top = 1.991846
+anchor_right = 2.1082458
+anchor_bottom = 2.179846
+offset_left = -403.748
+offset_top = -321.5484
+offset_right = -405.02783
+offset_bottom = -321.2284
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0, 0.392591, 0.688385, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/normal_font_size = 26
+theme_override_fonts/normal_font = ExtResource("1_kxhag")
+theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = " [wave amp=50.0 freq=7.0 connected=1]Connecting..."
 horizontal_alignment = 1
