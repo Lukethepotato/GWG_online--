@@ -371,7 +371,7 @@ func change_map(_new_map: int):
 	add_child(load_screen)
 	load_screen.initailize_part_load(null, true, true)
 	
-	var pre_load_cover = GameAutoload.create_timer(1)
+	var pre_load_cover = GameAutoload.create_timer(.5)
 	await pre_load_cover.timeout
 	
 	
@@ -382,7 +382,7 @@ func change_map(_new_map: int):
 	#_reparent_players_to_new_map()
 	
 	if multiplayer.is_server():
-		var success = await CheckpointAutoload.wait_for_all_players("MAP_SPAWNED", 3.0)
+		var success = await CheckpointAutoload.wait_for_all_players("MAP_SPAWNED", 1.5)
 			
 		if success:
 			MpLogger.print_important("LOAD_SCREEN: player spawn checkpoint reached")
@@ -391,7 +391,7 @@ func change_map(_new_map: int):
 		_server_set_spawn_points()
 		
 		var time_stamp = NetworkAutoload.get_network_time()
-		var load_buffer = 2
+		var load_buffer = .25
 		load_screen.load_end.rpc(time_stamp, load_buffer)
 	
 	await GameAutoload.loaded

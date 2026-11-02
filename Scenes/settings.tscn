@@ -1,0 +1,327 @@
+[gd_scene format=3 uid="uid://3nvqorxagobn"]
+
+[ext_resource type="Texture2D" uid="uid://eavkmaskgspp" path="res://art/UI/9 slicing/basic-green-triple-outline.png" id="1_4geyq"]
+[ext_resource type="Texture2D" uid="uid://bth13nr74wl4l" path="res://art/UI/9 slicing/basic-green-double.png" id="2_j2dne"]
+[ext_resource type="FontVariation" path="res://Fonts/GWGPixel-Bold.tres" id="3_6kysc"]
+[ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="4_6vr2p"]
+[ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="5_f60ng"]
+[ext_resource type="Texture2D" uid="uid://cc0qhgwqofl5a" path="res://art/UI/9 slicing/square-button-green.png" id="6_6kysc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i44u3"]
+texture = ExtResource("1_4geyq")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aaqfp"]
+texture = ExtResource("2_j2dne")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bismi"]
+load_path = "res://.godot/imported/button-blue.png-5d5f438d44ef489fb2c4294c536ec259.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rgw85"]
+texture = SubResource("CompressedTexture2D_bismi")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l7vst"]
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_35cvv"]
+load_path = "res://.godot/imported/square-button-green-hover.png-e061a499ea4516da0d2f8f08f8109735.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ieo4m"]
+texture = SubResource("CompressedTexture2D_35cvv")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6vr2p"]
+texture = ExtResource("6_6kysc")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="Animation" id="Animation_f60ng"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(172.47, 43.735)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Back Fade:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_bismi"]
+resource_name = "start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(172.47, 43.735)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Back Fade:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.10153159, 0.10153159),
+"update": 0,
+"values": [Vector2(0, 300.11), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06666668, 0.20000002, 0.26666668),
+"transitions": PackedFloat32Array(1, 11.712684, 33.128525, 33.128525),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1e-05, 1e-05), Vector2(1.4, 1.4), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.2721045),
+"transitions": PackedFloat32Array(1, 40.78594, 40.78594),
+"update": 0,
+"values": [-0.31415927, -0.06981317007977318, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rgw85"]
+_data = {
+&"RESET": SubResource("Animation_f60ng"),
+&"start": SubResource("Animation_bismi")
+}
+
+[node name="Control" type="CanvasLayer" unique_id=316193792]
+layer = 8
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1874872465]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=637785378]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
+canvas_cull_mask = 4293918722
+size = Vector2i(480, 270)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport" unique_id=2029477852]
+light_mask = 0
+visibility_layer = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(240.01, 137.98)
+size_flags_horizontal = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="Back Fade" type="ColorRect" parent="SubViewportContainer/SubViewport/Control" unique_id=331458584]
+visibility_layer = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 6.1035156e-05
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19215687)
+metadata/_edit_use_anchors_ = true
+
+[node name="Front Settings" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=1307938820]
+visibility_layer = 2
+custom_minimum_size = Vector2(135.06, 182.53)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -67.53
+offset_top = -91.265
+offset_right = 67.53
+offset_bottom = 121.734985
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(67.61, 91.28)
+theme_override_styles/panel = SubResource("StyleBoxTexture_i44u3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/Front Settings" unique_id=748944652]
+light_mask = 0
+visibility_layer = 2
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/Front Settings/VBoxContainer" unique_id=581826020]
+visibility_layer = 2
+custom_minimum_size = Vector2(5.015, 25.975)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_aaqfp")
+
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Control/Front Settings/VBoxContainer/Title" unique_id=1452328222]
+visibility_layer = 2
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6kysc")
+theme_override_font_sizes/font_size = 10
+text = "Settings:"
+horizontal_alignment = 1
+
+[node name="Audio" type="Button" parent="SubViewportContainer/SubViewport/Control/Front Settings/VBoxContainer" unique_id=923635060]
+visibility_layer = 3
+custom_minimum_size = Vector2(73.05, 27.9)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_6vr2p")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_rgw85")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
+text = "AUDIO"
+script = ExtResource("5_f60ng")
+metadata/_custom_type_script = "uid://2whf4sm5xqej"
+
+[node name="video" type="Button" parent="SubViewportContainer/SubViewport/Control/Front Settings/VBoxContainer" unique_id=1308948983]
+visibility_layer = 3
+custom_minimum_size = Vector2(73.05, 27.9)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_6vr2p")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_rgw85")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
+text = "VIDEO
+"
+script = ExtResource("5_f60ng")
+metadata/_custom_type_script = "uid://2whf4sm5xqej"
+
+[node name="Gameplay2" type="Button" parent="SubViewportContainer/SubViewport/Control/Front Settings/VBoxContainer" unique_id=1469158665]
+visibility_layer = 3
+custom_minimum_size = Vector2(87.64, 27.9)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_6vr2p")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_rgw85")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
+text = "CONTROLS
+"
+script = ExtResource("5_f60ng")
+metadata/_custom_type_script = "uid://2whf4sm5xqej"
+
+[node name="Gameplay" type="Button" parent="SubViewportContainer/SubViewport/Control/Front Settings/VBoxContainer" unique_id=2102094275]
+visibility_layer = 3
+custom_minimum_size = Vector2(87.64, 27.9)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_6vr2p")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_rgw85")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
+text = "GAME PLAY
+"
+script = ExtResource("5_f60ng")
+metadata/_custom_type_script = "uid://2whf4sm5xqej"
+
+[node name="Back" type="Button" parent="SubViewportContainer/SubViewport/Control/Front Settings/VBoxContainer" unique_id=355370240]
+visibility_layer = 3
+custom_minimum_size = Vector2(87.64, 27.9)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_6vr2p")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_6vr2p")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
+text = "BACK
+"
+script = ExtResource("5_f60ng")
+metadata/_custom_type_script = "uid://2whf4sm5xqej"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=367156866]
+libraries/ = SubResource("AnimationLibrary_rgw85")

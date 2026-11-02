@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://s2bsseefd0ad"]
+[gd_scene format=3 uid="uid://s2bsseefd0ad"]
 
 [ext_resource type="Script" uid="uid://c8ddfyciyn617" path="res://scripts/perks/bullet/BULLET_remote_bullets.gd" id="1_8jy1d"]
 
-[node name="BULLET_RemoteBullets" type="Node2D"]
+[node name="BULLET_RemoteBullets" type="Node2D" unique_id=2046245140]
 script = ExtResource("1_8jy1d")
 perk_name = "Remote Bullets"
 stackable = false

@@ -136,8 +136,7 @@ gradient = SubResource("Gradient_h5lxv")
 [node name="loading_screen" type="CanvasLayer" unique_id=1374617618]
 layer = 7
 script = ExtResource("1_oobaa")
-time_in_between_instantiates = 0.25
-nothing_timer = 2.0
+time_in_between_instantiates = 0.15
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1152753062]
 libraries/ = SubResource("AnimationLibrary_fayou")
@@ -207,7 +206,7 @@ anchor_bottom = 0.216222
 offset_left = 144.00008
 offset_top = 106.630005
 offset_right = 142.72006
-offset_bottom = 106.95003
+offset_bottom = 106.95001
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(231.21, 25.135)

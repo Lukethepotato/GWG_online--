@@ -10,6 +10,8 @@ class_name REMOTE_BULLETS
 var original_speed: float = 0.0
 var target_direction: Vector2 = Vector2.RIGHT
 
+var local_broke: bool = false
+
 var mouse_pos: Vector2
 
 func on_stats_set():
@@ -17,12 +19,19 @@ func on_stats_set():
 	if parent_ref:
 		original_speed = parent_ref.stats["SPEED"]
 		target_direction = GameAutoload.rotation_to_direction(parent_ref.rotation)
+		
+		parent_ref.bullet_break_local.connect(on_bullet_break_local)
+		
+	
 
 @rpc("any_peer","call_remote", "unreliable_ordered")
 func send_mouse_pos(_mouse_pos: Vector2):
 	mouse_pos = _mouse_pos
 	
 func _process(delta: float) -> void:
+	if local_broke:
+		return
+	
 	if parent_ref:
 		if parent_ref.stats["OWNER_ID"] == multiplayer.get_unique_id():
 			mouse_pos= parent_ref.get_global_mouse_position()
@@ -72,3 +81,10 @@ func _process(delta: float) -> void:
 			if parent_ref.stats["SPEED"] < original_speed:
 				parent_ref.stats["SPEED"] += acceleration * delta
 				parent_ref.stats["SPEED"] = min(parent_ref.stats["SPEED"], original_speed)
+				
+func on_bullet_break_local():
+	local_broke = true
+	# stop steering, fly straight the way it's facing at full speed
+	if parent_ref:
+		parent_ref.stats["SPEED"] = original_speed
+	

@@ -60,6 +60,7 @@ var gun_ref: GUN = null
 signal perks_transfered
 signal bullet_initailized
 signal bullet_bounced
+signal bullet_break_local # emmits on all computers (that have this bullet) when this bullet breaks on the peer the created the bullet
 signal bullet_break
 signal stats_set
 
@@ -301,6 +302,9 @@ func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO, pers
 	
 	MpLogger.print_info("BULLET: bullet: " + str(stats["UID"])+ " break emmit")
 	bullet_break.emit()
+	if stats["OWNER_ID"] == multiplayer.get_unique_id():
+		bullet_break_local_emmit.rpc()
+	
 	damage_boost_fx_ref.remove_particles_gracefully(3)		
 	await get_tree().process_frame
 	
@@ -319,6 +323,11 @@ func _destroy_bullet(sender: String, collision_pos: Vector2 = Vector2.ZERO, pers
 	GameAutoload.game_viewport.call_deferred("add_child", break_particles)
 	
 	call_deferred("queue_free")
+
+# emmits bullet_break_local on all peers that arent the creator of bullet
+@rpc("any_peer","call_remote","reliable")
+func bullet_break_local_emmit():
+	bullet_break_local.emit()
 	
 func _can_destroy(persicutor_ID: int) -> bool:
 	if imune_UIDs.has(persicutor_ID):
