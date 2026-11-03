@@ -1,7 +1,10 @@
+Control
+Label
+Container
+HSlider
 ColorRect
 AnimationPlayer
 BUTTON_CLASS
-Label
 RichTextLabel
 PanelContainer
 Panel
@@ -10,6 +13,3 @@ VBoxContainer
 SubViewportContainer
 CanvasLayer
 AudioStreamPlayer
-AudioStreamPlayer2D
-Node2D
-Node

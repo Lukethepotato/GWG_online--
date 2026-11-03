@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="4_6vr2p"]
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="5_f60ng"]
 [ext_resource type="Texture2D" uid="uid://cc0qhgwqofl5a" path="res://art/UI/9 slicing/square-button-green.png" id="6_6kysc"]
+[ext_resource type="FontVariation" path="res://Fonts/GWGPixel.tres" id="7_6vr2p"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i44u3"]
 texture = ExtResource("1_4geyq")
@@ -114,10 +115,10 @@ tracks/0/path = NodePath("SubViewportContainer/SubViewport/Control/Front Setting
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.4),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(172.47, 43.735)]
+"values": [Vector2(172.47, 28.5)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -211,6 +212,7 @@ color = Color(0, 0, 0, 0.19215687)
 metadata/_edit_use_anchors_ = true
 
 [node name="Front Settings" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=1307938820]
+visible = false
 visibility_layer = 2
 custom_minimum_size = Vector2(135.06, 182.53)
 layout_mode = 1
@@ -228,6 +230,7 @@ grow_vertical = 2
 scale = Vector2(1e-05, 1e-05)
 pivot_offset = Vector2(67.61, 91.28)
 theme_override_styles/panel = SubResource("StyleBoxTexture_i44u3")
+metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/Front Settings" unique_id=748944652]
 light_mask = 0
@@ -309,6 +312,112 @@ script = ExtResource("5_f60ng")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
 
 [node name="Back" type="Button" parent="SubViewportContainer/SubViewport/Control/Front Settings/VBoxContainer" unique_id=355370240]
+visibility_layer = 3
+custom_minimum_size = Vector2(87.64, 27.9)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_6vr2p")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_6vr2p")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
+text = "BACK
+"
+script = ExtResource("5_f60ng")
+metadata/_custom_type_script = "uid://2whf4sm5xqej"
+
+[node name="Audio" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=904293446]
+visibility_layer = 2
+custom_minimum_size = Vector2(135.06, 182.53)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.0
+offset_top = -91.265
+offset_right = 87.0
+offset_bottom = 91.265
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(67.61, 91.28)
+theme_override_styles/panel = SubResource("StyleBoxTexture_i44u3")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/Audio" unique_id=1429005071]
+light_mask = 0
+visibility_layer = 2
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/Audio/VBoxContainer" unique_id=1807756808]
+visibility_layer = 2
+custom_minimum_size = Vector2(5.015, 25.975)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_aaqfp")
+
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Control/Audio/VBoxContainer/Title" unique_id=913607739]
+visibility_layer = 2
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6kysc")
+theme_override_font_sizes/font_size = 10
+text = "Audio:"
+horizontal_alignment = 1
+
+[node name="Music Vol" type="Label" parent="SubViewportContainer/SubViewport/Control/Audio/VBoxContainer" unique_id=2118832871]
+visibility_layer = 3
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_6vr2p")
+theme_override_font_sizes/font_size = 10
+text = "Music Volume"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="SubViewportContainer/SubViewport/Control/Audio/VBoxContainer" unique_id=714115247]
+visibility_layer = 3
+custom_minimum_size = Vector2(109.82, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+value = 10.0
+
+[node name="SFX Vol" type="Label" parent="SubViewportContainer/SubViewport/Control/Audio/VBoxContainer" unique_id=1373506380]
+visibility_layer = 3
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_6vr2p")
+theme_override_font_sizes/font_size = 10
+text = "SFX Volume"
+horizontal_alignment = 1
+
+[node name="HSlider2" type="HSlider" parent="SubViewportContainer/SubViewport/Control/Audio/VBoxContainer" unique_id=807403385]
+visibility_layer = 3
+custom_minimum_size = Vector2(109.82, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+value = 10.0
+
+[node name="UI Vol" type="Label" parent="SubViewportContainer/SubViewport/Control/Audio/VBoxContainer" unique_id=1946694724]
+visibility_layer = 3
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_6vr2p")
+theme_override_font_sizes/font_size = 10
+text = "UI Volume"
+horizontal_alignment = 1
+
+[node name="HSlider3" type="HSlider" parent="SubViewportContainer/SubViewport/Control/Audio/VBoxContainer" unique_id=107157417]
+visibility_layer = 3
+custom_minimum_size = Vector2(109.82, 0)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+value = 10.0
+
+[node name="Back" type="Button" parent="SubViewportContainer/SubViewport/Control/Audio/VBoxContainer" unique_id=2077893284]
 visibility_layer = 3
 custom_minimum_size = Vector2(87.64, 27.9)
 layout_mode = 2
