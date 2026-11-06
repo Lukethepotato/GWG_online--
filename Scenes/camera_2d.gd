@@ -52,7 +52,7 @@ func shake(position: Vector2, shake_amount: float):
 	add_trauma(final_shake)
 
 func add_trauma(amount: float):
-	trauma = clamp(trauma + amount, 0.0, 1.0)
+	trauma = clamp(trauma + amount * PersonalAutoload.screen_shake_scale, 0.0, 1.0)
 
 func calculate_falloff(distance: float) -> float:
 	#MPLogger.print_info("Calculated falloff of shake origin at, Distance = " + str(distance))

@@ -5,14 +5,25 @@ class_name PauseScreen
 @export var anim_player: AnimationPlayer
 @export var quit_but: BUTTON_CLASS
 @export var resume: BUTTON_CLASS
+@export var settings_but: BUTTON_CLASS
+@export_group("Prefabs")
+@export var settings_prefab: PackedScene
+
+var settings_ref: Settings
 
 func _ready() -> void:
 	quit_but.pressed.connect(quit_pressed)
 	resume.pressed.connect(resume_pressed)
+	settings_but.pressed.connect(settings_pressed)
 	
 	enable_player(false)
 	anim_player.play("start")
 
+func _input(event: InputEvent) -> void:
+	if not event.is_action_pressed("escape"):
+		return
+	if settings_ref == null:
+		remove_pause_screen()
 
 func quit_pressed():
 	PersonalAutoload.gracefull_disconect()
@@ -21,6 +32,14 @@ func quit_pressed():
 func resume_pressed():
 	enable_player(true)
 	remove_pause_screen()
+	
+func settings_pressed():
+	hide()
+	settings_ref = settings_prefab.instantiate()
+	settings_ref.closed.connect(show)
+	
+	GameAutoload.game_tree_node.add_child(settings_ref)
+	
 	
 func remove_pause_screen():
 	anim_player.play("end")

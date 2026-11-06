@@ -7,6 +7,8 @@ signal UI_switch_complete
 @export var absolute_anim: AnimationPlayer
 
 @export var background: Color
+
+@export var settings_prefab: PackedScene
 #when party intiated emmit switch to game scene and play load animation
 # until party_started emmits
 
@@ -29,15 +31,20 @@ func on_party_initated():
 #"on_switch_on" usuallu includes show() and plays "start"
 
 # called from network options
-func switch_UI(old_UI, new_UI):
+func switch_UI(old_UI = null, new_UI = null):
 	
-	old_UI.on_switched_off()
-	await old_UI.switch_off_complete
+	if old_UI != null:
+		old_UI.on_switched_off()
+		await old_UI.switch_off_complete
 	
-	new_UI.on_switched_to()
-	await new_UI.switch_on_complete
+	if new_UI != null:
+		new_UI.on_switched_to()
+		await new_UI.switch_on_complete
 	UI_switch_complete.emit()
 
+func set_to_UI_to_general_options():
+	switch_UI(null, general_options)
+	
 
 func _on_steam_pressed() -> void:
 	switch_UI(general_options,network_options)
@@ -49,3 +56,13 @@ func _on_enet_pressed() -> void:
 	switch_UI(general_options, network_options)
 	network_options._on_lan_pressed()
 	#await UI_switch_complete
+
+
+func _on_settings_pressed() -> void:
+	var settings: Settings = settings_prefab.instantiate()
+	settings.closed.connect(set_to_UI_to_general_options)
+	
+	switch_UI(general_options, null)
+	add_child(settings)
+	
+	

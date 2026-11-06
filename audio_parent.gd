@@ -8,6 +8,9 @@ extends Node2D
 # User's chosen volumes (0.0 to 1.0)
 var chosen_bus_volumes: Dictionary = {}
 
+# Last percentage applied per bus (so effects like pause ducking survive a volume change)
+var bus_percents: Dictionary = {}
+
 # Store active tweens to prevent conflicts
 var active_tweens: Dictionary = {}
 
@@ -53,6 +56,7 @@ func _apply_bus_volume(bus_name: String, percentage: float):
 		var current_db = AudioServer.get_bus_volume_db(bus_index)
 		chosen_bus_volumes[bus_name] = db_to_linear(current_db)
 	
+	bus_percents[bus_name] = percentage
 	var base_volume = chosen_bus_volumes.get(bus_name, 1.0)
 	var final_volume = base_volume * percentage
 	
@@ -70,6 +74,12 @@ func _apply_bus_volume(bus_name: String, percentage: float):
 	if bus_name == "Master":
 		var actual = db_to_linear(AudioServer.get_bus_volume_db(bus_index))
 		MPLogger.print_info("AUDIO: Master - Chosen=" + str(base_volume) + " Percent=" + str(percentage) + " Final=" + str(final_volume) + " Actual=" + str(actual))
+
+# Settings sliders: change the player's chosen volume, then re-apply through
+# _apply_bus_volume at the bus's current percentage (keeps pause/load effects intact)
+func set_bus_chosen_volume(bus_name: String, linear_value: float):
+	chosen_bus_volumes[bus_name] = linear_value
+	_apply_bus_volume(bus_name, bus_percents.get(bus_name, 1.0))
 
 # Set volume as percentage of chosen volume (0.0 to 1.0)
 func set_bus_volume_percent(bus_name: String, percentage: float):

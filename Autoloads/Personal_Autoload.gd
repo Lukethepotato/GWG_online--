@@ -24,6 +24,9 @@ var players_spawned: int = 0
 var is_network_data_synced: bool = false
 var is_all_data_synced:bool = false
 
+# player set from "Game Play" Box in settings:
+var screen_shake_scale: int = 1 # 0 to 1
+
 func _ready() -> void:
 	network_data_synced.connect(on_network_data_synced)
 	player_data_synced.connect(on_player_data_synced)	

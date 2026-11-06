@@ -1,7 +1,13 @@
-[gd_scene load_steps=8 format=3 uid="uid://ij3tf4xh7p0g"]
+[gd_scene format=3 uid="uid://ij3tf4xh7p0g"]
 
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="1_vkit8"]
 [ext_resource type="Script" uid="uid://bhtsenrercmyc" path="res://scripts/pause_screen.gd" id="1_wh64l"]
+[ext_resource type="PackedScene" uid="uid://3nvqorxagobn" path="res://Scenes/settings.tscn" id="2_5624y"]
+[ext_resource type="Texture2D" uid="uid://eavkmaskgspp" path="res://art/UI/9 slicing/basic-green-triple-outline.png" id="3_panel"]
+[ext_resource type="Texture2D" uid="uid://bth13nr74wl4l" path="res://art/UI/9 slicing/basic-green-double.png" id="4_title"]
+[ext_resource type="FontVariation" path="res://Fonts/GWGPixel-Bold.tres" id="5_bold"]
+[ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="6_font"]
+[ext_resource type="Texture2D" uid="uid://cc0qhgwqofl5a" path="res://art/UI/9 slicing/square-button-green.png" id="7_sqbtn"]
 
 [sub_resource type="Animation" id="Animation_75qf3"]
 length = 0.001
@@ -92,32 +98,66 @@ _data = {
 &"start": SubResource("Animation_5624y")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wh64l"]
-bg_color = Color(0, 0.287, 0.82, 0.301961)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0, 0.198167, 0.29, 0.364706)
-border_blend = true
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="StyleBox_panel"]
+texture = ExtResource("3_panel")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
 
-[node name="pause_screen" type="CanvasLayer" node_paths=PackedStringArray("anim_player", "quit_but", "resume")]
+[sub_resource type="StyleBoxTexture" id="StyleBox_title"]
+texture = ExtResource("4_title")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="CompressedTexture2D" id="Tex_btn_blue"]
+load_path = "res://.godot/imported/button-blue.png-5d5f438d44ef489fb2c4294c536ec259.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_btn"]
+texture = SubResource("Tex_btn_blue")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_btn_pressed"]
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="CompressedTexture2D" id="Tex_btn_hover"]
+load_path = "res://.godot/imported/square-button-green-hover.png-e061a499ea4516da0d2f8f08f8109735.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_btn_hover"]
+texture = SubResource("Tex_btn_hover")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_btn_back"]
+texture = ExtResource("7_sqbtn")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[node name="pause_screen" type="CanvasLayer" unique_id=991475982 node_paths=PackedStringArray("anim_player", "quit_but", "resume", "settings_but")]
 layer = 5
 script = ExtResource("1_wh64l")
 anim_player = NodePath("AnimationPlayer")
 quit_but = NodePath("SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer/Quit")
 resume = NodePath("SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer/Resume")
+settings_but = NodePath("SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer/Settings")
+settings_prefab = ExtResource("2_5624y")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_esnop")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1960459101]
+libraries/ = SubResource("AnimationLibrary_esnop")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1775424048]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -126,16 +166,17 @@ grow_vertical = 2
 stretch = true
 stretch_shrink = 4
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1483092447]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
 canvas_cull_mask = 4293918723
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1237698141]
 light_mask = 3
 visibility_layer = 3
 layout_mode = 3
@@ -143,13 +184,13 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 277.075
-offset_bottom = 277.075
+offset_bottom = 277.07507
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(229.645, 133.45)
 metadata/_edit_use_anchors_ = true
 
-[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control"]
+[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=511193251]
 light_mask = 3
 visibility_layer = 3
 custom_minimum_size = Vector2(190, 132.49)
@@ -162,46 +203,80 @@ anchor_bottom = 0.746259
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(93.85, 63.57)
-theme_override_styles/panel = SubResource("StyleBoxFlat_wh64l")
+theme_override_styles/panel = SubResource("StyleBox_panel")
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport/Control/PanelContainer" unique_id=1897580775]
 light_mask = 3
 visibility_layer = 3
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer" unique_id=1125981501]
 light_mask = 3
 visibility_layer = 3
 layout_mode = 2
 alignment = 1
+theme_override_constants/separation = 6
 
-[node name="Quit" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer"]
-light_mask = 3
+[node name="Title" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1820461733]
+visibility_layer = 3
+custom_minimum_size = Vector2(5.015, 25.975)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_title")
+
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer/Title" unique_id=1309587221]
 visibility_layer = 3
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 15
-text = "Quit"
-expand_icon = true
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 10
+text = "Paused:"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=47649054]
+light_mask = 3
+visibility_layer = 3
+custom_minimum_size = Vector2(87.64, 27.9)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBox_btn")
+theme_override_styles/pressed = SubResource("StyleBox_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBox_btn_hover")
+text = "RESUME"
 script = ExtResource("1_vkit8")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
 
-[node name="Resume" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Settings" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1544457943]
 light_mask = 3
 visibility_layer = 3
+custom_minimum_size = Vector2(87.64, 27.9)
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/outline_size = 15
-text = "Resume"
-expand_icon = true
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBox_btn")
+theme_override_styles/pressed = SubResource("StyleBox_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBox_btn_hover")
+text = "SETTINGS"
+script = ExtResource("1_vkit8")
+metadata/_custom_type_script = "uid://2whf4sm5xqej"
+
+[node name="Quit" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1980636669]
+light_mask = 3
+visibility_layer = 3
+custom_minimum_size = Vector2(87.64, 27.9)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBox_btn_back")
+theme_override_styles/pressed = SubResource("StyleBox_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBox_btn_hover")
+text = "QUIT"
 script = ExtResource("1_vkit8")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
