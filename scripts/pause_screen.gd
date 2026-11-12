@@ -15,7 +15,8 @@ func _ready() -> void:
 	quit_but.pressed.connect(quit_pressed)
 	resume.pressed.connect(resume_pressed)
 	settings_but.pressed.connect(settings_pressed)
-	
+	PersonalAutoload.set_default_focus(resume)
+
 	enable_player(false)
 	
 	var game: GAME = GameAutoload.game_tree_node
@@ -26,7 +27,7 @@ func _ready() -> void:
 	game.active_pause_state = GAME.PAUSE_STATE.PAUSED
 
 func _input(event: InputEvent) -> void:
-	if not event.is_action_pressed("escape"):
+	if not (event.is_action_pressed("escape") or event.is_action_pressed("ui_cancel")): # ui_cancel = B on a controller
 		return
 	if settings_ref == null:
 		resume_pressed()
@@ -40,12 +41,17 @@ func resume_pressed():
 	remove_pause_screen()
 	
 func settings_pressed():
+	settings_but.release_focus() # hidden menus still get key/controller presses, so don't leave a button selected
 	hide()
 	settings_ref = settings_prefab.instantiate()
-	settings_ref.closed.connect(show)
-	
+	settings_ref.closed.connect(_on_settings_closed)
+
 	GameAutoload.game_tree_node.add_child(settings_ref)
-	
+
+func _on_settings_closed():
+	show()
+	PersonalAutoload.set_default_focus(settings_but)
+
 	
 func remove_pause_screen():
 	var game: GAME = GameAutoload.game_tree_node

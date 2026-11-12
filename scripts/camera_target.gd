@@ -43,7 +43,8 @@ func _process(delta):
 		mouse_pos = camera_transform * mouse_pos_viewport
 	
 	var player_pos = player.global_position
-	
+	mouse_pos = PersonalAutoload.get_aim_position(player_pos, mouse_pos)
+
 	# Calculate direction and distance
 	var to_mouse = mouse_pos - player_pos
 	var distance = to_mouse.length()

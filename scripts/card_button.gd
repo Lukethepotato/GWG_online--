@@ -25,6 +25,15 @@ func _ready():
 	pressed.connect(init_but_press)
 	mouse_entered.connect(init_but_hover)
 	mouse_exited.connect(init_but_exit)
+	focus_entered.connect(_on_focus_entered)
+	focus_exited.connect(init_but_exit)
+	if has_focus(): # got selected during the wait above
+		_on_focus_entered()
+
+# Controller selection shows the same hover effect as the mouse
+func _on_focus_entered():
+	if PersonalAutoload.using_gamepad:
+		init_but_hover()
 
 func init_but_press():
 	if card_selection_ref == null:
@@ -95,7 +104,8 @@ func _process(delta):
 		return 
 		
 	if  card_selection_ref.player_order[0] == multiplayer.get_unique_id() && hovering:
-		mouse_pos = get_global_mouse_position()
+		# no pointer on a controller, so the card stays flat instead of tilting toward the hidden mouse
+		mouse_pos = global_position if PersonalAutoload.using_gamepad else get_global_mouse_position()
 		send_mouse_pos.rpc(mouse_pos)
 	manage_card_shader()
 	

@@ -34,7 +34,8 @@ func _process(delta: float) -> void:
 	
 	if parent_ref:
 		if parent_ref.stats["OWNER_ID"] == multiplayer.get_unique_id():
-			mouse_pos= parent_ref.get_global_mouse_position()
+			# on a controller the bullets turn toward the right stick direction
+			mouse_pos= PersonalAutoload.get_aim_position(parent_ref.global_position, parent_ref.get_global_mouse_position())
 			send_mouse_pos.rpc(mouse_pos)
 		
 		# Update original speed to account for SPEED_CHANGE over time

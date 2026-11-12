@@ -14,7 +14,8 @@ func _ready() -> void:
 	
 	$Steam/Lobby_choice/Host.pressed.connect(_host_pressed)
 	$Lan/Lobby_choice/local_Host.pressed.connect(_host_pressed)
-	
+	$Steam/Lobbies.follow_focus = true # controller selection scrolls the lobby list
+
 	Steam.lobby_match_list.connect(on_lobby_match_list)
 	Steam.join_requested.connect(_on_lobby_join_requested)
 
@@ -22,6 +23,7 @@ func on_switched_to():
 	await get_tree().process_frame
 	$AnimationPlayer.play("start")
 	show()
+	PersonalAutoload.set_default_focus($Steam/Lobby_choice/Host if $Steam.visible else $Lan/Lobby_choice/local_Host)
 	await $AnimationPlayer.animation_finished
 	switch_on_complete.emit()
 	

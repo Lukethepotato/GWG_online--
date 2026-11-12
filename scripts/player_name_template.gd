@@ -7,6 +7,9 @@ class_name PlayerNameTemplate
 
 var assigned_pid: int
 
+func _ready() -> void:
+	ready_box.focus_mode = Control.FOCUS_NONE # only shows ready state, so a controller can't select it
+
 func initiate_player_name_template(_assigned_pid: int):
 	assigned_pid = _assigned_pid
 	ready_box.button_pressed = false # panel may be reused from another player

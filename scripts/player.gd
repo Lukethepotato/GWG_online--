@@ -325,7 +325,7 @@ func _detect_inputs():
 	
 	
 	if Input.is_action_just_pressed("roll"):
-		start_roll(stats["ID"])
+		start_roll(stats["ID"])	
 		#print("m,opme")
 		#$AnimationTree.set("parameters/conditions/roll", true)	
 		#active_roll_state = GameAutoload.ROLL_STATE.SAFE_ROLL
@@ -339,10 +339,8 @@ func _detect_inputs():
 		close_emote_menu()
 				
 	
-	input_vector = Vector2(
-		Input.get_axis("left", "right"),
-		Input.get_axis("up", "down")
-	).normalized()
+	# get_vector uses a round deadzone, so the left stick can move at any angle
+	input_vector = Input.get_vector("left", "right", "up", "down").normalized()
 
 #called remotly from victim PC to be run only on shooter PC
 @rpc("any_peer", "call_remote", "reliable")

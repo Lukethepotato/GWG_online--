@@ -44,7 +44,7 @@ func _ready() -> void:
 
 func _process(_delta):
 	if gun.owner_stats["ID"] == multiplayer.get_unique_id():
-		var aim_dist = global_position.distance_to(get_global_mouse_position())
+		var aim_dist = global_position.distance_to(PersonalAutoload.get_aim_position(global_position, get_global_mouse_position()))
 		cone_length = clamp(aim_dist, 40.0, 300.0)
 		queue_redraw()
 		

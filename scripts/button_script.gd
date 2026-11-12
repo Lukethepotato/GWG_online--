@@ -22,6 +22,13 @@ func _ready():
 	pressed.connect(_on_button_pressed)
 	mouse_entered.connect(_on_button_hover)
 	mouse_exited.connect(_on_button_exit)
+	focus_entered.connect(_on_focus_entered)
+	focus_exited.connect(_on_button_exit)
+
+# Controller selection shows the same hover effect as the mouse
+func _on_focus_entered():
+	if PersonalAutoload.using_gamepad:
+		_on_button_hover()
 
 # Virtual function - override in child scripts
 func _on_button_pressed():

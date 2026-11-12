@@ -23,7 +23,8 @@ func _ready() -> void:
 	ready_up_but.pressed.connect(_on_ready_up_pressed)
 	start_game_but.pressed.connect(_on_start_game_pressed)
 	team_text_edit.text_submitted.connect(_on_team_text_submitted)
-	
+	PersonalAutoload.set_default_focus(ready_up_but)
+
 	if !multiplayer.is_server():
 		start_game_but.disabled = true
 		

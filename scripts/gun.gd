@@ -98,7 +98,7 @@ func _handling_inputs():
 		
 
 func _initiate_gun_handling():
-	var mouse_pos = get_global_mouse_position()
+	var mouse_pos = PersonalAutoload.get_aim_position(global_position, get_global_mouse_position())
 	global_gun_handling.rpc(mouse_pos)
 	
 @rpc("call_local","unreliable","any_peer")	

@@ -12,9 +12,10 @@ class_name END_SCREEN
 func _ready() -> void:
 	#if !multiplayer.is_server():
 		#.queue_free()
-	GameAutoload.player_removed.connect(on_player_removed)	
+	GameAutoload.player_removed.connect(on_player_removed)
 	#NetworkAutoload.disconection.connect(on_disconection)
-		
+	PersonalAutoload.set_default_focus($"SubViewportContainer/SubViewport/Control/HBoxContainer/ready up")
+
 	anim_player.play("start")
 	await anim_player.animation_finished
 	anim_player.play("loop")
@@ -120,7 +121,7 @@ func quit():
 	MPLogger.print_important("END_SCREEN: called gracefull disconect")
 	
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
+	if not event.is_pressed(): # only real presses skip, not mouse moves or controller stick drift
 		return
 	if detecting_inputs:
 		if multiplayer.is_server():

@@ -12,13 +12,24 @@ signal UI_switch_complete
 #when party intiated emmit switch to game scene and play load animation
 # until party_started emmits
 
+# how-to-play panel text while a controller is in use (the scene's text is the mouse/keyboard version)
+const PAD_CONTROLS_TEXT := "Controls:\n\n[img]res://art/button prompts/controller/rt.png[/img]: shoot\n[img]res://art/button prompts/controller/x.png[/img]: reload\n[img]res://art/button prompts/controller/lt.png[/img]: roll\n[img]res://art/button prompts/controller/rb.png[/img]: punch (with gun) \n(hold)[img]res://art/button prompts/controller/y.png[/img]: emote\n"
+@onready var controls_label: RichTextLabel = general_options.get_node("controls/MarginContainer/RichTextLabel")
+@onready var kbm_controls_text: String = controls_label.text
+
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color(background))
 	NetworkAutoload.party_initiated.connect(on_party_initated)
-	
+
 	absolute_anim.play("start")
-	
+	general_options.focus_first_button()
+	PersonalAutoload.input_device_changed.connect(_show_controls_for_device)
+	_show_controls_for_device()
+
+func _show_controls_for_device():
+	controls_label.text = PAD_CONTROLS_TEXT if PersonalAutoload.using_gamepad else kbm_controls_text
+
 	
 func on_party_initated():
 	get_tree().call_deferred("change_scene_to_file", "res://Scenes/game.tscn")

@@ -20,7 +20,7 @@ func initialize(disconect_text: String):
 	detecting_inputs = true
 	
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
+	if not event.is_pressed(): # only real presses continue, not mouse moves or controller stick drift
 		return
 	if detecting_inputs:
 		var load_screen: LOAD_SCREEN = loading_screen_prephab.instantiate()

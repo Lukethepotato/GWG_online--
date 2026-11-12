@@ -35,6 +35,23 @@ func _ready() -> void:
 	card_button.pressed.connect(on_card_selected)
 	card_button.mouse_entered.connect(on_card_hover)
 	card_button.mouse_exited.connect(on_hover_card_exit)
+	card_button.focus_entered.connect(_on_card_focus_entered)
+	card_button.focus_exited.connect(_on_card_focus_exited)
+
+# Controller: selecting a card shows its description and badge tool tips (the mouse hovers them instead)
+func _on_card_focus_entered():
+	if not PersonalAutoload.using_gamepad:
+		return
+	on_card_hover()
+	for badge in get_children():
+		if badge is TOOL_TIP_BUTTON:
+			badge._on_button_hover()
+
+func _on_card_focus_exited():
+	on_hover_card_exit()
+	for badge in get_children():
+		if badge is TOOL_TIP_BUTTON:
+			badge._on_button_exit()
 
 func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELECTION, UID_set: int):
 	desc_text.text = _card_resource.general_desc

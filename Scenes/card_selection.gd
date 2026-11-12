@@ -120,8 +120,15 @@ func summon_cards(seed: int):
 			# probbally not physically but like it calls the function from here
 			
 			card.initialize(card_resource, target_pos, self, (seed + index))
-			
+
 			index += 1
+	_focus_first_card()
+
+# Controller: select the first card for whoever is picking now
+func _focus_first_card():
+	if player_order.is_empty() or player_order[0] != multiplayer.get_unique_id() or cards_container.get_child_count() == 0:
+		return
+	PersonalAutoload.set_default_focus(cards_container.get_child(0).card_button)
 
 func get_cards_pulled_per_player() -> int:
 	var tree = GameAutoload.game_tree_node.get_tree()
@@ -228,6 +235,7 @@ func on_player_selected_card(ID: int, card_index: int):
 	if card_chosen.card_amps["FREE"]:
 		MpLogger.print_important("CARD_SELECTION: player: "+ str(ID)+ " selected a FREE card!")
 		if cards_container.get_child_count() > 0:
+			_focus_first_card() # same picker goes again
 			return
 		# no need to continue player order
 		# since they gonna select again
@@ -238,7 +246,8 @@ func on_player_selected_card(ID: int, card_index: int):
 	
 	if player_order.size() > 0:
 		set_display_text(player_order[0])
-		
+		_focus_first_card()
+
 	var winning_team_index = GameAutoload.game_tree_node.team_stats["STANDINGS"][0]
 	var wining_team: Dictionary = GameAutoload.game_tree_node.teams[winning_team_index]
 	var wining_team_size: int = wining_team["TEAM_PLAYERS_IDS"].size()

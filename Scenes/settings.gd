@@ -7,7 +7,10 @@ signal closed
 
 const UI := "SubViewportContainer/SubViewport/Control/"
 const CONTENT := "VBoxContainer/Scroll/Content"
-const HIDDEN_ACTIONS := ["debug but 1", "copy_log"]
+const HIDDEN_ACTIONS := ["debug but 1", "copy_log", "aim_left", "aim_right", "aim_up", "aim_down"]
+# Godot joypad button / axis index -> name shown on the Controls page
+const PAD_BUTTONS := ["A", "B", "X", "Y", "Back", "Guide", "Start", "L3", "R3", "LB", "RB", "D-pad Up", "D-pad Down", "D-pad Left", "D-pad Right"]
+const PAD_AXES := ["Left Stick", "Left Stick", "Right Stick", "Right Stick", "LT", "RT"]
 const SCREEN_MODES := {
 	"Fullscreen": DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN,
 	"Borderless": DisplayServer.WINDOW_MODE_FULLSCREEN,
@@ -38,6 +41,7 @@ func _ready() -> void:
 		box.get_node("VBoxContainer/Back").pressed.connect(go_back)
 		# cull mask skips layer 1, so the built-in scrollbar needs layer 2 to be visible
 		box.get_node("VBoxContainer/Scroll").get_v_scroll_bar().visibility_layer = 3
+		box.get_node("VBoxContainer/Scroll").follow_focus = true # controller selection scrolls the box
 		front.get_node("VBoxContainer/" + button_name).pressed.connect(open_box.bind(box))
 	front.get_node("VBoxContainer/Back").pressed.connect(close)
 
@@ -56,10 +60,11 @@ func _ready() -> void:
 	_sync()
 	front.show()
 	anim.play("start")
+	PersonalAutoload.set_default_focus(front.get_node("VBoxContainer/Audio"))
 
 
 func _input(event: InputEvent) -> void:
-	if not event.is_action_pressed("escape"):
+	if not (event.is_action_pressed("escape") or event.is_action_pressed("ui_cancel")): # ui_cancel = B on a controller
 		return
 	get_viewport().set_input_as_handled()
 	if current_box:
@@ -74,18 +79,23 @@ func open_box(box: Control) -> void:
 	current_box = box
 	box.show()
 	_pop(box)
+	PersonalAutoload.set_default_focus(_first_focusable(box))
 
 
 func go_back() -> void:
 	if current_box == null:
 		return
 	current_box.hide()
+	var opener: Control = front.get_node("VBoxContainer/" + boxes.find_key(current_box))
 	current_box = null
 	front.show()
 	_pop(front)
+	PersonalAutoload.set_default_focus(opener) # back on the button that opened the box
 
 
 func close() -> void:
+	set_process_input(false) # ignore Esc/B while the close animation plays
+	front.get_viewport().gui_release_focus() # and A on whatever was still selected
 	closed.emit()
 	anim.play("End")
 	await anim.animation_finished
@@ -118,16 +128,39 @@ func _audio_sliders() -> Array:
 	return audio_content.get_children().filter(func(c): return c is HSlider)
 
 
+# First slider/checkbox/label a controller can select in a box, else its Back button
+func _first_focusable(box: Control) -> Control:
+	for c in box.get_node(CONTENT).get_children():
+		if c is Control and c.focus_mode == Control.FOCUS_ALL:
+			return c as Control
+	return box.get_node("VBoxContainer/Back") as Control
+
+
 # One label per input action, built from the InputMap so it never goes stale
 func _fill_controls() -> void:
 	var template: Label = controls_content.get_node("Header")
+	_add_controls_label(template, "Aim: Mouse  |  Right Stick") # aim_* actions are hidden, the mouse aims by itself
 	for action in InputMap.get_actions():
 		if action.begins_with("ui_") or action in HIDDEN_ACTIONS:
 			continue
 		var keys := PackedStringArray()
+		var pad := PackedStringArray()
 		for e in InputMap.action_get_events(action):
-			keys.append(e.as_text().replace(" (Physical)", ""))
-		var label: Label = template.duplicate()
-		label.text = "%s: %s" % [String(action).capitalize(), ", ".join(keys)]
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		controls_content.add_child(label)
+			if e is InputEventJoypadButton and e.button_index < PAD_BUTTONS.size():
+				pad.append(PAD_BUTTONS[e.button_index])
+			elif e is InputEventJoypadMotion and e.axis < PAD_AXES.size():
+				pad.append(PAD_AXES[e.axis])
+			else:
+				keys.append(e.as_text().replace(" (Physical)", ""))
+		var text := "%s: %s" % [String(action).capitalize(), ", ".join(keys)]
+		if not pad.is_empty():
+			text += "  |  " + ", ".join(pad)
+		_add_controls_label(template, text)
+
+
+func _add_controls_label(template: Label, text: String) -> void:
+	var label: Label = template.duplicate()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.focus_mode = Control.FOCUS_ALL # so a controller can scroll through the list
+	controls_content.add_child(label)

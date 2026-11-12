@@ -11,6 +11,7 @@ var hovered_tool_tip_ref: TOOL_TIP_PREPHAB
 func _ready() -> void:
 	mouse_entered.connect(_on_button_hover)
 	mouse_exited.connect(_on_button_exit)
+	focus_mode = Control.FOCUS_NONE # controller skips badges, their card shows the tool tips when selected
 	icon_set_failsafe()
 	
 func icon_set_failsafe():
@@ -22,7 +23,7 @@ func _on_button_hover():
 	get_parent().add_child(tool_tip)
 	
 	
-	var mouse_pos = get_global_mouse_position()
+	var mouse_pos = global_position + size / 2 if PersonalAutoload.using_gamepad else get_global_mouse_position()
 	var pos_set: Vector2 = Vector2(mouse_pos.x + mouse_offset.x, mouse_pos.y + mouse_offset.y)
 	
 	tool_tip.global_position = pos_set
