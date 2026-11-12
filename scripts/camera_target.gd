@@ -19,6 +19,9 @@ func _process(delta):
 	# If their dead this object will be controlled by spectation node
 	if player.stats["DEAD"]:
 		return
+		
+	if GameAutoload.game_tree_node.active_pause_state == GameAutoload.game_tree_node.PAUSE_STATE.PAUSED:
+		return
 	
 	# Get viewport rect to clamp mouse position
 	var viewport = get_viewport()

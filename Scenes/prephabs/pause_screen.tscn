@@ -163,6 +163,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 0
 stretch = true
 stretch_shrink = 4
 
@@ -219,8 +220,8 @@ theme_override_constants/margin_bottom = 2
 light_mask = 3
 visibility_layer = 3
 layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 6
+alignment = 1
 
 [node name="Title" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1820461733]
 visibility_layer = 3

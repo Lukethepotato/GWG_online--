@@ -17,13 +17,19 @@ func _ready() -> void:
 	settings_but.pressed.connect(settings_pressed)
 	
 	enable_player(false)
+	
+	var game: GAME = GameAutoload.game_tree_node
+	
+	game.active_pause_state = GAME.PAUSE_STATE.ANIMATION
 	anim_player.play("start")
+	await anim_player.animation_finished
+	game.active_pause_state = GAME.PAUSE_STATE.PAUSED
 
 func _input(event: InputEvent) -> void:
 	if not event.is_action_pressed("escape"):
 		return
 	if settings_ref == null:
-		remove_pause_screen()
+		resume_pressed()
 
 func quit_pressed():
 	PersonalAutoload.gracefull_disconect()
@@ -42,8 +48,12 @@ func settings_pressed():
 	
 	
 func remove_pause_screen():
+	var game: GAME = GameAutoload.game_tree_node
+	
+	game.active_pause_state = GAME.PAUSE_STATE.ANIMATION
 	anim_player.play("end")
 	await anim_player.animation_finished
+	game.active_pause_state = GAME.PAUSE_STATE.NOT_PAUSED
 	queue_free()
 
 func enable_player(enable: bool):
