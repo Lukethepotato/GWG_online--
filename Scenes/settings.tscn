@@ -77,22 +77,34 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:scale")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Back Fade:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
+"times": PackedFloat32Array(0.100000024, 0.23333335),
+"transitions": PackedFloat32Array(0.10153159, 0.10153159),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 300.11)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.03333334, 0.13333334, 0.23333333),
 "transitions": PackedFloat32Array(33.128525, 33.128525, 11.712684, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1e-05, 1e-05), Vector2(1e-05, 1e-05)]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0.005437851, 0.100000024, 0.23333335),
 "transitions": PackedFloat32Array(40.78594, 40.78594, 1),
 "update": 0,
@@ -116,22 +128,34 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:scale")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Back Fade:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1e-05, 1e-05)]
+"values": [Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:rotation")
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -155,22 +179,34 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:scale")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Back Fade:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.10153159, 0.10153159),
+"update": 0,
+"values": [Vector2(0, 300.11), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.06666668, 0.20000002, 0.26666668),
 "transitions": PackedFloat32Array(1, 11.712684, 33.128525, 33.128525),
 "update": 0,
 "values": [Vector2(1e-05, 1e-05), Vector2(1e-05, 1e-05), Vector2(1.4, 1.4), Vector2(1, 1)]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Front Settings:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.2, 0.2721045),
 "transitions": PackedFloat32Array(1, 40.78594, 40.78594),
 "update": 0,
@@ -219,6 +255,19 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(240.01, 137.98)
 size_flags_horizontal = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="Back Fade" type="ColorRect" parent="SubViewportContainer/SubViewport/Control" unique_id=331458584]
+visible = false
+visibility_layer = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 0.00012207031
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19215687)
 metadata/_edit_use_anchors_ = true
 
 [node name="Front Settings" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=1307938820]
@@ -271,7 +320,6 @@ theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_rgw85")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
-theme_override_styles/focus = SubResource("StyleBoxTexture_ieo4m")
 text = "AUDIO"
 script = ExtResource("5_f60ng")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
@@ -286,7 +334,6 @@ theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_rgw85")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
-theme_override_styles/focus = SubResource("StyleBoxTexture_ieo4m")
 text = "VIDEO"
 script = ExtResource("5_f60ng")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
@@ -302,7 +349,6 @@ theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_rgw85")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
-theme_override_styles/focus = SubResource("StyleBoxTexture_ieo4m")
 text = "CONTROLS"
 script = ExtResource("5_f60ng")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
@@ -317,7 +363,6 @@ theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_rgw85")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
-theme_override_styles/focus = SubResource("StyleBoxTexture_ieo4m")
 text = "GAME PLAY"
 script = ExtResource("5_f60ng")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
@@ -332,7 +377,6 @@ theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_6vr2p")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
-theme_override_styles/focus = SubResource("StyleBoxTexture_ieo4m")
 text = "BACK"
 script = ExtResource("5_f60ng")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
@@ -470,7 +514,6 @@ theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_6vr2p")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
-theme_override_styles/focus = SubResource("StyleBoxTexture_ieo4m")
 text = "BACK"
 script = ExtResource("5_f60ng")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
@@ -583,7 +626,6 @@ theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_6vr2p")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
-theme_override_styles/focus = SubResource("StyleBoxTexture_ieo4m")
 text = "BACK"
 script = ExtResource("5_f60ng")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
@@ -657,7 +699,6 @@ theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_6vr2p")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
-theme_override_styles/focus = SubResource("StyleBoxTexture_ieo4m")
 text = "BACK"
 script = ExtResource("5_f60ng")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
@@ -740,7 +781,6 @@ theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_6vr2p")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7vst")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ieo4m")
-theme_override_styles/focus = SubResource("StyleBoxTexture_ieo4m")
 text = "BACK"
 script = ExtResource("5_f60ng")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dja6u7su2kuog"
-path="res://.godot/imported/Casino_TileMap_part2 (2).png-6365d2b866dd9a3fc4a1391ca5ec6c09.ctex"
+uid="uid://btlvselm0rntu"
+path="res://.godot/imported/Casino_TileMap_ceiling.png-d93429ec7e4dc93e2a08122759e579e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/tile_sets_and_data/Casino_TileMap_part2 (2).png"
-dest_files=["res://.godot/imported/Casino_TileMap_part2 (2).png-6365d2b866dd9a3fc4a1391ca5ec6c09.ctex"]
+source_file="res://art/tile_sets_and_data/Casino/Casino_TileMap_ceiling.png"
+dest_files=["res://.godot/imported/Casino_TileMap_ceiling.png-d93429ec7e4dc93e2a08122759e579e6.ctex"]
 
 [params]
 
