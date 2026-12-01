@@ -14,7 +14,8 @@ func on_switched_to():
 
 # Controller: select the top button of this menu
 func focus_first_button():
-	PersonalAutoload.set_default_focus(find_children("*", "BaseButton")[0])
+	#PersonalAutoload.set_default_focus(find_children("*", "BaseButton")[0])
+	PersonalAutoload.set_default_focus(find_child("QuickHost"))
 
 func on_switched_off():
 	await get_tree().process_frame

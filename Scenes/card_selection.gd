@@ -33,6 +33,10 @@ func _ready() -> void:
 	
 	
 	#emmited from prephab
+func _process(delta: float) -> void:
+	if player_order.size() > 0 && player_order[0] == multiplayer.get_unique_id():
+		if GameAutoload.game_tree_node.active_pause_state == GAME.PAUSE_STATE.PAUSED:
+			GameAutoload.game_tree_node.pause_screen_ref.resume_pressed()
 
 # called after everyone spawn selection screen
 # called only on server
@@ -87,8 +91,6 @@ func initiate_set_player_order():
 	receive_player_order.rpc(player_order_set)
 			
 	
-	
-
 @rpc("authority","call_local","reliable")
 func receive_player_order(player_order_set: Array):
 	CheckpointAutoload.i_reached("SELECTION_ORDER_SET")
@@ -96,6 +98,7 @@ func receive_player_order(player_order_set: Array):
 	
 	display_text.show()
 	set_display_text(player_order[0])
+	
 	
 @rpc("authority","call_local","reliable")
 func summon_cards(seed: int):
