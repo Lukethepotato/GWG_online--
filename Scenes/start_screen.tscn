@@ -595,8 +595,8 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -108.82007
 offset_top = -128.0
-offset_right = 0.00012207031
-offset_bottom = 128.00002
+offset_right = 0.00018310547
+offset_bottom = 127.999954
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_cenje")
@@ -615,6 +615,7 @@ size_flags_stretch_ratio = 116.25
 alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=556480325]
+visible = false
 layout_mode = 2
 theme = SubResource("Theme_60ddj")
 theme_override_constants/margin_bottom = 7
@@ -652,6 +653,7 @@ vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=1646997929]
+visible = false
 layout_mode = 2
 theme = SubResource("Theme_60ddj")
 theme_override_constants/margin_bottom = 7
@@ -669,6 +671,7 @@ script = ExtResource("5_nqnrp")
 hover_scale = 1.2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET" unique_id=382923302]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_top = -0.387
@@ -686,6 +689,144 @@ theme_override_fonts/normal_font = ExtResource("12_h6eqq")
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = " [wave amp=25.0 freq=7.0 connected=1] ENET"
+vertical_alignment = 1
+
+[node name="credits" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=563153276]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+theme = SubResource("Theme_60ddj")
+theme_override_constants/outline_size = 15
+theme_override_styles/normal = SubResource("StyleBoxTexture_eun7n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
+text = "              "
+alignment = 2
+script = ExtResource("5_nqnrp")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/credits" unique_id=26625128]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.387
+anchor_right = 1.051
+anchor_bottom = 1.194
+offset_left = 8.930023
+offset_top = 2.0970068
+offset_right = 18.411026
+offset_bottom = 5.086006
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0.11764706, 0.3254902, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/normal_font = ExtResource("12_h6eqq")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = " [wave amp=25.0 freq=7.0 connected=1] Credits"
+vertical_alignment = 1
+
+[node name="MUTE" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=1644161121]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+theme = SubResource("Theme_60ddj")
+theme_override_constants/outline_size = 15
+theme_override_styles/normal = SubResource("StyleBoxTexture_eun7n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
+text = "              "
+alignment = 2
+script = ExtResource("3_nqnrp")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MUTE" unique_id=1059556963]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.387
+anchor_right = 1.051
+anchor_bottom = 1.194
+offset_left = 12.930023
+offset_top = 1.0970068
+offset_right = 22.41111
+offset_bottom = 4.086006
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0.11764706, 0.3254902, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/normal_font = ExtResource("12_h6eqq")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = " [wave amp=25.0 freq=7.0 connected=1] MUTE"
+vertical_alignment = 1
+
+[node name="QuickHost" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=505942469]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = SubResource("Theme_60ddj")
+theme_override_constants/outline_size = 15
+theme_override_styles/normal = SubResource("StyleBoxTexture_eun7n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
+text = "              "
+alignment = 2
+script = ExtResource("5_nqnrp")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/QuickHost" unique_id=791440453]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.387
+anchor_right = 1.051
+anchor_bottom = 1.194
+offset_left = 8.930023
+offset_top = 2.0970068
+offset_right = 18.411026
+offset_bottom = 5.086006
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0.11764706, 0.3254902, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/normal_font = ExtResource("12_h6eqq")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = " [wave amp=25.0 freq=7.0 connected=1] Q Host"
+vertical_alignment = 1
+
+[node name="QuickJoin" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=386441988]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = SubResource("Theme_60ddj")
+theme_override_constants/outline_size = 15
+theme_override_styles/normal = SubResource("StyleBoxTexture_eun7n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
+text = "              "
+alignment = 2
+script = ExtResource("5_nqnrp")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/QuickJoin" unique_id=185397565]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.387
+anchor_right = 1.051
+anchor_bottom = 1.194
+offset_left = 8.930023
+offset_top = 2.0970068
+offset_right = 18.411026
+offset_bottom = 5.086006
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0.11764706, 0.3254902, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/normal_font = ExtResource("12_h6eqq")
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = " [wave amp=25.0 freq=7.0 connected=1] Q Join"
 vertical_alignment = 1
 
 [node name="Settings" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=481661167]
@@ -722,79 +863,11 @@ bbcode_enabled = true
 text = " [wave amp=25.0 freq=7.0 connected=1] Settings"
 vertical_alignment = 1
 
-[node name="credits" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=563153276]
-layout_mode = 2
-size_flags_horizontal = 8
-theme = SubResource("Theme_60ddj")
-theme_override_constants/outline_size = 15
-theme_override_styles/normal = SubResource("StyleBoxTexture_eun7n")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
-theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
-theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
-text = "              "
-alignment = 2
-script = ExtResource("5_nqnrp")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/credits" unique_id=26625128]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = -0.387
-anchor_right = 1.051
-anchor_bottom = 1.194
-offset_left = 8.930023
-offset_top = 2.0970068
-offset_right = 18.411026
-offset_bottom = 5.086006
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0.11764706, 0.3254902, 1)
-theme_override_constants/outline_size = 12
-theme_override_fonts/normal_font = ExtResource("12_h6eqq")
-theme_override_font_sizes/normal_font_size = 10
-bbcode_enabled = true
-text = " [wave amp=25.0 freq=7.0 connected=1] Credits"
-vertical_alignment = 1
-
-[node name="MUTE" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer" unique_id=1644161121]
-layout_mode = 2
-size_flags_horizontal = 8
-theme = SubResource("Theme_60ddj")
-theme_override_constants/outline_size = 15
-theme_override_styles/normal = SubResource("StyleBoxTexture_eun7n")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
-theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
-theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
-text = "              "
-alignment = 2
-script = ExtResource("3_nqnrp")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MUTE" unique_id=1059556963]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = -0.387
-anchor_right = 1.051
-anchor_bottom = 1.194
-offset_left = 12.930023
-offset_top = 1.0970068
-offset_right = 22.41111
-offset_bottom = 4.086006
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0.11764706, 0.3254902, 1)
-theme_override_constants/outline_size = 12
-theme_override_fonts/normal_font = ExtResource("12_h6eqq")
-theme_override_font_sizes/normal_font_size = 10
-bbcode_enabled = true
-text = " [wave amp=25.0 freq=7.0 connected=1] MUTE"
-vertical_alignment = 1
-
 [node name="controls" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options" unique_id=1247755151]
 layout_mode = 0
 offset_left = 230.75
 offset_top = 16.0
-offset_right = 364.99957
+offset_right = 364.99963
 offset_bottom = 178.25
 theme_override_styles/panel = SubResource("StyleBoxTexture_dqt2m")
 
@@ -828,7 +901,7 @@ anchor_bottom = 0.5
 offset_left = 15.75
 offset_top = 47.11
 offset_right = 365.5
-offset_bottom = 120.36015
+offset_bottom = 120.360245
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_7kkex")
 script = ExtResource("8_rjuq2")
@@ -845,7 +918,7 @@ layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("7_akot6")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "Hello!!! im Dr Dev.com, I made this game. Thank you so much for playing. Also, heres[url=https://discord.gg/ecHgpSgxYX] Our Discord![/url]"
+text = "Hello!!! im Luke, I made this game. For this game you need two players, one to host and one to join."
 
 [node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2106446622]
 visible = false
@@ -993,8 +1066,10 @@ script = ExtResource("3_mtlf8")
 
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM" to="." method="_on_steam_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET" to="." method="_on_enet_pressed"]
-[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MUTE" to="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MUTE" method="_mute_press"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/QuickHost" to="." method="_on_quick_host_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/QuickJoin" to="." method="_on_quick_join_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice/Refresh_lobbys" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_refresh_lobbys_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice/back" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_back_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice/local_Host" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_local_host_pressed"]

@@ -75,5 +75,30 @@ func _on_settings_pressed() -> void:
 	
 	switch_UI(general_options, null)
 	add_child(settings)
-	
-	
+
+
+# Hidden quick-play buttons (QuickHost / QuickJoin in general_options). Tick "Visible" in the inspector to use them.
+func _on_quick_host_pressed() -> void:
+	NetworkAutoload._intialize(NetworkAutoload.MULTIPLAYER_NETWORK_TYPE.STEAM)
+	network_options._host_pressed()
+
+
+# Joins the newest open lobby, same as clicking it in the server browser
+func _on_quick_join_pressed() -> void:
+	NetworkAutoload._open_lobby_list()
+	var lobbies: Array = await Steam.lobby_match_list
+
+	var newest_lobby := -1
+	var newest_time := -1
+	for lobby in lobbies:
+		if Steam.getLobbyData(lobby, "name") == "" or Steam.getNumLobbyMembers(lobby) <= 0:
+			continue
+		var created := int(Steam.getLobbyData(lobby, "created")) # 0 for lobbies without the tag
+		if created > newest_time:
+			newest_time = created
+			newest_lobby = lobby
+
+	if newest_lobby == -1:
+		MPLogger.print_error("QUICK_JOIN: no open lobbies to join")
+		return
+	network_options.lobby_button_pressed(newest_lobby)
