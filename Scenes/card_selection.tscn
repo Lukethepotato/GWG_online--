@@ -852,7 +852,7 @@ display_text = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Text P
 cards_left_text = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Text Plate/Select 2 Cards")
 cards_container = NodePath("CanvasLayer/SubViewportContainer/SubViewport/Marker2D/cards container")
 outside_container = NodePath("CanvasLayer/SubViewportContainer/SubViewport")
-start_pos = Vector2(2, 0)
+start_pos = Vector2(10, 0)
 x_sep = 500.0
 based_pulled_per_player = 8
 
