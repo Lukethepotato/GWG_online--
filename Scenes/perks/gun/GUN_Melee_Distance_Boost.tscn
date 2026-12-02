@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://2ii1a80it542"]
+[gd_scene format=3 uid="uid://2ii1a80it542"]
 
 [ext_resource type="Script" uid="uid://dct7utieu1t8v" path="res://scripts/perks/gun/gun_perk_class.gd" id="1_jpa0j"]
 [ext_resource type="Resource" uid="uid://ctogsfkemnjhn" path="res://Resources/melee_attacks/knife/Knife_Attack_0.tres" id="2_0p2ov"]
@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://djxf7rr16t48m" path="res://Resources/melee_attacks/knife/Knife_Attack_2.tres" id="4_bskyc"]
 [ext_resource type="Resource" uid="uid://cv6cfi5s2xwpc" path="res://Resources/sound_effects/Weapon/Pistol/pistol_fire.tres" id="5_r285y"]
 
-[node name="GUN_Melee_Distance_Boost" type="Node2D"]
+[node name="GUN_Melee_Distance_Boost" type="Node2D" unique_id=1382489848]
 script = ExtResource("1_jpa0j")
 round_start_stat_mod = {
 "ATTACK_SPEED": 0.0,

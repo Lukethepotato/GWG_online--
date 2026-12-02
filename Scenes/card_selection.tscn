@@ -843,15 +843,16 @@ _data = {
 &"loop_(All in one)": SubResource("Animation_xa2rb")
 }
 
-[node name="Card Selection" type="CanvasLayer" unique_id=2042096037 node_paths=PackedStringArray("animation_player", "display_text", "cards_container", "outside_container")]
+[node name="Card Selection" type="CanvasLayer" unique_id=2042096037 node_paths=PackedStringArray("animation_player", "display_text", "cards_left_text", "cards_container", "outside_container")]
 layer = 3
 script = ExtResource("1_fitbn")
 card_prephab = ExtResource("2_mmoc0")
 animation_player = NodePath("AnimationPlayer")
 display_text = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Text Plate/RichTextLabel")
+cards_left_text = NodePath("SubViewportContainer/SubViewport/Control/Top bar/Text Plate/Select 2 Cards")
 cards_container = NodePath("CanvasLayer/SubViewportContainer/SubViewport/Marker2D/cards container")
 outside_container = NodePath("CanvasLayer/SubViewportContainer/SubViewport")
-start_pos = Vector2(-17, 0)
+start_pos = Vector2(2, 0)
 x_sep = 500.0
 based_pulled_per_player = 8
 
@@ -1171,7 +1172,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("15_xa2rb")
 theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
-text = " [wave amp=25.0 freq=6.0 connected=1]Select 2 Cards"
+text = " [wave amp=25.0 freq=6.0 connected=1]Select 2 More Cards"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1

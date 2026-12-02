@@ -185,7 +185,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 277.075
-offset_bottom = 277.07507
+offset_bottom = 277.075
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(229.645, 133.45)
@@ -237,22 +237,6 @@ theme_override_font_sizes/font_size = 10
 text = "Paused:"
 horizontal_alignment = 1
 
-[node name="Resume" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=47649054]
-light_mask = 3
-visibility_layer = 3
-custom_minimum_size = Vector2(87.64, 27.9)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("6_font")
-theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("StyleBox_btn")
-theme_override_styles/pressed = SubResource("StyleBox_btn_pressed")
-theme_override_styles/hover = SubResource("StyleBox_btn_hover")
-theme_override_styles/focus = SubResource("StyleBox_btn_hover")
-text = "RESUME"
-script = ExtResource("1_vkit8")
-metadata/_custom_type_script = "uid://2whf4sm5xqej"
-
 [node name="Settings" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1544457943]
 light_mask = 3
 visibility_layer = 3
@@ -282,5 +266,21 @@ theme_override_styles/pressed = SubResource("StyleBox_btn_pressed")
 theme_override_styles/hover = SubResource("StyleBox_btn_hover")
 theme_override_styles/focus = SubResource("StyleBox_btn_hover")
 text = "QUIT"
+script = ExtResource("1_vkit8")
+metadata/_custom_type_script = "uid://2whf4sm5xqej"
+
+[node name="Resume" type="Button" parent="SubViewportContainer/SubViewport/Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=47649054]
+light_mask = 3
+visibility_layer = 3
+custom_minimum_size = Vector2(87.64, 27.9)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBox_btn_back")
+theme_override_styles/pressed = SubResource("StyleBox_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBox_btn_hover")
+theme_override_styles/focus = SubResource("StyleBox_btn_hover")
+text = "RESUME"
 script = ExtResource("1_vkit8")
 metadata/_custom_type_script = "uid://2whf4sm5xqej"

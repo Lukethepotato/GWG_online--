@@ -4,6 +4,7 @@ class_name CARD_SELECTION
 @export var card_prephab: PackedScene
 @export var animation_player: AnimationPlayer
 @export var display_text: RichTextLabel
+@export var cards_left_text: RichTextLabel
 @export var cards_container: Control
 # where the cards are put once their selected
 @export var outside_container: Node
@@ -238,15 +239,25 @@ func get_player_net_name(ID: int) -> String:
 	
 func on_player_selected_card(ID: int, card_index: int):
 	await get_tree().process_frame
+	MpLogger.print_important("CARD_SELECTION: player:" + str(ID) + " card selected num = " + str(selected_card_num[ID]))
 	
 	var card_chosen: Card = GameAutoload.all_cards[card_index]
 	var card_name: String = card_chosen.card_name
 	
 	#selected_card_num[ID] += 1 # removed cuz now in card script due to free cards not being counted
+	var cards_left: int = GameAutoload.max_cards_selectable - selected_card_num[ID]
+	
+	if cards_left == 1:
+		cards_left_text.text = "[wave amp=25.0 freq=6.0 connected=1]Select " + str(cards_left) + " more card"
+	else:
+		cards_left_text.text = "[wave amp=25.0 freq=6.0 connected=1]Select " + str(cards_left) + " more cards"
 	
 	if selected_card_num[ID] < GameAutoload.max_cards_selectable:
+		_focus_first_card()
 		return
 	
+	# theres a problem with this way of checking card amps
+	# card_chosen uses the gameautoload cards array which the card amps on those are just the base cards, it doesnt acount for when I might add random card amps
 	if card_chosen.card_amps["FREE"]:
 		MpLogger.print_important("CARD_SELECTION: player: "+ str(ID)+ " selected a FREE card!")
 		if cards_container.get_child_count() > 0:

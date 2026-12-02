@@ -244,7 +244,7 @@ func on_card_selected():
 	
 	var free: bool = card_resource.card_amps.get("FREE", false)
 	
-	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID, get_card_index())
+	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID, get_card_index(), free)
 	
 	selected_card = true
 		

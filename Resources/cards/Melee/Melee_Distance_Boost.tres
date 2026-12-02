@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://dyhf277m22da3"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://dyhf277m22da3"]
 
 [ext_resource type="Texture2D" uid="uid://d63uy0s00yrt" path="res://art/Cards/Bases/passive/generic_5.png" id="1_gw027"]
 [ext_resource type="PackedScene" uid="uid://2ii1a80it542" path="res://Scenes/perks/gun/GUN_Melee_Distance_Boost.tscn" id="2_gw027"]
@@ -10,15 +10,6 @@ script = ExtResource("2_rk0gx")
 card_name = "Melee Distance Boost"
 card_art = ExtResource("1_gw027")
 card_type = "Passive"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
 stat_mods = Array[Dictionary]([{
 "Damage": "",
 "Delay": "",
@@ -29,6 +20,4 @@ stat_mods = Array[Dictionary]([{
 "Spread": ""
 }])
 general_desc = "Makes you get boosted farther when you do a melee attack."
-bullet_perks = Array[PackedScene]([])
 gun_perks = Array[PackedScene]([ExtResource("2_gw027")])
-passive_perks = Array[PackedScene]([])
