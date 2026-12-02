@@ -16,6 +16,8 @@ class_name CARD_SELECTION
 
 var player_order: Array
 var players_complete: int = 0
+var selected_card_num: Dictionary
+
 signal player_selected_card(ID: int, card_index: int)
 signal player_order_set
 
@@ -26,6 +28,14 @@ func _ready() -> void:
 	await get_tree().process_frame
 	show()
 	
+	if GameAutoload.game_tree_node.active_pause_state == GAME.PAUSE_STATE.PAUSED:
+		GameAutoload.game_tree_node.pause_screen_ref.resume_pressed()
+		
+	var tree = GameAutoload.game_tree_node.get_tree()
+	for player: PLAYER in tree.get_nodes_in_group("player_nodes"):
+		var player_id: int = player.stats["ID"]
+		selected_card_num[player_id] = 0
+	
 	#var game_tree = GameAutoload.game_tree_node
 	#game_tree.change_game_state(GAME.SYNCED_GAME_STATE.CARD_SELECTION)
 	
@@ -34,10 +44,10 @@ func _ready() -> void:
 	
 	#emmited from prephab
 func _process(delta: float) -> void:
-	if player_order.size() > 0 && player_order[0] == multiplayer.get_unique_id():
-		if GameAutoload.game_tree_node.active_pause_state == GAME.PAUSE_STATE.PAUSED:
-			GameAutoload.game_tree_node.pause_screen_ref.resume_pressed()
-
+	pass
+	#if player_order.size() > 0 && player_order[0] == multiplayer.get_unique_id():
+		#if GameAutoload.game_tree_node.active_pause_state == GAME.PAUSE_STATE.PAUSED:
+			#GameAutoload.game_tree_node.pause_screen_ref.resume_pressed()
 # called after everyone spawn selection screen
 # called only on server
 func server_selection_initilialize():
@@ -232,8 +242,10 @@ func on_player_selected_card(ID: int, card_index: int):
 	var card_chosen: Card = GameAutoload.all_cards[card_index]
 	var card_name: String = card_chosen.card_name
 	
-	MpLogger.print_important("CARD_SELECTION: player: "+ str(ID)+ " selected the card ("+ card_name+ ")")
+	#selected_card_num[ID] += 1 # removed cuz now in card script due to free cards not being counted
 	
+	if selected_card_num[ID] < GameAutoload.max_cards_selectable:
+		return
 	
 	if card_chosen.card_amps["FREE"]:
 		MpLogger.print_important("CARD_SELECTION: player: "+ str(ID)+ " selected a FREE card!")

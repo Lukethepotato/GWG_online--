@@ -242,11 +242,11 @@ func on_card_selected():
 	
 	var card_index: int = GameAutoload.all_cards.find(card_resource)	
 	
+	var free: bool = card_resource.card_amps.get("FREE", false)
+	
 	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID, get_card_index())
 	
-	var free: bool = card_resource.card_amps.get("FREE", false)
-	if free == false:
-		selected_card = true
+	selected_card = true
 		
 	
 		
@@ -283,7 +283,7 @@ func initiate_stadium(selector_team_id: int):
 		GameAutoload.game_tree_node.upcoming_stadium_selectors_teams.push_front(selector_team_id)
 
 @rpc("call_local", "reliable","any_peer")		
-func card_selected_network_wide(ID:int, selected_UID: int, card_index: int):
+func card_selected_network_wide(ID:int, selected_UID: int, card_index: int, card_free: bool = false):
 	if UID != selected_UID:
 		MpLogger.print_error("CARD_PREPHAB (EROR): Card UID and network recieved UID diffrent so return")
 		return
@@ -295,7 +295,11 @@ func card_selected_network_wide(ID:int, selected_UID: int, card_index: int):
 	# this is so when the player chooses a free card
 	# i can check if theres cards left in container correctly
 	
+	if card_free == false:
+		card_selection_ref.selected_card_num[ID] += 1
+		
 	card_selection_ref.player_selected_card.emit(ID, card_index)
+	
 	var tween = create_tween()
 	tween.tween_property(self, "position:y", 500, 0.35)\
 		.set_trans(Tween.TRANS_BACK)\
