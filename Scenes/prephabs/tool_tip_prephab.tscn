@@ -1,41 +1,48 @@
-[gd_scene load_steps=3 format=3 uid="uid://16f8fkeiwhfk"]
+[gd_scene format=3 uid="uid://16f8fkeiwhfk"]
 
 [ext_resource type="Script" uid="uid://d2j4ev1rog8oj" path="res://tool_tip_prephab.gd" id="1_2vhqu"]
 [ext_resource type="Texture2D" uid="uid://cmkpldpimcklt" path="res://art/FREE_badge.png" id="2_3be66"]
+[ext_resource type="FontFile" uid="uid://bafben8gdvrci" path="res://Claude outputs/Claude-font/GWGPixel.ttf" id="3_csxrp"]
+[ext_resource type="FontFile" uid="uid://bphrrokp3a8km" path="res://Claude outputs/Claude-font/GWGPixel-Bold.ttf" id="4_askhe"]
 
-[node name="Tool Tip Prephab" type="Node2D" node_paths=PackedStringArray("icon_texture_ref", "text_ref")]
+[node name="Tool Tip Prephab" type="Node2D" unique_id=198744513 node_paths=PackedStringArray("icon_texture_ref", "text_ref")]
 z_index = 3
 script = ExtResource("1_2vhqu")
 icon_texture_ref = NodePath("PanelContainer/MarginContainer/HBoxContainer/TextureRect")
 text_ref = NodePath("PanelContainer/MarginContainer/HBoxContainer/RichTextLabel")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=702056161]
 offset_right = 139.0
 offset_bottom = 64.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1127569377]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=764186376]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1893337891]
 layout_mode = 2
 texture = ExtResource("2_3be66")
 stretch_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer/HBoxContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=956286921]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/line_separation = -2
+theme_override_constants/table_v_separation = 1
+theme_override_fonts/normal_font = ExtResource("3_csxrp")
+theme_override_fonts/bold_font = ExtResource("4_askhe")
 theme_override_font_sizes/normal_font_size = 10
+theme_override_font_sizes/bold_font_size = 10
 bbcode_enabled = true
-text = "Ayyoooo"
+text = "This card is free so feel free to select another one after"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1

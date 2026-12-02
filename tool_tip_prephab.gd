@@ -42,7 +42,7 @@ func format_text():
 	var title_bbcode = get_title_bbcode()
 	
 	# Center and enlarge title
-	var formatted = "[center][font_size=24]" + title_bbcode + "[/font_size][/center]\n\n"
+	var formatted = "[center][font_size=20]" + title_bbcode + "[/font_size][/center]\n\n"
 	
 	# Add description
 	formatted += resource.description

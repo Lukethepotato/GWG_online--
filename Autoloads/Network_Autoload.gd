@@ -5,7 +5,7 @@ var peer
 var steam_lobby_id
 var username: String
 var steam_id: int
-var app_id: int = 3425600
+var app_id: int = 4662920
 
 var lobby_locked: bool = false
 var is_monitoring = false
