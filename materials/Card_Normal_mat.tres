@@ -78,7 +78,7 @@ vec3 rotate_vector(vec3 v, float angleX, float angleY, float magnitude) {
 }
 
 void vertex(){
-	direction_to = mouse_position - sprite_position;
+	direction_to = mouse_position - sprite_position + vec2(0.0, 0.001); // never exactly zero: atan(0,0) is NaN on some GPUs
 	float d = length( direction_to );
 	float magnitude = min( max_tilt , d / max_distance);
 	float angle = atan(direction_to.x,direction_to.y);
