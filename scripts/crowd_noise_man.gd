@@ -20,7 +20,9 @@ func _ready() -> void:
 	clapping_player.set_volume_db(-80)
 	
 	GameAutoload.player_really_died.connect(on_player_killed)
+	# either one or the other emmits, so need to worry about overlapping tweens
 	GameAutoload.round_end.connect(on_round_end)
+	GameAutoload.game_ended.connect(on_round_end)
 	
 func on_player_killed(id: int):
 	

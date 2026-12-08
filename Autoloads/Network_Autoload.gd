@@ -328,6 +328,7 @@ func _on_lobby_created(result: int, lobby_id: int):
 				multiplayer.multiplayer_peer = peer
 				Steam.setLobbyData(lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
 				Steam.setLobbyJoinable(lobby_id, true)
+				Steam.setLobbyData(lobby_id, "created", str(int(Time.get_unix_time_from_system()))) # quick join picks the newest
 				
 				var lobby_name = Steam.getLobbyData(lobby_id, "name")
 				var num_members = Steam.getNumLobbyMembers(lobby_id)

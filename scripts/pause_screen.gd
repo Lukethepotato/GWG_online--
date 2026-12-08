@@ -16,12 +16,13 @@ func _ready() -> void:
 	resume.pressed.connect(resume_pressed)
 	settings_but.pressed.connect(settings_pressed)
 	PersonalAutoload.set_default_focus(resume)
-
 	enable_player(false)
 	
 	var game: GAME = GameAutoload.game_tree_node
 	
 	game.active_pause_state = GAME.PAUSE_STATE.ANIMATION
+	game.pause_screen_ref = self
+	
 	anim_player.play("start")
 	await anim_player.animation_finished
 	game.active_pause_state = GAME.PAUSE_STATE.PAUSED

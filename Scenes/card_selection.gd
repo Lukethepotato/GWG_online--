@@ -4,6 +4,7 @@ class_name CARD_SELECTION
 @export var card_prephab: PackedScene
 @export var animation_player: AnimationPlayer
 @export var display_text: RichTextLabel
+@export var cards_left_text: RichTextLabel
 @export var cards_container: Control
 # where the cards are put once their selected
 @export var outside_container: Node
@@ -16,6 +17,8 @@ class_name CARD_SELECTION
 
 var player_order: Array
 var players_complete: int = 0
+var selected_card_num: Dictionary
+
 signal player_selected_card(ID: int, card_index: int)
 signal player_order_set
 
@@ -26,6 +29,14 @@ func _ready() -> void:
 	await get_tree().process_frame
 	show()
 	
+	if GameAutoload.game_tree_node.active_pause_state == GAME.PAUSE_STATE.PAUSED:
+		GameAutoload.game_tree_node.pause_screen_ref.resume_pressed()
+		
+	var tree = GameAutoload.game_tree_node.get_tree()
+	for player: PLAYER in tree.get_nodes_in_group("player_nodes"):
+		var player_id: int = player.stats["ID"]
+		selected_card_num[player_id] = 0
+	
 	#var game_tree = GameAutoload.game_tree_node
 	#game_tree.change_game_state(GAME.SYNCED_GAME_STATE.CARD_SELECTION)
 	
@@ -33,7 +44,11 @@ func _ready() -> void:
 	
 	
 	#emmited from prephab
-
+func _process(delta: float) -> void:
+	pass
+	#if player_order.size() > 0 && player_order[0] == multiplayer.get_unique_id():
+		#if GameAutoload.game_tree_node.active_pause_state == GAME.PAUSE_STATE.PAUSED:
+			#GameAutoload.game_tree_node.pause_screen_ref.resume_pressed()
 # called after everyone spawn selection screen
 # called only on server
 func server_selection_initilialize():
@@ -87,8 +102,6 @@ func initiate_set_player_order():
 	receive_player_order.rpc(player_order_set)
 			
 	
-	
-
 @rpc("authority","call_local","reliable")
 func receive_player_order(player_order_set: Array):
 	CheckpointAutoload.i_reached("SELECTION_ORDER_SET")
@@ -96,6 +109,7 @@ func receive_player_order(player_order_set: Array):
 	
 	display_text.show()
 	set_display_text(player_order[0])
+	
 	
 @rpc("authority","call_local","reliable")
 func summon_cards(seed: int):
@@ -225,13 +239,25 @@ func get_player_net_name(ID: int) -> String:
 	
 func on_player_selected_card(ID: int, card_index: int):
 	await get_tree().process_frame
+	MpLogger.print_important("CARD_SELECTION: player:" + str(ID) + " card selected num = " + str(selected_card_num[ID]))
 	
 	var card_chosen: Card = GameAutoload.all_cards[card_index]
 	var card_name: String = card_chosen.card_name
 	
-	MpLogger.print_important("CARD_SELECTION: player: "+ str(ID)+ " selected the card ("+ card_name+ ")")
+	#selected_card_num[ID] += 1 # removed cuz now in card script due to free cards not being counted
+	var cards_left: int = GameAutoload.max_cards_selectable - selected_card_num[ID]
 	
+	if cards_left == 1:
+		cards_left_text.text = "[wave amp=25.0 freq=6.0 connected=1]Select " + str(cards_left) + " more card"
+	else:
+		cards_left_text.text = "[wave amp=25.0 freq=6.0 connected=1]Select " + str(cards_left) + " more cards"
 	
+	if selected_card_num[ID] < GameAutoload.max_cards_selectable:
+		_focus_first_card()
+		return
+	
+	# theres a problem with this way of checking card amps
+	# card_chosen uses the gameautoload cards array which the card amps on those are just the base cards, it doesnt acount for when I might add random card amps
 	if card_chosen.card_amps["FREE"]:
 		MpLogger.print_important("CARD_SELECTION: player: "+ str(ID)+ " selected a FREE card!")
 		if cards_container.get_child_count() > 0:

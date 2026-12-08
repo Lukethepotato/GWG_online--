@@ -1,7 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://c1ruoeo5xe32v"]
 
 [ext_resource type="Texture2D" uid="uid://nt8n42pr7fcy" path="res://art/tile_sets_and_data/SewageStation/SewageStation_floor.png" id="1_ihya6"]
-[ext_resource type="Texture2D" path="res://art/tile_sets_and_data/Casino_TileMap_part2.png" id="2_qwl2v"]
 [ext_resource type="Texture2D" uid="uid://b5nvd5p1wfb4c" path="res://art/tile_sets_and_data/Casino/Casino_TileMap_full.png" id="3_2nkwh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_inx0y"]
@@ -264,7 +263,6 @@ texture = ExtResource("1_ihya6")
 6:5/0/terrains_peering_bit/top_side = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6a6bq"]
-texture = ExtResource("2_qwl2v")
 60:7/0 = 0
 61:7/0 = 0
 62:7/0 = 0

@@ -23,6 +23,7 @@ func _ready() -> void:
 	ready_up_but.pressed.connect(_on_ready_up_pressed)
 	start_game_but.pressed.connect(_on_start_game_pressed)
 	team_text_edit.text_submitted.connect(_on_team_text_submitted)
+	GameAutoload.game_state_changed.connect(_on_game_state_changed)
 	PersonalAutoload.set_default_focus(ready_up_but)
 
 	if !multiplayer.is_server():
@@ -161,7 +162,13 @@ func server_started_game(random_map_index: int):
 	if multiplayer.is_server():
 		GameAutoload.game_tree_node.change_game_state.rpc(GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME)
 		
-	var lobby_free_delay: Timer = GameAutoload.create_timer(1)
-	await lobby_free_delay.timeout
-	
+	# lobby frees itself in _on_game_state_changed
+
+# Free on the GAME state instead of only at the end of server_started_game:
+# that RPC only reaches the lobby at the expected node path, so a duplicate
+# or renamed lobby on a client never got it and stayed over the game.
+func _on_game_state_changed(new_state, _old_state):
+	if new_state != GameAutoload.game_tree_node.SYNCED_GAME_STATE.GAME:
+		return
+	await GameAutoload.create_timer(1).timeout
 	queue_free()

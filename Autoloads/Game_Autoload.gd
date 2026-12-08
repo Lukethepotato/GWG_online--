@@ -52,6 +52,9 @@ var all_loading_screens: Array[LOAD_SCREEN]
 
 @export var debug_maps: Array[int]
 
+# Game settings (settings everyone in the lobby is effected by)
+@export var max_cards_selectable: int = 1 # ignoring free cards (the max amount ignoring free cards)
+
 # map playlist's based on player count
 @export var maps_1_3 : Array[map_class]
 @export var maps_4_6 : Array[map_class]

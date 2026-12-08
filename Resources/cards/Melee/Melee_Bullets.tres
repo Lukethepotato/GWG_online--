@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://bycgtdn8mg5iy"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://bycgtdn8mg5iy"]
 
 [ext_resource type="PackedScene" uid="uid://bh4hw6th54d61" path="res://Scenes/perks/bullet/BULLET_MeleeBullets.tscn" id="1_6vx6r"]
 [ext_resource type="Texture2D" uid="uid://babvg3bdmtujw" path="res://art/Cards/Bases/passive/generic_4.png" id="2_6vx6r"]
@@ -10,20 +10,12 @@ resource_local_to_scene = true
 script = ExtResource("2_fqjqf")
 card_name = "Melee Bullets"
 card_art = ExtResource("2_6vx6r")
-card_type = "PASSIVE"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
+negitive_stats = Array[String](["Melee Distance"])
 stat_mods = Array[Dictionary]([{
 "Damage": "",
 "Delay": "",
 "Fire Points": "",
+"Melee Distance": "-75%",
 "Size": "",
 "Speed": "",
 "Spread": ""
@@ -31,4 +23,3 @@ stat_mods = Array[Dictionary]([{
 general_desc = "Everytime you use your melee attack bullets come from your weapon."
 bullet_perks = Array[PackedScene]([ExtResource("1_6vx6r")])
 gun_perks = Array[PackedScene]([ExtResource("3_ltuw4")])
-passive_perks = Array[PackedScene]([])
