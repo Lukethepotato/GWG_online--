@@ -15,6 +15,9 @@ var card_selection_ref: CARD_SELECTION
 var mouse_pos: Vector2
 
 func _ready():
+	# connected before the parent card's pressed handler so the click plays
+	# before on_card_selected removes us from player_order (last pick had no sound)
+	pressed.connect(init_but_press)
 	var timer = GameAutoload.create_timer(1)
 	await timer.timeout
 	# Store original values
@@ -22,7 +25,6 @@ func _ready():
 	original_color = modulate
 	
 	# Connect signals to virtual functions
-	pressed.connect(init_but_press)
 	mouse_entered.connect(init_but_hover)
 	mouse_exited.connect(init_but_exit)
 	focus_entered.connect(_on_focus_entered)

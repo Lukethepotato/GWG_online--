@@ -1879,8 +1879,8 @@ pop_up_prephab = ExtResource("5_ucgnq")
 pop_up_radius = 20.0
 damage_blink_color = Color(0.978287, 0, 0.24679, 1)
 heal_blink_color = Color(0, 0.74559, 0.228649, 1)
-count_for_stats = true
 self_dam_ignore_sources = Array[String](["MELEE"])
+count_for_stats = true
 
 [node name="Damage Coll Detection" type="Node2D" parent="." unique_id=449308832 node_paths=PackedStringArray("area_2d", "parent_ref", "bounce_con_ref", "health_node")]
 script = ExtResource("7_f0b2o")

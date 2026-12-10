@@ -215,7 +215,7 @@ func roll_back_bullet_sync(time_stamp: float):
 			# Handle wall collision
 			global_position = result.position
 			last_collision_normal = result.normal
-			last_collision_point = result.position
+			#last_collision_point = result.position
 			
 			if stats["BOUNCES_LEFT"] > 0:
 				_bullet_bounce()

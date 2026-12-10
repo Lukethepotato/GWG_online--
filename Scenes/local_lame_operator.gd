@@ -5,10 +5,10 @@ extends Node2D
 @export var bullet_damage_damper: float = 1
 
 func _ready() -> void:
+	await GameAutoload.game_started
 	PersonalAutoload.your_player_damaged.connect(_you_got_damaged)
 	
 func _you_got_damaged(damage: int, old_health: int, new_health: int, temp_old: int, temp_new: int):
-	
 	var temp_damage = temp_old - temp_new
 	var real_damage = damage - temp_damage
 	

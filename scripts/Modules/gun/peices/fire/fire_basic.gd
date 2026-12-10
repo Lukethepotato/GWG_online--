@@ -118,6 +118,8 @@ func fire(shooter_ID: int, fire_poses: Array[Vector2], fire_angles: Array[float]
 			bullet.rotation = fire_angles[i]
 			
 			# Initialize bullet first to get its stats
+			
+			
 			bullet.initailize_bullet(shooter_ID, UID_set, time_stamp, bullet_UID_imunitys, {}, {}, bullet_stat_mod, self_imunity_time)
 			bullet.set_multiplayer_authority(shooter_ID)
 			

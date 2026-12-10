@@ -64,6 +64,9 @@ func remove_pause_screen():
 	queue_free()
 
 func enable_player(enable: bool):
+	if PersonalAutoload.governed_player.stats["DEAD"] == true:
+		return
+	
 	if GameAutoload.game_tree_node.active_game_sate == GAME.SYNCED_GAME_STATE.GAME:
 		
 		if enable == false:

@@ -136,6 +136,8 @@ func summon_cards(seed: int):
 			card.initialize(card_resource, target_pos, self, (seed + index))
 
 			index += 1
+			
+	update_card_counter()
 	_focus_first_card()
 
 # Controller: select the first card for whoever is picking now
@@ -238,38 +240,23 @@ func get_player_net_name(ID: int) -> String:
 	return net_name
 	
 func on_player_selected_card(ID: int, card_index: int):
-	await get_tree().process_frame
 	MpLogger.print_important("CARD_SELECTION: player:" + str(ID) + " card selected num = " + str(selected_card_num[ID]))
 	
 	var card_chosen: Card = GameAutoload.all_cards[card_index]
 	var card_name: String = card_chosen.card_name
 	
-	#selected_card_num[ID] += 1 # removed cuz now in card script due to free cards not being counted
-	var cards_left: int = GameAutoload.max_cards_selectable - selected_card_num[ID]
-	
-	if cards_left == 1:
-		cards_left_text.text = "[wave amp=25.0 freq=6.0 connected=1]Select " + str(cards_left) + " more card"
-	else:
-		cards_left_text.text = "[wave amp=25.0 freq=6.0 connected=1]Select " + str(cards_left) + " more cards"
-	
-	if selected_card_num[ID] < GameAutoload.max_cards_selectable:
-		_focus_first_card()
-		return
-	
 	# theres a problem with this way of checking card amps
 	# card_chosen uses the gameautoload cards array which the card amps on those are just the base cards, it doesnt acount for when I might add random card amps
 	if card_chosen.card_amps["FREE"]:
 		MpLogger.print_important("CARD_SELECTION: player: "+ str(ID)+ " selected a FREE card!")
-		if cards_container.get_child_count() > 0:
-			_focus_first_card() # same picker goes again
-			return
-		# no need to continue player order
-		# since they gonna select again
-		# (just as long as their are cards to pick)
 	
-	player_order.remove_at(0)
-	players_complete += 1
-	
+	if !(card_chosen.card_amps["FREE"] || selected_card_num[ID] < GameAutoload.max_cards_selectable):
+		player_order.remove_at(0)
+		players_complete += 1
+		
+	# Card Selection Counter Code:	
+	update_card_counter()
+			
 	if player_order.size() > 0:
 		set_display_text(player_order[0])
 		_focus_first_card()
@@ -283,6 +270,17 @@ func on_player_selected_card(ID: int, card_index: int):
 	if players_complete == players_to_complete || cards_container.get_child_count() <= 0:
 		if multiplayer.is_server():
 			exit_selection.rpc(NetworkAutoload.get_network_time())
+			
+func update_card_counter():
+	var player_selecting = player_order.get(0)
+	
+	if player_selecting != null:
+		var cards_left: int = GameAutoload.max_cards_selectable - selected_card_num[player_selecting]
+		
+		if cards_left == 1:
+			cards_left_text.text = "[wave amp=25.0 freq=6.0 connected=1]Select " + str(cards_left) + " more card"
+		else:
+			cards_left_text.text = "[wave amp=25.0 freq=6.0 connected=1]Select " + str(cards_left) + " more cards"
 		
 @rpc("authority","call_local","reliable")
 func exit_selection(time_stamp: float):

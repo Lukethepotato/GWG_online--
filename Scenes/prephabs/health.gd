@@ -28,12 +28,15 @@ class_name Health
 @export var outline_mat: Material = preload("res://materials/pixel_outline_shader.tres")
 @export var color_mask_mat: Material = preload("res://materials/color_mask_mat.tres")
 
+@export_group("Settings")
+@export var ignore_game_states: Array[GAME.SYNCED_GAME_STATE] = [GAME.SYNCED_GAME_STATE.LOBBY, GAME.SYNCED_GAME_STATE.PRE_GAME, GAME.SYNCED_GAME_STATE.END_SCREEN] # Game states that it will ignore all health changes
+@export var self_dam_ignore_sources: Array[String] #sources of damage to igore if come from self
+
 @export_group("")
 @export var hurt_sfx: SoundEffect = preload("res://Resources/sound_effects/1_damaged.tres")
 @export var death_sfx: SoundEffect
 @export var max_temp_health = 6
 @export var count_for_stats: bool = false
-@export var self_dam_ignore_sources: Array[String] #sources of damage to igore if come from self
 
 enum HealType {
 	NONE,

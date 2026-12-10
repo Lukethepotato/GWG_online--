@@ -40,6 +40,11 @@ const MAX_WAIT_FOR_STABLE: float = 5.0  # seconds before just sending anyway
 const MAX_PING_TO_SEND: int = 500       # ms - above this, wait
 const UNSTABLE_CHECK_INTERVAL: float = 0.5  # how often to recheck when waiting
 
+# Laggy Peer (fake lag/packet loss for testing, see scripts/LaggyPeer.gd)
+var use_laggy_peer: bool = true
+var laggy_lag_ms: int = 500        # delay added to every incoming packet
+var laggy_drop_pct: float = 10.0   # % of unreliable packets dropped
+
 signal party_initiated
 signal party_started
 signal peer_connected(peer_id: int)
@@ -76,11 +81,15 @@ func _intialize(network_type: MULTIPLAYER_NETWORK_TYPE):
 			steam_id = Steam.getSteamID()
 			username = Steam.getPersonaName()
 
+# Wraps the real peer in a LaggyPeer when use_laggy_peer is on
+func _maybe_laggy(p: MultiplayerPeer) -> MultiplayerPeer:
+	return LaggyPeer.new(p) if use_laggy_peer else p
+
 func _host():
 	match active_network_type:
 		MULTIPLAYER_NETWORK_TYPE.ENET:
 			peer.create_server(25565)
-			multiplayer.multiplayer_peer = peer
+			multiplayer.multiplayer_peer = _maybe_laggy(peer)
 			
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_PRIVATE, 8)
@@ -325,7 +334,7 @@ func _on_lobby_created(result: int, lobby_id: int):
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			if result == Steam.Result.RESULT_OK:
 				peer.host_with_lobby(lobby_id)
-				multiplayer.multiplayer_peer = peer
+				multiplayer.multiplayer_peer = _maybe_laggy(peer)
 				Steam.setLobbyData(lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
 				Steam.setLobbyJoinable(lobby_id, true)
 				Steam.setLobbyData(lobby_id, "created", str(int(Time.get_unix_time_from_system()))) # quick join picks the newest
@@ -348,7 +357,7 @@ func _join_lobby(id: int):
 	MPLogger.print_important("NETWORK: lobby joined 1")
 	party_initiated.emit()
 	if active_network_type == MULTIPLAYER_NETWORK_TYPE.ENET:
-		multiplayer.multiplayer_peer = peer
+		multiplayer.multiplayer_peer = _maybe_laggy(peer)
 		await multiplayer.connected_to_server
 		party_started.emit()
 		MPLogger.print_important("NETWORK: Party started emit (Peer)")
@@ -358,7 +367,7 @@ func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response:
 	match active_network_type:
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			peer.connect_to_lobby(lobby_id)
-			multiplayer.multiplayer_peer = peer
+			multiplayer.multiplayer_peer = _maybe_laggy(peer)
 			await multiplayer.connected_to_server 
 			party_started.emit()
 			MPLogger.print_important("NETWORK: Party started emit (Peer)")
