@@ -80,6 +80,12 @@ func rematch_initiated():
 	var keep_perks: bool = true
 	GameAutoload.rematch_initiated.emit(keep_perks)
 	#received mainly on GAME
+	
+	# resyncing network time
+	if not multiplayer.is_server():
+		NetworkAutoload.sync_samples.clear()
+		NetworkAutoload._perform_time_sync()
+	
 	await GameAutoload.loaded
 	queue_free() # maybe put a loading screen here
 	

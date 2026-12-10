@@ -1,4 +1,4 @@
-[gd_scene load_steps=371 format=3 uid="uid://dovbrhj2woiay"]
+[gd_scene format=3 uid="uid://dovbrhj2woiay"]
 
 [ext_resource type="Script" uid="uid://c0btl42f3pvg2" path="res://Scenes/end_screen.gd" id="1_8yanq"]
 [ext_resource type="Texture2D" uid="uid://da7y6v6k0bfiy" path="res://art/end_screeen/Rematch.png" id="1_gdxnu"]
@@ -2049,7 +2049,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jtpdb")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Lobby",
 "speed": 10.0
 }, {
@@ -2534,7 +2534,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ptf15")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Quit",
 "speed": 10.0
 }, {
@@ -2575,7 +2575,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lu7rn")
 }],
-"loop": true,
+"loop": 1,
 "name": &"loop",
 "speed": 10.0
 }, {
@@ -2742,23 +2742,21 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ong6w")
 }],
-"loop": false,
+"loop": 0,
 "name": &"start",
 "speed": 10.0
 }]
 
-[node name="end_screen" type="CanvasLayer" node_paths=PackedStringArray("anim_player")]
+[node name="end_screen" type="CanvasLayer" unique_id=1939227370 node_paths=PackedStringArray("anim_player")]
 layer = 3
 script = ExtResource("1_8yanq")
 anim_player = NodePath("AnimationPlayer")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_8yanq")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=460883284]
+libraries/ = SubResource("AnimationLibrary_8yanq")
 speed_scale = 0.35
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=127204907]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -2768,7 +2766,7 @@ stretch = true
 stretch_shrink = 4
 metadata/_edit_use_anchors_ = true
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=275227553]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
@@ -2777,13 +2775,13 @@ canvas_cull_mask = 4294966503
 size = Vector2i(480, 270)
 render_target_update_mode = 4
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SubViewportContainer/SubViewport"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SubViewportContainer/SubViewport" unique_id=786103288]
 visibility_layer = 2
 position = Vector2(240, 135)
 sprite_frames = SubResource("SpriteFrames_jtpdb")
 animation = &"Quit"
 
-[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1046351363]
 visibility_layer = 2
 layout_mode = 3
 anchors_preset = 15
@@ -2792,7 +2790,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control"]
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=1323663875]
 visibility_layer = 2
 layout_mode = 1
 anchors_preset = 7
@@ -2807,17 +2805,17 @@ offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="ready up" type="Button" parent="SubViewportContainer/SubViewport/Control/HBoxContainer"]
+[node name="ready up" type="Button" parent="SubViewportContainer/SubViewport/Control/HBoxContainer" unique_id=552850629]
 visibility_layer = 2
 layout_mode = 2
 text = "Ready up"
 
-[node name="Quit" type="Button" parent="SubViewportContainer/SubViewport/Control/HBoxContainer"]
+[node name="Quit" type="Button" parent="SubViewportContainer/SubViewport/Control/HBoxContainer" unique_id=1286685622]
 visibility_layer = 2
 layout_mode = 2
 text = "Quit"
 
-[node name="Team-Player Won Display" type="VSplitContainer" parent="SubViewportContainer/SubViewport/Control" node_paths=PackedStringArray("team_text_ref", "name_text_ref", "name_text_parent")]
+[node name="Team-Player Won Display" type="VSplitContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=1090909502 node_paths=PackedStringArray("team_text_ref", "name_text_ref", "name_text_parent")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -2832,7 +2830,7 @@ team_text_ref = NodePath("Team Name")
 name_text_ref = NodePath("PanelContainer/HBoxContainer/Player name phab")
 name_text_parent = NodePath("PanelContainer/HBoxContainer")
 
-[node name="Team Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display"]
+[node name="Team Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display" unique_id=537052354]
 custom_minimum_size = Vector2(100, 60)
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -2844,16 +2842,16 @@ fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display"]
+[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display" unique_id=837851958]
 custom_minimum_size = Vector2(375, 40)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display/PanelContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display/PanelContainer" unique_id=937735968]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Player name phab" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display/PanelContainer/HBoxContainer"]
+[node name="Player name phab" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display/PanelContainer/HBoxContainer" unique_id=852844144]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 bbcode_enabled = true

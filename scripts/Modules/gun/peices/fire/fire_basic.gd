@@ -119,14 +119,8 @@ func fire(shooter_ID: int, fire_poses: Array[Vector2], fire_angles: Array[float]
 			
 			# Initialize bullet first to get its stats
 			
-			
-			bullet.initailize_bullet(shooter_ID, UID_set, time_stamp, bullet_UID_imunitys, {}, {}, bullet_stat_mod, self_imunity_time)
+			bullet.initailize_bullet(shooter_ID, UID_set, time_stamp, bullet_UID_imunitys, stat_overides[i], {}, bullet_stat_mod, self_imunity_time, raycast_hit_player_id)
 			bullet.set_multiplayer_authority(shooter_ID)
-			
-			if stat_overides[i].is_empty() == false:
-				bullet.stats = GameAutoload.replace_merge_dictionaries(bullet.stats, stat_overides[i])
-		
-			# Calculate base rotation with spread
 			
 				
 func play_fire_anim():

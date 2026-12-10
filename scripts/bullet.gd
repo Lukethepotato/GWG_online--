@@ -14,6 +14,13 @@ var touched_player: bool = false
 # if your latency is less then this 
 # it wont waste the effort rolling forward
 @export var rollback_cut_off_time: float = .003
+# catch-up lasts this fraction of the lag (lag 0.1s * 0.5 = 0.05s of super speed)
+@export var catch_up_time_ratio: float = 0.5
+# catch-up never lasts longer than this (secs), the speed just goes higher instead
+@export var max_catch_up_time: float = 0.1
+
+var catch_up_speed: float = 0.0 # extra speed added on top of normal speed while catching up
+var catch_up_time_left: float = 0.0
 
 @export var collision_key = "BULLET"
 
@@ -55,7 +62,6 @@ var break_queued = false
 
 var gun_ref: GUN = null
 
-@export var rollback_ignore_coll: Array[String] # the names of all the colliders the rollback raycast should ignore
 @onready var raycast: RayCast2D = $RayCast2D
 signal perks_transfered
 signal bullet_initailized
@@ -79,23 +85,21 @@ func initailize_bullet(ID: int, UID_set: int, time_stamp: float = -1, bullet_UID
 	# intial stat setting	
 	MpLogger.print_info("BULLET: inilize starting")
 	
-	
-	if stat_overide.is_empty():
-		stats = spawn_stat_getter.get_spawn_base_stats()
-		MpLogger.print_info(str(stats))
-		OFA_stats = spawn_stat_getter.get_one_for_all_stats()
+	stats = spawn_stat_getter.get_spawn_base_stats()
+	MpLogger.print_info(str(stats))
+	OFA_stats = spawn_stat_getter.get_one_for_all_stats()
 		
 		
-		stats["OWNER_ID"] = ID
-		stats["UID"] = UID_set
-		stats["LIFE_TIME"] = 0.0
+	stats["OWNER_ID"] = ID
+	stats["UID"] = UID_set
+	stats["LIFE_TIME"] = 0.0
 		
-		stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
+	stats["BOUNCES_LEFT"] = stats["MAX_BOUNCES"]
 		
-		spawn_stat_getter.add_stats_by_key_search(stats, stat_mod)
+	spawn_stat_getter.add_stats_by_key_search(stats, stat_mod)
 		
-	else:
-		stats = stat_overide
+	if !stat_overide.is_empty():
+		stats = GameAutoload.replace_merge_dictionaries(stats, stat_overide)
 		
 	# intial OFA stat setting	
 	if OFA_overide.is_empty():
@@ -123,7 +127,7 @@ func initailize_bullet(ID: int, UID_set: int, time_stamp: float = -1, bullet_UID
 		print(raycast_hit_player_id)
 		position = GameAutoload.get_player_from_ID(raycast_hit_player_id).position
 	
-	name = name + str(stats["UID"])
+	name = "bullet " + str(stats["UID"])
 	bullet_initailized.emit()
 	
 func set_self_imunity(self_imunity_time: float):
@@ -144,92 +148,24 @@ func roll_back_bullet_sync(time_stamp: float):
 	if time_elapsed_sec < rollback_cut_off_time:
 		MpLogger.print_info("BULLET: met rollback cut off time")
 		return
-	# Store starting position for raycast check
-	var start_position = global_position
 	
-	# Calculate where the bullet should be now
-	var direction = GameAutoload.rotation_to_direction(rotation)
+	# How far the bullet should already be
 	var distance_traveled = stats["SPEED"] * time_elapsed_sec
 	
 	# Account for speed change over time (if SPEED_CHANGE is active)
 	if stats["SPEED_CHANGE"] != 0:
 		# Use kinematic equation: d = v0*t + 0.5*a*t^2
-		# where a = SPEED_CHANGE
-		var additional_distance = 0.5 * stats["SPEED_CHANGE"] * (time_elapsed_sec * time_elapsed_sec)
-		distance_traveled += additional_distance
-		
+		distance_traveled += 0.5 * stats["SPEED_CHANGE"] * (time_elapsed_sec * time_elapsed_sec)
 		# Update current speed to match what it should be
 		stats["SPEED"] += stats["SPEED_CHANGE"] * time_elapsed_sec
 	
-	# Calculate target position
-	var target_position = global_position + (direction * distance_traveled)
+	# Instead of teleporting, cover that distance super fast over a short window.
+	# More lag = longer window and higher speed. _physics_process does the rest
+	# (its raycast still catches walls and players along the way)
+	catch_up_time_left = minf(time_elapsed_sec * catch_up_time_ratio, max_catch_up_time)
+	catch_up_speed = distance_traveled / catch_up_time_left
 	
-	# Test for collisions/results you want to ignore (like the melee hit box)
-	var current_hit_coll: CollisionObject2D = null
-	var exclusion_list: Array[RID] = [self] # start with just self then add more until list complete
-	var first_pass = true # have to have this so doesnt try to read current hit coll when null
-	
-	while first_pass || GameAutoload.contains_any(current_hit_coll.name, rollback_ignore_coll):
-		current_hit_coll = GameAutoload.test_raycast(exclusion_list, start_position, target_position)
-		
-		if current_hit_coll == null:
-			break
-		
-		exclusion_list.append(current_hit_coll.get_rid())
-		
-		first_pass = false
-	
-	# Perform a raycast along the path to check for missed collisions
-	var space_state = get_world_2d().direct_space_state
-	var query = PhysicsRayQueryParameters2D.create(start_position, target_position)
-	query.exclude = exclusion_list
-	query.collide_with_areas = true	
-	query.collide_with_bodies = true
-	query.hit_from_inside = true 
-	query.collision_mask = 1
-	
-	
-	var result = space_state.intersect_ray(query)
-	
-	if result:
-		var hit_object = result.collider
-		var hit_parent = hit_object.get_parent()
-		
-		MPLogger.print_info("BULLET: rollback raycast hit object called: " + hit_object.name)
-		MPLogger.print_info("BULLET: rollback raycast hit object with parent called: " + hit_parent.name)
-		
-		# Check if we hit a player
-		if hit_parent is CharacterBody2D:
-			var owner_player: PLAYER = GameAutoload.get_player_from_ID(stats["OWNER_ID"])
-			if hit_parent == owner_player:
-				MPLogger.print_info("BULLET: client thinks player shot themselves, they probbally wrong")
-				return
-			# Position bullet at collision point and let it handle the hit
-			global_position = result.position
-			MPLogger.print_info("BULLET: Rollback caught missed player/object collision")
-			# The normal collision detection will handle it next frame
-			return
-		
-		# Check if we hit a wall
-		elif hit_object and not hit_object is GROUND_COLLIDER and not hit_object.is_in_group("bullet_ignore"):
-			# Handle wall collision
-			global_position = result.position
-			last_collision_normal = result.normal
-			#last_collision_point = result.position
-			
-			if stats["BOUNCES_LEFT"] > 0:
-				_bullet_bounce()
-			else:
-				_destroy_bullet("", last_collision_point)
-				MpLogger.print_info("BULLET predicted destruction")
-			
-			MPLogger.print_info("BULLET: Rollback caught missed wall collision")
-			return
-	
-	# No collision detected, move to synced position
-	global_position = target_position
-	
-	MPLogger.print_info("BULLET: Rolled back %.1f ms, traveled %.1f units" % [time_elapsed_ms, distance_traveled])
+	MPLogger.print_info("BULLET: catching up %.1f ms lag, %.1f units over %.3f secs" % [time_elapsed_ms, distance_traveled, catch_up_time_left])
 
 func _process(delta: float) -> void:
 	update_bullet_scale()
@@ -237,14 +173,29 @@ func _process(delta: float) -> void:
 	stats["LIFE_TIME"] += delta
 
 func _physics_process(delta: float) -> void:
-	# Update raycast to point forward based on bullet speed
-	raycast.target_position = Vector2(stats["SPEED"] * 1.5  * delta, 0)
-	raycast.force_raycast_update() 
-	
+	# extra distance this frame from rollback catch-up (0 once caught up)
+	var boost_dist := 0.0
+	if catch_up_time_left > 0:
+		var boost_dt = minf(delta, catch_up_time_left)
+		boost_dist = catch_up_speed * boost_dt
+		catch_up_time_left -= boost_dt
+
+	# Update raycast to point forward based on bullet speed (+ catch-up boost)
+	raycast.target_position = Vector2(stats["SPEED"] * 1.5  * delta + boost_dist, 0)
+	raycast.force_raycast_update()
+
 	# Check for collision BEFORE moving
-	if raycast.is_colliding(): 
-		var collider = raycast.get_collider() 
-		
+	if raycast.is_colliding():
+		var collider = raycast.get_collider()
+
+		# Boosting this fast could fly right past a player's hitbox,
+		# so stop at them, end the boost and let normal collision do the hit next frame
+		if boost_dist > 0 and collider is PLAYER and collider != GameAutoload.get_player_from_ID(stats["OWNER_ID"]):
+			global_position = raycast.get_collision_point()
+			catch_up_time_left = 0
+			MPLogger.print_info("BULLET: catch-up stopped at player")
+			return
+
 		# Check if it's a wall (not a player)
 		if collider and not collider is PLAYER:
 			
@@ -275,7 +226,7 @@ func _physics_process(delta: float) -> void:
 	# never change global position (outside of this)
 	# just change speed and rotation
 	
-	global_position += GameAutoload.rotation_to_direction(rotation) * stats["SPEED"] * delta
+	global_position += GameAutoload.rotation_to_direction(rotation) * (stats["SPEED"] * delta + boost_dist)
 
 # not really calling on update
 # only do when have to
