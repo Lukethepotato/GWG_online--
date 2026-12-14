@@ -318,9 +318,11 @@ func _detect_inputs():
 		
 	# might wanna make this a match statment
 	if current_state == AnimationState.EMOTE:
-		if input_vector.length() > 0 or Input.is_action_just_pressed("roll"):
+		if input_vector.length() != 0 or Input.is_action_just_pressed("roll"):
 			emote_ended.emit()
 			return
+			
+	
 
 	
 	
@@ -340,7 +342,10 @@ func _detect_inputs():
 				
 	
 	# get_vector uses a round deadzone, so the left stick can move at any angle
-	input_vector = Input.get_vector("left", "right", "up", "down").normalized()
+	if PersonalAutoload.using_gamepad == false:
+		input_vector = Input.get_vector("left", "right", "up", "down").normalized()
+	else:
+		input_vector = Input.get_vector("left", "right", "up", "down") # normalized can mess up the controllers stick value
 
 #called remotly from victim PC to be run only on shooter PC
 @rpc("any_peer", "call_remote", "reliable")
@@ -496,8 +501,6 @@ func update_velocity(delta):
 			velocity_set = velocity.move_toward(target_velocity, acceleration * delta)
 				
 			last_faced_direction = input_vector
-				
-			var time_stamp = NetworkAutoload.get_network_time()
 				
 		
 		AnimationState.IDLE:
