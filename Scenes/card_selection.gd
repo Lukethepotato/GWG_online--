@@ -144,6 +144,14 @@ func summon_cards(seed: int):
 func _focus_first_card():
 	if player_order.is_empty() or player_order[0] != multiplayer.get_unique_id() or cards_container.get_child_count() == 0:
 		return
+		
+	# cards overlap, so Godot's automatic left/right skips cards; link them in order
+	var cards = cards_container.get_children()
+	for i in cards.size():
+		var button: Button = cards[i].card_button
+		button.focus_neighbor_left = button.get_path_to(cards[i - 1].card_button)
+		button.focus_neighbor_right = button.get_path_to(cards[(i + 1) % cards.size()].card_button)
+		
 	PersonalAutoload.set_default_focus(cards_container.get_child(0).card_button)
 
 func get_cards_pulled_per_player() -> int:

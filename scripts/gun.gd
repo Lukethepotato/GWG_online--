@@ -10,6 +10,9 @@ var bullets_loaded: int
 var can_fire: bool = true
 var is_reloading: bool = false
 
+# if this gun is a puppet, this var will return the mouse pos of the remote owner of this gun 
+var remote_mouse_pos: Vector2 = Vector2.ZERO
+
 var reload_timer:Timer
 var cooldown_timer: Timer
 
@@ -43,10 +46,10 @@ func initailize(stats: Dictionary):
 func _process(delta: float) -> void:
 	update_weapon_size()
 	_detect_and_play_idle()
+	_initiate_gun_handling()
 	if !is_multiplayer_authority():
 		return
 	_handling_inputs()
-	_initiate_gun_handling()
 	
 	
 func on_stats_reset():
@@ -98,11 +101,13 @@ func _handling_inputs():
 		
 
 func _initiate_gun_handling():
-	var mouse_pos = PersonalAutoload.get_aim_position(global_position, get_global_mouse_position())
-	global_gun_handling.rpc(mouse_pos)
+	if owner_stats["ID"] == multiplayer.get_unique_id():
+		var mouse_pos = PersonalAutoload.get_aim_position(global_position, get_global_mouse_position())
+		gun_handling(mouse_pos)
+	else:
+		gun_handling(remote_mouse_pos)
 	
-@rpc("call_local","unreliable","any_peer")	
-func global_gun_handling(mouse_pos):
+func gun_handling(mouse_pos):
 	look_at(mouse_pos)
 	
 	if mouse_pos.x < global_position.x:
@@ -143,6 +148,8 @@ func reload():
 	if is_reloading:
 		return
 	
+	if bullets_loaded == module_refrence.stats["CHAMBER_SIZE"]:
+		return
 		
 	started_reload.emit()
 	

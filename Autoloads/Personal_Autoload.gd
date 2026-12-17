@@ -80,6 +80,9 @@ func check_if_all_data_synced():
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("copy_log"):  # change to whatever key you want
 		copy_log_to_clipboard()
+		
+	if event.is_action_pressed("copy_net_log"):
+		copy_net_log_to_key_board()
 
 	_track_input_device(event)
 
@@ -147,6 +150,22 @@ func copy_log_to_clipboard():
 		DisplayServer.clipboard_set(content)
 	else:
 		MpLogger.print_info("PERSONAL: Could not open log file")
+		
+# Copies every instance's LaggyPeer net log (user://net_log_<peer id>.csv) to the clipboard.
+# On ENet all instances share the same user:// folder, so this grabs everyone's data at once.
+func copy_net_log_to_key_board() -> void:
+	var text := ""
+	var files := DirAccess.get_files_at("user://")
+	files.sort()
+	for file in files:
+		if file.begins_with("net_log_") and file.ends_with(".csv"):
+			text += FileAccess.get_file_as_string("user://" + file) + "\n"
+	if text == "":
+		MpLogger.print_info("GAME_AUTO: no net logs found (is use_laggy_peer on?)")
+		return
+	DisplayServer.clipboard_set(text)
+	MpLogger.print_info("GAME_AUTO: copied net logs to clipboard")
+
 	
 # including yourself
 func get_peer_count() -> int:

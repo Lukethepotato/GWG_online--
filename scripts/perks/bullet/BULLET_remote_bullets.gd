@@ -21,12 +21,6 @@ func on_stats_set():
 		target_direction = GameAutoload.rotation_to_direction(parent_ref.rotation)
 		
 		parent_ref.bullet_break_local.connect(on_bullet_break_local)
-		
-	
-
-@rpc("any_peer","call_remote", "unreliable_ordered")
-func send_mouse_pos(_mouse_pos: Vector2):
-	mouse_pos = _mouse_pos
 	
 func _process(delta: float) -> void:
 	if local_broke:
@@ -36,8 +30,15 @@ func _process(delta: float) -> void:
 		if parent_ref.stats["OWNER_ID"] == multiplayer.get_unique_id():
 			# on a controller the bullets turn toward the right stick direction
 			mouse_pos= PersonalAutoload.get_aim_position(parent_ref.global_position, parent_ref.get_global_mouse_position())
-			send_mouse_pos.rpc(mouse_pos)
-		
+		else:
+			var owner_player = GameAutoload.get_player_from_ID(parent_ref.stats["OWNER_ID"])
+			if owner_player == null:
+				return
+				
+			var gun_ref: GUN = owner_player.gun_refrence
+			
+			mouse_pos = gun_ref.remote_mouse_pos
+			
 		# Update original speed to account for SPEED_CHANGE over time
 		original_speed += (parent_ref.stats["SPEED_CHANGE"] * delta)
 		

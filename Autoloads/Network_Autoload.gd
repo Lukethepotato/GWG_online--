@@ -5,7 +5,7 @@ var peer
 var steam_lobby_id
 var username: String
 var steam_id: int
-var app_id: int = 3425600
+var app_id: int = 4662920
 
 var lobby_locked: bool = false
 var is_monitoring = false
@@ -33,7 +33,7 @@ var queue_delay: float = 0.05  # Delay between RPC calls
 var heartbeat_timer: Timer
 var client_last_heartbeat: Dictionary = {}  # {peer_id: timestamp}
 const HEARTBEAT_INTERVAL = 1.5
-const HEARTBEAT_TIMEOUT = 5.0  # If no heartbeat in 5s, consider dead
+const HEARTBEAT_TIMEOUT = 10  # If no heartbeat in 10s, consider dead
 
 # Stable Connection Checking
 const MAX_WAIT_FOR_STABLE: float = 5.0  # seconds before just sending anyway
@@ -41,9 +41,9 @@ const MAX_PING_TO_SEND: int = 500       # ms - above this, wait
 const UNSTABLE_CHECK_INTERVAL: float = 0.5  # how often to recheck when waiting
 
 # Laggy Peer (fake lag/packet loss for testing, see scripts/LaggyPeer.gd)
-var use_laggy_peer: bool = true
-var laggy_lag_ms: int = 500        # delay added to every incoming packet
-var laggy_drop_pct: float = 10.0   # % of unreliable packets dropped
+var use_laggy_peer: bool = false
+var laggy_lag_ms: int = 180       # delay added to every incoming packet
+var laggy_drop_pct: float = 2.0   # % of unreliable packets dropped
 
 signal party_initiated
 signal party_started
@@ -529,7 +529,7 @@ func _on_heartbeat_tick():
 		# Server checks all clients for timeout
 		_check_client_heartbeats()
 
-@rpc("any_peer", "reliable")
+@rpc("any_peer", "unreliable")
 func send_heartbeat():
 	var sender = multiplayer.get_remote_sender_id()
 	client_last_heartbeat[sender] = Time.get_ticks_msec()

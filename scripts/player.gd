@@ -31,6 +31,7 @@ var emote_wheel_ref: RadialMenu = null
 @export var physics_settings: Dictionary = {
 	"WEIGHT": 0.0
 }
+
 # STATS: 
 #stat getter gets the values to SET to on round start
 @export var stats: Dictionary = {
@@ -112,7 +113,17 @@ var peers_ready_for_sync: Array[int]
 # team related: 
 var team_key_refrence: int = -1
 
-
+# snapshot sending
+var send_timer := 0.0
+const SEND_RATE := 1.0 / 25.0   # 25 times a second
+var last_snapshot: Dictionary = {
+	#"ID": -1,
+	#"GLOBAL_POSITION": Vector2.ZERO,
+	#"VELOCITY": Vector2.ZERO,
+	#"MOUSE_POS": Vector2.ZERO,
+	#"ANIM_ID": -1,
+	#"TIME_STAMP": -1.0,
+} # all commented out so can check if empty in process
 
 # misc:
 var position_tween: Tween
@@ -302,15 +313,43 @@ func _physics_process(delta: float) -> void:
 	if stats["ID"] != multiplayer.get_unique_id():
 		return
 	update_velocity(delta)
+	
+	send_timer += delta
+	if send_timer >= SEND_RATE:
+		send_timer -= SEND_RATE
+		
+		var mouse_pos = PersonalAutoload.get_aim_position(global_position, get_global_mouse_position())
+		var anim_id = GameAutoload.anim_name_to_int($AnimationPlayer, $AnimationPlayer.current_animation)
+		var time_stamp = NetworkAutoload.get_network_time()
+		
+		send_snapshot_to_puppet.rpc(stats["ID"], global_position, velocity, mouse_pos, anim_id, time_stamp)
+	
 
 func _process(delta: float) -> void:
-	if stats["ID"] != multiplayer.get_unique_id():
-		return
+	if stats["ID"] == multiplayer.get_unique_id():
+		update_animation_parameters()
+		_detect_inputs()
+		_update_game_state()
 	
-	sync_update_anim.rpc($AnimationPlayer.current_animation)
-	update_animation_parameters()
-	_detect_inputs()
-	_update_game_state()
+	else:
+		# put it here so can smoothly interpolate to last location in the snapshot
+		if last_snapshot.is_empty() == false:
+			puppet_position_update(last_snapshot["ID"], last_snapshot["GLOBAL_POSITION"], last_snapshot["VELOCITY"], last_snapshot["TIME_STAMP"]) # put into process so can interpalte every frame
+	
+# governed player sends all data at once to puppets (20-30 times a frame)
+# this function handles the receiving of that data
+@rpc("any_peer", "call_remote", "unreliable")
+func send_snapshot_to_puppet(ID: int, global_position: Vector2, velocity:Vector2, remote_mouse_pos: Vector2, anim_id: int, time_stamp: float):
+	last_snapshot["ID"] = ID
+	last_snapshot["GLOBAL_POSITION"] = global_position
+	last_snapshot["VELOCITY"] = velocity
+	last_snapshot["MOUSE_POS"] = remote_mouse_pos
+	last_snapshot["ANIM_ID"] = anim_id
+	last_snapshot["TIME_STAMP"] = time_stamp
+	
+	#puppet_position_update(ID, global_position, velocity, time_stamp) # put into process so can interpalte every frame
+	gun_refrence.remote_mouse_pos = remote_mouse_pos
+	puppet_anim_update(anim_id)
 	
 func _detect_inputs():
 	if input_enabled == false:
@@ -321,10 +360,6 @@ func _detect_inputs():
 		if input_vector.length() != 0 or Input.is_action_just_pressed("roll"):
 			emote_ended.emit()
 			return
-			
-	
-
-	
 	
 	if Input.is_action_just_pressed("roll"):
 		start_roll(stats["ID"])	
@@ -518,9 +553,6 @@ func update_velocity(delta):
 		velocity_set += $"Bounce Control".bounce_velocity
 	velocity = velocity_set
 	
-	var time_stamp = NetworkAutoload.get_network_time()
-	remote_position_update.rpc(stats["ID"], global_position, velocity, time_stamp)
-	
 func update_min_slide_angle():
 	
 	set_wall_min_slide_angle(deg_to_rad(1))
@@ -539,8 +571,8 @@ func update_min_slide_angle():
 	if bounce_ref.in_bounce && bounce_ref.bounce_owner != stats["ID"]:
 		wall_min_slide_angle = deg_to_rad(180)
 		
-@rpc("call_remote","unreliable","any_peer")
-func remote_position_update(ID: int, position: Vector2, velocity_received: Vector2, time_stamp: float):
+# called from snapshot (only on puppets)
+func puppet_position_update(ID: int, position: Vector2, velocity_received: Vector2, time_stamp: float):
 	if stats["ID"] != ID:
 		return
 	
@@ -556,8 +588,7 @@ func remote_position_update(ID: int, position: Vector2, velocity_received: Vecto
 		predicted_position = _predict_position_with_physics(position, velocity_received, time_elapsed_sec)
 		
 		var rollback_distance = position.distance_to(predicted_position)
-		MPLogger.print_info("PLAYER: Rollback - latency: %d ms, corrected: %.1f units" % 
-			[time_elapsed_ms, rollback_distance])
+		#MPLogger.print_info("PLAYER: Rollback - latency: %d ms, corrected: %.1f units" % [time_elapsed_ms, rollback_distance])
 	
 	# Calculate distance to predicted position
 	var distance_to_target = global_position.distance_to(predicted_position)
@@ -565,16 +596,16 @@ func remote_position_update(ID: int, position: Vector2, velocity_received: Vecto
 	# Interpolate speed based on distance
 	var lerp_speed = 0.3  # Base interpolation speed
 	
-	if distance_to_target > 50.0:
+	if distance_to_target > 150.0:
 		# Large desync - snap immediately
 		global_position = predicted_position
 		velocity = velocity_received
-	elif distance_to_target > 10.0:
+	elif distance_to_target > 30.0:
 		# Medium desync - faster interpolation
 		lerp_speed = 0.5
 		global_position = global_position.lerp(predicted_position, lerp_speed)
 		velocity = velocity_received
-	elif distance_to_target > 2.0:
+	elif distance_to_target > 10.0:
 		# Small desync - smooth interpolation
 		global_position = global_position.lerp(predicted_position, lerp_speed)
 		velocity = velocity_received
@@ -646,8 +677,9 @@ func update_animation_parameters():
 			# might need to change this to somthing more configurable
 			$AnimationPlayer.play("idle")
 			
-@rpc("any_peer","call_remote","unreliable")
-func sync_update_anim(anim_name: String):
+# called from snapshot (only on puppets)
+func puppet_anim_update(anim_id: int):
+	var anim_name = GameAutoload.anim_int_to_name($AnimationPlayer, anim_id)
 	$AnimationPlayer.play(anim_name)
 
 func change_anim_state(new_state: AnimationState):

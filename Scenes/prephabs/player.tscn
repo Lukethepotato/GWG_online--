@@ -37,15 +37,9 @@
 properties/0/path = NodePath(".:active_roll_state")
 properties/0/spawn = true
 properties/0/replication_mode = 2
-properties/1/path = NodePath("on player UI/name:text")
+properties/1/path = NodePath(".:steam_stats")
 properties/1/spawn = true
 properties/1/replication_mode = 2
-properties/2/path = NodePath(".:stats")
-properties/2/spawn = true
-properties/2/replication_mode = 2
-properties/3/path = NodePath(".:steam_stats")
-properties/3/spawn = true
-properties/3/replication_mode = 2
 
 [sub_resource type="Resource" id="Resource_jjmr6"]
 script = ExtResource("17_0kyhe")

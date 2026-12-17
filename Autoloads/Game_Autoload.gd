@@ -59,7 +59,38 @@ var all_loading_screens: Array[LOAD_SCREEN]
 @export var maps_1_3 : Array[map_class]
 @export var maps_4_6 : Array[map_class]
 @export var maps_7_8 : Array[map_class]
-	
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("copy_net_log"):
+		copy_net_log_to_key_board()
+
+# Copies every instance's LaggyPeer net log (user://net_log_<peer id>.csv) to the clipboard.
+# On ENet all instances share the same user:// folder, so this grabs everyone's data at once.
+func copy_net_log_to_key_board() -> void:
+	var text := ""
+	var files := DirAccess.get_files_at("user://")
+	files.sort()
+	for file in files:
+		if file.begins_with("net_log_") and file.ends_with(".csv"):
+			text += FileAccess.get_file_as_string("user://" + file) + "\n"
+	if text == "":
+		MpLogger.print_info("GAME_AUTO: no net logs found (is use_laggy_peer on?)")
+		return
+	DisplayServer.clipboard_set(text)
+	MpLogger.print_info("GAME_AUTO: copied net logs to clipboard")
+
+# Animation name <-> int, for sending animations over the network as a small number.
+# Uses the player's animation list (alphabetical, library names included like "pistol/fire"),
+# so it only matches across peers when every peer's AnimationPlayer has the same animations.
+func anim_name_to_int(anim_player: AnimationPlayer, anim_name: String) -> int:
+	return Array(anim_player.get_animation_list()).find(anim_name) # -1 if not found ("" = no animation)
+
+func anim_int_to_name(anim_player: AnimationPlayer, anim_id: int) -> String:
+	var list := anim_player.get_animation_list()
+	if anim_id < 0 or anim_id >= list.size():
+		return ""
+	return list[anim_id]
+
 func create_timer(duration: float, one_shot: bool = true) -> Timer:
 	var timer = Timer.new()
 	timer.wait_time = duration

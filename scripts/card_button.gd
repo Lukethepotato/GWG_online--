@@ -14,6 +14,9 @@ var hovering = false
 var card_selection_ref: CARD_SELECTION
 var mouse_pos: Vector2
 
+var mouse_send_timer := 0.0
+var SEND_RATE := 1.0 / 25.0 # 25 times a sec
+
 func _ready():
 	# connected before the parent card's pressed handler so the click plays
 	# before on_card_selected removes us from player_order (last pick had no sound)
@@ -106,26 +109,14 @@ func _process(delta):
 		return 
 		
 	if  card_selection_ref.player_order[0] == multiplayer.get_unique_id() && hovering:
-		# no pointer on a controller, so the card stays flat instead of tilting toward the hidden mouse
-		mouse_pos = global_position if PersonalAutoload.using_gamepad else get_global_mouse_position()
-		send_mouse_pos.rpc(mouse_pos)
+		
+		mouse_send_timer += delta
+		if mouse_send_timer >= SEND_RATE:
+			mouse_send_timer -= SEND_RATE
+			# no pointer on a controller, so the card stays flat instead of tilting toward the hidden mouse
+			mouse_pos = global_position if PersonalAutoload.using_gamepad else get_global_mouse_position()
+			send_mouse_pos.rpc(mouse_pos)
 	manage_card_shader()
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-			
 
 func manage_card_shader():
 	var _mouse_pos: Vector2 = global_position

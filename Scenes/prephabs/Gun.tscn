@@ -3026,15 +3026,9 @@ _data = {
 }
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_08qxd"]
-properties/0/path = NodePath(".:rotation")
+properties/0/path = NodePath("Control/reload icon:animation")
 properties/0/spawn = true
-properties/0/replication_mode = 1
-properties/1/path = NodePath("Animated_gun_sprite:flip_v")
-properties/1/spawn = true
-properties/1/replication_mode = 1
-properties/2/path = NodePath("Control/reload icon:animation")
-properties/2/spawn = true
-properties/2/replication_mode = 2
+properties/0/replication_mode = 2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m077v"]
 shader = ExtResource("9_qeocn")
