@@ -1,3 +1,6 @@
+VBoxContainer
+HBoxContainer
+PanelContainer
 CheckBox
 OptionButton
 ItemList
@@ -9,7 +12,3 @@ HSlider
 ColorRect
 AnimationPlayer
 BUTTON_CLASS
-RichTextLabel
-PanelContainer
-Panel
-ScrollContainer

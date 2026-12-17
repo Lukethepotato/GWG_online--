@@ -21,8 +21,8 @@ func _ready() -> void:
 	
 	GameAutoload.player_really_died.connect(on_player_killed)
 	# either one or the other emmits, so need to worry about overlapping tweens
-	GameAutoload.round_end.connect(on_round_end)
-	GameAutoload.game_ended.connect(on_round_end)
+	GameAutoload.round_end.connect(on_round_end.unbind(1))
+	GameAutoload.game_ended.connect(on_round_end.unbind(1))
 	
 func on_player_killed(id: int):
 	
@@ -47,7 +47,7 @@ func on_player_killed(id: int):
 	var clap_tween_time_down: float = down_base_time + randf_range(0, time_add_range)
 	tween_volume(clapping_player, -80.0, clap_tween_time_down)
 	
-func on_round_end(round_winner: int):
+func on_round_end():
 	var round_end_tween_down_time: float = 3
 	
 	tween_volume(crowd_bed_player, -80, round_end_tween_down_time)

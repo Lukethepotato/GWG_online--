@@ -6,6 +6,15 @@
 [ext_resource type="Texture2D" uid="uid://o6jl00j61y6s" path="res://art/end_screeen/loop.png" id="3_fi2y0"]
 [ext_resource type="Texture2D" uid="uid://chu3tj13s7i1q" path="res://art/end_screeen/start.png" id="4_em7vc"]
 [ext_resource type="Script" uid="uid://bjnu1dqfqaqnl" path="res://scripts/End_screen_team_won_display.gd" id="6_fi2y0"]
+[ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="10_4wvcl"]
+[ext_resource type="Texture2D" uid="uid://eavkmaskgspp" path="res://art/UI/9 slicing/basic-green-triple-outline.png" id="12_wwrcc"]
+[ext_resource type="Texture2D" uid="uid://bth13nr74wl4l" path="res://art/UI/9 slicing/basic-green-double.png" id="15_fd7go"]
+[ext_resource type="FontVariation" path="res://Fonts/GWGPixel-Bold.tres" id="gwg_bold"]
+[ext_resource type="Texture2D" uid="uid://cc0qhgwqofl5a" path="res://art/UI/9 slicing/square-button-green.png" id="gwg_btn"]
+[ext_resource type="FontVariation" uid="uid://dwi8d2grb4w45" path="res://Fonts/GWGPixel.tres" id="gwg_font"]
+[ext_resource type="Texture2D" uid="uid://dt7u1lpr5gvlg" path="res://art/UI/9 slicing/square-button-green-hover.png" id="gwg_hover"]
+[ext_resource type="Texture2D" uid="uid://wr6dge6icqo0" path="res://art/UI/9 slicing/basic-green-double-outline.png" id="gwg_panel"]
+[ext_resource type="Texture2D" uid="uid://cq6hqolsxybnv" path="res://art/UI/9 slicing/square-button-green-press.png" id="gwg_press"]
 
 [sub_resource type="Animation" id="Animation_em7vc"]
 length = 5.33333
@@ -36,14 +45,14 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Team-Player Won Display:position")
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Team-Player Won Display:position:y")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.529164),
 "transitions": PackedFloat32Array(2.07053, 2.07053),
 "update": 0,
-"values": [Vector2(52.5, 31.75), Vector2(52.5, -150)]
+"values": [2.94, -150.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -75,14 +84,14 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Team-Player Won Display:position")
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Control/Team-Player Won Display:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(52.5, 31.75)]
+"values": [31.75]
 }
 
 [sub_resource type="Animation" id="Animation_4suit"]
@@ -115,14 +124,14 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Team-Player Won Display:position")
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/Team-Player Won Display:position:y")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.529164),
 "transitions": PackedFloat32Array(2.07053, 2.07053),
 "update": 0,
-"values": [Vector2(52.5, 31.75), Vector2(52.5, -150)]
+"values": [2.94, -150.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -166,7 +175,7 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_gdxnu"]
-length = 2.1895
+length = 2.0666666
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -198,7 +207,7 @@ tracks/2/path = NodePath("SubViewportContainer/SubViewport/Control/HBoxContainer
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(1.93333, 2.1),
+"times": PackedFloat32Array(1.7333333, 2),
 "transitions": PackedFloat32Array(1, 0.153893),
 "update": 0,
 "values": [Vector2(177, 313.75), Vector2(177, 225)]
@@ -206,14 +215,14 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Team-Player Won Display:position")
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Control/Team-Player Won Display:position:y")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0.0333333, 1.62876, 1.9),
 "transitions": PackedFloat32Array(1, 0.31864, 0.31864),
 "update": 0,
-"values": [Vector2(52.5, -117.75), Vector2(52.5, -117.75), Vector2(52.5, 31.75)]
+"values": [-117.75, -117.75, 2.94]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8yanq"]
@@ -2747,6 +2756,50 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gwg_btn"]
+texture = ExtResource("gwg_btn")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gwg_press"]
+texture = ExtResource("gwg_press")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gwg_hover"]
+texture = ExtResource("gwg_hover")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gwg_focus"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fd7go"]
+texture = ExtResource("12_wwrcc")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gwg_panel"]
+texture = ExtResource("gwg_panel")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_no36o"]
+texture = ExtResource("15_fd7go")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+
 [node name="end_screen" type="CanvasLayer" unique_id=1939227370 node_paths=PackedStringArray("anim_player")]
 layer = 3
 script = ExtResource("1_8yanq")
@@ -2771,6 +2824,7 @@ own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
 canvas_cull_mask = 4294966503
 size = Vector2i(480, 270)
 render_target_update_mode = 4
@@ -2808,14 +2862,34 @@ grow_vertical = 0
 [node name="ready up" type="Button" parent="SubViewportContainer/SubViewport/Control/HBoxContainer" unique_id=552850629]
 visibility_layer = 2
 layout_mode = 2
-text = "Ready up"
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("gwg_font")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_gwg_btn")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gwg_press")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gwg_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gwg_focus")
+text = "READY UP"
+script = ExtResource("10_4wvcl")
 
 [node name="Quit" type="Button" parent="SubViewportContainer/SubViewport/Control/HBoxContainer" unique_id=1286685622]
 visibility_layer = 2
 layout_mode = 2
-text = "Quit"
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("gwg_font")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_gwg_btn")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gwg_press")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gwg_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gwg_focus")
+text = "QUIT"
+script = ExtResource("10_4wvcl")
 
-[node name="Team-Player Won Display" type="VSplitContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=1090909502 node_paths=PackedStringArray("team_text_ref", "name_text_ref", "name_text_parent")]
+[node name="Team-Player Won Display" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=870149105 node_paths=PackedStringArray("team_text_ref", "name_text_pannel_ref", "name_text_parent")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -2823,19 +2897,26 @@ anchor_right = 0.5
 offset_left = -187.5
 offset_top = 31.75
 offset_right = 187.5
-offset_bottom = 143.75
+offset_bottom = 162.75
 grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0)
 script = ExtResource("6_fi2y0")
-team_text_ref = NodePath("Team Name")
-name_text_ref = NodePath("PanelContainer/HBoxContainer/Player name phab")
+team_text_ref = NodePath("PanelContainer2/Team Name")
+name_text_pannel_ref = NodePath("PanelContainer/HBoxContainer/PanelContainer")
 name_text_parent = NodePath("PanelContainer/HBoxContainer")
 
-[node name="Team Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display" unique_id=537052354]
-custom_minimum_size = Vector2(100, 60)
+[node name="PanelContainer2" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display" unique_id=1672129639]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/normal_font_size = 25
+theme_override_styles/panel = SubResource("StyleBoxTexture_fd7go")
+
+[node name="Team Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display/PanelContainer2" unique_id=537052354]
+custom_minimum_size = Vector2(100, 40.655)
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/normal_font = ExtResource("gwg_bold")
+theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "Blue Team Won"
 fit_content = true
@@ -2843,21 +2924,34 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display" unique_id=837851958]
-custom_minimum_size = Vector2(375, 40)
+custom_maximum_size = Vector2(500, -1)
 layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_gwg_panel")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display/PanelContainer" unique_id=937735968]
+[node name="HBoxContainer" type="HFlowContainer" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display/PanelContainer" unique_id=937735968]
 layout_mode = 2
-theme_override_constants/separation = 10
+size_flags_vertical = 4
+theme_override_constants/h_separation = 10
 alignment = 1
 
-[node name="Player name phab" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display/PanelContainer/HBoxContainer" unique_id=852844144]
-custom_minimum_size = Vector2(150, 0)
+[node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display/PanelContainer/HBoxContainer" unique_id=255320867]
 layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/panel = SubResource("StyleBoxTexture_no36o")
+
+[node name="Player name phab" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display/PanelContainer/HBoxContainer/PanelContainer" unique_id=852844144]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("gwg_font")
+theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
 text = "Luke Dawg
 "
 fit_content = true
+autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
