@@ -85,10 +85,21 @@ func update_UI():
 			
 			text.text = player.steam_stats["NAME"]
 			pannel.set_outline_color(team["TEAM_COLOR"])
+			
+			if multiplayer.is_server() && ID != 1:
+				var kick_but: TextureButton = pannel.get_node("kick button")
+				kick_but.show()
+				
+				kick_but.pressed.connect(on_kick_but_pressed.bind(ID))
 	
 	# panels left over belong to players who left
 	for pannel in free_panels + panels_by_id.values():
 		pannel.queue_free()
+		
+func on_kick_but_pressed(PID: int):
+	if multiplayer.is_server():
+		NetworkAutoload.kick_player(PID)
+	
 
 func _exit_tree() -> void:
 	if is_instance_valid(_template):

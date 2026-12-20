@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://cpjfdd5nxkuf5" path="res://Scenes/general_options.gd" id="2_mtlf8"]
 [ext_resource type="PackedScene" uid="uid://3nvqorxagobn" path="res://Scenes/settings.tscn" id="2_nfbbu"]
 [ext_resource type="Texture2D" uid="uid://kfd4u3mwxuut" path="res://art/IMG_2338.PNG" id="3_c1457"]
-[ext_resource type="Script" uid="uid://l7khms1id313" path="res://Scenes/rich_text_pid.gd" id="3_mtlf8"]
 [ext_resource type="Script" uid="uid://cw3e6f6dunjjc" path="res://Scenes/mute.gd" id="3_nqnrp"]
 [ext_resource type="Texture2D" uid="uid://b8kjvqb8j21dk" path="res://art/Logo.PNG" id="4_64bn7"]
 [ext_resource type="Shader" uid="uid://dchgnmj3qs0ab" path="res://Shaders/scroll-scatter.gdshader" id="4_hppi5"]
@@ -17,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cc0qhgwqofl5a" path="res://art/UI/9 slicing/square-button-green.png" id="9_7c08c"]
 [ext_resource type="Texture2D" uid="uid://dt7u1lpr5gvlg" path="res://art/UI/9 slicing/square-button-green-hover.png" id="9_nfbbu"]
 [ext_resource type="Shader" uid="uid://cvgv86cwi6l2v" path="res://Shaders/frame_scroll.gdshader" id="9_scroll"]
+[ext_resource type="Texture2D" uid="uid://cq6hqolsxybnv" path="res://art/UI/9 slicing/square-button-green-press.png" id="10_hpm0e"]
 [ext_resource type="FontVariation" uid="uid://dbfg6ecckl50" path="res://Claude outputs/Claude-font/GWGPixel.tres" id="11_egw72"]
 [ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="12_h6eqq"]
 [ext_resource type="Shader" uid="uid://b6vxr30rj8yjr" path="res://Scenes/frosted_backdrop.gdshader" id="18_nfbbu"]
@@ -25,8 +25,18 @@
 [ext_resource type="Texture2D" uid="uid://eavkmaskgspp" path="res://art/UI/9 slicing/basic-green-triple-outline.png" id="20_ww5j8"]
 [ext_resource type="Shader" uid="uid://bmxyndtseb1i1" path="res://Shaders/nine_slice_scroll_key.gdshader" id="22_g0lqn"]
 [ext_resource type="Texture2D" uid="uid://2wbm4c7rouur" path="res://art/IMG_2406.JPG" id="24_agkgc"]
-[ext_resource type="Texture2D" path="res://art/UI/9 slicing/round-blue-pannel.png" id="25_pb7s7"]
+[ext_resource type="Texture2D" uid="uid://b3ofhvchs0ml5" path="res://art/UI/9 slicing/round-blue-pannel.png" id="25_pb7s7"]
 [ext_resource type="Texture2D" uid="uid://dwkds325gaqv1" path="res://art/UI/9 slicing/basic-green-double-hover.png" id="26_hpm0e"]
+[ext_resource type="Texture2D" uid="uid://b2wtdmtxsjf82" path="res://art/UI/green-up-arrow.png" id="28_hewch"]
+[ext_resource type="Texture2D" uid="uid://bqqjvcavcx0ij" path="res://art/UI/green-up-arrow-hover.png" id="29_wqg45"]
+[ext_resource type="Texture2D" uid="uid://bruilbuirltqy" path="res://art/UI/green-up-arrow-disabled.png" id="30_nafss"]
+[ext_resource type="Texture2D" uid="uid://c1ivyfm463wpc" path="res://art/UI/green-up-arrow-pressed.png" id="30_uobrc"]
+[ext_resource type="Texture2D" uid="uid://br1uqns5d6gdd" path="res://art/UI/green-down-arrow.png" id="31_uobrc"]
+[ext_resource type="Texture2D" uid="uid://c5xneblomoxah" path="res://art/UI/green-down-arrow-hover.png" id="32_nm47k"]
+[ext_resource type="Texture2D" uid="uid://cvk7lf0v6ag8n" path="res://art/UI/green-down-arrow-disabled.png" id="33_6gk16"]
+[ext_resource type="Texture2D" uid="uid://bdknre7mffdrc" path="res://art/UI/green-down-arrow-pressed.png" id="34_nm47k"]
+[ext_resource type="Texture2D" uid="uid://v1pklcvbliij" path="res://art/UI/checkbox_checked.png" id="36_nm47k"]
+[ext_resource type="Texture2D" uid="uid://badcj0hpx5skm" path="res://art/UI/checkbox_unchecked.png" id="37_6gk16"]
 
 [sub_resource type="Animation" id="Animation_c1457"]
 length = 0.001
@@ -207,43 +217,43 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET/RichTextLabel:position")
+tracks/1/path = NodePath("controls:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, -12)]
+"values": [Vector2(230.75, 16)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("controls:position")
+tracks/2/path = NodePath("Demo Preface:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(230.75, 16)]
+"values": [Vector2(15.75, 183.25)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Demo Preface:position")
+tracks/3/path = NodePath("../Logo:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(15.75, 183.25)]
+"values": [Vector2(-1.5, -25.5)]
 }
 
 [sub_resource type="Animation" id="Animation_akot6"]
 resource_name = "end"
-length = 0.57
+length = 0.3000033489797264
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -251,7 +261,7 @@ tracks/0/path = NodePath("PanelContainer:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(4.14106, 9.18959),
 "update": 0,
 "values": [Vector2(370.4999, 8.139999), Vector2(500, 8.14)]
@@ -263,7 +273,7 @@ tracks/1/path = NodePath("Demo Preface:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.508333),
+"times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(0.535887, 0.535887),
 "update": 0,
 "values": [Vector2(15.75, 183.25), Vector2(15.75, 282.405)]
@@ -275,15 +285,27 @@ tracks/2/path = NodePath("controls:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.508333),
+"times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(1, 0.535887),
 "update": 0,
 "values": [Vector2(230.75, 17.5), Vector2(230, -160.975)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Logo:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(6.27667, 0.13869622),
+"update": 0,
+"values": [Vector2(-1.5, -25.5), Vector2(-300, -25.5)]
+}
 
 [sub_resource type="Animation" id="Animation_5e717"]
 resource_name = "start"
-length = 1.1617
+length = 0.5000081247135997
 step = 0.0833333
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -292,7 +314,7 @@ tracks/0/path = NodePath("PanelContainer:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.41666663, 0.74999964, 0.9474891),
+"times": PackedFloat32Array(0, 0.083333336, 0.33333334, 0.5),
 "transitions": PackedFloat32Array(0.329877, 0.329877, 6.9644, 1),
 "update": 0,
 "values": [Vector2(531, 0), Vector2(531, 8.14), Vector2(308, 8.14), Vector2(370.4999, 8.139999)]
@@ -300,38 +322,38 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET/RichTextLabel:position")
+tracks/1/path = NodePath("controls:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.41666663, 0.7833296, 0.9499997, 1.0166696, 1.0833297),
-"transitions": PackedFloat32Array(1, 1, 3.605, 21.1121, 1, 3.36358),
+"times": PackedFloat32Array(0, 0.08333334, 0.5),
+"transitions": PackedFloat32Array(6.06287, 3.605007, 4.4382753),
 "update": 0,
-"values": [Vector2(0, -12), Vector2(0, -12), Vector2(0, -12), Vector2(-22, -12), Vector2(4.315, -12), Vector2(-1.71, -12)]
+"values": [Vector2(230, -171.245), Vector2(230, -171.245), Vector2(230.75, 16)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("controls:position")
+tracks/2/path = NodePath("Demo Preface:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.41666663, 1.083333),
-"transitions": PackedFloat32Array(6.06287, 7.4642744, 8.5741825),
+"times": PackedFloat32Array(0, 0.083333336, 0.5),
+"transitions": PackedFloat32Array(1, 2.7320838, 3.7321339),
 "update": 0,
-"values": [Vector2(230, -171.245), Vector2(230, -171.245), Vector2(230.75, 16)]
+"values": [Vector2(-361.205, 176.5), Vector2(-361.205, 183.25), Vector2(15.75, 183.25)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Demo Preface:position")
+tracks/3/path = NodePath("../Logo:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.41666663, 1.1606526),
-"transitions": PackedFloat32Array(1, 9.513665, 8.282118),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.13869622, 6.27667),
 "update": 0,
-"values": [Vector2(-361.205, 176.5), Vector2(-361.205, 183.25), Vector2(15.75, 183.25)]
+"values": [Vector2(-300, -25.5), Vector2(-1.5, -25.5)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nqnrp"]
@@ -358,6 +380,7 @@ texture_margin_right = 7.0
 texture_margin_bottom = 7.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ww5j8"]
+texture = ExtResource("10_hpm0e")
 texture_margin_left = 6.0
 texture_margin_top = 6.0
 texture_margin_right = 7.0
@@ -370,7 +393,6 @@ texture_margin_left = 6.0
 texture_margin_top = 6.0
 texture_margin_right = 7.0
 texture_margin_bottom = 7.0
-expand_margin_left = 1.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eun7n"]
 texture = ExtResource("8_egw72")
@@ -618,6 +640,17 @@ texture_margin_top = 8.0
 texture_margin_right = 7.0
 texture_margin_bottom = 8.0
 
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_nafss"]
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+color = Color(1, 1, 1, 1)
+grow_begin = -1.0
+grow_end = -1.0
+thickness = 2
+vertical = true
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l8004"]
 texture = ExtResource("9_7c08c")
 texture_margin_left = 6.0
@@ -666,6 +699,46 @@ expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hpm0e"]
+load_path = "res://.godot/imported/basic-green-double.png-3bcc6b5984f8bb64b76129a6511d1ddf.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pb7s7"]
+texture = SubResource("CompressedTexture2D_hpm0e")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_05gxk"]
+texture = SubResource("CompressedTexture2D_hpm0e")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="Theme" id="Theme_5fkmi"]
+LineEdit/font_sizes/font_size = 10
+LineEdit/fonts/font = ExtResource("12_h6eqq")
+LineEdit/styles/focus = SubResource("StyleBoxTexture_agkgc")
+LineEdit/styles/normal = SubResource("StyleBoxTexture_pb7s7")
+LineEdit/styles/read_only = SubResource("StyleBoxTexture_05gxk")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nc1vp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ct8e7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hjld4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4ji2r"]
 
 [node name="Start_screen" type="Node2D" unique_id=785778604 node_paths=PackedStringArray("network_options", "general_options", "absolute_anim")]
 script = ExtResource("1_60ddj")
@@ -739,14 +812,13 @@ grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Logo" type="TextureRect" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1681495585]
-visible = false
 z_index = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -1.5
 offset_top = -25.5
-offset_right = -124.63107
+offset_right = -124.6311
 offset_bottom = -133.00027
 grow_horizontal = 2
 grow_vertical = 2
@@ -765,7 +837,6 @@ color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="general_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=471134616 node_paths=PackedStringArray("anima_player")]
-visible = false
 layout_mode = 3
 anchor_right = 0.998
 anchor_bottom = 1.008
@@ -788,7 +859,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -108.82007
 offset_top = -128.0
-offset_right = 0.00012207031
+offset_right = 0.0002746582
 offset_bottom = 128.00002
 grow_horizontal = 0
 grow_vertical = 2
@@ -839,7 +910,7 @@ theme_override_constants/outline_size = 8
 theme_override_fonts/normal_font = ExtResource("11_egw72")
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
-text = " [wave amp=25.0 freq=7.0 connected=1] STEAM"
+text = " [wave amp=25.0 freq=7.0 connected=1] PLAY"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -867,8 +938,9 @@ anchors_preset = -1
 anchor_top = -0.387
 anchor_right = 1.051
 anchor_bottom = 1.194
+offset_left = -1.71
 offset_top = 1.9320002
-offset_right = -0.029006958
+offset_right = -1.739006
 offset_bottom = 1.9210014
 grow_horizontal = 2
 grow_vertical = 2
@@ -987,7 +1059,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 230.75
 offset_top = 16.0
-offset_right = 364.99957
+offset_right = 364.99976
 offset_bottom = 178.25
 theme_override_styles/panel = SubResource("StyleBoxTexture_dqt2m")
 
@@ -1022,7 +1094,7 @@ anchor_bottom = 0.5
 offset_left = 15.75
 offset_top = 47.11
 offset_right = 365.5
-offset_bottom = 120.36015
+offset_bottom = 120.36018
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_7kkex")
 script = ExtResource("8_rjuq2")
@@ -1042,7 +1114,8 @@ theme_override_font_sizes/normal_font_size = 10
 bbcode_enabled = true
 text = "Hello!!! im Doctor Dev, I made this game. Thank you so much for playing. Also, heres[url=https://discord.gg/ecHgpSgxYX] Our Discord![/url]"
 
-[node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2106446622]
+[node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2106446622 node_paths=PackedStringArray("anim_player", "steam_host_button", "lobby_scroll_container", "lobbies_parent", "lobby_setting_parent", "black_pannel")]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1051,7 +1124,12 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_5e717")
-lobby_list_text_size = 10
+anim_player = NodePath("AnimationPlayer")
+steam_host_button = NodePath("Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/VBoxContainer/Host")
+lobby_scroll_container = NodePath("Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies")
+lobbies_parent = NodePath("Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer")
+lobby_setting_parent = NodePath("Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/VBoxContainer")
+black_pannel = NodePath("../black cover")
 metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1895548441]
@@ -1134,7 +1212,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="BUTTON_CLASS" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer" unique_id=1200969322]
+[node name="Fake Button" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer" unique_id=1200969322]
+editor_description = "used as refrence to create other buttons (must be hidden in editor after changing)"
+visible = false
 layout_mode = 2
 offset_transform_enabled = true
 theme_override_fonts/font = ExtResource("19_egw72")
@@ -1143,13 +1223,74 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_poqtw")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
 theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
-text = "Jims Lobby                    | 2/6             | 233m"
+text = " "
 alignment = 0
 text_overrun_behavior = 1
 clip_text = true
 script = ExtResource("5_nqnrp")
 hover_scale = 1.0
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button" unique_id=738352565]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer" unique_id=845493609]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer/HBoxContainer" unique_id=1713877060]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("12_h6eqq")
+theme_override_font_sizes/normal_font_size = 10
+text = "www"
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer/HBoxContainer" unique_id=196964212]
+custom_maximum_size = Vector2(-1, 13.035)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_nafss")
+
+[node name="Players" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer/HBoxContainer" unique_id=221203134]
+custom_minimum_size = Vector2(75, 0)
+custom_maximum_size = Vector2(140.155, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("12_h6eqq")
+theme_override_font_sizes/normal_font_size = 10
+text = "www"
+vertical_alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer/HBoxContainer" unique_id=1544851325]
+custom_maximum_size = Vector2(-1, 13.035)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_nafss")
+
+[node name="Ping" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer/HBoxContainer" unique_id=1294419074]
+custom_maximum_size = Vector2(140.155, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("12_h6eqq")
+theme_override_font_sizes/normal_font_size = 10
+text = "www"
+vertical_alignment = 1
 
 [node name="Back-Refresh" type="HBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox" unique_id=1637886103]
 layout_mode = 2
@@ -1214,41 +1355,61 @@ horizontal_alignment = 1
 
 [node name="Lobby Setting - MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel" unique_id=1348472939]
 layout_mode = 2
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 65
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
 [node name="Lobby Settings - PannelContainer" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer" unique_id=153398066]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_cenje")
+accessibility_region = true
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer" unique_id=890086861]
-layout_mode = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 10
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/MarginContainer" unique_id=402621024]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer" unique_id=402621024]
 layout_mode = 2
 
-[node name="TextEdit" type="LineEdit" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/MarginContainer/VBoxContainer" unique_id=1493076476]
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/VBoxContainer" unique_id=1493076476]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("19_egw72")
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_hpm0e")
 theme_override_styles/focus = SubResource("StyleBoxTexture_agkgc")
-placeholder_text = "Type Name"
-max_length = 10
+placeholder_text = "Type Name "
+max_length = 13
+emoji_menu_enabled = false
 
-[node name="CheckBox" type="CheckBox" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/MarginContainer/VBoxContainer" unique_id=1929768156]
+[node name="SpinBox" type="SpinBox" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/VBoxContainer" unique_id=893603989]
+layout_mode = 2
+theme = SubResource("Theme_5fkmi")
+theme_override_icons/up = ExtResource("28_hewch")
+theme_override_icons/up_hover = ExtResource("29_wqg45")
+theme_override_icons/up_pressed = ExtResource("30_uobrc")
+theme_override_icons/up_disabled = ExtResource("30_nafss")
+theme_override_icons/down = ExtResource("31_uobrc")
+theme_override_icons/down_hover = ExtResource("32_nm47k")
+theme_override_icons/down_pressed = ExtResource("34_nm47k")
+theme_override_icons/down_disabled = ExtResource("33_6gk16")
+theme_override_styles/up_background_hovered = SubResource("StyleBoxEmpty_nc1vp")
+theme_override_styles/up_background_pressed = SubResource("StyleBoxEmpty_ct8e7")
+theme_override_styles/down_background_hovered = SubResource("StyleBoxEmpty_hjld4")
+theme_override_styles/down_background_pressed = SubResource("StyleBoxEmpty_4ji2r")
+min_value = 2.0
+max_value = 6.0
+value = 6.0
+update_on_text_changed = true
+prefix = "Player Max"
+
+[node name="Public" type="CheckBox" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/VBoxContainer" unique_id=1929768156]
+custom_maximum_size = Vector2(-1, 20)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("19_egw72")
 theme_override_font_sizes/font_size = 10
-text = "Private"
+theme_override_icons/checked = ExtResource("36_nm47k")
+theme_override_icons/unchecked = ExtResource("37_6gk16")
+button_pressed = true
+text = "Public"
 
-[node name="Host" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/MarginContainer/VBoxContainer" unique_id=1132604171]
+[node name="Host" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/VBoxContainer" unique_id=1132604171]
 layout_mode = 2
 size_flags_vertical = 10
 theme_override_fonts/font = ExtResource("19_egw72")
@@ -1271,7 +1432,7 @@ anchor_bottom = 1.0
 offset_left = 126.0
 offset_top = 310.67
 offset_right = -192.0
-offset_bottom = 231.66974
+offset_bottom = 231.66989
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
@@ -1311,15 +1472,6 @@ size_flags_vertical = 4
 text = "back"
 script = ExtResource("5_nqnrp")
 click_sfx = 23
-
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1520469134]
-visible = false
-layout_mode = 0
-offset_left = 305.0
-offset_top = -26.0
-offset_right = 345.0
-offset_bottom = 14.0
-script = ExtResource("3_mtlf8")
 
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM" to="." method="_on_steam_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET" to="." method="_on_enet_pressed"]

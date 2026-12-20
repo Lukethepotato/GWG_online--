@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ytdc4on3y1c6" path="res://art/UI/blue.png" id="2_ruji2"]
 [ext_resource type="Texture2D" uid="uid://br8dpee7ug18a" path="res://art/UI/9 slicing/basic-grey-double.png" id="3_4jmuv"]
 [ext_resource type="Texture2D" uid="uid://mpvb3gixfjcq" path="res://art/UI/Green.png" id="3_jigxi"]
-[ext_resource type="FontVariation" path="res://Fonts/GWGPixel.tres" id="3_wawvb"]
+[ext_resource type="FontVariation" uid="uid://dwi8d2grb4w45" path="res://Fonts/GWGPixel.tres" id="3_wawvb"]
 [ext_resource type="Theme" uid="uid://cf670sdfjpqgf" path="res://Themes/Lobby_UI.tres" id="3_xfaul"]
 [ext_resource type="Texture2D" uid="uid://qlshn15ojn7h" path="res://art/UI/yellow.png" id="4_4233d"]
 [ext_resource type="StyleBox" uid="uid://bn3pbywlbg6lw" path="res://Themes/basic-grey-double-hover-StyleBoxTexture.tres" id="5_gut7a"]
@@ -30,7 +30,12 @@
 [ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="13_n7tg3"]
 [ext_resource type="Script" uid="uid://cgcn2e3s2e3sn" path="res://scripts/cage_sway.gd" id="13_sway"]
 [ext_resource type="Texture2D" uid="uid://drpp60h3345ad" path="res://art/UI/9 slicing/basic-grey-hover.png" id="14_5ue8w"]
+[ext_resource type="Texture2D" uid="uid://6riau1qlyxha" path="res://art/UI/grey-arrow-down.png" id="18_5ue8w"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="23_n7tg3"]
+[ext_resource type="Texture2D" uid="uid://b08tt14g3gh2s" path="res://art/UI/Goblin_thumbup.png" id="28_rx6ac"]
+[ext_resource type="Texture2D" uid="uid://dtthdwyqlu0a4" path="res://art/UI/x.png" id="29_spii1"]
+[ext_resource type="Texture2D" uid="uid://cm2oen2lrj4aq" path="res://art/UI/x-press.png" id="30_xn1rr"]
+[ext_resource type="Texture2D" uid="uid://dsm4dpnd4gk4f" path="res://art/UI/x-hover.png" id="31_orvu1"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ledmy"]
 texture = ExtResource("3_4jmuv")
@@ -287,6 +292,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_egw72")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ic8vi")
 theme_override_styles/hover = SubResource("StyleBoxTexture_kqui2")
 theme_override_styles/focus = SubResource("StyleBoxTexture_kqui2")
+theme_override_icons/arrow = ExtResource("18_5ue8w")
 clip_text = true
 selected = 0
 fit_to_longest_item = false
@@ -371,12 +377,29 @@ player_name_container = NodePath("../..")
 [node name="CheckBox" type="CheckBox" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template" unique_id=1191300752]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.30666667
-anchor_top = -1.0380623
-anchor_right = 0.62666667
-anchor_bottom = 0.06920415
+anchor_left = 0.31
+anchor_top = -0.95732415
+anchor_right = 0.63
+anchor_bottom = 0.14994234
 mouse_filter = 2
+theme_override_icons/checked = ExtResource("28_rx6ac")
 metadata/_edit_use_anchors_ = true
+
+[node name="kick button" type="TextureButton" parent="SubViewportContainer/SubViewport/all_visible/Player Name Container/Player Name Template" unique_id=2010746157]
+visible = false
+light_mask = 3
+visibility_layer = 7
+custom_minimum_size = Vector2(7.995, 0)
+layout_mode = 0
+offset_left = 59.25
+offset_top = -15.75
+offset_right = 107.25
+offset_bottom = 15.25
+pivot_offset = Vector2(-1436, -947)
+texture_normal = ExtResource("29_spii1")
+texture_pressed = ExtResource("30_xn1rr")
+texture_hover = ExtResource("31_orvu1")
+texture_focused = ExtResource("31_orvu1")
 
 [node name="background" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=1651340682]
 z_index = -2

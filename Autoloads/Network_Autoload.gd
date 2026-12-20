@@ -1,8 +1,11 @@
 extends Node
+var game_version: String = ProjectSettings.get_setting("application/config/version")
+
 enum MULTIPLAYER_NETWORK_TYPE {ENET, STEAM}
 var active_network_type: MULTIPLAYER_NETWORK_TYPE = MULTIPLAYER_NETWORK_TYPE.ENET
 var peer
 var steam_lobby_id
+var lobby_holdover_settings: Dictionary = {"NAME": "", "TYPE": Steam.LobbyType.LOBBY_TYPE_PUBLIC, "MAX_PLAYERS": 6} # the settings chose in the lobby browser/host game menu
 var username: String
 var steam_id: int
 var app_id: int = 4662920
@@ -93,7 +96,7 @@ func _host():
 			
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
 			Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_PRIVATE, 8)
-			Steam.lobby_created.connect(_on_lobby_created)
+			Steam.lobby_created.connect(_on_steam_lobby_created)
 	
 	print("host 1")
 	party_initiated.emit()
@@ -114,11 +117,41 @@ func _host():
 	await lobby_display_time.timeout
 	 
 	if active_network_type == MULTIPLAYER_NETWORK_TYPE.STEAM:
-		change_lobby_type(Steam.LobbyType.LOBBY_TYPE_PUBLIC)
-	# could maybe choose lobby type before and set to that here or not
+		change_lobby_type(lobby_holdover_settings["TYPE"])
 	
 	push_warning("lobby hosted")
-
+	
+func _on_steam_lobby_created(result: int, lobby_id: int):
+	if result == Steam.Result.RESULT_OK:
+		steam_lobby_id = lobby_id
+		
+		peer.host_with_lobby(lobby_id)
+		multiplayer.multiplayer_peer = _maybe_laggy(peer)
+		Steam.setLobbyJoinable(lobby_id, true)
+		Steam.setLobbyData(lobby_id, "created", str(int(Time.get_unix_time_from_system()))) # quick join picks the newest
+		Steam.setLobbyData(lobby_id, "version", game_version)
+		
+		# this data allows the veiwer (in the lobby browser) to estimate this lobbys ping to them
+		var loc: Dictionary = Steam.getLocalPingLocation()
+		if loc.get("location"):
+			Steam.setLobbyData(lobby_id, "ping_loc", Steam.convertPingLocationToString(loc["location"]))
+		
+		apply_lobby_settings_from_holdover()
+	
+func apply_lobby_settings_from_holdover():
+	if !multiplayer.is_server():
+		return
+	
+	#change_lobby_type(lobby_holdover_settings["TYPE"]) done above after timer
+	Steam.setLobbyMemberLimit(steam_lobby_id, lobby_holdover_settings["MAX_PLAYERS"])
+	
+	if lobby_holdover_settings["NAME"] == "":
+		Steam.setLobbyData(steam_lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
+	else:
+		Steam.setLobbyData(steam_lobby_id, "name", lobby_holdover_settings["NAME"])
+		
+		
+	
 func change_lobby_type(new_type: Steam.LobbyType) -> void:
 	if !multiplayer.is_server():
 		return
@@ -328,20 +361,6 @@ func sync_data_on_join(_lobby_lock: bool, _current_state, _teams, all_player_dat
 	if not multiplayer.is_server():
 		sync_samples.clear()
 		_perform_time_sync()
-
-func _on_lobby_created(result: int, lobby_id: int):
-	match active_network_type:
-		MULTIPLAYER_NETWORK_TYPE.STEAM:
-			if result == Steam.Result.RESULT_OK:
-				peer.host_with_lobby(lobby_id)
-				multiplayer.multiplayer_peer = _maybe_laggy(peer)
-				Steam.setLobbyData(lobby_id, "name", str(Steam.getPersonaName() + "'s lobby"))
-				Steam.setLobbyJoinable(lobby_id, true)
-				Steam.setLobbyData(lobby_id, "created", str(int(Time.get_unix_time_from_system()))) # quick join picks the newest
-				
-				var lobby_name = Steam.getLobbyData(lobby_id, "name")
-				var num_members = Steam.getNumLobbyMembers(lobby_id)
-				steam_lobby_id = lobby_id
 		
 	
 func _join_lobby(id: int):
@@ -363,6 +382,11 @@ func _join_lobby(id: int):
 		MPLogger.print_important("NETWORK: Party started emit (Peer)")
 
 func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
+	#if Steam.getLobbyData(lobby_id, "version") != game_version:
+		#Steam.leaveLobby(lobby_id)
+		#MPLogger.print_error("NETWORK: version mismatch, update the game")
+		#return
+	#
 	MPLogger.print_important("NETWORK: lobby joined 2")
 	match active_network_type:
 		MULTIPLAYER_NETWORK_TYPE.STEAM:
@@ -382,7 +406,13 @@ func _on_party_started():
 
 func _open_lobby_list():
 	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)
+	Steam.addRequestLobbyListStringFilter("version", game_version, Steam.LOBBY_COMPARISON_EQUAL)
 	Steam.requestLobbyList()
+	
+func kick_player(pid: int) -> void:
+	if !multiplayer.is_server() or pid == 1:  # only the host can kick, and it can't kick itself
+		return
+	multiplayer.multiplayer_peer.disconnect_peer(pid)
 	
 # USAGE:
 # var owner_id: int = 76561198012345678  # replace with actual Steam ID
@@ -471,7 +501,7 @@ func measure_ping(target_peer_id: int):
 	
 	ping_requests[target_peer_id] = Time.get_ticks_msec()
 	request_ping.rpc_id(target_peer_id, multiplayer.get_unique_id())
-
+		
 @rpc("any_peer", "call_remote")
 func request_ping(requester_id: int):
 	respond_ping.rpc_id(requester_id, multiplayer.get_unique_id())
@@ -510,6 +540,17 @@ func _on_ping_timer_timeout():
 			measure_ping(peer_id)
 	else:
 		ping_timer.stop()
+
+# Estimated ping to a lobby's host before joining. 
+# return: -1 = unknown.	
+func get_lobby_ping(lobby_id: int) -> int:
+	var s: String = Steam.getLobbyData(lobby_id, "ping_loc")
+	if s.is_empty():
+		return -1
+	var parsed: Dictionary = Steam.parsePingLocationString(s)
+	if not parsed.get("location"):
+		return -1
+	return Steam.estimatePingTimeFromLocalHost(parsed["location"])
 
 # ============================================
 # HEARTBEAT
