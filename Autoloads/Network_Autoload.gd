@@ -382,10 +382,10 @@ func _join_lobby(id: int):
 		MPLogger.print_important("NETWORK: Party started emit (Peer)")
 
 func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int):
-	#if Steam.getLobbyData(lobby_id, "version") != game_version:
-		#Steam.leaveLobby(lobby_id)
-		#MPLogger.print_error("NETWORK: version mismatch, update the game")
-		#return
+	if Steam.getLobbyData(lobby_id, "version") != game_version:
+		Steam.leaveLobby(lobby_id)
+		MPLogger.print_error("NETWORK: version mismatch, update the game")
+		return
 	#
 	MPLogger.print_important("NETWORK: lobby joined 2")
 	match active_network_type:
