@@ -11,13 +11,22 @@
 [ext_resource type="Shader" uid="uid://dchgnmj3qs0ab" path="res://Shaders/scroll-scatter.gdshader" id="4_hppi5"]
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="5_nqnrp"]
 [ext_resource type="Texture2D" uid="uid://wr6dge6icqo0" path="res://art/UI/9 slicing/basic-green-double-outline.png" id="6_64bn7"]
-[ext_resource type="Texture2D" uid="uid://b0v4m4jmlhmt8" path="res://art/UI/9 slicing/basic-blue-tripple.png" id="7_nfbbu"]
 [ext_resource type="Texture2D" uid="uid://cbg5ra7sdp0ig" path="res://art/UI/9 slicing/button-blue.png" id="8_egw72"]
+[ext_resource type="Texture2D" uid="uid://bth13nr74wl4l" path="res://art/UI/9 slicing/basic-green-double.png" id="8_hpm0e"]
 [ext_resource type="Script" uid="uid://udf2j5sjejx3" path="res://scripts/demo_preface.gd" id="8_rjuq2"]
+[ext_resource type="Texture2D" uid="uid://cc0qhgwqofl5a" path="res://art/UI/9 slicing/square-button-green.png" id="9_7c08c"]
 [ext_resource type="Texture2D" uid="uid://dt7u1lpr5gvlg" path="res://art/UI/9 slicing/square-button-green-hover.png" id="9_nfbbu"]
 [ext_resource type="Shader" uid="uid://cvgv86cwi6l2v" path="res://Shaders/frame_scroll.gdshader" id="9_scroll"]
 [ext_resource type="FontVariation" uid="uid://dbfg6ecckl50" path="res://Claude outputs/Claude-font/GWGPixel.tres" id="11_egw72"]
 [ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="12_h6eqq"]
+[ext_resource type="Shader" uid="uid://b6vxr30rj8yjr" path="res://Scenes/frosted_backdrop.gdshader" id="18_nfbbu"]
+[ext_resource type="FontFile" uid="uid://bafben8gdvrci" path="res://Claude outputs/Claude-font/GWGPixel.ttf" id="19_egw72"]
+[ext_resource type="FontFile" uid="uid://bphrrokp3a8km" path="res://Claude outputs/Claude-font/GWGPixel-Bold.ttf" id="20_h6eqq"]
+[ext_resource type="Texture2D" uid="uid://eavkmaskgspp" path="res://art/UI/9 slicing/basic-green-triple-outline.png" id="20_ww5j8"]
+[ext_resource type="Shader" uid="uid://bmxyndtseb1i1" path="res://Shaders/nine_slice_scroll_key.gdshader" id="22_g0lqn"]
+[ext_resource type="Texture2D" uid="uid://2wbm4c7rouur" path="res://art/IMG_2406.JPG" id="24_agkgc"]
+[ext_resource type="Texture2D" path="res://art/UI/9 slicing/round-blue-pannel.png" id="25_pb7s7"]
+[ext_resource type="Texture2D" uid="uid://dwkds325gaqv1" path="res://art/UI/9 slicing/basic-green-double-hover.png" id="26_hpm0e"]
 
 [sub_resource type="Animation" id="Animation_c1457"]
 length = 0.001
@@ -333,7 +342,7 @@ _data = {
 }
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cenje"]
-texture = ExtResource("7_nfbbu")
+texture = ExtResource("8_hpm0e")
 texture_margin_left = 8.0
 texture_margin_top = 8.0
 texture_margin_right = 7.0
@@ -342,7 +351,7 @@ texture_margin_bottom = 8.0
 [sub_resource type="Theme" id="Theme_60ddj"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_poqtw"]
-texture = ExtResource("8_egw72")
+texture = ExtResource("9_7c08c")
 texture_margin_left = 6.0
 texture_margin_top = 6.0
 texture_margin_right = 7.0
@@ -353,6 +362,7 @@ texture_margin_left = 6.0
 texture_margin_top = 6.0
 texture_margin_right = 7.0
 texture_margin_bottom = 7.0
+expand_margin_left = 1.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a0dpv"]
 texture = ExtResource("9_nfbbu")
@@ -360,6 +370,7 @@ texture_margin_left = 6.0
 texture_margin_top = 6.0
 texture_margin_right = 7.0
 texture_margin_bottom = 7.0
+expand_margin_left = 1.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eun7n"]
 texture = ExtResource("8_egw72")
@@ -399,19 +410,55 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Steam:position")
+tracks/1/path = NodePath("Steam:material:shader_parameter/blur_lod")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(126, 305.215)]
+"values": [0.950000045125]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Steam:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox:offset_transform_position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Steam/MarginContainer/HBoxContainer/StartLobby-Pannel:offset_transform_position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_ssogg"]
+[sub_resource type="Animation" id="Animation_hpm0e"]
 resource_name = "end"
-length = 0.5985
+length = 0.6367
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -419,22 +466,58 @@ tracks/0/path = NodePath("Lan:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.433333),
-"transitions": PackedFloat32Array(8.28213, 1),
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 0.25),
 "update": 0,
-"values": [Vector2(126, 0), Vector2(126, 290)]
+"values": [Vector2(126, 0), Vector2(126, 313)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Steam:position")
+tracks/1/path = NodePath("Steam:material:shader_parameter/blur_lod")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.433333),
-"transitions": PackedFloat32Array(0.164938, 1.10957),
+"times": PackedFloat32Array(0.6333333),
+"transitions": PackedFloat32Array(0.09473229),
 "update": 0,
-"values": [Vector2(126, 0), Vector2(126, 290)]
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Steam:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.6333333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox:offset_transform_position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(0.12940818, 0.12940818),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-320, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Steam/MarginContainer/HBoxContainer/StartLobby-Pannel:offset_transform_position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(0.12940818, 0.12940818),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(175, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_nqnrp"]
@@ -447,7 +530,7 @@ tracks/0/path = NodePath("Lan:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0, 0.56666666),
 "transitions": PackedFloat32Array(0.25, 1),
 "update": 0,
 "values": [Vector2(126, 313), Vector2(126, 0)]
@@ -455,25 +538,134 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Steam:position")
+tracks/1/path = NodePath("Steam:material:shader_parameter/blur_lod")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.0980731, 1),
+"times": PackedFloat32Array(0, 0.584),
+"transitions": PackedFloat32Array(0.09473229, 0.09473229),
 "update": 0,
-"values": [Vector2(126, 290), Vector2(126, 0)]
+"values": [0.0, 0.950000045125]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Steam:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.584),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox:offset_transform_position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.584),
+"transitions": PackedFloat32Array(0.12940818, 0.12940818),
+"update": 0,
+"values": [Vector2(-320, 0), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Steam/MarginContainer/HBoxContainer/StartLobby-Pannel:offset_transform_position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.584),
+"transitions": PackedFloat32Array(0.12940818, 0.12940818),
+"update": 0,
+"values": [Vector2(175, 0), Vector2(0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ssogg"]
 _data = {
 &"RESET": SubResource("Animation_5a7ho"),
-&"end": SubResource("Animation_ssogg"),
+&"end": SubResource("Animation_hpm0e"),
 &"start": SubResource("Animation_nqnrp")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m6uqe"]
+shader = ExtResource("18_nfbbu")
+shader_parameter/blur_lod = 0.950000045125
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1na2"]
-bg_color = Color(0.770449, 0.545508, 0.349026, 1)
+bg_color = Color(0.77, 0.54413337, 0.34649998, 0)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_8lw56"]
+color = Color(1, 1, 1, 1)
+thickness = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ihil"]
+shader = ExtResource("22_g0lqn")
+shader_parameter/key_color = Color(0, 0.7254902, 0.3137255, 1)
+shader_parameter/tolerance = 0.1630000077425
+shader_parameter/fill_texture = ExtResource("3_c1457")
+shader_parameter/direction = Vector2(1, 0)
+shader_parameter/speed = 20.76
+shader_parameter/pattern_scale = 0.2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yxnix"]
+texture = ExtResource("20_ww5j8")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 7.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l8004"]
+texture = ExtResource("9_7c08c")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+expand_margin_left = 1.0
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_m6uqe"]
+color = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l8004"]
+shader = ExtResource("22_g0lqn")
+shader_parameter/key_color = Color(1, 0, 0, 1)
+shader_parameter/tolerance = 0.1
+shader_parameter/fill_texture = ExtResource("24_agkgc")
+shader_parameter/direction = Vector2(1, -1)
+shader_parameter/speed = 100.0
+shader_parameter/pattern_scale = 0.1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g0lqn"]
+texture = ExtResource("25_pb7s7")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 7.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hpm0e"]
+texture = ExtResource("8_hpm0e")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_agkgc"]
+texture = ExtResource("26_hpm0e")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [node name="Start_screen" type="Node2D" unique_id=785778604 node_paths=PackedStringArray("network_options", "general_options", "absolute_anim")]
 script = ExtResource("1_60ddj")
@@ -547,6 +739,7 @@ grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Logo" type="TextureRect" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1681495585]
+visible = false
 z_index = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -572,6 +765,7 @@ color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="general_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=471134616 node_paths=PackedStringArray("anima_player")]
+visible = false
 layout_mode = 3
 anchor_right = 0.998
 anchor_bottom = 1.008
@@ -849,89 +1043,224 @@ bbcode_enabled = true
 text = "Hello!!! im Doctor Dev, I made this game. Thank you so much for playing. Also, heres[url=https://discord.gg/ecHgpSgxYX] Our Discord![/url]"
 
 [node name="network_options" type="Control" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2106446622]
-visible = false
 layout_mode = 3
-anchor_right = 1.002
-anchor_bottom = 1.022
-offset_left = -3.0
-offset_top = 4.0
-offset_right = -0.2800293
-offset_bottom = 1.0799866
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_5e717")
-lobby_list_text_size = 5
+lobby_list_text_size = 10
 metadata/_edit_use_anchors_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1895548441]
 libraries/ = SubResource("AnimationLibrary_ssogg")
 
-[node name="Steam" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1424780726]
+[node name="Steam" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1581882422]
+material = SubResource("ShaderMaterial_m6uqe")
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.261
-anchor_right = 0.602
-anchor_bottom = 0.703
-offset_left = -0.24047089
-offset_top = 305.215
-offset_right = 0.056488037
-offset_bottom = 305.10803
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
+metadata/_edit_use_anchors_ = true
 
-[node name="TextEdit" type="TextEdit" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam" unique_id=1677696367]
-visible = false
-layout_mode = 0
-offset_left = 17.0
-offset_top = 131.0
-offset_right = 124.0
-offset_bottom = 169.0
-text = "lobby name"
-
-[node name="Lobby_choice" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam" unique_id=1391896910]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -34.0
-offset_right = 34.0
-offset_bottom = 89.0
-grow_horizontal = 2
-
-[node name="Host" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice" unique_id=1132604171]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam" unique_id=6973673]
 layout_mode = 2
-size_flags_vertical = 0
-text = "Host
-"
-script = ExtResource("5_nqnrp")
-click_sfx = 22
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
-[node name="Refresh_lobbys" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice" unique_id=1376159092]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer" unique_id=1167283698]
+layout_mode = 2
+
+[node name="LobbyBrowser-VBox" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer" unique_id=2030102544]
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+
+[node name="Lobbies text" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox" unique_id=216613300]
+custom_maximum_size = Vector2(-1, 22.095)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_outline_color = Color(0, 0.3254902, 0.2784314, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("20_h6eqq")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = " [wave amp=15.0 freq=7.0 connected=1]Lobbies:"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox" unique_id=1927231955]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_8lw56")
+
+[node name="Name-players-ping" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox" unique_id=1630486856]
+custom_maximum_size = Vector2(-1, 12.445)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("19_egw72")
+theme_override_font_sizes/normal_font_size = 10
+text = "   Name:                           Players:          Ping:"
+fit_content = true
+scroll_active = false
+
+[node name="Lobbies-PannelContainer" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox" unique_id=772847120]
+material = SubResource("ShaderMaterial_1ihil")
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_yxnix")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer" unique_id=1634649525]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 5
+
+[node name="Lobbies" type="ScrollContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer" unique_id=625482351]
+layout_mode = 2
+offset_transform_enabled = true
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies" unique_id=1989372059]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BUTTON_CLASS" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer" unique_id=1200969322]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("19_egw72")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_poqtw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
+text = "Jims Lobby                    | 2/6             | 233m"
+alignment = 0
+text_overrun_behavior = 1
+clip_text = true
+script = ExtResource("5_nqnrp")
+hover_scale = 1.0
+metadata/_custom_type_script = "uid://2whf4sm5xqej"
+
+[node name="Back-Refresh" type="HBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox" unique_id=1637886103]
+layout_mode = 2
+
+[node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Back-Refresh" unique_id=783443989]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-text = "Refresh"
-script = ExtResource("5_nqnrp")
-
-[node name="back" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice" unique_id=783443989]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("19_egw72")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_l8004")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
 text = "back"
 script = ExtResource("5_nqnrp")
 click_sfx = 23
 
-[node name="Lobbies" type="ScrollContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam" unique_id=625482351]
-layout_mode = 0
-anchor_left = 1.04242
-anchor_top = 0.00529101
-anchor_right = 2.12121
-anchor_bottom = 1.33862
-grow_horizontal = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobbies" unique_id=1989372059]
+[node name="Refresh_lobbys" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Back-Refresh" unique_id=1376159092]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("19_egw72")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_l8004")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
+text = "Refresh"
+script = ExtResource("5_nqnrp")
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer" unique_id=1999928218]
+layout_mode = 2
+theme_override_constants/separation = 6
+theme_override_styles/separator = SubResource("StyleBoxLine_m6uqe")
+
+[node name="StartLobby-Pannel" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer" unique_id=1062782385]
+material = SubResource("ShaderMaterial_l8004")
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxTexture_g0lqn")
+
+[node name="Start Lobby -MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel" unique_id=651609577]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Start Lobby-Text" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Start Lobby -MarginContainer" unique_id=2023694177]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.039215688, 0.12941177, 0.29411766, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("20_h6eqq")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = " [wave amp=15.0 freq=7.0 connected=1]Start Lobby"
+autowrap_mode = 2
+autowrap_trim_flags = 0
+horizontal_alignment = 1
+
+[node name="Lobby Setting - MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel" unique_id=1348472939]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 65
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Lobby Settings - PannelContainer" type="PanelContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer" unique_id=153398066]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_cenje")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer" unique_id=890086861]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/MarginContainer" unique_id=402621024]
+layout_mode = 2
+
+[node name="TextEdit" type="LineEdit" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/MarginContainer/VBoxContainer" unique_id=1493076476]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("19_egw72")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_hpm0e")
+theme_override_styles/focus = SubResource("StyleBoxTexture_agkgc")
+placeholder_text = "Type Name"
+max_length = 10
+
+[node name="CheckBox" type="CheckBox" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/MarginContainer/VBoxContainer" unique_id=1929768156]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("19_egw72")
+theme_override_font_sizes/font_size = 10
+text = "Private"
+
+[node name="Host" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/StartLobby-Pannel/Lobby Setting - MarginContainer/Lobby Settings - PannelContainer/MarginContainer/VBoxContainer" unique_id=1132604171]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_fonts/font = ExtResource("19_egw72")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_l8004")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ww5j8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a0dpv")
+theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
+text = "Host
+"
+script = ExtResource("5_nqnrp")
+click_sfx = 22
 
 [node name="Lan" type="Panel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options" unique_id=1852158638]
 visible = false
@@ -942,7 +1271,7 @@ anchor_bottom = 1.0
 offset_left = 126.0
 offset_top = 310.67
 offset_right = -192.0
-offset_bottom = 231.67001
+offset_bottom = 231.66974
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")
@@ -996,8 +1325,8 @@ script = ExtResource("3_mtlf8")
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/ENET" to="." method="_on_enet_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MUTE" to="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MUTE" method="_mute_press"]
-[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice/Refresh_lobbys" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_refresh_lobbys_pressed"]
-[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/Lobby_choice/back" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_back_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Back-Refresh/back" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_back_pressed"]
+[connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Back-Refresh/Refresh_lobbys" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_refresh_lobbys_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice/local_Host" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_local_host_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice/local_Client" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_local_client_pressed"]
 [connection signal="pressed" from="CanvasLayer/SubViewportContainer/SubViewport/network_options/Lan/Lobby_choice/back" to="CanvasLayer/SubViewportContainer/SubViewport/network_options" method="_on_back_pressed"]
