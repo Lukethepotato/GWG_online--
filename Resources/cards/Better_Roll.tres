@@ -1,24 +1,16 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://v7ku0tv678c1"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://v7ku0tv678c1"]
 
-[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Bases/passive/generic_3.png" id="1_7n5rj"]
+[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Full Art/passive/generic_3.png" id="1_7n5rj"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_7n5rj"]
 [ext_resource type="PackedScene" uid="uid://d210pacexh0uv" path="res://Scenes/perks/passive/PASSIVE_BetterRoll.tscn" id="2_l20tn"]
+[ext_resource type="Texture2D" uid="uid://bpoija3fmppbm" path="res://art/Cards/Overlays/Passive overlay.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_7n5rj")
 card_name = "Better Roll"
-card_art = ExtResource("1_7n5rj")
-card_type = "Passive"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
+mid_icon = ExtResource("1_7n5rj")
+front_overlay = ExtResource("overlay")
 stat_mods = Array[Dictionary]([{
 "Damage": "",
 "Delay": "",
@@ -30,6 +22,4 @@ stat_mods = Array[Dictionary]([{
 "Spread": ""
 }])
 general_desc = "Makes your roll go farther and shortens the cooldown."
-bullet_perks = Array[PackedScene]([])
-gun_perks = Array[PackedScene]([])
 passive_perks = Array[PackedScene]([ExtResource("2_l20tn")])

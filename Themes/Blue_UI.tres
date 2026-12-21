@@ -1,0 +1,179 @@
+[gd_resource type="Theme" format=3 uid="uid://tt28h8ei35vi"]
+
+[ext_resource type="Texture2D" uid="uid://cbg5ra7sdp0ig" path="res://art/UI/9 slicing/button-blue.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://bv328ey885ncu" path="res://art/UI/9 slicing/basic-blue-outline.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://b2kior8hvbjpa" path="res://art/UI/9 slicing/basic-blue-outline-hover.png" id="3_tex"]
+[ext_resource type="Texture2D" uid="uid://djl8mfvtkrm78" path="res://art/UI/9 slicing/basic-blue.png" id="4_tex"]
+[ext_resource type="Texture2D" uid="uid://b0v4m4jmlhmt8" path="res://art/UI/9 slicing/basic-blue-tripple.png" id="5_tex"]
+[ext_resource type="Texture2D" uid="uid://b3ofhvchs0ml5" path="res://art/UI/9 slicing/round-blue-pannel.png" id="6_tex"]
+[ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="font"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5"]
+texture = ExtResource("4_tex")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3"]
+texture = ExtResource("2_tex")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12"]
+texture = ExtResource("6_tex")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 7.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0"]
+texture = ExtResource("1_tex")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.568627, 0.72549, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.317647, 1, 0.705882, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.235294, 0.494118, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.117647, 0.32549, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.317647, 1, 0.705882, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2"]
+texture = ExtResource("3_tex")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1"]
+texture = ExtResource("2_tex")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4"]
+texture = ExtResource("3_tex")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_11"]
+texture = ExtResource("5_tex")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 7.0
+texture_margin_bottom = 8.0
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 10
+BluePanelBasic/base_type = &"PanelContainer"
+BluePanelBasic/styles/panel = SubResource("StyleBoxTexture_5")
+BluePanelOutline/base_type = &"PanelContainer"
+BluePanelOutline/styles/panel = SubResource("StyleBoxTexture_3")
+BluePanelRound/base_type = &"PanelContainer"
+BluePanelRound/styles/panel = SubResource("StyleBoxTexture_12")
+Button/styles/focus = SubResource("StyleBoxTexture_0")
+Button/styles/hover = SubResource("StyleBoxTexture_0")
+Button/styles/normal = SubResource("StyleBoxTexture_0")
+Button/styles/pressed = SubResource("StyleBoxTexture_0")
+HScrollBar/styles/grabber = SubResource("StyleBoxFlat_7")
+HScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_9")
+HScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_10")
+HScrollBar/styles/scroll = SubResource("StyleBoxFlat_6")
+HScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_6")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_7")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_8")
+HSlider/styles/slider = SubResource("StyleBoxFlat_6")
+LineEdit/styles/focus = SubResource("StyleBoxTexture_2")
+LineEdit/styles/normal = SubResource("StyleBoxTexture_1")
+LineEdit/styles/read_only = SubResource("StyleBoxTexture_1")
+OptionButton/styles/focus = SubResource("StyleBoxTexture_4")
+OptionButton/styles/hover = SubResource("StyleBoxTexture_4")
+OptionButton/styles/normal = SubResource("StyleBoxTexture_3")
+OptionButton/styles/pressed = SubResource("StyleBoxTexture_4")
+Panel/styles/panel = SubResource("StyleBoxTexture_11")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_11")
+PopupMenu/styles/hover = SubResource("StyleBoxTexture_4")
+PopupMenu/styles/panel = SubResource("StyleBoxTexture_5")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_7")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_9")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_10")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_6")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_6")
+VSlider/styles/grabber_area = SubResource("StyleBoxFlat_7")
+VSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_8")
+VSlider/styles/slider = SubResource("StyleBoxFlat_6")

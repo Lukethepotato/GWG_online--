@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bu238o40r6jw4"
-path="res://.godot/imported/smg.png-45a5c7370566aa9d431530d510d3969e.ctex"
+uid="uid://djcvx6brxr57c"
+path="res://.godot/imported/goblin_1_red.png-a66a3df7e5236e2dede3d4024fa05427.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Cards/Bases/weapon/smg.png"
-dest_files=["res://.godot/imported/smg.png-45a5c7370566aa9d431530d510d3969e.ctex"]
+source_file="res://art/random stickers/colored gob stickers/goblin_1_red.png"
+dest_files=["res://.godot/imported/goblin_1_red.png-a66a3df7e5236e2dede3d4024fa05427.ctex"]
 
 [params]
 

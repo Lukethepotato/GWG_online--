@@ -6,8 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://ts1j87wifpib" path="res://Scenes/prephabs/tool_tip_buttons/FREE tool tip button.tscn" id="3_j3bb3"]
 [ext_resource type="Script" uid="uid://b2ke866t7tnqm" path="res://scripts/card_button.gd" id="3_pa5pd"]
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="3_v2qnm"]
+[ext_resource type="Texture2D" uid="uid://807oirmxeghb" path="res://art/Cards/backgrounds/passive/generic_2.png" id="4_cmpvw"]
+[ext_resource type="Texture2D" uid="uid://dthk64skas6cu" path="res://art/Cards/Overlays/Stadium.png" id="5_cmpvw"]
 [ext_resource type="FontFile" uid="uid://bafben8gdvrci" path="res://Claude outputs/Claude-font/GWGPixel.ttf" id="7_k4q5v"]
 [ext_resource type="FontFile" uid="uid://bphrrokp3a8km" path="res://Claude outputs/Claude-font/GWGPixel-Bold.ttf" id="8_6qqbn"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_card"]
+viewport_path = NodePath("Card Layers")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k4q5v"]
 bg_color = Color(0, 0, 0, 0.588235)
@@ -16,34 +21,106 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="Card Prephab" type="Node2D" unique_id=482715912 node_paths=PackedStringArray("card_button", "desc_text", "control_ref")]
+[node name="Card Prephab" type="Node2D" unique_id=482715912 node_paths=PackedStringArray("card_button", "desc_text", "control_ref", "card_layers_par", "back", "mid", "overlay", "card_type_text")]
 z_index = 1
+texture_filter = 1
 script = ExtResource("1_bi6dl")
 card_button = NodePath("Card Button")
 desc_text = NodePath("Control/PanelContainer/MarginContainer/RichTextLabel")
 control_ref = NodePath("Control")
 free_particles = ExtResource("2_pa5pd")
-badge_orgin_pos = Vector2(88, 4)
-badge_y_offset = 17.0
+card_type_text_colors = {
+"PASSIVE": Color(0.14901961, 0.25490198, 0.41960785, 1),
+"STADIUM": Color(0.3372549, 0.14901961, 0.41960785, 1),
+"WEAPON": Color(0.36862746, 0.3137255, 0.12941177, 1)
+}
+card_layers_par = NodePath("Card Layers")
+back = NodePath("Card Layers/Back")
+mid = NodePath("Card Layers/Mid")
+overlay = NodePath("Card Layers/Overlay")
+card_type_text = NodePath("Card Layers/Card Type")
+badge_orgin_pos = Vector2(51, -28)
+badge_y_offset = 25.0
 max_badges = 6
 all_tool_tip_buttons = {
 "FREE": ExtResource("3_j3bb3"),
 "GRAIL": null
 }
 
+[node name="Card Layers" type="SubViewport" parent="." unique_id=1794288636]
+disable_3d = true
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(82, 122)
+render_target_update_mode = 4
+
+[node name="Back" type="TextureRect" parent="Card Layers" unique_id=1598746437]
+texture_filter = 1
+offset_right = 82.0
+offset_bottom = 122.0
+mouse_filter = 2
+texture = ExtResource("4_cmpvw")
+
+[node name="Mid" type="TextureRect" parent="Card Layers" unique_id=689096314]
+texture_filter = 1
+offset_right = 82.0
+offset_bottom = 122.0
+mouse_filter = 2
+
+[node name="Overlay" type="TextureRect" parent="Card Layers" unique_id=246045703]
+texture_filter = 1
+offset_right = 82.0
+offset_bottom = 122.0
+mouse_filter = 2
+texture = ExtResource("5_cmpvw")
+
+[node name="Card Type" type="RichTextLabel" parent="Card Layers" unique_id=632878588]
+offset_left = 12.0
+offset_top = 99.0
+offset_right = 72.0
+offset_bottom = 110.0
+theme_override_colors/default_color = Color(0.9999997, 0.15933779, 0.5619105, 1)
+theme_override_fonts/normal_font = ExtResource("8_6qqbn")
+theme_override_font_sizes/normal_font_size = 10
+text = "STADIUM"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Card Button" type="Button" parent="." unique_id=189040623]
+texture_filter = 1
 material = ExtResource("2_v2qnm")
 anchors_preset = -1
 anchor_top = -3.475
 anchor_right = 1.011
 anchor_bottom = 1.464
 offset_left = 27.0
-offset_right = 185.0
+offset_right = 117.0
 offset_bottom = 158.0
+grow_horizontal = 2
+grow_vertical = 2
 pivot_offset = Vector2(76.95, 91.41)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0)
 icon = ExtResource("3_v2qnm")
 flat = true
 script = ExtResource("3_pa5pd")
+
+[node name="Card Display" type="TextureRect" parent="Card Button" unique_id=905512377]
+texture_filter = 1
+use_parent_material = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 18.0
+offset_right = 86.0
+offset_bottom = 140.0
+mouse_filter = 2
+texture = SubResource("ViewportTexture_card")
 
 [node name="Control" type="Control" parent="." unique_id=1206793801]
 layout_mode = 3

@@ -1,33 +1,15 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://c7r0b37oigtx6"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://c7r0b37oigtx6"]
 
-[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Bases/passive/generic_3.png" id="1_5pc3j"]
+[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Full Art/passive/generic_3.png" id="1_5pc3j"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_5pc3j"]
 [ext_resource type="PackedScene" uid="uid://rc13xuwvleq8" path="res://Scenes/perks/gun/GUN_MeleeBulletReflect.tscn" id="2_a3dm3"]
+[ext_resource type="Texture2D" uid="uid://bpoija3fmppbm" path="res://art/Cards/Overlays/Passive overlay.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_5pc3j")
 card_name = "Melee Bullet Reflect"
-card_art = ExtResource("1_5pc3j")
-card_type = ""
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
-stat_mods = Array[Dictionary]([{
-"Damage": "",
-"Delay": "",
-"Fire Points": "",
-"Size": "",
-"Speed": "",
-"Spread": ""
-}])
+mid_icon = ExtResource("1_5pc3j")
+front_overlay = ExtResource("overlay")
 general_desc = "Your melee attacks reflect bullets with increased speed."
-bullet_perks = Array[PackedScene]([])
 gun_perks = Array[PackedScene]([ExtResource("2_a3dm3")])
-passive_perks = Array[PackedScene]([])

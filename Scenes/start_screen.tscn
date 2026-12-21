@@ -25,7 +25,9 @@
 [ext_resource type="Texture2D" uid="uid://eavkmaskgspp" path="res://art/UI/9 slicing/basic-green-triple-outline.png" id="20_ww5j8"]
 [ext_resource type="Shader" uid="uid://bmxyndtseb1i1" path="res://Shaders/nine_slice_scroll_key.gdshader" id="22_g0lqn"]
 [ext_resource type="Texture2D" uid="uid://2wbm4c7rouur" path="res://art/IMG_2406.JPG" id="24_agkgc"]
+[ext_resource type="Texture2D" uid="uid://dwwr5w7kk2s2j" path="res://art/UI/radio-green-unchecked.png" id="25_nc1vp"]
 [ext_resource type="Texture2D" uid="uid://b3ofhvchs0ml5" path="res://art/UI/9 slicing/round-blue-pannel.png" id="25_pb7s7"]
+[ext_resource type="Texture2D" uid="uid://dsutqtmcmaagx" path="res://art/UI/radio-green-checked.png" id="26_ct8e7"]
 [ext_resource type="Texture2D" uid="uid://dwkds325gaqv1" path="res://art/UI/9 slicing/basic-green-double-hover.png" id="26_hpm0e"]
 [ext_resource type="Texture2D" uid="uid://b2wtdmtxsjf82" path="res://art/UI/green-up-arrow.png" id="28_hewch"]
 [ext_resource type="Texture2D" uid="uid://bqqjvcavcx0ij" path="res://art/UI/green-up-arrow-hover.png" id="29_wqg45"]
@@ -640,6 +642,134 @@ texture_margin_top = 8.0
 texture_margin_right = 7.0
 texture_margin_bottom = 8.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nc1vp"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.8627451, 0.3529412, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ct8e7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4392157, 0.77254903, 0.32941177, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jkay"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.48235294, 0.36078432, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ji2r"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.039215688, 0.3529412, 0.30588236, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hjld4"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.039215688, 0.3529412, 0.30588236, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="DPITexture" id="DPITexture_4ji2r"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fefefe\" fill-opacity=\".37\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_hjld4"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"4\"><path fill=\"#fff\" fill-opacity=\".25\" d=\"M0 3V1h16v2z\"/></svg>
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ieo4m"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.039215688, 0.3529412, 0.30588236, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1c72s"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.7254902, 0.3137255, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vmqi3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4, 0.8666667, 0.33333334, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="Theme" id="Theme_er3tg"]
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_nc1vp")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_ct8e7")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_6jkay")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_4ji2r")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_hjld4")
+VSlider/constants/center_grabber = 0
+VSlider/constants/grabber_offset = 0
+VSlider/constants/tick_offset = 0
+VSlider/icons/grabber = ExtResource("25_nc1vp")
+VSlider/icons/grabber_disabled = SubResource("DPITexture_4ji2r")
+VSlider/icons/grabber_highlight = ExtResource("26_ct8e7")
+VSlider/icons/tick = SubResource("DPITexture_hjld4")
+VSlider/styles/grabber_area = SubResource("StyleBoxFlat_ieo4m")
+VSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_1c72s")
+VSlider/styles/slider = SubResource("StyleBoxFlat_vmqi3")
+
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_nafss"]
 content_margin_left = 0.0
 content_margin_top = 4.0
@@ -859,7 +989,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -108.82007
 offset_top = -128.0
-offset_right = 0.0002746582
+offset_right = 0.00024414063
 offset_bottom = 128.00002
 grow_horizontal = 0
 grow_vertical = 2
@@ -1059,7 +1189,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 230.75
 offset_top = 16.0
-offset_right = 364.99976
+offset_right = 364.99985
 offset_bottom = 178.25
 theme_override_styles/panel = SubResource("StyleBoxTexture_dqt2m")
 
@@ -1094,7 +1224,7 @@ anchor_bottom = 0.5
 offset_left = 15.75
 offset_top = 47.11
 offset_right = 365.5
-offset_bottom = 120.36018
+offset_bottom = 120.360306
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_7kkex")
 script = ExtResource("8_rjuq2")
@@ -1205,6 +1335,7 @@ theme_override_constants/margin_bottom = 5
 [node name="Lobbies" type="ScrollContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer" unique_id=625482351]
 layout_mode = 2
 offset_transform_enabled = true
+theme = SubResource("Theme_er3tg")
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies" unique_id=1989372059]
@@ -1212,7 +1343,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Fake Button" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer" unique_id=1200969322]
+[node name="Fake Button3" type="Button" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer" unique_id=163886235]
 editor_description = "used as refrence to create other buttons (must be hidden in editor after changing)"
 visible = false
 layout_mode = 2
@@ -1231,7 +1362,7 @@ script = ExtResource("5_nqnrp")
 hover_scale = 1.0
 metadata/_custom_type_script = "uid://2whf4sm5xqej"
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button" unique_id=738352565]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button3" unique_id=1794237080]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1245,11 +1376,11 @@ theme_override_constants/margin_right = 7
 theme_override_constants/margin_bottom = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer" unique_id=845493609]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button3/MarginContainer" unique_id=251647575]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Name" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer/HBoxContainer" unique_id=1713877060]
+[node name="Name" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button3/MarginContainer/HBoxContainer" unique_id=1184009836]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1259,13 +1390,13 @@ theme_override_font_sizes/normal_font_size = 10
 text = "www"
 vertical_alignment = 1
 
-[node name="VSeparator" type="VSeparator" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer/HBoxContainer" unique_id=196964212]
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button3/MarginContainer/HBoxContainer" unique_id=1508144384]
 custom_maximum_size = Vector2(-1, 13.035)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_nafss")
 
-[node name="Players" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer/HBoxContainer" unique_id=221203134]
+[node name="Players" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button3/MarginContainer/HBoxContainer" unique_id=99131336]
 custom_minimum_size = Vector2(75, 0)
 custom_maximum_size = Vector2(140.155, -1)
 layout_mode = 2
@@ -1276,13 +1407,13 @@ theme_override_font_sizes/normal_font_size = 10
 text = "www"
 vertical_alignment = 1
 
-[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer/HBoxContainer" unique_id=1544851325]
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button3/MarginContainer/HBoxContainer" unique_id=759637132]
 custom_maximum_size = Vector2(-1, 13.035)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_nafss")
 
-[node name="Ping" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button/MarginContainer/HBoxContainer" unique_id=1294419074]
+[node name="Ping" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/network_options/Steam/MarginContainer/HBoxContainer/LobbyBrowser-VBox/Lobbies-PannelContainer/MarginContainer/Lobbies/VBoxContainer/Fake Button3/MarginContainer/HBoxContainer" unique_id=98613359]
 custom_maximum_size = Vector2(140.155, -1)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1432,7 +1563,7 @@ anchor_bottom = 1.0
 offset_left = 126.0
 offset_top = 310.67
 offset_right = -192.0
-offset_bottom = 231.66989
+offset_bottom = 231.66998
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1na2")

@@ -3,8 +3,8 @@ class_name Card
 
 @export_group("Card Specific")
 @export var card_name: String
-@export var card_art: Texture
 @export var card_type: String = "PASSIVE"
+
 # how likly the card is to be pulled 
 # used to make really good cards not show up as much
 # shhhh (dont let the player know)
@@ -27,6 +27,14 @@ class_name Card
 
 # also badges would probbally have tool tips
 @export var badges : Array[Texture]
+
+@export_group("Card Art")
+@export var full_card_art: Texture # if not null will just be set to this
+
+@export var back: Texture
+@export var mid_icon: Texture
+@export var front_overlay: Texture
+
 
 @export_group("Card Description")
 # The way this will work is that it will loop through all the "stat_mods"

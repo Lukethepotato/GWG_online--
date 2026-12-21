@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cogbealcmotcx"]
 
-[ext_resource type="FontFile" uid="uid://bafben8gdvrci" path="res://Claude outputs/Claude-font/GWGPixel.ttf" id="1_kxhag"]
+[ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="1_kxhag"]
 
 [sub_resource type="Animation" id="Animation_oobaa"]
 length = 0.001

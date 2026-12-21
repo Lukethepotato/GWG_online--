@@ -6,9 +6,24 @@ class_name CARD_PREPHAB
 @export var control_ref: Control
 @export var free_particles: PackedScene
 
+
+
 @export var intial_amp_delay: float = .75
 @export var selected_z_index: int = 10
 var base_z_index = 1
+
+@export var card_type_text_colors: Dictionary = {
+	"PASSIVE": Color.BLUE,
+	"WEAPON": Color.SADDLE_BROWN,
+	"STADIUM": Color.REBECCA_PURPLE,
+	}
+
+@export_group("Card Layers")
+@export var card_layers_par: SubViewport
+@export var back: TextureRect
+@export var mid: TextureRect
+@export var overlay: TextureRect
+@export var card_type_text: RichTextLabel
 
 @export_group("Badge Settings")
 @export var badge_orgin_pos: Vector2
@@ -55,10 +70,11 @@ func _on_card_focus_exited():
 
 func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELECTION, UID_set: int):
 	desc_text.text = _card_resource.general_desc
-	card_button.icon = _card_resource.card_art
 	card_resource = _card_resource
 	card_selection_ref = card_selec
 	UID = UID_set
+	
+	construct_card_art()
 	
 	name = "card: " + str(UID)
 	format_text()
@@ -73,6 +89,24 @@ func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELE
 	await inital_amp_timer.timeout
 	
 	apply_amp_effects()
+	
+func construct_card_art():
+	if  card_resource.back != null:
+		back.texture = card_resource.back
+		
+	if card_resource.mid_icon != null:
+		mid.texture = card_resource.mid_icon
+	
+	if card_resource.front_overlay != null:
+		overlay.texture = card_resource.front_overlay
+	
+	var text_color: Color = card_type_text_colors[card_resource.card_type]
+	if text_color == null:
+		text_color = Color.BLACK
+		MpLogger.print_error("CARD_PREPHAB: card type misspelled so could not return color for text")		
+		
+	card_type_text.add_theme_color_override("default_color", text_color)
+	card_type_text.text = card_resource.card_type.to_upper()
 	
 func format_text():
 	if not card_resource:
@@ -182,7 +216,7 @@ func apply_internal_badges():
 func apply_specific_badge(_badge: PackedScene):
 	if active_badge_count < max_badges:
 		var badge: TOOL_TIP_BUTTON = _badge.instantiate()
-		add_child(badge)
+		card_layers_par.add_child(badge)
 		
 		var y_pos = last_badge_pos.y + (badge_y_offset)
 		badge.position = Vector2(badge_orgin_pos.x, y_pos)

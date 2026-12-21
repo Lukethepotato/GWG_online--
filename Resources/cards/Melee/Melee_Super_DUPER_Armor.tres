@@ -1,24 +1,16 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://2ldkycorvfmg"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://2ldkycorvfmg"]
 
-[ext_resource type="Texture2D" uid="uid://d63uy0s00yrt" path="res://art/Cards/Bases/passive/generic_5.png" id="1_ewbbg"]
+[ext_resource type="Texture2D" uid="uid://d63uy0s00yrt" path="res://art/Cards/Full Art/passive/generic_5.png" id="1_ewbbg"]
 [ext_resource type="PackedScene" uid="uid://b1w5o8i4r4q4n" path="res://Scenes/perks/gun/GUN_MeleeSuperDUPERArmor.tscn" id="2_1j7yr"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_ewbbg"]
+[ext_resource type="Texture2D" uid="uid://bpoija3fmppbm" path="res://art/Cards/Overlays/Passive overlay.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_ewbbg")
 card_name = "Melee Super DUPER Armor"
-card_art = ExtResource("1_ewbbg")
-card_type = "Passive"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
+mid_icon = ExtResource("1_ewbbg")
+front_overlay = ExtResource("overlay")
 stat_mods = Array[Dictionary]([{
 "Damage": "",
 "Delay": "",
@@ -29,6 +21,4 @@ stat_mods = Array[Dictionary]([{
 "Spread": ""
 }])
 general_desc = "When you melee you gain even more temporary super armor."
-bullet_perks = Array[PackedScene]([])
 gun_perks = Array[PackedScene]([ExtResource("2_1j7yr")])
-passive_perks = Array[PackedScene]([])

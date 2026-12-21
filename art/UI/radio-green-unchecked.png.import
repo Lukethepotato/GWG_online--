@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c54ip57jc0fd6"
-path="res://.godot/imported/generic_Stadium.png-007fcec9e7a14488b86eecfb9a647a16.ctex"
+uid="uid://dwwr5w7kk2s2j"
+path="res://.godot/imported/radio-green-unchecked.png-c65796210cf1e3b0a2ed210de3f520d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Cards/Bases/stadium/generic_Stadium.png"
-dest_files=["res://.godot/imported/generic_Stadium.png-007fcec9e7a14488b86eecfb9a647a16.ctex"]
+source_file="res://art/UI/radio-green-unchecked.png"
+dest_files=["res://.godot/imported/radio-green-unchecked.png-c65796210cf1e3b0a2ed210de3f520d4.ctex"]
 
 [params]
 

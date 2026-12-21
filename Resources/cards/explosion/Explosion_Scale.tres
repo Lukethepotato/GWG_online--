@@ -1,28 +1,18 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://ul82eips77ej"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://ul82eips77ej"]
 
-[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Bases/passive/generic_3.png" id="1_2o8fc"]
+[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Full Art/passive/generic_3.png" id="1_2o8fc"]
 [ext_resource type="PackedScene" uid="uid://bgd3qdeutjq6h" path="res://Scenes/perks/passive/PASSIVE_ExploScale.tscn" id="2_2o8fc"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_qqw4k"]
+[ext_resource type="Texture2D" uid="uid://bpoija3fmppbm" path="res://art/Cards/Overlays/Passive overlay.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_qqw4k")
 card_name = "Explosion Scale Up"
-card_art = ExtResource("1_2o8fc")
-card_type = "PASSIVE"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
+mid_icon = ExtResource("1_2o8fc")
+front_overlay = ExtResource("overlay")
 stat_mods = Array[Dictionary]([{
 &"Explosion Size": "x 1.75"
 }])
 general_desc = "Increase the scale of your explosions"
-bullet_perks = Array[PackedScene]([])
-gun_perks = Array[PackedScene]([])
 passive_perks = Array[PackedScene]([ExtResource("2_2o8fc")])

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0bxlhuwc55jj"
-path="res://.godot/imported/The_Cliffs.png-59a3e7af5d4b83ccff02a2f85a454624.ctex"
+uid="uid://babvg3bdmtujw"
+path="res://.godot/imported/generic_4.png-f4ef2fc27185c28668dd312f06d4182a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Cards/Bases/stadium/The_Cliffs.png"
-dest_files=["res://.godot/imported/The_Cliffs.png-59a3e7af5d4b83ccff02a2f85a454624.ctex"]
+source_file="res://art/Cards/Full Art/passive/generic_4.png"
+dest_files=["res://.godot/imported/generic_4.png-f4ef2fc27185c28668dd312f06d4182a.ctex"]
 
 [params]
 

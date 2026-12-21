@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://df7tqo47e8ovh"
-path="res://.godot/imported/Knife.png-c001934e451e71876d86a27e9129489b.ctex"
+uid="uid://807oirmxeghb"
+path="res://.godot/imported/generic_2.png-dfd427782a5b8d288177a797b4ea146f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Cards/Bases/weapon/Knife.png"
-dest_files=["res://.godot/imported/Knife.png-c001934e451e71876d86a27e9129489b.ctex"]
+source_file="res://art/Cards/backgrounds/passive/generic_2.png"
+dest_files=["res://.godot/imported/generic_2.png-dfd427782a5b8d288177a797b4ea146f.ctex"]
 
 [params]
 

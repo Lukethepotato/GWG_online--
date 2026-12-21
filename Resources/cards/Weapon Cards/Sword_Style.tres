@@ -1,33 +1,16 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://vk8uf7vei7ui"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://vk8uf7vei7ui"]
 
-[ext_resource type="Texture2D" uid="uid://wdvhsvgy2sxk" path="res://art/Cards/Bases/weapon/sword.png" id="1_7gof6"]
+[ext_resource type="Texture2D" uid="uid://wdvhsvgy2sxk" path="res://art/Cards/Full Art/weapon/sword.png" id="1_7gof6"]
 [ext_resource type="PackedScene" uid="uid://bk8cph0lnn34d" path="res://Scenes/perks/gun/GUN_SwordStyle.tscn" id="2_7gof6"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_73od3"]
+[ext_resource type="Texture2D" uid="uid://caff3qa4hhkpu" path="res://art/Cards/Overlays/Weapon overlaypng.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_73od3")
 card_name = "Sword Style"
-card_art = ExtResource("1_7gof6")
-card_type = "Passive"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
-stat_mods = Array[Dictionary]([{
-"Damage": "",
-"Delay": "",
-"Fire Points": "",
-"Size": "",
-"Speed": "",
-"Spread": ""
-}])
+card_type = "WEAPON"
+mid_icon = ExtResource("1_7gof6")
+front_overlay = ExtResource("overlay")
 general_desc = "Turns your weapon into melee Sword"
-bullet_perks = Array[PackedScene]([])
 gun_perks = Array[PackedScene]([ExtResource("2_7gof6")])
-passive_perks = Array[PackedScene]([])

@@ -1,34 +1,20 @@
-[gd_resource type="Resource" script_class="Card" load_steps=6 format=3 uid="uid://dgv8cptggtf67"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://dgv8cptggtf67"]
 
 [ext_resource type="PackedScene" uid="uid://4ts4pvr5wkqx" path="res://Scenes/perks/bullet/BULLET_SniperStyle.tscn" id="1_wg8uu"]
-[ext_resource type="Texture2D" uid="uid://b4ayjfkegudjo" path="res://art/Cards/Bases/weapon/sniper.png" id="2_0om6r"]
+[ext_resource type="Texture2D" uid="uid://b4ayjfkegudjo" path="res://art/Cards/Full Art/weapon/sniper.png" id="2_0om6r"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_k5br7"]
 [ext_resource type="PackedScene" uid="uid://bwnef2na7yl07" path="res://Scenes/perks/gun/GUN_SniperStyle.tscn" id="3_0om6r"]
 [ext_resource type="PackedScene" uid="uid://b53nn1306w0w0" path="res://Scenes/perks/passive/PASSIVE_SniperStyle.tscn" id="4_jtoua"]
+[ext_resource type="Texture2D" uid="uid://caff3qa4hhkpu" path="res://art/Cards/Overlays/Weapon overlaypng.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_k5br7")
 card_name = "Sniper Style"
-card_art = ExtResource("2_0om6r")
-card_type = "PASSIVE"
+card_type = "WEAPON"
 internal_rarity = 0.9
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
-stat_mods = Array[Dictionary]([{
-"Damage": "",
-"Delay": "",
-"Fire Points": "",
-"Size": "",
-"Speed": "",
-"Spread": ""
-}])
+mid_icon = ExtResource("2_0om6r")
+front_overlay = ExtResource("overlay")
 general_desc = "Turns your weapon into a Sniper
 "
 bullet_perks = Array[PackedScene]([ExtResource("1_wg8uu")])

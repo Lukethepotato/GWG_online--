@@ -1,33 +1,15 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://c417the5uwq2p"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://c417the5uwq2p"]
 
 [ext_resource type="PackedScene" uid="uid://b3ki0mq6ktaim" path="res://Scenes/perks/bullet/BULLET_BulletGrow.tscn" id="1_7dwkn"]
-[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Bases/passive/generic_3.png" id="2_2bo6a"]
+[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Full Art/passive/generic_3.png" id="2_2bo6a"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_7dwkn"]
+[ext_resource type="Texture2D" uid="uid://bpoija3fmppbm" path="res://art/Cards/Overlays/Passive overlay.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_7dwkn")
 card_name = "Bullet Grow"
-card_art = ExtResource("2_2bo6a")
-card_type = "PASSIVE"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
-stat_mods = Array[Dictionary]([{
-"Damage": "",
-"Delay": "",
-"Fire Points": "",
-"Size": "",
-"Speed": "",
-"Spread": ""
-}])
+mid_icon = ExtResource("2_2bo6a")
+front_overlay = ExtResource("overlay")
 general_desc = "your bullets grow as they travel."
 bullet_perks = Array[PackedScene]([ExtResource("1_7dwkn")])
-gun_perks = Array[PackedScene]([])
-passive_perks = Array[PackedScene]([])

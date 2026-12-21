@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://807oirmxeghb"
-path="res://.godot/imported/generic_2.png-adbdbcf659b30d8405ee4481d6899d0a.ctex"
+uid="uid://yavy6x3eah8t"
+path="res://.godot/imported/RPG.png-e5b4b8c26eff537819162317551e9a07.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Cards/Bases/passive/generic_2.png"
-dest_files=["res://.godot/imported/generic_2.png-adbdbcf659b30d8405ee4481d6899d0a.ctex"]
+source_file="res://art/Cards/Full Art/weapon/RPG.png"
+dest_files=["res://.godot/imported/RPG.png-e5b4b8c26eff537819162317551e9a07.ctex"]
 
 [params]
 

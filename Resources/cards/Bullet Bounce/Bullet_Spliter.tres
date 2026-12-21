@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="Card" format=3 uid="uid://cs3o2pqh58lds"]
 
 [ext_resource type="PackedScene" uid="uid://csya0y2k5c0cd" path="res://Scenes/perks/bullet/BULLET_BulletSplit.tscn" id="1_s3hrb"]
-[ext_resource type="Texture2D" uid="uid://d63uy0s00yrt" path="res://art/Cards/Bases/passive/generic_5.png" id="2_s3hrb"]
+[ext_resource type="Texture2D" uid="uid://d63uy0s00yrt" path="res://art/Cards/Full Art/passive/generic_5.png" id="2_s3hrb"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="3_wq6u8"]
+[ext_resource type="Texture2D" uid="uid://bpoija3fmppbm" path="res://art/Cards/Overlays/Passive overlay.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("3_wq6u8")
 card_name = "Bullet Spliter"
-card_art = ExtResource("2_s3hrb")
+mid_icon = ExtResource("2_s3hrb")
+front_overlay = ExtResource("overlay")
 negitive_stats = Array[String](["Bullet Bounces"])
 stat_mods = Array[Dictionary]([{
 "Bullet Bounce Dupes": "+ 1",

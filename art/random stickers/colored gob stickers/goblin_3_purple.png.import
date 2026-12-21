@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qsuohyf67c8p"
-path="res://.godot/imported/shotgun.png-feb3214ed89f71cb3af51b1d3b18167a.ctex"
+uid="uid://dx8svuxbb1edi"
+path="res://.godot/imported/goblin_3_purple.png-cfb2d8bf474629c917281e7471e08e0e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Cards/Bases/weapon/shotgun.png"
-dest_files=["res://.godot/imported/shotgun.png-feb3214ed89f71cb3af51b1d3b18167a.ctex"]
+source_file="res://art/random stickers/colored gob stickers/goblin_3_purple.png"
+dest_files=["res://.godot/imported/goblin_3_purple.png-cfb2d8bf474629c917281e7471e08e0e.ctex"]
 
 [params]
 

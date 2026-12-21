@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="Card" format=3 uid="uid://duuif3ttvbiyj"]
 
-[ext_resource type="Texture2D" uid="uid://0bxlhuwc55jj" path="res://art/Cards/Bases/stadium/The_Cliffs.png" id="1_w08mv"]
+[ext_resource type="Texture2D" uid="uid://0bxlhuwc55jj" path="res://art/Cards/Full Art/stadium/The_Cliffs.png" id="1_w08mv"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_eerym"]
 [ext_resource type="Resource" uid="uid://s4lm0l51bkkl" path="res://Resources/maps/stadiums/Stadium_TheCliffs.tres" id="3_w08mv"]
+[ext_resource type="Texture2D" uid="uid://dthk64skas6cu" path="res://art/Cards/Overlays/Stadium.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_eerym")
 card_name = "The Cliffs"
-card_art = ExtResource("1_w08mv")
 card_type = "STADIUM"
 internal_rarity = 0.5
 card_amps = {
@@ -17,6 +17,8 @@ card_amps = {
 "LEVEL": -1
 }
 }
+mid_icon = ExtResource("1_w08mv")
+front_overlay = ExtResource("overlay")
 stat_mods = Array[Dictionary]([])
 general_desc = "The next map up is The Cliffs. A small map surounded by cliffs and nothing to stop people from falling off."
 stadium = ExtResource("3_w08mv")

@@ -3141,6 +3141,7 @@ position = Vector2(38.86, -1)
 
 [node name="Animated_gun_sprite" type="AnimatedSprite2D" parent="." unique_id=201671608]
 z_index = 2
+texture_filter = 1
 material = SubResource("ShaderMaterial_opcp5")
 position = Vector2(6, 0)
 sprite_frames = SubResource("SpriteFrames_1jkjh")

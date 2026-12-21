@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="Card" format=3 uid="uid://7trjxxcb3fyd"]
 
-[ext_resource type="Texture2D" uid="uid://dkik76bls5esn" path="res://art/Cards/Bases/stadium/thin_dome.png" id="1_pfy31"]
+[ext_resource type="Texture2D" uid="uid://dkik76bls5esn" path="res://art/Cards/Full Art/stadium/thin_dome.png" id="1_pfy31"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_tpblu"]
 [ext_resource type="Resource" uid="uid://chrj3gnj6ti" path="res://Resources/maps/stadiums/Stadium_TheThinDome.tres" id="3_wm7ug"]
+[ext_resource type="Texture2D" uid="uid://dthk64skas6cu" path="res://art/Cards/Overlays/Stadium.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_tpblu")
 card_name = "The Thin Dome"
-card_art = ExtResource("1_pfy31")
 card_type = "STADIUM"
 internal_rarity = 0.5
 card_amps = {
@@ -17,5 +17,7 @@ card_amps = {
 "LEVEL": -1
 }
 }
+mid_icon = ExtResource("1_pfy31")
+front_overlay = ExtResource("overlay")
 general_desc = "Next map up is The Thin Dome. A short but long room surounded by walls."
 stadium = ExtResource("3_wm7ug")

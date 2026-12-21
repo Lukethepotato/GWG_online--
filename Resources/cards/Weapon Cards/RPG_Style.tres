@@ -1,34 +1,18 @@
-[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://durrjjnh7xk1f"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://durrjjnh7xk1f"]
 
 [ext_resource type="PackedScene" uid="uid://dtf8v6ghxy8va" path="res://Scenes/perks/bullet/BULLET_RPG.tscn" id="1_8qiy6"]
-[ext_resource type="Texture2D" uid="uid://yavy6x3eah8t" path="res://art/Cards/Bases/weapon/RPG.png" id="2_8qiy6"]
+[ext_resource type="Texture2D" uid="uid://yavy6x3eah8t" path="res://art/Cards/Full Art/weapon/RPG.png" id="2_8qiy6"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_dduoi"]
 [ext_resource type="PackedScene" uid="uid://b5hwy7bh65yyb" path="res://Scenes/perks/gun/GUN_RPG.tscn" id="3_m4hld"]
+[ext_resource type="Texture2D" uid="uid://caff3qa4hhkpu" path="res://art/Cards/Overlays/Weapon overlaypng.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_dduoi")
 card_name = "RPG Style"
-card_art = ExtResource("2_8qiy6")
-card_type = "PASSIVE"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
-stat_mods = Array[Dictionary]([{
-"Damage": "",
-"Delay": "",
-"Fire Points": "",
-"Size": "",
-"Speed": "",
-"Spread": ""
-}])
+card_type = "WEAPON"
+mid_icon = ExtResource("2_8qiy6")
+front_overlay = ExtResource("overlay")
 general_desc = "Turns your weapon into an RPG"
 bullet_perks = Array[PackedScene]([ExtResource("1_8qiy6")])
 gun_perks = Array[PackedScene]([ExtResource("3_m4hld")])
-passive_perks = Array[PackedScene]([])

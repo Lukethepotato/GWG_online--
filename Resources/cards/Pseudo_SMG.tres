@@ -1,24 +1,17 @@
-[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://coikvymrv0fl4"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://coikvymrv0fl4"]
 
 [ext_resource type="PackedScene" uid="uid://bij1cmq7nrkd" path="res://Scenes/perks/bullet/BULLET_PseudoSMG.tscn" id="1_21aur"]
-[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Bases/passive/generic_3.png" id="2_21aur"]
+[ext_resource type="Texture2D" uid="uid://ig854x1qyeis" path="res://art/Cards/Full Art/passive/generic_3.png" id="2_21aur"]
 [ext_resource type="PackedScene" uid="uid://idu5qnsxn81d" path="res://Scenes/perks/gun/GUN_PseudoSMG.tscn" id="3_02njk"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="4_v6obx"]
+[ext_resource type="Texture2D" uid="uid://bpoija3fmppbm" path="res://art/Cards/Overlays/Passive overlay.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("4_v6obx")
 card_name = "Pseudo SMG"
-card_art = ExtResource("2_21aur")
-card_type = "PASSIVE"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
+mid_icon = ExtResource("2_21aur")
+front_overlay = ExtResource("overlay")
 negitive_stats = Array[String](["Reload Time"])
 stat_mods = Array[Dictionary]([{
 "Chamber Size": "",
@@ -30,4 +23,3 @@ stat_mods = Array[Dictionary]([{
 general_desc = "Makes your weapon shoot faster but a little bit more reload time."
 bullet_perks = Array[PackedScene]([ExtResource("1_21aur")])
 gun_perks = Array[PackedScene]([ExtResource("3_02njk")])
-passive_perks = Array[PackedScene]([])

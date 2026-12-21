@@ -1,34 +1,18 @@
-[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://cj30gngd5mh0h"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://cj30gngd5mh0h"]
 
 [ext_resource type="PackedScene" uid="uid://cuuxdu7okwrbi" path="res://Scenes/perks/bullet/BULLET_KnifeStyle.tscn" id="1_gv4oi"]
-[ext_resource type="Texture2D" uid="uid://df7tqo47e8ovh" path="res://art/Cards/Bases/weapon/Knife.png" id="2_gv4oi"]
 [ext_resource type="PackedScene" uid="uid://boxlm5mgwv8v0" path="res://Scenes/perks/gun/GUN_KnifeStyle.tscn" id="2_lhrda"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_sqy3u"]
+[ext_resource type="Texture2D" uid="uid://df7tqo47e8ovh" path="res://art/Cards/Full Art/weapon/Knife.png" id="mid_art"]
+[ext_resource type="Texture2D" uid="uid://caff3qa4hhkpu" path="res://art/Cards/Overlays/Weapon overlaypng.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_sqy3u")
 card_name = "Knife Style"
-card_art = ExtResource("2_gv4oi")
-card_type = "PASSIVE"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
-stat_mods = Array[Dictionary]([{
-"Damage": "",
-"Delay": "",
-"Fire Points": "",
-"Size": "",
-"Speed": "",
-"Spread": ""
-}])
+card_type = "WEAPON"
+mid_icon = ExtResource("mid_art")
+front_overlay = ExtResource("overlay")
 general_desc = "Turns your weapon into a Knife."
 bullet_perks = Array[PackedScene]([ExtResource("1_gv4oi")])
 gun_perks = Array[PackedScene]([ExtResource("2_lhrda")])
-passive_perks = Array[PackedScene]([])

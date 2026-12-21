@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkik76bls5esn"
-path="res://.godot/imported/thin_dome.png-74b4cebc7bd0062af1095bac89005ddf.ctex"
+uid="uid://ig854x1qyeis"
+path="res://.godot/imported/generic_3.png-666eeab654ed9f1ef4c235d3a55cd602.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Cards/Bases/stadium/thin_dome.png"
-dest_files=["res://.godot/imported/thin_dome.png-74b4cebc7bd0062af1095bac89005ddf.ctex"]
+source_file="res://art/Cards/Full Art/passive/generic_3.png"
+dest_files=["res://.godot/imported/generic_3.png-666eeab654ed9f1ef4c235d3a55cd602.ctex"]
 
 [params]
 

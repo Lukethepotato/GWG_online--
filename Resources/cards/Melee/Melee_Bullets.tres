@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="Card" format=3 uid="uid://bycgtdn8mg5iy"]
 
 [ext_resource type="PackedScene" uid="uid://bh4hw6th54d61" path="res://Scenes/perks/bullet/BULLET_MeleeBullets.tscn" id="1_6vx6r"]
-[ext_resource type="Texture2D" uid="uid://babvg3bdmtujw" path="res://art/Cards/Bases/passive/generic_4.png" id="2_6vx6r"]
+[ext_resource type="Texture2D" uid="uid://babvg3bdmtujw" path="res://art/Cards/Full Art/passive/generic_4.png" id="2_6vx6r"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_fqjqf"]
 [ext_resource type="PackedScene" uid="uid://b3d6n55mk6neu" path="res://Scenes/perks/gun/GUN_MeleeBullets.tscn" id="3_ltuw4"]
+[ext_resource type="Texture2D" uid="uid://bpoija3fmppbm" path="res://art/Cards/Overlays/Passive overlay.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_fqjqf")
 card_name = "Melee Bullets"
-card_art = ExtResource("2_6vx6r")
+mid_icon = ExtResource("2_6vx6r")
+front_overlay = ExtResource("overlay")
 negitive_stats = Array[String](["Melee Distance"])
 stat_mods = Array[Dictionary]([{
 "Damage": "",

@@ -1,22 +1,23 @@
 [gd_resource type="Resource" script_class="Card" format=3 uid="uid://cykymvaiui0k6"]
 
-[ext_resource type="Texture2D" uid="uid://dsxth73tqqbbi" path="res://art/Cards/Bases/stadium/goblins_dilema.png" id="1_lkre0"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_axgly"]
 [ext_resource type="Resource" uid="uid://c1bcuee62hjer" path="res://Resources/maps/stadiums/Stadium_Goblin'sDilemma.tres" id="3_lkre0"]
+[ext_resource type="Texture2D" uid="uid://dsxth73tqqbbi" path="res://art/Cards/Full Art/stadium/goblins_dilema.png" id="mid_art"]
+[ext_resource type="Texture2D" uid="uid://dthk64skas6cu" path="res://art/Cards/Overlays/Stadium.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_axgly")
 card_name = "Goblins Dilemma"
-card_art = ExtResource("1_lkre0")
 card_type = "STADIUM"
-internal_rarity = 0.5
 card_amps = {
 "FREE": true,
 "GRAIL": {
 "LEVEL": -1
 }
 }
+mid_icon = ExtResource("mid_art")
+front_overlay = ExtResource("overlay")
 stat_mods = Array[Dictionary]([])
 general_desc = "Next map up is Goblins Dilemma. Every splayer is isolated and far away from eachother."
 stadium = ExtResource("3_lkre0")

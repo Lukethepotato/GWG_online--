@@ -1,24 +1,16 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://cpwnctw5nqdwi"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://cpwnctw5nqdwi"]
 
-[ext_resource type="Texture2D" uid="uid://d63uy0s00yrt" path="res://art/Cards/Bases/passive/generic_5.png" id="1_0ptm3"]
 [ext_resource type="PackedScene" uid="uid://pja64gftycxe" path="res://Scenes/perks/gun/GUN_Attack_Speed_Boost.tscn" id="2_0ptm3"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="3_ccwds"]
+[ext_resource type="Texture2D" uid="uid://babvg3bdmtujw" path="res://art/Cards/Full Art/passive/generic_4.png" id="mid_art"]
+[ext_resource type="Texture2D" uid="uid://bpoija3fmppbm" path="res://art/Cards/Overlays/Passive overlay.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("3_ccwds")
 card_name = "Attack Speed Boost"
-card_art = ExtResource("1_0ptm3")
-card_type = "Passive"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
+mid_icon = ExtResource("mid_art")
+front_overlay = ExtResource("overlay")
 stat_mods = Array[Dictionary]([{
 "Attack Speed": "+ a lot",
 "Damage": "",
@@ -29,6 +21,4 @@ stat_mods = Array[Dictionary]([{
 "Spread": ""
 }])
 general_desc = "Makes your melee attacks quicker."
-bullet_perks = Array[PackedScene]([])
 gun_perks = Array[PackedScene]([ExtResource("2_0ptm3")])
-passive_perks = Array[PackedScene]([])

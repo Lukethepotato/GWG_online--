@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wdvhsvgy2sxk"
-path="res://.godot/imported/sword.png-e0144e94a4468563accc1264546f1b49.ctex"
+uid="uid://dkik76bls5esn"
+path="res://.godot/imported/thin_dome.png-ce7d8bf2233fdf75896fb945c07c1d61.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Cards/Bases/weapon/sword.png"
-dest_files=["res://.godot/imported/sword.png-e0144e94a4468563accc1264546f1b49.ctex"]
+source_file="res://art/Cards/Full Art/stadium/thin_dome.png"
+dest_files=["res://.godot/imported/thin_dome.png-ce7d8bf2233fdf75896fb945c07c1d61.ctex"]
 
 [params]
 

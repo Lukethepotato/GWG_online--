@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsxth73tqqbbi"
-path="res://.godot/imported/goblins_dilema.png-6d059d5059265a44fb7eac520177805a.ctex"
+uid="uid://c54ip57jc0fd6"
+path="res://.godot/imported/generic_Stadium.png-2682534405787aa91b7dd21f57b76118.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Cards/Bases/stadium/goblins_dilema.png"
-dest_files=["res://.godot/imported/goblins_dilema.png-6d059d5059265a44fb7eac520177805a.ctex"]
+source_file="res://art/Cards/Full Art/stadium/generic_Stadium.png"
+dest_files=["res://.godot/imported/generic_Stadium.png-2682534405787aa91b7dd21f57b76118.ctex"]
 
 [params]
 

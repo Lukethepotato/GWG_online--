@@ -1,23 +1,16 @@
-[gd_resource type="Resource" script_class="Card" load_steps=4 format=3 uid="uid://croicwykt5f05"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://croicwykt5f05"]
 
 [ext_resource type="PackedScene" uid="uid://c3lg4xvtv4myr" path="res://Scenes/perks/bullet/BULLET_DamageOverTime.tscn" id="1_2cv1t"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="2_2cv1t"]
-[ext_resource type="Texture2D" uid="uid://d63uy0s00yrt" path="res://art/Cards/Bases/passive/generic_5.png" id="2_om00h"]
+[ext_resource type="Texture2D" uid="uid://d63uy0s00yrt" path="res://art/Cards/Full Art/passive/generic_5.png" id="2_om00h"]
+[ext_resource type="Texture2D" uid="uid://bpoija3fmppbm" path="res://art/Cards/Overlays/Passive overlay.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("2_2cv1t")
 card_name = "Damage Over Time"
-card_art = ExtResource("2_om00h")
-card_type = "PASSIVE"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
+mid_icon = ExtResource("2_om00h")
+front_overlay = ExtResource("overlay")
 negitive_stats = Array[String](["Starting Damage"])
 stat_mods = Array[Dictionary]([{
 "Damage Over Time": "+1 per s",
@@ -25,5 +18,3 @@ stat_mods = Array[Dictionary]([{
 }])
 general_desc = "Bullets increase in damage as they travel."
 bullet_perks = Array[PackedScene]([ExtResource("1_2cv1t")])
-gun_perks = Array[PackedScene]([])
-passive_perks = Array[PackedScene]([])

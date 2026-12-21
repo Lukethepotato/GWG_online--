@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d63uy0s00yrt"
-path="res://.godot/imported/generic_5.png-b8e2039d442f6e9d3d4016ba14f57c97.ctex"
+uid="uid://b4ayjfkegudjo"
+path="res://.godot/imported/sniper.png-e0589135740832af96296938f7cf83e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Cards/Bases/passive/generic_5.png"
-dest_files=["res://.godot/imported/generic_5.png-b8e2039d442f6e9d3d4016ba14f57c97.ctex"]
+source_file="res://art/Cards/Full Art/weapon/sniper.png"
+dest_files=["res://.godot/imported/sniper.png-e0589135740832af96296938f7cf83e6.ctex"]
 
 [params]
 

@@ -1,34 +1,18 @@
-[gd_resource type="Resource" script_class="Card" load_steps=5 format=3 uid="uid://dv3pge3cbmapn"]
+[gd_resource type="Resource" script_class="Card" format=3 uid="uid://dv3pge3cbmapn"]
 
 [ext_resource type="PackedScene" uid="uid://4l4kue2801ng" path="res://Scenes/perks/bullet/BULLET_ShotgunStyle.tscn" id="1_vcwc2"]
-[ext_resource type="Texture2D" uid="uid://qsuohyf67c8p" path="res://art/Cards/Bases/weapon/shotgun.png" id="2_qqsqi"]
+[ext_resource type="Texture2D" uid="uid://qsuohyf67c8p" path="res://art/Cards/Full Art/weapon/shotgun.png" id="2_qqsqi"]
 [ext_resource type="PackedScene" uid="uid://dllgewkwawf8n" path="res://Scenes/perks/gun/GUN_ShotgunStyle.tscn" id="3_767yj"]
 [ext_resource type="Script" uid="uid://bidylfh46irwd" path="res://Resources/cards/card.gd" id="5_ft1nv"]
+[ext_resource type="Texture2D" uid="uid://caff3qa4hhkpu" path="res://art/Cards/Overlays/Weapon overlaypng.png" id="overlay"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("5_ft1nv")
 card_name = "Shotgun Style"
-card_art = ExtResource("2_qqsqi")
-card_type = "PASSIVE"
-internal_rarity = 1.0
-card_amps = {
-"FREE": false,
-"GRAIL": {
-"LEVEL": -1
-}
-}
-badges = Array[Texture]([])
-negitive_stats = Array[String]([])
-stat_mods = Array[Dictionary]([{
-"Damage": "",
-"Delay": "",
-"Fire Points": "",
-"Size": "",
-"Speed": "",
-"Spread": ""
-}])
+card_type = "WEAPON"
+mid_icon = ExtResource("2_qqsqi")
+front_overlay = ExtResource("overlay")
 general_desc = "Turns your weapon into a Shotgun"
 bullet_perks = Array[PackedScene]([ExtResource("1_vcwc2")])
 gun_perks = Array[PackedScene]([ExtResource("3_767yj")])
-passive_perks = Array[PackedScene]([])

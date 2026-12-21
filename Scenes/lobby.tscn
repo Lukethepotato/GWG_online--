@@ -11,6 +11,7 @@
 [ext_resource type="FontVariation" uid="uid://dwi8d2grb4w45" path="res://Fonts/GWGPixel.tres" id="3_wawvb"]
 [ext_resource type="Theme" uid="uid://cf670sdfjpqgf" path="res://Themes/Lobby_UI.tres" id="3_xfaul"]
 [ext_resource type="Texture2D" uid="uid://qlshn15ojn7h" path="res://art/UI/yellow.png" id="4_4233d"]
+[ext_resource type="Texture2D" uid="uid://din15m1ldcvxt" path="res://art/UI/x-grey.png" id="4_uwrbo"]
 [ext_resource type="StyleBox" uid="uid://bn3pbywlbg6lw" path="res://Themes/basic-grey-double-hover-StyleBoxTexture.tres" id="5_gut7a"]
 [ext_resource type="Texture2D" uid="uid://c8h3poh2vkr4u" path="res://art/UI/9 slicing/button-grey.png" id="6_og020"]
 [ext_resource type="Texture2D" uid="uid://c30cx4cxp7xlf" path="res://art/UI/9 slicing/button-grey-press.png" id="7_ic8vi"]
@@ -29,8 +30,14 @@
 [ext_resource type="Texture2D" uid="uid://c5ew0ghywbhp4" path="res://art/UI/9 slicing/basic-grey.png" id="13_3ngni"]
 [ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="13_n7tg3"]
 [ext_resource type="Script" uid="uid://cgcn2e3s2e3sn" path="res://scripts/cage_sway.gd" id="13_sway"]
+[ext_resource type="Texture2D" uid="uid://dkf77r3m8efvl" path="res://art/UI/radio-grey-checked.png" id="14_0hrcf"]
 [ext_resource type="Texture2D" uid="uid://drpp60h3345ad" path="res://art/UI/9 slicing/basic-grey-hover.png" id="14_5ue8w"]
+[ext_resource type="Texture2D" uid="uid://5kcpry8v26a3" path="res://art/UI/radio-grey-unchecked.png" id="15_hlwqh"]
 [ext_resource type="Texture2D" uid="uid://6riau1qlyxha" path="res://art/UI/grey-arrow-down.png" id="18_5ue8w"]
+[ext_resource type="Texture2D" uid="uid://djcvx6brxr57c" path="res://art/random stickers/colored gob stickers/goblin_1_red.png" id="19_ky4qv"]
+[ext_resource type="Texture2D" uid="uid://cwgi5xk4fxe8q" path="res://art/random stickers/colored gob stickers/goblin_2_blue.png" id="20_uwrbo"]
+[ext_resource type="Texture2D" uid="uid://cnbtavkod0unf" path="res://art/random stickers/colored gob stickers/goblin_3_green.png" id="21_xbr50"]
+[ext_resource type="Texture2D" uid="uid://bib0pif2p2tk2" path="res://art/random stickers/colored gob stickers/goblin_1_yellow.png" id="22_0hrcf"]
 [ext_resource type="Shader" uid="uid://ch02lmocdtocp" path="res://Shaders/pixel_outline_shader.gdshader" id="23_n7tg3"]
 [ext_resource type="Texture2D" uid="uid://b08tt14g3gh2s" path="res://art/UI/Goblin_thumbup.png" id="28_rx6ac"]
 [ext_resource type="Texture2D" uid="uid://dtthdwyqlu0a4" path="res://art/UI/x.png" id="29_spii1"]
@@ -102,6 +109,8 @@ texture_margin_bottom = 6.0
 [sub_resource type="Theme" id="Theme_n7tg3"]
 PopupMenu/font_sizes/font_size = 10
 PopupMenu/fonts/font = ExtResource("13_n7tg3")
+PopupMenu/icons/radio_checked = ExtResource("14_0hrcf")
+PopupMenu/icons/radio_unchecked = ExtResource("15_hlwqh")
 PopupMenu/styles/hover = SubResource("StyleBoxTexture_7583p")
 PopupMenu/styles/panel = SubResource("StyleBoxTexture_rx6ac")
 
@@ -215,6 +224,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_wawvb")
 theme_override_font_sizes/font_size = 10
+theme_override_icons/clear = ExtResource("4_uwrbo")
 theme_override_styles/normal = SubResource("StyleBoxTexture_ledmy")
 theme_override_styles/focus = ExtResource("5_gut7a")
 placeholder_text = "Input Team Name And Press Enter"
@@ -298,16 +308,16 @@ selected = 0
 fit_to_longest_item = false
 item_count = 4
 popup/item_0/text = "Red team"
-popup/item_0/icon = ExtResource("1_avk8s")
+popup/item_0/icon = ExtResource("19_ky4qv")
 popup/item_0/id = 0
 popup/item_1/text = "Blue Team"
-popup/item_1/icon = ExtResource("2_ruji2")
+popup/item_1/icon = ExtResource("20_uwrbo")
 popup/item_1/id = 1
 popup/item_2/text = "Green Team"
-popup/item_2/icon = ExtResource("3_jigxi")
+popup/item_2/icon = ExtResource("21_xbr50")
 popup/item_2/id = 2
 popup/item_3/text = "Yellow Team"
-popup/item_3/icon = ExtResource("4_4233d")
+popup/item_3/icon = ExtResource("22_0hrcf")
 popup/item_3/id = 3
 
 [node name="Player Name Container" type="HBoxContainer" parent="SubViewportContainer/SubViewport/all_visible" unique_id=1426727223 node_paths=PackedStringArray("player_template")]

@@ -6,9 +6,14 @@
 [ext_resource type="FontFile" uid="uid://dygkli8srtfh" path="res://Fonts/GWGPixel.ttf" id="4_6vr2p"]
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="5_f60ng"]
 [ext_resource type="Texture2D" uid="uid://cc0qhgwqofl5a" path="res://art/UI/9 slicing/square-button-green.png" id="6_6kysc"]
-[ext_resource type="FontVariation" path="res://Fonts/GWGPixel.tres" id="7_6vr2p"]
+[ext_resource type="FontVariation" uid="uid://dwi8d2grb4w45" path="res://Fonts/GWGPixel.tres" id="7_6vr2p"]
+[ext_resource type="Theme" uid="uid://dfyqt1bae42ff" path="res://Themes/Green_UI.tres" id="8_1c72s"]
 [ext_resource type="FontFile" uid="uid://bafben8gdvrci" path="res://Claude outputs/Claude-font/GWGPixel.ttf" id="8_f60ng"]
 [ext_resource type="Script" uid="uid://c48t67py4ydu7" path="res://Scenes/settings.gd" id="9_set"]
+[ext_resource type="Texture2D" uid="uid://dsutqtmcmaagx" path="res://art/UI/radio-green-checked.png" id="10_ieo4m"]
+[ext_resource type="Texture2D" uid="uid://dwwr5w7kk2s2j" path="res://art/UI/radio-green-unchecked.png" id="11_1c72s"]
+[ext_resource type="Texture2D" uid="uid://v1pklcvbliij" path="res://art/UI/checkbox_checked.png" id="12_vmqi3"]
+[ext_resource type="Texture2D" uid="uid://badcj0hpx5skm" path="res://art/UI/checkbox_unchecked.png" id="13_g8dc3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i44u3"]
 texture = ExtResource("1_4geyq")
@@ -57,7 +62,62 @@ texture_margin_top = 6.0
 texture_margin_right = 7.0
 texture_margin_bottom = 7.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ieo4m"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.039215688, 0.3529412, 0.30588236, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1c72s"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.7254902, 0.3137255, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vmqi3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4, 0.8666667, 0.33333334, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qcuiy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6frix"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uvjew"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_64rhw"]
+
 [sub_resource type="ButtonGroup" id="ButtonGroup_8lw56"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5lp5j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ew7n0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mehlt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1kq4n"]
 
 [sub_resource type="Animation" id="Animation_rgw85"]
 resource_name = "End"
@@ -424,6 +484,7 @@ horizontal_alignment = 1
 visibility_layer = 3
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("8_1c72s")
 horizontal_scroll_mode = 0
 
 [node name="Content" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/Audio/VBoxContainer/Scroll" unique_id=1497871144]
@@ -446,6 +507,11 @@ custom_minimum_size = Vector2(109.82, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_icons/grabber = ExtResource("11_1c72s")
+theme_override_icons/grabber_highlight = ExtResource("10_ieo4m")
+theme_override_styles/slider = SubResource("StyleBoxFlat_ieo4m")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_1c72s")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_vmqi3")
 max_value = 175.0
 value = 75.0
 scrollable = false
@@ -464,6 +530,11 @@ custom_minimum_size = Vector2(109.82, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_icons/grabber = ExtResource("11_1c72s")
+theme_override_icons/grabber_highlight = ExtResource("10_ieo4m")
+theme_override_styles/slider = SubResource("StyleBoxFlat_ieo4m")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_1c72s")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_vmqi3")
 max_value = 175.0
 value = 75.0
 scrollable = false
@@ -482,6 +553,11 @@ custom_minimum_size = Vector2(109.82, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_icons/grabber = ExtResource("11_1c72s")
+theme_override_icons/grabber_highlight = ExtResource("10_ieo4m")
+theme_override_styles/slider = SubResource("StyleBoxFlat_ieo4m")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_1c72s")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_vmqi3")
 max_value = 175.0
 value = 1.0
 scrollable = false
@@ -500,6 +576,7 @@ custom_minimum_size = Vector2(109.82, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = ExtResource("8_1c72s")
 max_value = 175.0
 value = 75.0
 scrollable = false
@@ -561,6 +638,7 @@ horizontal_alignment = 1
 visibility_layer = 3
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("8_1c72s")
 horizontal_scroll_mode = 0
 
 [node name="Content" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/Video/VBoxContainer/Scroll" unique_id=250013383]
@@ -582,6 +660,12 @@ visibility_layer = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("8_f60ng")
 theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qcuiy")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_6frix")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_uvjew")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_64rhw")
+theme_override_icons/radio_checked = ExtResource("10_ieo4m")
+theme_override_icons/radio_unchecked = ExtResource("11_1c72s")
 button_group = SubResource("ButtonGroup_8lw56")
 text = "Fullscreen"
 
@@ -590,6 +674,12 @@ visibility_layer = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("8_f60ng")
 theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5lp5j")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ew7n0")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_mehlt")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1kq4n")
+theme_override_icons/radio_checked = ExtResource("10_ieo4m")
+theme_override_icons/radio_unchecked = ExtResource("11_1c72s")
 button_group = SubResource("ButtonGroup_8lw56")
 text = "Borderless"
 
@@ -598,6 +688,12 @@ visibility_layer = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("8_f60ng")
 theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5lp5j")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ew7n0")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_mehlt")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1kq4n")
+theme_override_icons/radio_checked = ExtResource("10_ieo4m")
+theme_override_icons/radio_unchecked = ExtResource("11_1c72s")
 button_group = SubResource("ButtonGroup_8lw56")
 text = "Windowed"
 
@@ -614,6 +710,12 @@ visibility_layer = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("8_f60ng")
 theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5lp5j")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ew7n0")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_mehlt")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1kq4n")
+theme_override_icons/checked = ExtResource("12_vmqi3")
+theme_override_icons/unchecked = ExtResource("13_g8dc3")
 text = "VSync"
 
 [node name="Back" type="Button" parent="SubViewportContainer/SubViewport/Control/Video/VBoxContainer" unique_id=1314302567]
@@ -673,6 +775,7 @@ horizontal_alignment = 1
 visibility_layer = 3
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("8_1c72s")
 horizontal_scroll_mode = 0
 
 [node name="Content" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/Controls/VBoxContainer/Scroll" unique_id=1351976312]
@@ -746,6 +849,7 @@ horizontal_alignment = 1
 visibility_layer = 3
 layout_mode = 2
 size_flags_vertical = 3
+theme = ExtResource("8_1c72s")
 horizontal_scroll_mode = 0
 
 [node name="Content" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/Gameplay/VBoxContainer/Scroll" unique_id=200035544]
@@ -768,6 +872,11 @@ custom_minimum_size = Vector2(109.82, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_icons/grabber = ExtResource("11_1c72s")
+theme_override_icons/grabber_highlight = ExtResource("10_ieo4m")
+theme_override_styles/slider = SubResource("StyleBoxFlat_ieo4m")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_1c72s")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_vmqi3")
 value = 100.0
 scrollable = false
 
