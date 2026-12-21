@@ -262,9 +262,11 @@ func exit_loop():
 
 func on_player_damaged(ID: int, damage: int, collision_key: String = ""):
 	if ID == gun_parent.owner_stats["ID"]:
+		pass
 		
-		if gun_parent.owner_ref.stats["TEMP_HEALTH"] <= 0 && collision_key == "MELEE" && hitbox.enabled == false:
-			on_break()
+		# thought wasnt super fun, just screwed over sword players
+		#if gun_parent.owner_ref.stats["TEMP_HEALTH"] <= 0 && collision_key == "MELEE" && hitbox.enabled == false:
+			#on_break()
 
 # when some one attacks you mid wind up it interupts your combo
 func on_break():

@@ -7,7 +7,7 @@
 script = ExtResource("1_krwja")
 icon = ExtResource("1_21r04")
 title = "Stackable"
-description = "This cards stacks"
+description = "This card can stack"
 title_effects = 1
 title_color = Color(0.21568628, 0.13725491, 0.5568628, 1)
 metadata/_custom_type_script = "uid://dhi7o0rrnc7gk"

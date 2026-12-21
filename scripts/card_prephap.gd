@@ -95,7 +95,10 @@ func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELE
 	# the rand amp effects are the amps that happen randomly not internly like stadiums being free
 	# we do a lil delay to make it diffrent and show contrast to hopfully make the player understand the diffrence
 	if rand_amp_effects.is_empty() == false:
-		var rand_amp_timer = GameAutoload.create_timer(rand_amp_delay)
+		
+		var slight_offset = randf_range(0.1, 0.5)
+	
+		var rand_amp_timer = GameAutoload.create_timer(rand_amp_delay + slight_offset)
 		await rand_amp_timer.timeout
 
 		apply_amp_effects(rand_amp_effects)
@@ -256,9 +259,6 @@ func apply_badge(key: String, is_random: bool = false):
 
 # doing all the things to make this roll hitting feel cool
 func random_amp_hit_dopamine():
-	var slight_offset_timer = GameAutoload.create_timer(randf_range(0.1, 0.5))
-	await slight_offset_timer.timeout
-	
 	AudioParent.SFX_man.create_audio(card_amp_sfx)
 	tween_card_in()
 	# play cool sound prob to
@@ -274,7 +274,7 @@ func tween_card_in():
 	var tween = create_tween()
 	# punch: snap big + small tilt
 	
-	var rand_scale_mult = randf_range(.4, 1.1)
+	var rand_scale_mult = randf_range(.75, 1.1)
 	var rand_rotat_mult = randf_range(-1.5, 2)
 	
 	tween.tween_property(card_button, "scale", rand_rotat_mult * Vector2(1.75, 1.75), 0.08)\
