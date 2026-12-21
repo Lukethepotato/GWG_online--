@@ -1,6 +1,7 @@
+PanelContainer
+Control
 RichTextLabel
 SubViewport
-Control
 TextureRect
 TextureButton
 BUTTON_CLASS
@@ -11,4 +12,3 @@ SpinBox
 CheckBox
 LineEdit
 VBoxContainer
-PanelContainer

@@ -9,6 +9,14 @@
 resource_local_to_scene = true
 script = ExtResource("2_4gcah")
 card_name = "Ninja Roll"
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+},
+"STACKABLE": false
+}
+rand_amp_restric = Array[String](["GRAIL"])
 mid_icon = ExtResource("1_4gcah")
 front_overlay = ExtResource("overlay")
 general_desc = "Turn your roll into a super quick ninja roll"

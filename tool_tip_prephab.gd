@@ -1,5 +1,5 @@
 # TOOL_TIP_PREPHAB Script
-extends Node2D
+extends PanelContainer
 class_name TOOL_TIP_PREPHAB
 
 @export var icon_texture_ref: TextureRect
@@ -8,7 +8,16 @@ class_name TOOL_TIP_PREPHAB
 var resource: TOOL_TIP
 var use_tweens: bool = true
 
+var tween: Tween
+
+func _process(_delta: float) -> void:
+	pass
+#	scale = Vector2.ONE / get_parent()
+	# dont want buttons scale effeting ours (making text look weird)
+
 func initlize(_resource: TOOL_TIP, _use_tweens: bool = true):
+	top_level = true
+	
 	resource = _resource
 	use_tweens = _use_tweens
 	
@@ -20,7 +29,7 @@ func initlize(_resource: TOOL_TIP, _use_tweens: bool = true):
 
 func tween_in():
 	scale = Vector2.ZERO
-	var tween = create_tween()
+	tween = create_tween()
 	tween.set_ease(Tween.EASE_OUT)
 	tween.set_trans(Tween.TRANS_BACK)
 	tween.tween_property(self, "scale", Vector2.ONE, 0.3)
@@ -42,7 +51,7 @@ func format_text():
 	var title_bbcode = get_title_bbcode()
 	
 	# Center and enlarge title
-	var formatted = "[center][font_size=20]" + title_bbcode + "[/font_size][/center]\n\n"
+	var formatted = "[center][font_size=10]" + title_bbcode + "[/font_size][/center]\n\n"
 	
 	# Add description
 	formatted += resource.description
@@ -89,6 +98,9 @@ func get_title_bbcode() -> String:
 	return opening_tags + title_text + closing_tags
 
 func remove_tool_tip():
+	if tween != null && tween.is_running():
+		await tween.finished
+	
 	if !use_tweens:
 		queue_free()
 		return
@@ -97,7 +109,7 @@ func remove_tool_tip():
 	
 
 func tween_out():	
-	var tween = create_tween()
+	tween = create_tween()
 	tween.set_ease(Tween.EASE_IN)
 	tween.set_trans(Tween.TRANS_BACK)
 	tween.tween_property(self, "scale", Vector2.ZERO, 0.2)

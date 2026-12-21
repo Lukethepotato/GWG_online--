@@ -1024,6 +1024,7 @@ theme_override_styles/focus = SubResource("StyleBoxTexture_a0dpv")
 text = "                   "
 script = ExtResource("5_nqnrp")
 hover_scale = 1.2
+use_tweens = true
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/SubViewportContainer/SubViewport/general_options/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/STEAM" unique_id=1423453762]
 layout_mode = 1

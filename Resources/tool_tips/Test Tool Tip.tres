@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TOOL_TIP" format=3 uid="uid://hxlgiunhr6m3"]
+
+[ext_resource type="Script" uid="uid://dhi7o0rrnc7gk" path="res://Resources/tool_tips/tool_tip.gd" id="2_g46pi"]
+
+[resource]
+script = ExtResource("2_g46pi")
+description = "This is a test and like yeah"
+title_effects = 1
+metadata/_custom_type_script = "uid://dhi7o0rrnc7gk"

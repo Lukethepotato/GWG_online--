@@ -9,6 +9,14 @@
 resource_local_to_scene = true
 script = ExtResource("2_kj66y")
 card_name = "Remote Bullets"
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+},
+"STACKABLE": false
+}
+rand_amp_restric = Array[String](["GRAIL"])
 mid_icon = ExtResource("2_87ryi")
 front_overlay = ExtResource("overlay")
 general_desc = "Allows you to controll bullets directions in mid air with mouse."

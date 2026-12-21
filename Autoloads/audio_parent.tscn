@@ -33,6 +33,7 @@
 [ext_resource type="Resource" uid="uid://615wyumxas7o" path="res://Resources/sound_effects/Hurt Sounds/wood_hurt.tres" id="24_q4kpd"]
 [ext_resource type="Resource" uid="uid://blgiwdrekacdw" path="res://Resources/sound_effects/Death Sounds/wood_death.tres" id="26_woegt"]
 [ext_resource type="Resource" uid="uid://dltyhhps0mttd" path="res://Resources/sound_effects/Gravity Particle Bounce/wood_bounce.tres" id="27_g36a4"]
+[ext_resource type="Resource" uid="uid://csqwhvxr2sqvr" path="res://Resources/sound_effects/card_amp_hit.tres" id="28_rw36e"]
 [ext_resource type="Script" uid="uid://ct3shlgyq7ehm" path="res://scripts/anouncer_man.gd" id="29_bv1l3"]
 [ext_resource type="AudioStream" uid="uid://dvi76ojhtfl0r" path="res://Sound/music/In Game Playlist/2 Goblins, 1 Gun.mp3" id="32_gxryr"]
 [ext_resource type="AudioStream" uid="uid://dwbdy4yi7p1wi" path="res://Sound/music/In Game Playlist/Robots Can Dance, Watch Me.mp3" id="32_rw36e"]
@@ -118,7 +119,7 @@ SFX_man = NodePath("SFX Man")
 music_man = NodePath("Music Man")
 
 [node name="SFX Man" parent="." unique_id=1613917097 instance=ExtResource("2_4yhf0")]
-sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResource("21_vjmaw"), ExtResource("6_6wag8"), ExtResource("7_4g2vj"), ExtResource("5_mu5r2"), ExtResource("6_bfrub"), ExtResource("7_gmidb"), ExtResource("12_fauqe"), ExtResource("14_enh4n"), ExtResource("10_enh4n"), ExtResource("11_r0gpy"), ExtResource("15_r0gpy"), ExtResource("16_p8ton"), ExtResource("17_jwf7d"), ExtResource("18_jwf7d"), ExtResource("19_xcr54"), ExtResource("20_1181v"), ExtResource("24_1tqma"), ExtResource("9_4pvf1"), ExtResource("24_q4kpd"), ExtResource("26_woegt"), ExtResource("13_4pvf1"), ExtResource("8_why78"), ExtResource("27_g36a4")])
+sound_effects = Array[ExtResource("3_kb1dd")]([ExtResource("4_gmidb"), ExtResource("21_vjmaw"), ExtResource("6_6wag8"), ExtResource("7_4g2vj"), ExtResource("5_mu5r2"), ExtResource("6_bfrub"), ExtResource("7_gmidb"), ExtResource("12_fauqe"), ExtResource("14_enh4n"), ExtResource("10_enh4n"), ExtResource("11_r0gpy"), ExtResource("15_r0gpy"), ExtResource("16_p8ton"), ExtResource("17_jwf7d"), ExtResource("18_jwf7d"), ExtResource("19_xcr54"), ExtResource("20_1181v"), ExtResource("24_1tqma"), ExtResource("9_4pvf1"), ExtResource("24_q4kpd"), ExtResource("26_woegt"), ExtResource("13_4pvf1"), ExtResource("8_why78"), ExtResource("27_g36a4"), ExtResource("28_rw36e")])
 
 [node name="Music Man" type="AudioStreamPlayer" parent="." unique_id=794473459]
 stream = SubResource("AudioStreamInteractive_6jeyj")

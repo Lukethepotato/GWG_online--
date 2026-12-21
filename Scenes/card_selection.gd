@@ -15,11 +15,18 @@ class_name CARD_SELECTION
 @export var based_pulled_per_player: int = 3
 @export var FFA_divider: int = 2 # how much "cards_pulled_per_player" is divided by if in FFA
 
+@export_group("Rand Amp Settings")
+@export var rand_amp_chances: Dictionary = {
+	"FREE": 7.5,
+	"GRAIL": 0.0,
+}
+@export var max_grail_lev: int = 3
+
 var player_order: Array
 var players_complete: int = 0
 var selected_card_num: Dictionary
 
-signal player_selected_card(ID: int, card_index: int)
+signal player_selected_card(ID: int, card_index: int, card_amps: Dictionary)
 signal player_order_set
 
 func _ready() -> void:
@@ -129,16 +136,40 @@ func summon_cards(seed: int):
 			var card_count = cards_pulled_per_player * player_order.size()
 			var target_pos_x = start_pos.x + (x_sep / card_count) * index
 			var target_pos = Vector2(target_pos_x,  start_pos.y)
+			var rand_card_amp: Dictionary = roll_for_ramdom_card_amps(seed + index, card_resource)
 			
-			# maybe roll for card amps and if it hits apply here (using seed and index)
-			# probbally not physically but like it calls the function from here
-			
-			card.initialize(card_resource, target_pos, self, (seed + index))
+			card.initialize(card_resource, target_pos, self, (seed + index), rand_card_amp)
 
 			index += 1
 			
 	update_card_counter()
 	_focus_first_card()
+	
+func roll_for_ramdom_card_amps(seed: int, card_resource: Card) -> Dictionary:
+	seed(seed)
+	
+	var rand_amps_return: Dictionary
+	
+	for amp_key in rand_amp_chances:
+		if card_resource.rand_amp_restric.has(amp_key):
+			continue
+		
+		var roll = randf_range(0, 100)
+		
+		if amp_key != "GRAIL":
+			if roll <= rand_amp_chances[amp_key]:
+				rand_amps_return[amp_key] = true
+		else:
+			var lev_made_to: int = -1
+			for i: int in max_grail_lev:
+				if roll <= rand_amp_chances[amp_key]:
+					lev_made_to += 1
+					
+			if lev_made_to > -1:
+				rand_amps_return[amp_key]["LEVEL"] = lev_made_to
+	
+	return rand_amps_return
+	
 
 # Controller: select the first card for whoever is picking now
 func _focus_first_card():
@@ -199,6 +230,7 @@ func get_random_card(seed: int) -> Card:
 	
 	
 	if roll > keep_chance:
+		discard_pile.append(card_resource)
 		var card_name = card_resource.card_name
 		
 		MpLogger.print_important("CARD_SELECTION: card: ("+ card_name+ ") failed keep roll" )
@@ -247,18 +279,16 @@ func get_player_net_name(ID: int) -> String:
 	var net_name = player.steam_stats["NAME"]
 	return net_name
 	
-func on_player_selected_card(ID: int, card_index: int):
+func on_player_selected_card(ID: int, card_index: int, card_amps: Dictionary):
 	MpLogger.print_important("CARD_SELECTION: player:" + str(ID) + " card selected num = " + str(selected_card_num[ID]))
 	
 	var card_chosen: Card = GameAutoload.all_cards[card_index]
 	var card_name: String = card_chosen.card_name
 	
-	# theres a problem with this way of checking card amps
-	# card_chosen uses the gameautoload cards array which the card amps on those are just the base cards, it doesnt acount for when I might add random card amps
-	if card_chosen.card_amps["FREE"]:
+	if card_amps["FREE"]:
 		MpLogger.print_important("CARD_SELECTION: player: "+ str(ID)+ " selected a FREE card!")
 	
-	if !(card_chosen.card_amps["FREE"] || selected_card_num[ID] < GameAutoload.max_cards_selectable):
+	if !(card_amps["FREE"] || selected_card_num[ID] < GameAutoload.max_cards_selectable):
 		player_order.remove_at(0)
 		players_complete += 1
 		

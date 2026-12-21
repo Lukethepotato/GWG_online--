@@ -30,6 +30,8 @@ enum SOUND_EFFECT_TYPE {
 	WOOD_DEATH,
 	
 	WOOD_BOUNCE,
+	
+	CARD_AMP_HIT,
 }
 
 # Add bus enum for dropdown selection

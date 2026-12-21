@@ -15,18 +15,22 @@ class_name Card
 @export var card_amps : Dictionary = {
 	"FREE": false,
 	"GRAIL": {"LEVEL": -1},
+	"STACKABLE": true,
 	
 	#IDEAS:
 	# "RANDOMIZED": false,
 	# "POSITIVITY": false, # removes negitives
 }
 
+# The amps this card cannot receive randomly
+# example (stadium should have free) (non stackbles should have grail)
+@export var rand_amp_restric: Array[String]
+
+
 # stuff like the stackable badge and not stackable badge
 # not quite sure yet if card amps should have badges
 # if they do they would probbaly be added their not here
 
-# also badges would probbally have tool tips
-@export var badges : Array[Texture]
 
 @export_group("Card Art")
 @export var full_card_art: Texture # if not null will just be set to this

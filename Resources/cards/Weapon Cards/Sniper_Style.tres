@@ -13,6 +13,14 @@ script = ExtResource("2_k5br7")
 card_name = "Sniper Style"
 card_type = "WEAPON"
 internal_rarity = 0.9
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+},
+"STACKABLE": false
+}
+rand_amp_restric = Array[String](["GRAIL"])
 mid_icon = ExtResource("2_0om6r")
 front_overlay = ExtResource("overlay")
 general_desc = "Turns your weapon into a Sniper

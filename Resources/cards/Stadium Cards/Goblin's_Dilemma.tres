@@ -16,6 +16,7 @@ card_amps = {
 "LEVEL": -1
 }
 }
+rand_amp_restric = Array[String](["FREE", "GRAIL"])
 mid_icon = ExtResource("mid_art")
 front_overlay = ExtResource("overlay")
 stat_mods = Array[Dictionary]([])

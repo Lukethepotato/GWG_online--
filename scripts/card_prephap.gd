@@ -6,9 +6,8 @@ class_name CARD_PREPHAB
 @export var control_ref: Control
 @export var free_particles: PackedScene
 
-
-
-@export var intial_amp_delay: float = .75
+@export var rand_amp_delay: float = .75
+@export var card_amp_sfx: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.CARD_AMP_HIT
 @export var selected_z_index: int = 10
 var base_z_index = 1
 
@@ -29,10 +28,17 @@ var base_z_index = 1
 @export var badge_orgin_pos: Vector2
 @export var badge_y_offset: float
 @export var max_badges: int = 4
-@export var all_tool_tip_buttons: Dictionary = {
+@export var all_badge_icons: Dictionary = {
 	"FREE": null,
 	"GRAIL": null,
+	"STACKABLE": null,
 }
+@export var badge_tool_tips: Dictionary = {
+	"FREE": null,
+	"GRAIL": null,
+	"STACKABLE": null,
+}
+# the coresponding tool tip resources of each badge
 
 var all_particles_refs: Array[PARTICLE_CLASS]
 var card_selection_ref: CARD_SELECTION
@@ -43,6 +49,12 @@ var tween_finished: bool = false
 var selected_card= false
 var last_badge_pos: Vector2
 var active_badge_count: int =0
+
+# All of the amps this card has gotten through both internal and random
+var collected_amps: Dictionary = {
+	"FREE": false,
+	"GRAIL":{"LEVEL" = -1},
+}
 
 var UID: int
 
@@ -58,17 +70,11 @@ func _on_card_focus_entered():
 	if not PersonalAutoload.using_gamepad:
 		return
 	on_card_hover()
-	for badge in get_children():
-		if badge is TOOL_TIP_BUTTON:
-			badge._on_button_hover()
 
 func _on_card_focus_exited():
 	on_hover_card_exit()
-	for badge in get_children():
-		if badge is TOOL_TIP_BUTTON:
-			badge._on_button_exit()
 
-func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELECTION, UID_set: int):
+func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELECTION, UID_set: int, rand_amp_effects: Dictionary = {}):
 	desc_text.text = _card_resource.general_desc
 	card_resource = _card_resource
 	card_selection_ref = card_selec
@@ -81,14 +87,19 @@ func initialize(_card_resource: Card, target_pos: Vector2, card_selec: CARD_SELE
 	
 	display_desc(UID, false)
 	
-	apply_internal_badges()
 	tween_to_pos(target_pos)
 	card_button.card_selection_ref = card_selection_ref
 	
-	var inital_amp_timer = GameAutoload.create_timer(intial_amp_delay)
-	await inital_amp_timer.timeout
-	
 	apply_amp_effects()
+	
+	# the rand amp effects are the amps that happen randomly not internly like stadiums being free
+	# we do a lil delay to make it diffrent and show contrast to hopfully make the player understand the diffrence
+	if rand_amp_effects.is_empty() == false:
+		var rand_amp_timer = GameAutoload.create_timer(rand_amp_delay)
+		await rand_amp_timer.timeout
+
+		apply_amp_effects(rand_amp_effects)
+	
 	
 func construct_card_art():
 	if  card_resource.back != null:
@@ -159,30 +170,49 @@ func format_text():
 	
 	desc_text.text = formatted_text
 	
-func apply_amp_effects():
-	for key in card_resource.card_amps:
+func apply_amp_effects(rand_amps: Dictionary = {}):
+	var is_random: bool = !rand_amps.is_empty()
+	
+	var card_amps: Dictionary
+	
+	if rand_amps.is_empty():
+		card_amps = card_resource.card_amps
+	else:
+		card_amps = rand_amps
+
+	if is_random:
+		random_amp_hit_dopamine()
+
+	for key in card_amps:
 		
 		match key:
 			"FREE":
-				var is_free: bool = card_resource.card_amps[key]
+				var is_free: bool = card_amps[key]
 				if is_free == false:
 					continue
+				
+				collected_amps["FREE"] = true
 				
 				var particles: PARTICLE_CLASS = free_particles.instantiate()
 				add_child(particles)
 				
 				all_particles_refs.append(particles)
 				
-				var badge_prephab = all_tool_tip_buttons["FREE"]
-				apply_specific_badge(badge_prephab)
+				apply_badge(key)
 				
 				# add absolum tool tip as well here
 				
 			"GRAIL":
-				var grail_level: int = card_resource.card_amps[key]["LEVEL"]
+				var grail_level: int = card_amps[key]["LEVEL"]
 				if grail_level == -1:
 					continue
 				
+				if collected_amps.get("GRAIL") == null:
+					collected_amps["GRAIL"]["LEVEL"] = grail_level
+					
+				elif grail_level > collected_amps["GRAIL"]["LEVEL"]:
+					collected_amps["GRAIL"]["LEVEL"] = grail_level
+					
 				# loop through grail levels
 				# and loop through grail level dictionary
 				# and apply nessacry things like-
@@ -190,40 +220,71 @@ func apply_amp_effects():
 				# and stacks
 				
 				# make sure only done once though
-	
+			"STACKABLE":
+				var stackable: bool = card_amps[key]
+				if stackable == true:
+					apply_badge(key)
 				
 				
-func apply_internal_badges():
-	last_badge_pos = badge_orgin_pos
-	
-	for _badge in card_resource.badges:
-		var badge: TOOL_TIP_BUTTON = _badge.instantiate()
-		add_child(badge)
-		
-		var _badge_y_offset = 0
-		if active_badge_count > 0:
-			_badge_y_offset = badge_y_offset
+				
 			
-		var y_pos = last_badge_pos.y + _badge_y_offset
-		badge.position = Vector2(badge_orgin_pos.x, y_pos)
-		last_badge_pos = badge.position
-		
-		active_badge_count += 1
-		
-		if active_badge_count >= max_badges:
-			break
 			
-func apply_specific_badge(_badge: PackedScene):
+func apply_badge(key: String, is_random: bool = false):
 	if active_badge_count < max_badges:
-		var badge: TOOL_TIP_BUTTON = _badge.instantiate()
-		card_layers_par.add_child(badge)
-		
-		var y_pos = last_badge_pos.y + (badge_y_offset)
-		badge.position = Vector2(badge_orgin_pos.x, y_pos)
-		last_badge_pos = badge.position
-		
-		active_badge_count += 1
+		# can detect "badges" but dont have to add icon like for grail maybe (just have tool tip)
+		if all_badge_icons.get(key) != null:
+			var badge_icon: TextureRect = TextureRect.new()
+			badge_icon.texture = all_badge_icons[key]
+			card_layers_par.add_child(badge_icon)
+			
+			var _badge_y_offset = 0
+			if active_badge_count > 0:
+				_badge_y_offset = badge_y_offset
+			
+			var y_pos = last_badge_pos.y + (_badge_y_offset)
+			badge_icon.position = Vector2(badge_orgin_pos.x, y_pos)
+			last_badge_pos = badge_icon.position
+
+			active_badge_count += 1
+
+	# added to tool tip resources so when hover over get tool tip
+	if is_random:
+		# give little pop like balatro because this card just procced
+		random_amp_hit_dopamine()
 	
+	card_button.tool_tip_resources.append(badge_tool_tips[key])
+
+# doing all the things to make this roll hitting feel cool
+func random_amp_hit_dopamine():
+	var slight_offset_timer = GameAutoload.create_timer(randf_range(0.1, 0.5))
+	await slight_offset_timer.timeout
+	
+	AudioParent.SFX_man.create_audio(card_amp_sfx)
+	tween_card_in()
+	# play cool sound prob to
+
+# pops the whole card, overshooting a bit before settling
+func tween_card_in():
+	# let the slide-in tween finish first so the two don't fight over scale
+	while not tween_finished:
+		await get_tree().process_frame
+
+	scale = Vector2.ONE
+	rotation = 0.0
+	var tween = create_tween()
+	# punch: snap big + small tilt
+	
+	var rand_scale_mult = randf_range(.4, 1.1)
+	var rand_rotat_mult = randf_range(-1.5, 2)
+	
+	tween.tween_property(card_button, "scale", rand_rotat_mult * Vector2(1.75, 1.75), 0.08)\
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(card_button, "rotation", rand_rotat_mult * deg_to_rad(6), 0.08)
+	## settle: wobble back to normal
+	tween.tween_property(card_button, "scale", Vector2.ONE, 0.45)\
+		.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(card_button, "rotation", 0.0, 0.45)\
+		.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 func on_card_hover():
 	if card_selection_ref.player_order.size()<= 0:
@@ -276,9 +337,7 @@ func on_card_selected():
 	
 	var card_index: int = GameAutoload.all_cards.find(card_resource)	
 	
-	var free: bool = card_resource.card_amps.get("FREE", false)
-	
-	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID, get_card_index(), free)
+	card_selected_network_wide.rpc(multiplayer.get_unique_id(), UID, get_card_index())
 	
 	selected_card = true
 		
@@ -317,7 +376,7 @@ func initiate_stadium(selector_team_id: int):
 		GameAutoload.game_tree_node.upcoming_stadium_selectors_teams.push_front(selector_team_id)
 
 @rpc("call_local", "reliable","any_peer")		
-func card_selected_network_wide(ID:int, selected_UID: int, card_index: int, card_free: bool = false):
+func card_selected_network_wide(ID:int, selected_UID: int, card_index: int):
 	if UID != selected_UID:
 		MpLogger.print_error("CARD_PREPHAB (EROR): Card UID and network recieved UID diffrent so return")
 		return
@@ -329,10 +388,10 @@ func card_selected_network_wide(ID:int, selected_UID: int, card_index: int, card
 	# this is so when the player chooses a free card
 	# i can check if theres cards left in container correctly
 	
-	if card_free == false:
+	if collected_amps["FREE"] == false:
 		card_selection_ref.selected_card_num[ID] += 1
 		
-	card_selection_ref.player_selected_card.emit(ID, card_index)
+	card_selection_ref.player_selected_card.emit(ID, card_index, collected_amps)
 	
 	var tween = create_tween()
 	tween.tween_property(self, "position:y", 500, 0.35)\

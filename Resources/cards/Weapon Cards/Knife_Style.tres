@@ -11,6 +11,14 @@ resource_local_to_scene = true
 script = ExtResource("2_sqy3u")
 card_name = "Knife Style"
 card_type = "WEAPON"
+card_amps = {
+"FREE": false,
+"GRAIL": {
+"LEVEL": -1
+},
+"STACKABLE": false
+}
+rand_amp_restric = Array[String](["GRAIL"])
 mid_icon = ExtResource("mid_art")
 front_overlay = ExtResource("overlay")
 general_desc = "Turns your weapon into a Knife."

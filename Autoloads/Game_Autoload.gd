@@ -367,6 +367,13 @@ func filter_to_base_keys(new_dict: Dictionary, base_dict: Dictionary) -> Diction
 			filtered_dict[key] = new_dict[key]
 	
 	return filtered_dict
+
+# returns incoming_dict without any keys that appear in judgment_array
+func remove_judged_keys(incoming_dict: Dictionary, judgment_array: Array) -> Dictionary:
+	var result = incoming_dict.duplicate()
+	for key in judgment_array:
+		result.erase(key)
+	return result
 	
 func has_sibling_of_type(node: Node, type) -> bool:
 	if not node.get_parent():

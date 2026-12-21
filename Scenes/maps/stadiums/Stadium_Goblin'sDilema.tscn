@@ -402,7 +402,6 @@ visible = false
 
 [node name="Area2D" type="Area2D" parent="Fall Coll" unique_id=94914751 groups=["ANTI_fall_collider"]]
 script = ExtResource("1_wlro0")
-fall_duration = 1.5
 fall_y_offset = 500.0
 fall_trans_type = 3
 lock_fall_position = false

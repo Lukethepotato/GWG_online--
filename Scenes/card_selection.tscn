@@ -855,6 +855,11 @@ outside_container = NodePath("CanvasLayer/SubViewportContainer/SubViewport")
 start_pos = Vector2(10, 0)
 x_sep = 500.0
 based_pulled_per_player = 8
+rand_amp_chances = {
+"FREE": 5.0,
+"GRAIL": 0.0
+}
+max_grail_lev = 0
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=30038309]
 anchors_preset = 15

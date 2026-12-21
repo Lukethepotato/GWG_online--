@@ -3,11 +3,14 @@
 [ext_resource type="Script" uid="uid://wc0yeux3nhy1" path="res://scripts/card_prephap.gd" id="1_bi6dl"]
 [ext_resource type="PackedScene" uid="uid://bw0fa36ji8dqg" path="res://Scenes/prephabs/free_particles.tscn" id="2_pa5pd"]
 [ext_resource type="Material" uid="uid://byjv7jckp11xj" path="res://materials/Card_Normal_mat.tres" id="2_v2qnm"]
-[ext_resource type="PackedScene" uid="uid://ts1j87wifpib" path="res://Scenes/prephabs/tool_tip_buttons/FREE tool tip button.tscn" id="3_j3bb3"]
+[ext_resource type="Texture2D" uid="uid://cmkpldpimcklt" path="res://art/badges/FREE_badge.png" id="3_cmpvw"]
 [ext_resource type="Script" uid="uid://b2ke866t7tnqm" path="res://scripts/card_button.gd" id="3_pa5pd"]
 [ext_resource type="Texture2D" uid="uid://bjg7453xk27d" path="res://art/GWG_temp_card-1.png.png" id="3_v2qnm"]
 [ext_resource type="Texture2D" uid="uid://807oirmxeghb" path="res://art/Cards/backgrounds/passive/generic_2.png" id="4_cmpvw"]
+[ext_resource type="Texture2D" uid="uid://f1lbixtobvg1" path="res://art/badges/STACKABLE_badge.png" id="4_msjtc"]
+[ext_resource type="Resource" uid="uid://dgcq2axe4b3gj" path="res://Resources/tool_tips/FREE_tool_tip.tres" id="4_plkvj"]
 [ext_resource type="Texture2D" uid="uid://dthk64skas6cu" path="res://art/Cards/Overlays/Stadium.png" id="5_cmpvw"]
+[ext_resource type="Resource" uid="uid://drnphqff8rk3x" path="res://Resources/tool_tips/Stackable Tool Tip.tres" id="6_msjtc"]
 [ext_resource type="FontFile" uid="uid://bafben8gdvrci" path="res://Claude outputs/Claude-font/GWGPixel.ttf" id="7_k4q5v"]
 [ext_resource type="FontFile" uid="uid://bphrrokp3a8km" path="res://Claude outputs/Claude-font/GWGPixel-Bold.ttf" id="8_6qqbn"]
 
@@ -20,6 +23,7 @@ corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+anti_aliasing = false
 
 [node name="Card Prephab" type="Node2D" unique_id=482715912 node_paths=PackedStringArray("card_button", "desc_text", "control_ref", "card_layers_par", "back", "mid", "overlay", "card_type_text")]
 z_index = 1
@@ -39,12 +43,18 @@ back = NodePath("Card Layers/Back")
 mid = NodePath("Card Layers/Mid")
 overlay = NodePath("Card Layers/Overlay")
 card_type_text = NodePath("Card Layers/Card Type")
-badge_orgin_pos = Vector2(51, -28)
+badge_orgin_pos = Vector2(55, -4)
 badge_y_offset = 25.0
 max_badges = 6
-all_tool_tip_buttons = {
-"FREE": ExtResource("3_j3bb3"),
-"GRAIL": null
+all_badge_icons = {
+"FREE": ExtResource("3_cmpvw"),
+"GRAIL": null,
+"STACKABLE": ExtResource("4_msjtc")
+}
+badge_tool_tips = {
+"FREE": ExtResource("4_plkvj"),
+"GRAIL": null,
+"STACKABLE": ExtResource("6_msjtc")
 }
 
 [node name="Card Layers" type="SubViewport" parent="." unique_id=1794288636]
@@ -100,7 +110,7 @@ offset_right = 117.0
 offset_bottom = 158.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(76.95, 91.41)
+pivot_offset = Vector2(46, 77)
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 0)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 0)
 theme_override_colors/icon_pressed_color = Color(1, 1, 1, 0)
@@ -110,6 +120,7 @@ theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0)
 icon = ExtResource("3_v2qnm")
 flat = true
 script = ExtResource("3_pa5pd")
+right_start_offset = Vector2(120, 150)
 
 [node name="Card Display" type="TextureRect" parent="Card Button" unique_id=905512377]
 texture_filter = 1
@@ -171,4 +182,4 @@ horizontal_alignment = 1
 text_direction = 1
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1753519981]
-position = Vector2(104, 26)
+position = Vector2(-4, 176)

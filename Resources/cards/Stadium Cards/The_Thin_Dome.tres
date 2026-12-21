@@ -15,8 +15,10 @@ card_amps = {
 "FREE": true,
 "GRAIL": {
 "LEVEL": -1
+},
+"STACKABLE": false
 }
-}
+rand_amp_restric = Array[String](["FREE", "GRAIL"])
 mid_icon = ExtResource("1_pfy31")
 front_overlay = ExtResource("overlay")
 general_desc = "Next map up is The Thin Dome. A short but long room surounded by walls."

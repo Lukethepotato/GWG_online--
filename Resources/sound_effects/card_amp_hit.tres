@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoundEffect" format=3 uid="uid://csqwhvxr2sqvr"]
+
+[ext_resource type="Script" uid="uid://2jv0wppn8ci3" path="res://scripts/AudioManager-main/SoundEffectSetting.gd" id="1_ycy02"]
+[ext_resource type="AudioStream" uid="uid://v12ka00fkbdw" path="res://Sound/sound_effects/rand card amp.mp3" id="2_t4v0w"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_msjtc"]
+streams_count = 1
+stream_0/stream = ExtResource("2_t4v0w")
+
+[resource]
+script = ExtResource("1_ycy02")
+limit = 3
+type = 33
+sound_effect = SubResource("AudioStreamRandomizer_msjtc")
+volume = 1.0
+pitch_randomness = 0.2
+metadata/_custom_type_script = "uid://2jv0wppn8ci3"
