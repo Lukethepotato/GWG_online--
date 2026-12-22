@@ -4842,7 +4842,6 @@ material = SubResource("CanvasItemMaterial_ci4x3")
 position = Vector2(-520, -451)
 script = ExtResource("3_ci4x3")
 max_distance_fall = 100000.0
-max_distance_anti_fall = 200.0
 min_alpha = -0.25
 danger_curve_power = 1000.0
 debug_mode = false

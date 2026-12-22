@@ -78,7 +78,6 @@ fall_collider=""
 fall_respawn=""
 spawn_point=""
 selector_spawn_point=""
-ANTI_fall_collider=""
 bullet_ignore=""
 fall_collider_pings=""
 

@@ -1073,7 +1073,6 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(-1040, -732)
 script = ExtResource("7_k62ml")
 max_distance_fall = 100000.0
-max_distance_anti_fall = 200.0
 min_alpha = -0.5
 danger_curve_power = 1000.0
 debug_mode = false

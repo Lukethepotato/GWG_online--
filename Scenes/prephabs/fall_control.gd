@@ -16,7 +16,7 @@ class_name FALL_CONTROL
 @export var normal_z_index: int = 1
 
 @export_group("Settings")
-@export var fall_damage: float = 5
+@export var fall_damage: int = 5
 @export var fall_respawn = false
 # Position tracking
 @export var position_history_duration: float = .5  # How far back to track
@@ -32,6 +32,10 @@ var locked_position: Vector2
 var position_locked: bool = false
 
 func _ready() -> void:
+	ground_detect_ref.collision_layer = 0
+	ground_detect_ref.collision_mask = 3
+	# detect ground coll but should not detect anything else
+	
 	parent_ref = $".."
 	ground_detect_ref.area_entered.connect(_on_area_entered)
 	ground_detect_ref.area_exited.connect(_on_area_exited)
@@ -97,16 +101,6 @@ func _get_position_from_history(seconds_ago: float) -> Vector2:
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("fall_collider"):
 		initiate_fall(area)
-	
-	if area.is_in_group("ANTI_fall_collider"):
-		if falling:
-			if area.lock_fall_position:
-				locked_position = parent_ref.global_position
-				position_locked = true
-			print("locked position while falling")
-		else:
-			in_fall_zone = false
-			print("exited fall zone")
 
 func _on_area_exited(area: Area2D) -> void:
 	if area.is_in_group("fall_collider"):
@@ -118,9 +112,6 @@ func _on_area_exited(area: Area2D) -> void:
 		else:
 			in_fall_zone = false
 			print("exited fall zone")
-	
-	if area.is_in_group("ANTI_fall_collider"):
-		initiate_fall(area)
 
 func initiate_fall(area): 
 	var game: GAME = GameAutoload.game_tree_node
@@ -187,6 +178,11 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 	
 	if player:
 		var player_ref: PLAYER = parent_ref
+		
+		var melee_module: FIRE_MODULE_MELEE = player_ref.gun_refrence.get_node("Gun Module/MELEE")
+		if melee_module.in_loop:
+			melee_module.exit_loop()
+		
 		player_ref._enable_player(false, true, true, false, false)
 		player_ref.change_anim_state(PLAYER.AnimationState.FALLING)
 	
@@ -228,6 +224,7 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 		player_ref._enable_player(true, true, true, true)
 		player_ref.change_anim_state(PLAYER.AnimationState.IDLE)
 		player_ref.input_vector = Vector2(0,0)
+			
 	else:
 		pass
 	
@@ -267,3 +264,41 @@ func object_fall(player: bool, fall_duration: float, fall_y_offset: float, fall_
 			#bsf_distance = current_distance
 	#
 	#return bsf.global_position
+	
+# == Helper Functions ==
+
+# true if the spot `dir` * lookahead away from the start_pos is inside a fall area
+func _is_fall_ahead(dir: Vector2, start_pos: Vector2, edge_lookahead: float = 12.0) -> bool:
+	if dir == Vector2.ZERO:
+		return false
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = start_pos + dir.normalized() * edge_lookahead
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	query.collision_mask = 3
+	for hit in get_world_2d().direct_space_state.intersect_point(query):
+		if hit.collider is FALL_COLL_SCRIPT:
+			return true
+	return false
+	
+# Returns which axes are safe to move on: Vector2(1 or 0, 1 or 0)
+func _safe_axes(dir: Vector2, start_pos: Vector2, edge_lookahead) -> Vector2:
+	if _is_fall_ahead(dir, start_pos, edge_lookahead) == false:
+		return Vector2.ONE                      # full move is fine
+		
+	var x_ok : bool = false
+	if dir.x != 0 and not _is_fall_ahead(Vector2(dir.x, 0), start_pos, edge_lookahead):
+		x_ok = true
+	
+	var y_ok : bool = false
+	if dir.y != 0 and not _is_fall_ahead(Vector2(0, dir.y), start_pos, edge_lookahead):
+		y_ok = true
+		
+	if x_ok and y_ok:
+		# both axes are fine alone but the diagonal isn't (outside corner of a pit): keep the stronger one
+		if abs(dir.x) >= abs(dir.y) :
+			return Vector2(1, 0)
+		else:
+			return Vector2(0, 1)
+
+	return Vector2(1 if x_ok else 0, 1 if y_ok else 0)

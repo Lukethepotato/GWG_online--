@@ -2,10 +2,8 @@ extends Node2D
 
 # How transparency works:
 # - Near fall_collider = more transparent (dangerous area)
-# - Far from ANTI_fall_collider = more transparent (outside safe zone)
 
 @export var max_distance_fall: float = 300.0  # Max distance to check for fall colliders
-@export var max_distance_anti_fall: float = 400.0  # Max distance for anti-fall safety
 @export var min_alpha: float = 0.3  # Most transparent
 @export var max_alpha: float = 1.0  # Fully opaque
 @export var danger_curve_power: float = 2.0  # Higher = faster change when close (try 2-4)
@@ -45,11 +43,6 @@ func _process(delta: float) -> void:
 	
 	# Calculate danger from fall colliders (closer = more transparent)
 	var fall_danger = _calculate_fall_danger(player_pos)
-	
-	# Calculate safety from anti-fall colliders (farther = more transparent)
-	
-	
-	# Combine both dangers (take the worse of the two)
 	
 	# Convert danger (0-1) to alpha (min_alpha to max_alpha)
 	# Higher danger = LOWER alpha (more transparent)

@@ -398,88 +398,22 @@ shader_parameter/Color_Filter = Color(0.650689, 0.561068, 0.556188, 1)
 [node name="Stadium_AGoblinsDilema" type="Node2D" unique_id=1835676140]
 
 [node name="Fall Coll" type="Node2D" parent="." unique_id=2012294173]
-visible = false
 
-[node name="Area2D" type="Area2D" parent="Fall Coll" unique_id=94914751 groups=["ANTI_fall_collider"]]
+[node name="Area2D" type="Area2D" parent="Fall Coll" unique_id=94914751 groups=["fall_collider"]]
+collision_layer = 4
+collision_mask = 0
 script = ExtResource("1_wlro0")
 fall_y_offset = 500.0
 fall_trans_type = 3
 lock_fall_position = false
 
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=682983564]
+[node name="Pit_Left" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=682983564]
 z_index = 5
-position = Vector2(69, 214)
-polygon = PackedVector2Array(326, 363, 325, 446, 226, 446, 226, 364)
+polygon = PackedVector2Array(568, -636, -719, -636, -719, 1874, 568, 1874, 568, 859, 521, 859, 521, 858, 391, 858, 391, 874, 297, 874, 297, 796, 391, 796, 391, 812, 521, 812, 521, 765, 537, 765, 537, 650, 409, 650, 409, 666, 281, 666, 281, 571, 409, 571, 409, 588, 537, 588, 537, 474, 521, 474, 521, 426, 391, 426, 391, 442, 297, 442, 297, 364, 391, 364, 391, 380, 568, 380)
 
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=263136122]
+[node name="Pit_Right" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=263136122]
 z_index = 5
-position = Vector2(311, 802)
-polygon = PackedVector2Array(66, 0, 66, 66, 0, 66, 0, 0)
-
-[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=2123378159]
-z_index = 5
-position = Vector2(311, 370)
-polygon = PackedVector2Array(66, 0, 66, 66, 0, 66, 0, 0)
-
-[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=567060878]
-z_index = 5
-position = Vector2(535, 386)
-polygon = PackedVector2Array(66, 0, 66, 82, 0, 82, 0, 0)
-
-[node name="CollisionPolygon2D9" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=5148433]
-z_index = 5
-position = Vector2(289, 415)
-polygon = PackedVector2Array(311, 356, 312, 438, 246, 438, 246, 356)
-
-[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=2122957435]
-z_index = 5
-position = Vector2(375, 818)
-polygon = PackedVector2Array(162, 0, 162, 34, 0, 34, 0, 0)
-
-[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=598976696]
-z_index = 5
-position = Vector2(391, 594)
-polygon = PackedVector2Array(162, 0, 162, 50, 0, 50, 0, 0)
-
-[node name="CollisionPolygon2D11" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=286280706]
-z_index = 5
-position = Vector2(583, 594)
-polygon = PackedVector2Array(162, 0, 162, 50, 0, 50, 0, 0)
-
-[node name="CollisionPolygon2D12" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=927678994]
-z_index = 5
-position = Vector2(743, 578)
-polygon = PackedVector2Array(98, 0, 98, 82, 0, 82, 0, 0)
-
-[node name="CollisionPolygon2D13" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=1500000101]
-z_index = 5
-position = Vector2(599, 818)
-polygon = PackedVector2Array(162, 0, 162, 34, 0, 34, 0, 0)
-
-[node name="CollisionPolygon2D14" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=1500000102]
-z_index = 5
-position = Vector2(759, 802)
-polygon = PackedVector2Array(66, 0, 66, 66, 0, 66, 0, 0)
-
-[node name="CollisionPolygon2D15" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=1500000103]
-z_index = 5
-position = Vector2(375, 386)
-polygon = PackedVector2Array(162, 0, 162, 34, 0, 34, 0, 0)
-
-[node name="CollisionPolygon2D16" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=1500000104]
-z_index = 5
-position = Vector2(599, 386)
-polygon = PackedVector2Array(162, 0, 162, 34, 0, 34, 0, 0)
-
-[node name="CollisionPolygon2D17" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=1500000105]
-z_index = 5
-position = Vector2(759, 370)
-polygon = PackedVector2Array(66, 0, 66, 66, 0, 66, 0, 0)
-
-[node name="CollisionPolygon2D18" type="CollisionPolygon2D" parent="Fall Coll/Area2D" unique_id=1500000106]
-z_index = 5
-position = Vector2(551, 466)
-polygon = PackedVector2Array(34, 0, 34, 306, 0, 306, 0, 0)
+polygon = PackedVector2Array(568, 1874, 1855, 1874, 1855, -636, 568, -636, 568, 380, 745, 380, 745, 364, 839, 364, 839, 442, 745, 442, 745, 426, 615, 426, 615, 474, 599, 474, 599, 588, 729, 588, 729, 572, 855, 572, 855, 666, 729, 666, 729, 650, 599, 650, 599, 765, 615, 765, 615, 812, 745, 812, 745, 796, 839, 796, 839, 874, 745, 874, 745, 858, 615, 858, 615, 859, 568, 859)
 
 [node name="Selector Spawn Points" type="Node2D" parent="." unique_id=1020800115]
 position = Vector2(655, 484)
@@ -552,7 +486,6 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(-520, -451)
 script = ExtResource("4_fw3u5")
 max_distance_fall = 100000.0
-max_distance_anti_fall = 200.0
 min_alpha = -1.0
 danger_curve_power = 1000.0
 debug_mode = false

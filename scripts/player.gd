@@ -6,6 +6,7 @@ class_name PLAYER
 @export var bounce_ref: BOUNCE_CONTROLL
 @export var passive_perk_container: PASSIVE_PERK_CONTAINER
 @export var health_node: Health
+@export var fall_control: FALL_CONTROL
 var emote_wheel_ref: RadialMenu = null
 
 @export_group("Packed Scenes")
@@ -45,6 +46,10 @@ var emote_wheel_ref: RadialMenu = null
 	"ROLL_SPEED_MULT": 1,
 	}
 	
+@export_group("Fall Prevention Settings")
+@export var run_edge_lookahead: float = 12.0 # how far close a player has to be from an edge to make them stop
+@export var roll_whiff_lookahead: float = 10.0 # how far the players position can adjust in both ways to help when you miss a roll
+	
 var object_id = -1
 var is_player = true
 # need to remove these from idviual modules and just
@@ -55,6 +60,8 @@ var OFA_stats: Dictionary = {}
 var second_hand_stats: Dictionary = {}
 
 var defense: Dictionary = {}
+
+@export_group("")
 	
 @export var steam_stats: Dictionary = {
 	"NAME": "",
@@ -418,10 +425,8 @@ func _on_shot(victim_ID: int, bullet_stats, bullet_pos):
 	
 
 	
-# called localy to determine if the player can roll
-# before sending rpc
-	
-@rpc("any_peer","call_local")
+# dont need to be rpc because animations are already shared across net
+# and collisions are detected already on player (actually maybe problem with melee)	
 func start_roll(ID: int):
 	if stats["ID"] != ID || can_roll == false || gun_refrence.get_node("Gun Module/MELEE").in_attack:
 		return
@@ -460,14 +465,17 @@ func start_roll(ID: int):
 		var anim_length = $AnimationPlayer.get_animation(roll_anim).length
 		
 		var decel_time = ROLL_DECELERATION_TIME * stats["ROLL_DECEL_MULT"]
+		var hold_time = max(0, anim_length - ROLL_ACCELERATION_TIME - decel_time)
+		
+		# Predict where the roll lands, using when the animation REALLY ends (end_roll cuts speed to 0 there)
+		var roll_time = anim_length / stats["ROLL_ANIM_SPD"]
+		
 		# Tween speed up
 		roll_tween.tween_property(self, "current_roll_speed", target_speed, ROLL_ACCELERATION_TIME)
 		
 		# Hold at max speed
-		var hold_time = max(0, anim_length - ROLL_ACCELERATION_TIME - decel_time)
 		if hold_time > 0:
 			roll_tween.tween_interval(hold_time)
-		
 		
 		# Tween speed down
 		roll_tween.tween_property(self, "current_roll_speed", 0.0, decel_time)
@@ -484,7 +492,6 @@ func start_roll(ID: int):
 	await $AnimationPlayer.animation_finished
 	
 	end_roll()
-		
 
 func end_roll():
 	z_index = base_z_index
@@ -532,9 +539,12 @@ func update_velocity(delta):
 			# Apply strafe penalty for diagonal movement (bullet hell feel)
 			if abs(input_vector.x) > 0.1 and abs(input_vector.y) > 0.1:
 				target_velocity *= strafe_multiplier
-				
+			
+			var axes := fall_control._safe_axes(input_vector, global_position, run_edge_lookahead)
+			target_velocity *= axes                     # drop the blocked direction from where you're heading
 			velocity_set = velocity.move_toward(target_velocity, acceleration * delta)
-				
+			velocity_set *= axes                        # also kill leftover speed on that axis, so you stop hard like at a wall
+
 			last_faced_direction = input_vector
 				
 		

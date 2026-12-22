@@ -1,8 +1,11 @@
-PanelContainer
+Marker2D
+ColorRect
+TextureRect
+TextEdit
 Control
+PanelContainer
 RichTextLabel
 SubViewport
-TextureRect
 TextureButton
 BUTTON_CLASS
 VSeparator
@@ -10,5 +13,3 @@ MarginContainer
 HBoxContainer
 SpinBox
 CheckBox
-LineEdit
-VBoxContainer

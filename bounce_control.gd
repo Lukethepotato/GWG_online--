@@ -64,6 +64,7 @@ func _physics_process(delta: float) -> void:
 # Handle bouncing off collisions
 func handle_collision_bounce():
 	var collision = target_node.get_last_slide_collision()
+	
 	if not collision || collision is PLAYER:
 		return
 	

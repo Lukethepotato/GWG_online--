@@ -6,6 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://o6jl00j61y6s" path="res://art/end_screeen/loop.png" id="3_fi2y0"]
 [ext_resource type="Texture2D" uid="uid://chu3tj13s7i1q" path="res://art/end_screeen/start.png" id="4_em7vc"]
 [ext_resource type="Script" uid="uid://bjnu1dqfqaqnl" path="res://scripts/End_screen_team_won_display.gd" id="6_fi2y0"]
+[ext_resource type="Shader" uid="uid://dchgnmj3qs0ab" path="res://Shaders/scroll-scatter.gdshader" id="6_funqh"]
+[ext_resource type="Shader" uid="uid://dd3sx531qy45o" path="res://Shaders/dot_grid.gdshader" id="7_nhgxi"]
+[ext_resource type="Shader" uid="uid://rtnn7t0hwlbt" path="res://Shaders/grey_color_map.gdshader" id="8_dhpe0"]
+[ext_resource type="Texture2D" uid="uid://cw88xm4urgwm8" path="res://art/end screen banner/end screen back.png" id="9_cepg3"]
 [ext_resource type="Script" uid="uid://2whf4sm5xqej" path="res://scripts/button_script.gd" id="10_4wvcl"]
 [ext_resource type="Texture2D" uid="uid://eavkmaskgspp" path="res://art/UI/9 slicing/basic-green-triple-outline.png" id="12_wwrcc"]
 [ext_resource type="Texture2D" uid="uid://bth13nr74wl4l" path="res://art/UI/9 slicing/basic-green-double.png" id="15_fd7go"]
@@ -2756,6 +2760,57 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_88ngm"]
+offsets = PackedFloat32Array(0.301, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nd4kd"]
+gradient = SubResource("Gradient_88ngm")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5fkmi"]
+shader = ExtResource("6_funqh")
+shader_parameter/gradient = SubResource("GradientTexture2D_nd4kd")
+shader_parameter/circle_color = Color(0.97, 0.019399982, 0.11445992, 1)
+shader_parameter/circle_multiplier = 24.0
+shader_parameter/speed = 0.5
+shader_parameter/direction = Vector2(-1, 0)
+shader_parameter/rotation = Transform2D(1, -1, 1, 1, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rrbto"]
+shader = ExtResource("7_nhgxi")
+shader_parameter/color_a = Color(0.972549, 0.019607844, 0.11372549, 1)
+shader_parameter/color_b = Color(0.5568628, 0.011764706, 0.16862746, 1)
+shader_parameter/spacing = 12.0
+shader_parameter/dot_radius = 2.0
+shader_parameter/softness = 1.0
+shader_parameter/patch_size = 260.0
+shader_parameter/drift_speed = 1.0
+shader_parameter/min_brightness = 0.478000022705
+shader_parameter/scroll = Vector2(0, -5)
+shader_parameter/fade_points = PackedVector2Array(200, 20, 235, 20, 270, 20)
+shader_parameter/fade_point_count = 3
+shader_parameter/falloff_distance = 90.0
+shader_parameter/falloff_opacity = 0.0
+
+[sub_resource type="Gradient" id="Gradient_ojcam"]
+offsets = PackedFloat32Array(0, 0.501587, 1)
+colors = PackedColorArray(0.17757851, 7.726189e-05, 0.21787104, 1, 1, 0.0219995, 0.111019, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3dwtc"]
+gradient = SubResource("Gradient_ojcam")
+fill_from = Vector2(0, 0.5546075)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m6uqe"]
+shader = ExtResource("8_dhpe0")
+shader_parameter/color_map = SubResource("GradientTexture2D_3dwtc")
+shader_parameter/strength = 1.0
+shader_parameter/darkest_grey = 0.2
+shader_parameter/lightest_grey = 0.7
+shader_parameter/black_cutoff = 0.05
+shader_parameter/white_cutoff = 0.95
+shader_parameter/grey_tolerance = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d6m75"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gwg_btn"]
 texture = ExtResource("gwg_btn")
 texture_margin_left = 6.0
@@ -2844,7 +2899,70 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Marker2D" type="Marker2D" parent="SubViewportContainer/SubViewport/Control" unique_id=1720160540]
+visible = false
+position = Vector2(233.5, 34)
+
+[node name="ColorRect2" type="ColorRect" parent="SubViewportContainer/SubViewport/Control" unique_id=807440000]
+visible = false
+material = SubResource("ShaderMaterial_5fkmi")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.00012110944
+anchor_top = 0.5453983
+anchor_right = 0.31797588
+anchor_bottom = 2.3993073
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5707964
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport/Control" unique_id=238294449]
+material = SubResource("ShaderMaterial_rrbto")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport/Control" unique_id=1464339170]
+material = SubResource("ShaderMaterial_m6uqe")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 26.75
+offset_bottom = 82.75
+grow_horizontal = 2
+texture = ExtResource("9_cepg3")
+expand_mode = 5
+stretch_mode = 2
+
+[node name="Team Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control" unique_id=537052354]
+material = SubResource("ShaderMaterial_d6m75")
+custom_minimum_size = Vector2(100, 40.655)
+layout_mode = 0
+offset_left = 59.5
+offset_top = 13.0
+offset_right = 421.5
+offset_bottom = 54.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.5568628, 0.011764706, 0.16862746, 1)
+theme_override_constants/shadow_outline_size = 13
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 9
+theme_override_fonts/normal_font = ExtResource("gwg_bold")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = " [wave amp=15.0 freq=7.0 connected=1]Red Team Won"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=1323663875]
+visible = false
 visibility_layer = 2
 layout_mode = 1
 anchors_preset = 7
@@ -2890,6 +3008,7 @@ text = "QUIT"
 script = ExtResource("10_4wvcl")
 
 [node name="Team-Player Won Display" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control" unique_id=870149105 node_paths=PackedStringArray("team_text_ref", "name_text_pannel_ref", "name_text_parent")]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -2901,27 +3020,13 @@ offset_bottom = 162.75
 grow_horizontal = 2
 pivot_offset_ratio = Vector2(0.5, 0)
 script = ExtResource("6_fi2y0")
-team_text_ref = NodePath("PanelContainer2/Team Name")
+team_text_ref = NodePath("../Team Name")
 name_text_pannel_ref = NodePath("PanelContainer/HBoxContainer/PanelContainer")
 name_text_parent = NodePath("PanelContainer/HBoxContainer")
 
 [node name="PanelContainer2" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display" unique_id=1672129639]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_fd7go")
-
-[node name="Team Name" type="RichTextLabel" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display/PanelContainer2" unique_id=537052354]
-custom_minimum_size = Vector2(100, 40.655)
-layout_mode = 2
-theme_override_colors/default_color = Color(1, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_constants/outline_size = 9
-theme_override_fonts/normal_font = ExtResource("gwg_bold")
-theme_override_font_sizes/normal_font_size = 20
-bbcode_enabled = true
-text = "Blue Team Won"
-fit_content = true
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="SubViewportContainer/SubViewport/Control/Team-Player Won Display" unique_id=837851958]
 custom_maximum_size = Vector2(500, -1)
@@ -2954,6 +3059,11 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=1277294806]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="pressed" from="SubViewportContainer/SubViewport/Control/HBoxContainer/ready up" to="." method="_on_ready_up_pressed"]
 [connection signal="pressed" from="SubViewportContainer/SubViewport/Control/HBoxContainer/Quit" to="." method="_on_quit_pressed"]

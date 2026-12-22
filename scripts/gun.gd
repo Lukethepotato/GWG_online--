@@ -99,7 +99,6 @@ func _handling_inputs():
 		if Input.is_action_pressed("reload"):
 			reload()
 		
-
 func _initiate_gun_handling():
 	if owner_stats["ID"] == multiplayer.get_unique_id():
 		var mouse_pos = PersonalAutoload.get_aim_position(global_position, get_global_mouse_position())

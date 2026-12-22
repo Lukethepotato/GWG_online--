@@ -509,7 +509,6 @@ modulate = Color(1, 1, 1, 0)
 position = Vector2(-520, -451)
 script = ExtResource("4_byoyv")
 max_distance_fall = 100000.0
-max_distance_anti_fall = 200.0
 min_alpha = -0.75
 danger_curve_power = 1000.0
 debug_mode = false

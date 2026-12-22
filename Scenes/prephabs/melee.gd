@@ -28,6 +28,8 @@ signal hitboxs_enabled(hitbox_dam: int, hitbox_UID: int)
 
 var in_loop = false
 var in_attack = false
+# goes up every time a combo starts or ends, so a cancelled attack() still stuck on an await knows to quit
+var combo_ID: int = 0
 var current_attack_stats: Dictionary = {}
 var next_attack_pressed = false # if pressed at right time to continue combo
 
@@ -51,6 +53,8 @@ func on_stats_set():
 # called localy
 func attack():
 	in_loop = true
+	combo_ID += 1
+	var my_combo_ID = combo_ID
 	var combo_array = module_ref.one_for_all_stats["COMBO_ARRAY"]
 	for combo_index in range(0, combo_array.size()):
 		
@@ -87,10 +91,14 @@ func attack():
 		
 		
 		await anim_ref.animation_finished
+		if my_combo_ID != combo_ID:
+			return # this combo got cancelled (fell, died, etc)
 		in_attack = false
 		# might have problem here cuz current attack is not null here
 		if next_attack_pressed == false && combo_timer.is_stopped() == false:
 			await combo_timer.timeout # this emmited early when input for combo
+			if my_combo_ID != combo_ID:
+				return
 	
 	
 	# maybe add delay/cooldown for combo end here
@@ -117,6 +125,9 @@ func copy_gun_flip():
 func handle_inputs():
 	if in_loop == false:
 		return
+		
+	#if gun_parent.owner_ref.fall_control.falling:
+		#return
 	
 	combo_input_detection()
 		
@@ -127,8 +138,9 @@ func combo_input_detection():
 	if Input.is_action_pressed("fire") || (Input.is_action_pressed("alt fire") && module_ref.one_for_all_stats["GUN_TYPE"] != $"..".TYPES_OF_GUNS.MELEE):
 		if cooldown_timer.is_stopped() && combo_timer.is_stopped() == false:
 			
-			combo_timer.timeout.emit()
+			# has to be set before the emit, attack() resumes right when it emits
 			next_attack_pressed = true
+			combo_timer.timeout.emit()
 	
 
 @rpc("any_peer","reliable","call_remote")	
@@ -245,6 +257,7 @@ func play_sound_effect(sound_effect: SoundEffect):
 	MpLogger.print_info("MELEE_MOD: sfx play")
 	
 func exit_loop():
+	combo_ID += 1
 	var anim_lib = module_ref.one_for_all_stats["GUN_NAME"]
 	var idle_name = anim_lib + "/idle"
 	
