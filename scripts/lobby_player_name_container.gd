@@ -84,6 +84,7 @@ func update_UI():
 			#GameAutoload.set_content(text, team_color_image, player.steam_stats["NAME"], image_size) outline now team color, no need for image
 			
 			text.text = player.steam_stats["NAME"]
+			
 			pannel.set_outline_color(team["TEAM_COLOR"])
 			
 			if multiplayer.is_server() && ID != 1:

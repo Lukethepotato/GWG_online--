@@ -333,6 +333,9 @@ func _physics_process(delta: float) -> void:
 	
 
 func _process(delta: float) -> void:
+	if multiplayer.has_multiplayer_peer() == false:
+		return
+	
 	if stats["ID"] == multiplayer.get_unique_id():
 		update_animation_parameters()
 		_detect_inputs()
